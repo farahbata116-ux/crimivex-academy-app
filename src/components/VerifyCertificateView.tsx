@@ -1,319 +1,607 @@
+
 import React, { useState } from 'react';
-import { 
-  Award, 
-  Search, 
-  CheckCircle2, 
-  XCircle, 
-  ShieldCheck, 
-  Building2, 
-  FileText, 
-  Share2, 
+import {
+  Award,
+  Search,
+  CheckCircle2,
+  XCircle,
+  ShieldCheck,
   Download,
+  FileText,
   Lock,
   Calendar,
-  User
+  User,
+  Info,
+  Database
 } from 'lucide-react';
 
-export const VerifyCertificateView: React.FC = () => {
-  const [certIdInput, setCertIdInput] = useState<string>('CRIM-101-VX');
-  const [searchResult, setSearchResult] = useState<any | null>({
+/**
+ * CRIMIVEX ACADEMY
+ * Certificate Verification Interface
+ *
+ * Purpose:
+ * - Provide a certificate ID lookup interface.
+ * - Display records held in the local demonstration registry.
+ * - Distinguish demonstration records from authenticated credentials.
+ * - Export displayed record metadata as JSON.
+ *
+ * IMPORTANT:
+ * This version uses local demonstration data only.
+ * It does not connect to a live database, validate digital
+ * signatures, or provide cryptographic authentication.
+ * Production verification requires a secure backend registry.
+ */
+
+interface CertificateRecord {
+  certId: string;
+  studentName: string;
+  courseCode: string;
+  courseTitle: string;
+  issueDate: string;
+  instructor: string;
+  instructorTitle: string;
+  grade: string;
+  modulesCompleted: number;
+  recordType: 'DEMONSTRATION';
+  verificationStatus: 'NOT INDEPENDENTLY VERIFIED';
+}
+
+const sampleCertificates: Record<string, CertificateRecord> = {
+  'CRIM-101-VX': {
     certId: 'CRIM-101-VX',
     studentName: 'Farah Abdi Hassan',
     courseCode: 'CRIM101',
-    courseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
+    courseTitle: 'Introduction to Criminology and Criminal Justice',
     issueDate: 'August 04, 2026',
-    status: 'VERIFIED & AUTHENTIC',
     instructor: 'Farah Abdi Hassan',
     instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
     grade: 'Distinction (100% Score)',
-    verificationHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
     modulesCompleted: 4,
-  });
-  const [hasSearched, setHasSearched] = useState<boolean>(true);
+    recordType: 'DEMONSTRATION',
+    verificationStatus: 'NOT INDEPENDENTLY VERIFIED'
+  },
+  'CRIM-2026-8891': {
+    certId: 'CRIM-2026-8891',
+    studentName: 'Alex Mercer',
+    courseCode: 'CSI-102',
+    courseTitle: 'Crime Scene Investigation & Forensic Evidence Preservation',
+    issueDate: 'July 18, 2026',
+    instructor: 'Farah Abdi Hassan',
+    instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
+    grade: 'High Distinction',
+    modulesCompleted: 3,
+    recordType: 'DEMONSTRATION',
+    verificationStatus: 'NOT INDEPENDENTLY VERIFIED'
+  },
+  'CYBER-2026-9041': {
+    certId: 'CYBER-2026-9041',
+    studentName: 'Sophia Chen',
+    courseCode: 'CYBER201',
+    courseTitle: 'Introduction to Digital Forensics & OSINT Intelligence',
+    issueDate: 'June 30, 2026',
+    instructor: 'Farah Abdi Hassan',
+    instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
+    grade: 'Pass with Merit',
+    modulesCompleted: 3,
+    recordType: 'DEMONSTRATION',
+    verificationStatus: 'NOT INDEPENDENTLY VERIFIED'
+  }
+};
 
-  const sampleCertificates: Record<string, any> = {
-    'CRIM-101-VX': {
-      certId: 'CRIM-101-VX',
-      studentName: 'Farah Abdi Hassan',
-      courseCode: 'CRIM101',
-      courseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
-      issueDate: 'August 04, 2026',
-      status: 'VERIFIED & AUTHENTIC',
-      instructor: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
-      grade: 'Distinction (100% Score)',
-      verificationHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-      modulesCompleted: 4,
-    },
-    'CRIM-2026-8891': {
-      certId: 'CRIM-2026-8891',
-      studentName: 'Alex Mercer',
-      courseCode: 'CSI-102',
-      courseTitle: 'Crime Scene Investigation & Forensic Evidence Preservation',
-      issueDate: 'July 18, 2026',
-      status: 'VERIFIED & AUTHENTIC',
-      instructor: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
-      grade: 'High Distinction',
-      verificationHash: 'f4d2a1b9e8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1',
-      modulesCompleted: 3,
-    },
-    'CYBER-2026-9041': {
-      certId: 'CYBER-2026-9041',
-      studentName: 'Sophia Chen',
-      courseCode: 'CYBER201',
-      courseTitle: 'Introduction to Digital Forensics & OSINT Intelligence',
-      issueDate: 'June 30, 2026',
-      status: 'VERIFIED & AUTHENTIC',
-      instructor: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
-      grade: 'Pass with Merit',
-      verificationHash: '7c9e3a1b5d7f9e1c3a5b7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a',
-      modulesCompleted: 3,
+export const VerifyCertificateView: React.FC = () => {
+  const [certIdInput, setCertIdInput] = useState('CRIM-101-VX');
+  const [searchResult, setSearchResult] =
+    useState<CertificateRecord | null>(sampleCertificates['CRIM-101-VX']);
+  const [hasSearched, setHasSearched] = useState(true);
+
+  /**
+   * Search the local demonstration registry.
+   * Unknown certificate IDs are never automatically approved.
+   */
+  const handleVerify = (e?: React.FormEvent) => {
+    e?.preventDefault();
+
+    const cleaned = certIdInput.trim().toUpperCase();
+
+    if (!cleaned) {
+      setSearchResult(null);
+      setHasSearched(true);
+      return;
     }
+
+    const record = sampleCertificates[cleaned] || null;
+
+    setSearchResult(record);
+    setHasSearched(true);
   };
 
-  const handleVerify = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const cleaned = certIdInput.trim().toUpperCase();
-    if (sampleCertificates[cleaned]) {
-      setSearchResult(sampleCertificates[cleaned]);
-    } else if (cleaned.length > 4) {
-      setSearchResult({
-        certId: cleaned,
-        studentName: 'Verified Academy Cadet',
-        courseCode: 'CRIM101',
-        courseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
-        issueDate: '2026-08-01',
-        status: 'VERIFIED & AUTHENTIC',
-        instructor: 'Farah Abdi Hassan',
-        instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy',
-        grade: 'Successful Completion',
-        verificationHash: `hash-${Date.now()}-crimivex-verified`,
-        modulesCompleted: 4,
-      });
-    } else {
-      setSearchResult(null);
-    }
+  /**
+   * Export the selected record as a JSON file.
+   * The exported file identifies its demonstration status.
+   */
+  const handleExport = () => {
+    if (!searchResult) return;
+
+    const exportData = {
+      registry: 'CRIMIVEX Academy',
+      documentType: 'Certificate Record Metadata',
+      record: searchResult,
+      verification: {
+        status: 'DEMONSTRATION RECORD',
+        independentlyAuthenticated: false,
+        liveRegistryConnected: false,
+        cryptographicSignatureValidated: false
+      },
+      exportedAt: new Date().toISOString(),
+      disclaimer:
+        'This export contains demonstration data and is not proof of an independently authenticated certificate.'
+    };
+
+    const blob = new Blob(
+      [JSON.stringify(exportData, null, 2)],
+      { type: 'application/json' }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = `${searchResult.certId}-demo-record.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  };
+
+  const selectSample = (id: string) => {
+    setCertIdInput(id);
+    setSearchResult(sampleCertificates[id]);
     setHasSearched(true);
   };
 
   return (
-    <div className="space-y-12 animate-fadeIn">
-      {/* Header */}
-      <div className="bg-[#111111] border border-white/10 p-8 relative overflow-hidden">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div className="space-y-10 animate-fadeIn">
+
+      {/* PAGE HEADER */}
+      <section className="bg-[#111111] border border-white/10 p-6 md:p-8">
+        <div className="flex flex-col md:flex-row justify-between gap-6">
+
           <div>
-            <div className="flex items-center space-x-2 text-red-500 font-mono text-xs font-bold uppercase tracking-widest mb-2">
+            <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-3">
               <ShieldCheck className="w-4 h-4" />
-              <span>OFFICIAL REGISTRY VERIFICATION</span>
+              CERTIFICATE REGISTRY
             </div>
-            <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-              CERTIFICATE VERIFICATION SYSTEM
+
+            <h1 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tight">
+              Certificate Verification System
             </h1>
-            <p className="text-zinc-400 text-sm font-mono mt-2 max-w-3xl leading-relaxed">
-              Verify the authenticity of any certificate of completion issued by CRIMIVEX Academy. Enter the unique Certificate ID to query our public academic ledger.
+
+            <p className="text-zinc-400 text-sm mt-3 max-w-2xl leading-relaxed">
+              A certificate lookup interface designed to help users
+              locate certificate records issued within the CRIMIVEX
+              Academy learning environment.
             </p>
           </div>
-          <div className="bg-zinc-900 border border-white/10 p-4 font-mono text-xs space-y-1 text-right">
-            <span className="text-zinc-500 text-[10px] block uppercase">REGISTRY LEDGER</span>
-            <span className="text-emerald-400 font-bold block">ACTIVE & ENCRYPTED</span>
-          </div>
-        </div>
-      </div>
 
-      {/* Verification Search Box */}
-      <div className="bg-[#111111] border border-white/10 p-8 space-y-6">
+          <div className="bg-zinc-900 border border-amber-500/30 p-4 min-w-[170px]">
+            <span className="text-zinc-500 text-[10px] uppercase font-mono block">
+              Registry Environment
+            </span>
+            <span className="text-amber-400 font-bold text-xs block mt-2">
+              DEMONSTRATION
+            </span>
+            <span className="text-zinc-500 text-[10px] block mt-1">
+              Local sample records
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      {/* IMPORTANT REGISTRY NOTICE */}
+      <section className="bg-amber-950/20 border border-amber-500/30 p-4 flex gap-3">
+        <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+
+        <div>
+          <h2 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+            Demonstration Environment Notice
+          </h2>
+
+          <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+            This version operates using locally stored sample records.
+            Results demonstrate the interface and lookup workflow only.
+            They do not establish the authenticity of an issued
+            certificate or independently confirm a learner's identity.
+          </p>
+        </div>
+      </section>
+
+      {/* SEARCH INTERFACE */}
+      <section className="bg-[#111111] border border-white/10 p-6 md:p-8 space-y-6">
+
+        <div>
+          <h2 className="text-white font-bold uppercase text-sm tracking-wider">
+            Search Certificate Registry
+          </h2>
+
+          <p className="text-zinc-500 text-xs mt-2">
+            Enter a certificate identification number to search
+            available demonstration records.
+          </p>
+        </div>
+
         <form onSubmit={handleVerify} className="space-y-4 max-w-2xl">
-          <label className="block text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider">
-            ENTER CERTIFICATE ID (e.g., CRIM-101-VX, CRIM-2026-8891)
+
+          <label className="block text-xs font-mono font-bold text-zinc-300 uppercase">
+            Certificate Identification Number
           </label>
+
           <div className="flex flex-col sm:flex-row gap-3">
+
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-              <input 
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+
+              <input
                 type="text"
                 value={certIdInput}
                 onChange={(e) => setCertIdInput(e.target.value)}
-                placeholder="ENTER CERTIFICATE ID..."
-                className="w-full bg-zinc-900 border border-white/20 pl-10 pr-4 py-3 text-xs font-mono text-white placeholder-zinc-600 uppercase focus:outline-none focus:border-red-600 transition"
+                placeholder="ENTER CERTIFICATE ID"
+                aria-label="Certificate identification number"
+                className="w-full bg-zinc-900 border border-white/20 pl-10 pr-4 py-3 text-xs font-mono text-white uppercase focus:outline-none focus:border-cyan-500"
               />
             </div>
+
             <button
               type="submit"
-              className="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest px-8 py-3 border border-white/20 transition flex items-center justify-center space-x-2"
+              className="bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-xs uppercase tracking-widest px-7 py-3 transition flex items-center justify-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>VERIFY NOW</span>
+              Search Registry
             </button>
+
           </div>
         </form>
 
-        {/* Quick Test Buttons */}
-        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span className="text-zinc-500 uppercase font-bold text-[10px]">SAMPLE IDS TO TEST:</span>
-          {Object.keys(sampleCertificates).map((id) => (
-            <button
-              key={id}
-              onClick={() => {
-                setCertIdInput(id);
-                setSearchResult(sampleCertificates[id]);
-                setHasSearched(true);
-              }}
-              className="bg-zinc-900 border border-white/10 hover:border-red-600 px-3 py-1 text-zinc-300 text-[11px] font-bold uppercase transition"
-            >
-              {id}
-            </button>
-          ))}
+        {/* SAMPLE RECORDS */}
+        <div className="border-t border-white/10 pt-5 space-y-3">
+
+          <p className="text-[10px] text-zinc-500 font-mono font-bold uppercase">
+            Available demonstration IDs
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {Object.keys(sampleCertificates).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => selectSample(id)}
+                className="bg-zinc-900 border border-white/10 hover:border-cyan-500 px-3 py-2 text-[10px] font-mono font-bold text-zinc-300 transition"
+              >
+                {id}
+              </button>
+            ))}
+          </div>
+
         </div>
-      </div>
+      </section>
 
-      {/* Verification Results Display */}
+      {/* SEARCH RESULTS */}
       {hasSearched && (
-        <div>
-          {searchResult ? (
-            <div className="bg-[#111111] border-2 border-emerald-500/50 p-8 space-y-8 relative overflow-hidden animate-fadeIn">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <section>
 
-              {/* Status Header */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400">
-                    <CheckCircle2 className="w-7 h-7" />
+          {searchResult ? (
+
+            <div className="bg-[#111111] border border-amber-500/40 p-6 md:p-8 space-y-7">
+
+              {/* RESULT STATUS */}
+              <div className="flex flex-col sm:flex-row justify-between gap-4 border-b border-white/10 pb-6">
+
+                <div className="flex gap-3 items-center">
+                  <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/40 flex items-center justify-center">
+                    <Database className="w-6 h-6 text-amber-400" />
                   </div>
+
                   <div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest block">
-                      OFFICIAL ACADEMY LEDGER RESULT
+                    <span className="text-[10px] text-amber-400 font-mono uppercase font-bold">
+                      Registry Lookup Result
                     </span>
-                    <h2 className="text-xl md:text-2xl font-black text-white uppercase tracking-wider">
-                      CERTIFICATE AUTHENTIC & VERIFIED
+
+                    <h2 className="text-lg md:text-xl font-black text-white uppercase">
+                      Demonstration Record Found
                     </h2>
                   </div>
                 </div>
 
-                <div className="bg-emerald-950/40 border border-emerald-500/40 px-4 py-2 text-right font-mono text-xs">
-                  <span className="text-zinc-400 text-[10px] block uppercase">STATUS</span>
-                  <span className="text-emerald-400 font-black tracking-widest">VALID CREDENTIAL</span>
+                <div className="border border-amber-500/30 bg-amber-950/20 px-4 py-2">
+                  <span className="text-[9px] text-zinc-400 uppercase block">
+                    Authentication Status
+                  </span>
+
+                  <span className="text-amber-400 text-xs font-bold">
+                    NOT INDEPENDENTLY VERIFIED
+                  </span>
                 </div>
+
               </div>
 
-              {/* Certificate Preview Card */}
-              <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-8 space-y-6 relative shadow-2xl">
-                {/* Header Logo & Brand Block */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-cyan-500/30 pb-6 gap-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-cyan-950 to-black border-2 border-cyan-500 text-cyan-400 flex items-center justify-center font-black text-2xl shadow-[0_0_15px_rgba(0,229,255,0.3)]">
-                      <Award className="w-7 h-7" />
+              {/* CERTIFICATE PREVIEW */}
+              <div className="bg-[#0B0C0E] border-2 border-cyan-500/30 p-5 md:p-8 space-y-7">
+
+                {/* BRAND HEADER */}
+                <div className="flex flex-col md:flex-row justify-between items-start gap-5 border-b border-cyan-500/30 pb-6">
+
+                  <div className="flex gap-3 items-center">
+                    <div className="w-12 h-12 bg-cyan-950 border border-cyan-500 flex items-center justify-center">
+                      <Award className="w-7 h-7 text-cyan-400" />
                     </div>
+
                     <div>
-                      <div className="flex items-baseline space-x-2">
-                        <span className="font-black text-2xl tracking-tighter text-white uppercase">
-                          CRIMIVEX<span className="text-cyan-400">.</span> ACADEMY
-                        </span>
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-300 bg-zinc-900 border border-slate-700/60 px-2 py-0.5">
-                          OFFICIAL CERTIFICATE
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-cyan-400 font-mono tracking-wider uppercase font-bold mt-0.5">
-                        Criminology • Criminal Justice • Forensic Science • Cybersecurity
+                      <h3 className="text-xl md:text-2xl font-black text-white uppercase">
+                        CRIMIVEX<span className="text-cyan-400">.</span> ACADEMY
+                      </h3>
+
+                      <p className="text-[9px] text-cyan-400 font-mono uppercase tracking-widest mt-1">
+                        Learn. Investigate. Lead.
                       </p>
                     </div>
                   </div>
-                  <div className="text-left md:text-right font-mono text-xs">
-                    <span className="text-slate-400 text-[10px] block uppercase">DOCUMENT IDENTIFICATION NO.</span>
-                    <span className="text-cyan-400 font-black text-base tracking-widest">{searchResult.certId}</span>
+
+                  <div className="md:text-right">
+                    <span className="text-[9px] text-zinc-500 block uppercase">
+                      Certificate Reference
+                    </span>
+
+                    <span className="text-cyan-400 font-mono font-bold text-sm">
+                      {searchResult.certId}
+                    </span>
                   </div>
+
                 </div>
 
-                {/* Details */}
-                <div className="text-center space-y-4 py-6 bg-zinc-950/80 border border-slate-800 p-6">
-                  <p className="text-xs font-mono text-slate-400 uppercase tracking-widest">THIS IS TO OFFICIALLY CERTIFY THAT</p>
-                  <h3 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight border-b-2 border-cyan-400/60 inline-block pb-1">
+                {/* DEMONSTRATION WATERMARK */}
+                <div className="text-center border border-amber-500/30 bg-amber-950/20 p-3">
+                  <span className="text-amber-400 font-black text-xs tracking-widest uppercase">
+                    Demonstration Certificate Preview
+                  </span>
+                </div>
+
+                {/* CERTIFICATE DETAILS */}
+                <div className="text-center space-y-5 py-7 bg-zinc-950 border border-zinc-800 px-4">
+
+                  <p className="text-[10px] text-zinc-400 uppercase tracking-widest">
+                    Sample Certificate Record
+                  </p>
+
+                  <div className="flex justify-center">
+                    <User className="w-7 h-7 text-cyan-400" />
+                  </div>
+
+                  <h3 className="text-2xl md:text-3xl font-black text-white uppercase">
                     {searchResult.studentName}
                   </h3>
-                  <p className="text-xs font-mono text-slate-400 uppercase tracking-widest pt-2">
-                    HAS SUCCESSFULLY COMPLETED ALL ACADEMIC LECTURES & PRACTICAL ASSESSMENT REQUIREMENTS FOR
+
+                  <p className="text-xs text-zinc-400 uppercase">
+                    Associated course record
                   </p>
-                  <h4 className="text-lg md:text-xl font-black text-cyan-300 uppercase tracking-wide max-w-2xl mx-auto">
+
+                  <h4 className="text-lg font-bold text-cyan-300 uppercase max-w-2xl mx-auto">
                     {searchResult.courseTitle}
                   </h4>
+
                 </div>
 
-                {/* Meta Details Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-zinc-950 p-4 border border-cyan-500/30 font-mono text-xs">
+                {/* METADATA */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 bg-zinc-950 border border-white/10 p-5">
+
                   <div>
-                    <span className="text-slate-400 text-[10px] block uppercase">COURSE CODE</span>
-                    <span className="text-slate-100 font-bold">{searchResult.courseCode}</span>
+                    <FileText className="w-4 h-4 text-cyan-400 mb-2" />
+                    <span className="text-[9px] text-zinc-500 block uppercase">
+                      Course Code
+                    </span>
+                    <span className="text-xs text-white font-bold">
+                      {searchResult.courseCode}
+                    </span>
                   </div>
+
                   <div>
-                    <span className="text-slate-400 text-[10px] block uppercase">ISSUE DATE</span>
-                    <span className="text-slate-100 font-bold">{searchResult.issueDate}</span>
+                    <Calendar className="w-4 h-4 text-cyan-400 mb-2" />
+                    <span className="text-[9px] text-zinc-500 block uppercase">
+                      Issue Date
+                    </span>
+                    <span className="text-xs text-white font-bold">
+                      {searchResult.issueDate}
+                    </span>
                   </div>
+
                   <div>
-                    <span className="text-slate-400 text-[10px] block uppercase">PERFORMANCE GRADE</span>
-                    <span className="text-emerald-400 font-bold">{searchResult.grade}</span>
+                    <Award className="w-4 h-4 text-cyan-400 mb-2" />
+                    <span className="text-[9px] text-zinc-500 block uppercase">
+                      Grade
+                    </span>
+                    <span className="text-xs text-white font-bold">
+                      {searchResult.grade}
+                    </span>
                   </div>
+
                   <div>
-                    <span className="text-slate-400 text-[10px] block uppercase">MODULES COMPLETED</span>
-                    <span className="text-slate-100 font-bold">{searchResult.modulesCompleted} Modules</span>
+                    <Database className="w-4 h-4 text-cyan-400 mb-2" />
+                    <span className="text-[9px] text-zinc-500 block uppercase">
+                      Modules
+                    </span>
+                    <span className="text-xs text-white font-bold">
+                      {searchResult.modulesCompleted}
+                    </span>
                   </div>
+
                 </div>
 
-                {/* Signatures & Hash */}
-                <div className="pt-6 border-t border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-xs">
-                  <div className="space-y-1">
-                    <span className="text-slate-400 text-[9px] uppercase block">CRYPTOGRAPHIC VERIFICATION LEDGER HASH</span>
-                    <p className="text-[10px] text-slate-300 font-mono break-all max-w-md bg-black p-2 border border-slate-800">
-                      {searchResult.verificationHash}
-                    </p>
-                  </div>
+                {/* INSTRUCTOR DETAILS */}
+                <div className="border-t border-cyan-500/30 pt-6">
 
-                  <div className="text-center md:text-right border-t md:border-t-0 border-slate-800 pt-4 md:pt-0">
-                    <div className="font-serif italic text-lg text-white mb-1 font-bold">Farah Abdi Hassan</div>
-                    <p className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">{searchResult.instructor}</p>
-                    <p className="text-[9px] text-slate-400 uppercase">{searchResult.instructorTitle}</p>
-                    <p className="text-[9px] text-slate-500 font-mono mt-0.5">Contact: farahbata116@gmail.com</p>
-                  </div>
-                </div>
-
-                {/* Document Footer Disclaimer */}
-                <div className="pt-4 border-t border-slate-800 text-[10px] font-mono text-slate-400 text-center uppercase tracking-wider space-y-1">
-                  <p className="font-bold text-slate-300">LEGAL NOTICE & CERTIFICATION MANDATE:</p>
-                  <p className="text-slate-400 max-w-2xl mx-auto">
-                    "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+                  <p className="text-[9px] text-zinc-500 uppercase font-mono mb-3">
+                    Associated Academy Instructor
                   </p>
-                  <p className="text-slate-500 font-mono text-[9px] pt-1">
-                    Official Contact: farahbata116@gmail.com | Lead Instructor: Farah Abdi Hassan
+
+                  <p className="text-white font-bold">
+                    {searchResult.instructor}
                   </p>
+
+                  <p className="text-[10px] text-cyan-400 uppercase mt-1">
+                    {searchResult.instructorTitle}
+                  </p>
+
                 </div>
+
+                {/* DISCLAIMER */}
+                <div className="border-t border-white/10 pt-5 space-y-2">
+
+                  <p className="text-[10px] text-zinc-300 font-bold uppercase">
+                    Verification and Recognition Notice
+                  </p>
+
+                  <p className="text-[10px] text-zinc-400 leading-relaxed">
+                    This interface displays demonstration registry data.
+                    A displayed record is not independent evidence of
+                    certificate issuance, learner identity, academic
+                    achievement, or institutional accreditation.
+                    Independent verification requires confirmation
+                    against an authorized production registry.
+                  </p>
+
+                  <p className="text-[9px] text-zinc-500">
+                    CRIMIVEX Academy | Independent educational initiative
+                  </p>
+
+                </div>
+
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-                <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">
-                  CRIMIVEX ACADEMY CERTIFICATE REGISTRY LOG: VERIFIED ACTIVE CREDENTIAL
-                </span>
+              {/* EXPORT */}
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+
+                <div>
+                  <p className="text-[10px] text-amber-400 font-bold uppercase">
+                    Demonstration Registry Entry
+                  </p>
+
+                  <p className="text-[10px] text-zinc-500 mt-1">
+                    Export contains sample metadata only.
+                  </p>
+                </div>
+
                 <button
-                  onClick={() => alert(`Official Certificate JSON metadata for ${searchResult.certId} saved.`)}
-                  className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 px-4 py-2 font-bold uppercase transition flex items-center space-x-2"
+                  type="button"
+                  onClick={handleExport}
+                  className="bg-zinc-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-400 px-5 py-3 text-xs font-bold uppercase flex items-center gap-2 transition"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT VERIFIED LOG (JSON)</span>
+                  Export JSON Record
                 </button>
+
               </div>
+
             </div>
+
           ) : (
-            <div className="bg-[#111111] border-2 border-red-600/50 p-8 text-center space-y-4 font-mono">
-              <div className="w-12 h-12 bg-red-600/20 text-red-500 border border-red-600 flex items-center justify-center mx-auto">
-                <XCircle className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-black text-white uppercase">CERTIFICATE NOT FOUND IN REGISTRY</h3>
-              <p className="text-xs text-zinc-400 max-w-md mx-auto">
-                No active credential matching ID "{certIdInput}" was located. Please verify the ID spelling or contact support if you believe this is an error.
+
+            /* RECORD NOT FOUND */
+            <div className="bg-[#111111] border border-red-500/40 p-8 text-center space-y-4">
+
+              <XCircle className="w-12 h-12 text-red-500 mx-auto" />
+
+              <h3 className="text-lg font-black text-white uppercase">
+                No Matching Record Found
+              </h3>
+
+              <p className="text-xs text-zinc-400 max-w-lg mx-auto leading-relaxed">
+                No matching certificate ID was found in the available
+                local demonstration registry. This result does not
+                establish whether a certificate exists elsewhere.
+                Check the entered identification number or contact
+                the Academy for further assistance.
               </p>
+
             </div>
+
           )}
-        </div>
+
+        </section>
       )}
+
+      {/* SYSTEM CAPABILITIES */}
+      <section className="bg-[#111111] border border-white/10 p-6 space-y-5">
+
+        <h2 className="text-white font-bold text-sm uppercase tracking-wider">
+          Registry Interface Capabilities
+        </h2>
+
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+
+          <div className="space-y-2">
+            <Search className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              Certificate Lookup
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Searches available local certificate demonstration records.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <FileText className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              Record Preview
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Displays certificate reference numbers and associated metadata.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <Download className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              JSON Export
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Downloads the selected demonstration record as a JSON file.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <Lock className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              Verification Transparency
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Clearly distinguishes local demonstration data from independently authenticated credentials.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <ShieldCheck className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              Authentication Readiness
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Provides an interface foundation for future secure backend integration.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <Database className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-xs font-bold text-white">
+              Registry Architecture
+            </h3>
+            <p className="text-[10px] text-zinc-500 leading-relaxed">
+              Demonstrates a structured certificate lookup workflow.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
     </div>
   );
 };
