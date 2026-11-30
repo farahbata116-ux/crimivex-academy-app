@@ -108,7 +108,10 @@ export default function App() {
     status: FinancialStatusCategory,
     docName: string,
     docType: string,
-    reason: string
+    reason: string,
+    refereeType: string,
+    refereeName: string,
+    refereeComments: string
   ) => {
     setCourses((prev) =>
       prev.map((c) =>
@@ -126,6 +129,10 @@ export default function App() {
     setCadet((prev) => ({
       ...prev,
       financialStatus: status,
+      financialAidReasonText: reason,
+      refereeType,
+      refereeName,
+      refereeComments,
       uploadedVerificationDocs: [
         {
           id: `doc-${Date.now()}`,
