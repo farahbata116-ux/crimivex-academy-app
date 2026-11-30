@@ -76,10 +76,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
       <div className="bg-gradient-to-r from-cyan-950 via-zinc-950 to-black border-2 border-cyan-500/50 p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono shadow-xl">
         <div className="flex items-center space-x-3 text-slate-200">
           <span className="bg-cyan-500 text-black px-2.5 py-1 font-black uppercase text-[10px] tracking-widest shrink-0">
-            100% LEARNING SUPPORT PROGRAM
+            LEARNING ACCESS & FEE SUPPORT
           </span>
           <p className="text-slate-300 font-bold">
-            Orphans, Persons with Disabilities (PWD), & Disadvantaged Cadets qualify for <strong>100% Free Training Fee Sponsorship</strong>.
+            Financial assistance applicants may qualify for reduced fees after Director approval. Disability support includes free learning and certificates.
           </p>
         </div>
         <button
@@ -154,7 +154,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">LEARNING SUPPORT</span>
-              <span className="text-cyan-400 font-black text-base">100% Support Program</span>
+              <span className="text-cyan-400 font-black text-base">Three fee pathways</span>
             </div>
           </div>
 
@@ -200,10 +200,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2 font-mono text-xs">
             <div className="text-emerald-400 font-bold flex items-center space-x-2">
               <Gift className="w-4 h-4" />
-              <span>100% FREE AID</span>
+              <span>FEE SUPPORT & INCLUSION</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Full tuition waivers for Orphans, Persons with Disabilities, and financially disadvantaged students.
+              Reduced fees are available to approved financial-assistance applicants. Disability support is free.
             </p>
           </div>
 
@@ -291,7 +291,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-white font-black text-sm">
                     {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Free with Support)</span>
+                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Reduced fee after approval; disability support free)</span>
                   </span>
                 </div>
 
@@ -343,9 +343,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 2
               </div>
               <div>
-                <strong className="text-white block text-sm">100% Free Financial Aid Policy</strong>
+                <strong className="text-white block text-sm">Financial Assistance & Disability Support</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  No deserving student is left behind. Orphans, PWDs, and low-income cadets receive complete fee waivers upon verification.
+                  Approved financial-assistance learners pay KSh 1,500 for learning and KSh 1,000 for a certificate. Disability support is free.
                 </p>
               </div>
             </li>
