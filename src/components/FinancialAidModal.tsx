@@ -1,210 +1,136 @@
 import React, { useState } from 'react';
 import { Course, CadetProfile, FinancialStatusCategory } from '../types';
-import { 
-  HeartHandshake, 
-  Upload, 
-  FileCheck, 
-  CheckCircle2, 
-  X, 
-  ShieldAlert, 
-  Sparkles,
-  HelpCircle
-} from 'lucide-react';
+import { HeartHandshake, Upload, CheckCircle2, X, FileCheck, Info } from 'lucide-react';
+
+type RefereeType =
+  | 'Deputy County Commissioner (DCC)'
+  | 'District Officer (DO)'
+  | 'Chief'
+  | 'Religious or community leader'
+  | 'Politician'
+  | 'Other recognised community representative';
 
 interface FinancialAidModalProps {
   isOpen: boolean;
   onClose: () => void;
   course: Course | null;
   cadet: CadetProfile;
-  onApplyAid: (courseId: string, status: FinancialStatusCategory, docName: string, docType: string, reason: string) => void;
+  onApplyAid: (
+    courseId: string,
+    status: FinancialStatusCategory,
+    docName: string,
+    docType: string,
+    reason: string,
+    refereeType: string,
+    refereeName: string,
+    refereeComments: string
+  ) => void;
 }
 
+const inputClass = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-[#168BCB] focus:ring-2 focus:ring-[#168BCB]/15';
+
 export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
-  isOpen,
-  onClose,
-  course,
-  cadet,
-  onApplyAid,
+  isOpen, onClose, course, cadet, onApplyAid,
 }) => {
-  const [category, setCategory] = useState<FinancialStatusCategory>(
-    cadet.financialStatus !== 'Standard Cadet' ? cadet.financialStatus : 'Orphan Student'
-  );
-  const [docType, setDocType] = useState<'Disability Card' | 'Orphan Status Certificate' | 'Financial Hardship Letter' | 'Government Admin Recommendation'>('Financial Hardship Letter');
-  const [docName, setDocName] = useState<string>('');
-  const [reason, setReason] = useState<string>('');
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [category, setCategory] = useState<'Orphan' | 'School dropout' | 'Financial hardship'>('Financial hardship');
+  const [circumstances, setCircumstances] = useState('');
+  const [refereeType, setRefereeType] = useState<RefereeType>('Chief');
+  const [refereeName, setRefereeName] = useState('');
+  const [refereeComments, setRefereeComments] = useState('');
+  const [letter, setLetter] = useState<File | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen || !course) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setDocName(e.target.files[0].name);
-    }
-  };
+  const canSubmit =
+    circumstances.trim().length >= 20 &&
+    refereeName.trim().length >= 2 &&
+    refereeComments.trim().length >= 10 &&
+    !!letter;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const finalDoc = docName || `Verification_Proof_${category.replace(/\s+/g, '_')}.pdf`;
-    onApplyAid(course.id, category, finalDoc, docType, reason);
-    setIsSubmitted(true);
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!canSubmit) return;
+
+    const status: FinancialStatusCategory =
+      category === 'Orphan' ? 'Orphan Student' : 'Financially Disadvantaged';
+    const docType =
+      category === 'Orphan'
+        ? 'Orphan Status Certificate'
+        : refereeType === 'Chief' ||
+            refereeType === 'Deputy County Commissioner (DCC)' ||
+            refereeType === 'District Officer (DO)'
+          ? 'Government Admin Recommendation'
+          : 'Financial Hardship Letter';
+
+    onApplyAid(
+      course.id,
+      status,
+      letter.name,
+      docType,
+      `${category}: ${circumstances.trim()}`,
+      refereeType,
+      refereeName.trim(),
+      refereeComments.trim()
+    );
+    setSubmitted(true);
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-zinc-900 border border-emerald-500/50 max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl relative">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-zinc-400 hover:text-white text-xs font-mono font-black uppercase flex items-center space-x-1"
-        >
-          <X className="w-5 h-5" />
-        </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/75 p-3 backdrop-blur-sm sm:p-5">
+      <div className="relative my-auto max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#F28C28] text-white"><HeartHandshake className="h-5 w-5" /></div>
+            <div><p className="text-xs font-extrabold uppercase tracking-widest text-[#168BCB]">CRIMIVEX ACADEMY</p><h2 className="font-extrabold text-slate-900">Financial Assistance Application</h2></div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 text-slate-500 hover:bg-slate-100"><X className="h-5 w-5" /></button>
+        </div>
 
-        {!isSubmitted ? (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Header */}
-            <div className="space-y-2 border-b border-cyan-500/30 pb-4">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 bg-cyan-950 border border-cyan-500/50 text-cyan-400 flex items-center justify-center font-bold">
-                  <HeartHandshake className="w-5 h-5 text-cyan-400" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-cyan-400 font-mono font-black uppercase tracking-widest block">
-                    CRIMIVEX ACADEMY • SCHOLARSHIP & AID FORM
-                  </span>
-                  <span className="text-[9px] text-slate-400 font-mono">
-                    Criminology • Criminal Justice • Forensic Science • Cybersecurity
-                  </span>
-                </div>
+        {!submitted ? (
+          <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-7">
+            <div className="rounded-xl border border-sky-100 bg-sky-50 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#168BCB]">Reduced-fee pathway · Director approval required</p>
+              <p className="mt-1 text-sm text-slate-700">Course: <b>{course.title}</b></p>
+              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div><span className="block text-xs text-slate-500">Learning fee after approval</span><b className="text-slate-900">KSh 1,500</b></div>
+                <div><span className="block text-xs text-slate-500">Certificate fee after eligibility</span><b className="text-slate-900">KSh 1,000</b></div>
               </div>
-              <h2 className="text-2xl font-black text-white uppercase tracking-tight pt-1">
-                DOCUMENT VERIFICATION & 100% FEE WAIVER
-              </h2>
-              <p className="text-xs text-slate-300 leading-relaxed font-light">
-                CRIMIVEX Academy guarantees <strong>100% FREE tuition (3,000 sh waiver) and certificates (2,000 sh waiver)</strong> for Orphans, Persons with Disabilities (PWD), or Financially Disadvantaged students upon document review.
-              </p>
+              <p className="mt-2 text-xs font-bold text-[#168BCB]">Total: KSh 2,500 after approval</p>
             </div>
 
-            {/* Selected Course Banner */}
-            <div className="bg-black/80 border border-white/10 p-3 flex items-center justify-between">
-              <div>
-                <span className="text-[10px] font-mono text-zinc-400 uppercase font-black">APPLYING AID FOR:</span>
-                <p className="text-xs font-black text-white uppercase truncate max-w-[280px]">{course.title}</p>
-              </div>
-              <span className="text-xs font-black px-2.5 py-1 bg-emerald-600 text-white uppercase font-mono tracking-widest">
-                100% FREE
-              </span>
-            </div>
-
-            {/* Category Selection */}
-            <div className="space-y-2">
-              <label className="text-[10px] font-mono uppercase text-zinc-300 font-bold">SELECT YOUR ASSISTANCE CATEGORY *</label>
-              <div className="grid grid-cols-1 gap-2">
-                {[
-                  { id: 'Orphan Student', label: 'Orphan Student', desc: 'Parent/Guardian death cert or orphan status verification document required.' },
-                  { id: 'Person with Disability (PWD)', label: 'Person with Disability (PWD)', desc: 'National Disability Council ID Card or medical certificate required.' },
-                  { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', desc: 'Financial hardship letter or local chief/admin recommendation required.' },
-                ].map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategory(cat.id as FinancialStatusCategory)}
-                    className={`p-3 text-left border text-xs transition ${
-                      category === cat.id
-                        ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 font-bold'
-                        : 'bg-black border-white/10 text-zinc-400 hover:border-emerald-500/50'
-                    }`}
-                  >
-                    <p className="font-black uppercase tracking-wider">{cat.label}</p>
-                    <p className="text-[10px] opacity-80 mt-0.5 font-mono">{cat.desc}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Document Type & Upload */}
-            <div className="space-y-3 pt-1">
-              <label className="text-[10px] font-mono uppercase text-zinc-300 font-bold">DOCUMENT PROOF TYPE *</label>
-              <select
-                value={docType}
-                onChange={(e: any) => setDocType(e.target.value)}
-                className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
-              >
-                <option value="Financial Hardship Letter">Financial Hardship Letter</option>
-                <option value="Disability Card">Disability Card / PWD Certificate</option>
-                <option value="Orphan Status Certificate">Orphan Status Certificate / Guardian Death Cert</option>
-                <option value="Government Admin Recommendation">Local Chief / Administrator Recommendation</option>
+            <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Reason for assistance *</label>
+              <select className={inputClass} value={category} onChange={e => setCategory(e.target.value as typeof category)}>
+                <option>Orphan</option><option>School dropout</option><option>Financial hardship</option>
               </select>
-
-              <div className="relative border border-dashed border-emerald-500/60 bg-black p-4 text-center cursor-pointer hover:bg-emerald-950/20 transition">
-                <input
-                  type="file"
-                  onChange={handleFileChange}
-                  accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
-                  className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                />
-                <Upload className="w-7 h-7 mx-auto text-emerald-400 mb-2" />
-                <p className="text-xs font-mono text-emerald-300 uppercase font-black">
-                  {docName ? `DOCUMENT ATTACHED: ${docName}` : 'CLICK OR DRAG DOCUMENT TO ATTACH PROOF'}
-                </p>
-                <p className="text-[10px] text-zinc-400 font-mono mt-0.5">Scanned Copy or Photo of Certificate / Card (PDF, PNG, JPG)</p>
+            </div>
+            <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Explain your circumstances (minimum 20 characters) *</label>
+              <textarea className={inputClass} rows={4} value={circumstances} onChange={e => setCircumstances(e.target.value)} placeholder="Explain why you are requesting financial assistance..." /></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Referee category *</label>
+                <select className={inputClass} value={refereeType} onChange={e => setRefereeType(e.target.value as RefereeType)}>
+                  <option>Deputy County Commissioner (DCC)</option><option>District Officer (DO)</option><option>Chief</option><option>Religious or community leader</option><option>Politician</option><option>Other recognised community representative</option>
+                </select>
               </div>
+              <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Referee full name and position *</label><input className={inputClass} value={refereeName} onChange={e => setRefereeName(e.target.value)} placeholder="Name and position" /></div>
             </div>
+            <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Referee comments / recommendation *</label><textarea className={inputClass} rows={3} value={refereeComments} onChange={e => setRefereeComments(e.target.value)} placeholder="Supporting comments from the referee..." /></div>
+            <div><label className="mb-1.5 block text-xs font-bold uppercase text-slate-600">Signed verification / recommendation letter *</label><input className={inputClass} type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" onChange={e => setLetter(e.target.files?.[0] || null)} /><p className="mt-1 text-xs text-slate-500">{letter ? `Selected: ${letter.name}` : 'Attach the signed letter. Secure upload is not connected in this prototype.'}</p></div>
 
-            {/* Brief Statement */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase text-zinc-300 font-bold">ADDITIONAL STATEMENT / NOTES (OPTIONAL)</label>
-              <textarea
-                rows={2}
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-                placeholder="Briefly state any context for the review team..."
-                className="w-full bg-black border border-white/10 p-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-
-            {/* Actions */}
-            <div className="flex justify-end space-x-3 pt-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-5 py-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white text-xs font-mono uppercase"
-              >
-                CANCEL
-              </button>
-              <button
-                type="submit"
-                className="px-8 py-3 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
-              >
-                <FileCheck className="w-4 h-4" />
-                <span>SUBMIT FOR 100% FREE ENROLLMENT</span>
-              </button>
+            <div className="flex gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-xs leading-relaxed text-slate-700"><Info className="h-4 w-4 shrink-0 text-[#F28C28]" />Submitting an application does not mean it is approved. Do not pay the reduced fee or expect course access until the Director's decision is recorded.</div>
+            <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:justify-between">
+              <button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-bold text-slate-600">Cancel</button>
+              <button type="submit" disabled={!canSubmit} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#168BCB] px-6 py-3 text-sm font-extrabold text-white hover:bg-[#1175ad] disabled:opacity-40"><FileCheck className="h-4 w-4" />Submit for Director review</button>
             </div>
           </form>
         ) : (
-          /* Submission Confirmation */
-          <div className="text-center py-6 space-y-5">
-            <div className="w-16 h-16 bg-emerald-600 text-white rounded-none flex items-center justify-center mx-auto shadow-2xl">
-              <CheckCircle2 className="w-10 h-10" />
-            </div>
-
-            <div className="space-y-2">
-              <span className="text-xs font-mono font-black uppercase text-emerald-400 tracking-widest">
-                VERIFICATION DOCUMENT RECEIVED & APPROVED
-              </span>
-              <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-                100% FREE ENROLLMENT GRANTED
-              </h2>
-              <p className="text-xs text-zinc-300 font-mono max-w-md mx-auto leading-relaxed">
-                Thank you, cadet. We have logged your document <strong className="text-emerald-400">{docName || 'Verification Proof'}</strong> under category <strong className="text-white">{category}</strong>. Your tuition fee (3,000 sh) and certificate fee (2,000 sh) are fully waived!
-              </p>
-            </div>
-
-            <button
-              onClick={onClose}
-              className="px-8 py-3 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
-            >
-              ACCESS ENROLLED COURSE SYLLABUS NOW
-            </button>
+          <div className="space-y-4 p-7 text-center">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sky-100 text-[#168BCB]"><CheckCircle2 className="h-9 w-9" /></div>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#168BCB]">Application recorded in this session</p>
+            <h3 className="text-2xl font-extrabold text-slate-900">Pending Director review</h3>
+            <p className="mx-auto max-w-lg text-sm leading-relaxed text-slate-600">Your application details have been added to the current browser session. They have not been uploaded to a secure database or delivered to the Director. Course access and reduced fees are not approved yet.</p>
+            <p className="text-sm font-bold text-slate-700">If approved: KSh 1,500 learning + KSh 1,000 certificate.</p>
+            <button type="button" onClick={onClose} className="rounded-lg bg-[#168BCB] px-8 py-3 text-sm font-extrabold text-white">Close</button>
           </div>
         )}
       </div>
