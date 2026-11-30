@@ -129,6 +129,8 @@ export default function App() {
     setCadet((prev) => ({
       ...prev,
       financialStatus: status,
+      registrationPathway: 'financial_assistance',
+      registrationReviewStatus: 'pending_director_review',
       financialAidReasonText: reason,
       refereeType,
       refereeName,
