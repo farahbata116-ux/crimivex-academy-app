@@ -37,27 +37,8 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
   const [selectedTab, setSelectedTab] = useState<'fees_methods' | 'history' | 'financial_aid'>('fees_methods');
   const defaultCourse = courses[0];
 
-  // Mock payment transaction history for demonstration
-  const paymentHistory = [
-    {
-      id: 'CRIM-TXN-2026-98124',
-      date: '2026-08-01',
-      item: 'CRIM101 - Introduction to Criminology & Criminal Justice',
-      amount: cadet.financialStatus !== 'Standard Cadet' ? 0 : 3000,
-      method: cadet.financialStatus !== 'Standard Cadet' ? '100% Free Aid Waiver' : 'M-PESA (Paybill 889100)',
-      status: 'CONFIRMED',
-      refCode: 'QKJ91827XX'
-    },
-    {
-      id: 'CRIM-TXN-2026-44120',
-      date: '2026-07-28',
-      item: 'CRIMIVEX Official Verified Certificate Processing',
-      amount: cadet.financialStatus !== 'Standard Cadet' ? 0 : 2000,
-      method: cadet.financialStatus !== 'Standard Cadet' ? '100% Free Aid Waiver' : 'M-PESA (Paybill 889100)',
-      status: 'CONFIRMED',
-      refCode: 'QKJ44120YY'
-    }
-  ];
+  // No real payment records are connected to this prototype yet.
+  const paymentHistory: { id: string; date: string; item: string; amount: number; method: string; status: string; refCode: string }[] = [];
 
   const downloadReceipt = (txn: typeof paymentHistory[0]) => {
     const receiptContent = `
@@ -108,10 +89,10 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
               <span>CRIMIVEX ACADEMY • FINANCIAL & PAYMENT MANAGEMENT SYSTEM</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
-              ADMISSIONS, FEES & 100% FINANCIAL AID
+              ADMISSIONS, FEES & LEARNING SUPPORT
             </h1>
             <p className="text-slate-300 text-xs font-mono max-w-3xl leading-relaxed">
-              Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity. Transparent fee schedules, official M-PESA/Bank gateways, payment receipts, and 100% Free Financial Aid for orphans, persons with disabilities, and disadvantaged students.
+              Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity. Transparent standard and reduced-fee schedules. Payment processing is not connected yet. Financial assistance requires Director approval; disability support is free.
             </p>
           </div>
 
@@ -158,7 +139,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
-            100% FREE FINANCIAL AID SPONSORSHIP
+            FINANCIAL ASSISTANCE & DISABILITY SUPPORT
           </button>
         </div>
       </div>
@@ -178,9 +159,9 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono">
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">01</span>
-                <h3 className="text-xs font-bold text-white uppercase">FREE ACCOUNT REGISTRATION</h3>
+                <h3 className="text-xs font-bold text-white uppercase">CREATE LEARNER ACCOUNT</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Register at CRIMIVEX Academy 100% free with your email and basic details to issue your cadet ID (#CADET).
+                  Choose Individual Learner, Institutional Learner or Instructor / Facilitator, then complete the relevant registration form.
                 </p>
               </div>
 
@@ -196,15 +177,15 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 <span className="text-2xl font-black text-cyan-400 block">03</span>
                 <h3 className="text-xs font-bold text-white uppercase">PAYMENT OR AID SPONSORSHIP</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Pay tuition fees via M-PESA/Bank or apply for 100% free financial aid waiver with documents.
+                  Review the fee pathway. Financial assistance requires a verification letter and Director approval before the reduced fee is due.
                 </p>
               </div>
 
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">04</span>
-                <h3 className="text-xs font-bold text-white uppercase">INSTANT COURSE & CERTIFICATE ACCESS</h3>
+                <h3 className="text-xs font-bold text-white uppercase">COURSE ACCESS AFTER CONFIRMATION</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Unlock reading materials, assignments, quizzes, and downloadable verified completion certificates.
+                  Course access follows verified payment or an approved fee-support decision. Certificates are issued only after course requirements are met.
                 </p>
               </div>
             </div>
@@ -224,17 +205,17 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
               <div className="space-y-3 text-xs">
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-white uppercase">Student Cadet Registration</span>
-                    <span className="text-emerald-400 font-bold">100% FREE</span>
+                    <span className="font-bold text-white uppercase">Account creation</span>
+                    <span className="text-emerald-400 font-bold">NO SEPARATE FEE</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Create cadet account, view sample modules, and access cadet community.
+                    Create your learner profile. Course registration and learning fees are listed separately below.
                   </p>
                 </div>
 
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-white uppercase">Course Tuition (CRIM101)</span>
+                    <span className="font-bold text-white uppercase">Course registration & learning fee (CRIM101)</span>
                     <span className="text-cyan-400 font-bold text-sm">KSh 3,000</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
@@ -254,11 +235,11 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
 
                 <div className="bg-cyan-950/40 border border-cyan-500/40 p-3.5 space-y-1">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-cyan-400 uppercase">100% Free Financial Aid Sponsorship</span>
+                    <span className="font-bold text-cyan-400 uppercase">Reduced-fee assistance after Director approval</span>
                     <span className="text-emerald-400 font-bold">KSh 0.00</span>
                   </div>
                   <p className="text-slate-300 text-[11px]">
-                    100% fee waiver covering tuition & certificate for eligible orphans, persons with disabilities, and disadvantaged students.
+                    Approved applicants pay KSh 1,500 for learning and KSh 1,000 for a certificate. Disability support learners pay KSh 0.
                   </p>
                 </div>
               </div>
@@ -269,7 +250,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
               <div className="flex items-center space-x-3 border-b border-slate-800 pb-3">
                 <Building2 className="w-5 h-5 text-cyan-400" />
                 <h3 className="text-base font-black text-white uppercase tracking-wider">
-                  3. OFFICIAL PAYMENT METHODS
+                  3. PAYMENT SETUP STATUS
                 </h3>
               </div>
 
@@ -283,10 +264,10 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                     </span>
                   </div>
                   <ul className="text-slate-300 text-[11px] space-y-1 list-disc list-inside">
-                    <li>Paybill Business No: <strong className="text-white">889100</strong> (CRIMIVEX Academy)</li>
-                    <li>Account No: <strong className="text-cyan-400">#{cadet.badgeNumber || 'CRIM101-CADET'}</strong></li>
-                    <li>Enter Amount: KSh 3,000 (Tuition) or KSh 5,000 (Tuition + Certificate)</li>
-                    <li>Submit M-PESA reference code upon course checkout.</li>
+                    <li>Payment channels have not yet been configured on this prototype.</li>
+                    <li>Do not send money using sample payment details from earlier prototype screens.</li>
+                    <li>Official payment instructions will be published only after they are verified.</li>
+                    <li>Payment confirmation is not active yet.</li>
                   </ul>
                 </div>
 
@@ -299,7 +280,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                     </span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Bank: Equity Bank Kenya | Account Name: CRIMIVEX Academy Ltd | Account No: 0110293847561 | Swift: EQBLKENA
+                    No verified bank account details are configured here. Do not transfer money using prototype details.
                   </p>
                 </div>
               </div>
@@ -317,7 +298,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 STUDENT PAYMENT HISTORY & OFFICIAL RECEIPTS
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Download verified payment receipts and check transaction statuses.
+                Actual payment records will appear here after secure payment processing is connected.
               </p>
             </div>
             <div className="text-right text-xs">
@@ -363,13 +344,14 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                     </td>
                   </tr>
                 ))}
+                {paymentHistory.length === 0 && <tr><td colSpan={7} className="p-6 text-center text-slate-400">No confirmed payment records are available. This payment history is not connected yet.</td></tr>}
               </tbody>
             </table>
           </div>
         </div>
       )}
 
-      {/* TAB 3: 100% FREE FINANCIAL AID SPONSORSHIP */}
+      {/* TAB 3: FINANCIAL ASSISTANCE & DISABILITY SUPPORT */}
       {selectedTab === 'financial_aid' && (
         <div className="bg-zinc-950 border-2 border-cyan-500/50 p-6 md:p-8 space-y-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-6 relative z-10">
@@ -379,17 +361,17 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 <span>ACADEMY EQUALITY & INCLUSION PROGRAM</span>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-                100% FREE FINANCIAL AID SPONSORSHIP
+                FINANCIAL ASSISTANCE & DISABILITY SUPPORT
               </h2>
               <p className="text-slate-400 text-xs font-mono mt-1 max-w-2xl">
-                We ensure zero financial barriers for deserving students. 100% free tuition and certificate sponsorship is reserved for orphans, students with disabilities, and financially constrained individuals.
+                Financial-assistance applicants may qualify for reduced fees after verification and Director approval. Learners with disabilities receive free registration, learning and certificates.
               </p>
             </div>
 
             <div className="bg-slate-900 border border-cyan-500/30 p-4 text-right font-mono text-xs">
               <span className="text-cyan-400 font-bold text-sm block">SPONSORSHIPS REMAINING</span>
-              <span className="text-white text-xl font-black block">42 / 100 SLOTS</span>
-              <span className="text-slate-500 text-[10px] uppercase">AUGUST 2026 INTAKE</span>
+              <span className="text-white text-xl font-black block">Director review</span>
+              <span className="text-slate-500 text-[10px] uppercase">Applications considered individually</span>
             </div>
           </div>
 
@@ -404,9 +386,11 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 <div>
                   <span className="text-white font-bold text-sm uppercase block">{cadet.financialStatus}</span>
                   <span className="text-slate-400 text-[11px]">
-                    {cadet.financialStatus !== 'Standard Cadet'
-                      ? '100% Free Tuition & Certificate Waiver Granted.'
-                      : 'Eligible to apply for 100% free aid with supporting verification document.'}
+                    {cadet.registrationPathway === 'disability_support'
+                      ? 'Disability support pathway: learning and certificates are free.'
+                      : cadet.registrationReviewStatus === 'pending_director_review'
+                        ? 'Financial assistance request pending Director review.'
+                        : 'Standard fee pathway. You may apply for reduced-fee assistance.'}
                   </span>
                 </div>
               </div>
@@ -417,7 +401,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-5 py-2.5 transition flex items-center space-x-2"
                 >
                   <HeartHandshake className="w-4 h-4" />
-                  <span>APPLY NOW FOR 100% AID</span>
+                  <span>APPLY FOR REDUCED FEES</span>
                 </button>
               )}
             </div>
@@ -430,7 +414,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 CATEGORY A: ORPHAN STUDENTS
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Full 100% waiver for students who have lost one or both parents. Supporting document requirement: Death Certificate, Chief’s Verification Letter, or Guardian Proof.
+                Approved applicants pay KSh 1,500 for learning and KSh 1,000 for a certificate. Supporting document requirement: Death Certificate, Chief’s Verification Letter, or Guardian Proof.
               </p>
             </div>
 
@@ -439,7 +423,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 CATEGORY B: PERSONS WITH DISABILITY (PWD)
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Full 100% waiver for students living with physical or sensory disabilities. Supporting document requirement: Disability Council Registration Card or Medical Assessment.
+                Registration, learning and certificate fees are KSh 0. Accessible learning support can be requested.
               </p>
             </div>
 
@@ -448,7 +432,7 @@ Founder & Lead Instructor: Farah Abdi Hassan | Contact: farahbata116@gmail.com
                 CATEGORY C: ECONOMIC HARDSHIP
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Full 100% waiver for students facing severe financial constraints. Supporting document requirement: Local Administration/Chief Letter or Hardship Declaration.
+                Approved applicants pay KSh 1,500 for learning and KSh 1,000 for a certificate after Director review. Supporting document requirement: Local Administration/Chief Letter or Hardship Declaration.
               </p>
             </div>
           </div>
