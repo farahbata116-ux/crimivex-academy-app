@@ -76,13 +76,13 @@ export default function App() {
               docName: doc.docName,
               docType: doc.docType,
               uploadDate: new Date().toISOString().split('T')[0],
-              status: 'Verified & Approved',
+              status: 'Under Review',
             },
             ...prev.uploadedVerificationDocs,
           ]
         : prev.uploadedVerificationDocs,
     }));
-    showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
+    showToast('Registration preview prepared. Secure account creation and database submission are not connected yet.');
   };
 
   // Handle Course Enrollment Confirmation
@@ -115,10 +115,7 @@ export default function App() {
         c.id === courseId
           ? {
               ...c,
-              isEnrolled: true,
-              certificatePaid: true,
-              enrollmentType: 'financial_aid',
-              financialAidStatus: 'approved',
+              financialAidStatus: 'pending',
               financialAidReason: reason,
               uploadedDocName: docName,
             }
@@ -135,22 +132,22 @@ export default function App() {
           docName,
           docType: docType as any,
           uploadDate: new Date().toISOString().split('T')[0],
-          status: 'Verified & Approved',
+          status: 'Under Review',
         },
         ...prev.uploadedVerificationDocs,
       ],
       recentActivity: [
         {
           id: `act-${Date.now()}`,
-          action: `Applied for 100% Free Financial Aid Sponsorship (${docName})`,
+          action: `Submitted financial assistance application for review (${docName})`,
           timestamp: 'Just now',
-          xpGained: 150,
+          xpGained: 0,
         },
         ...prev.recentActivity,
       ],
     }));
 
-    showToast('💚 100% Free Financial Aid Sponsorship approved! Course unlocked.');
+    showToast('Financial assistance application recorded as pending review. Course access is not granted until approval.');
   };
 
   // Handle lesson completion & XP award
@@ -426,7 +423,7 @@ export default function App() {
       />
 
       {/* Ticker & Disclaimer Footer */}
-      <footer className="bg-red-600 py-3 overflow-hidden border-t border-white/10 select-none">
+      <footer className="bg-[#168BCB] py-3 overflow-hidden border-t border-white/10 select-none">
         <div className="flex whitespace-nowrap text-white font-black text-xs uppercase tracking-wider space-x-8 animate-pulse">
           <span className="flex items-center space-x-2">
             <Shield className="w-4 h-4" />
@@ -435,9 +432,9 @@ export default function App() {
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>STANDARD: KSH 3,000 LEARNING + KSH 2,000 CERTIFICATE | FINANCIAL ASSISTANCE: KSH 1,500 + KSH 1,000 AFTER DIRECTOR APPROVAL | DISABILITY SUPPORT: FREE</span>
           <span>•</span>
-          <span>FREE SPONSORSHIP FOR ORPHANS, DISABILITIES & FINANCIAL HARDSHIP (DOCUMENT REVIEW REQUIRED)</span>
+          <span>FINANCIAL ASSISTANCE REQUIRES A VERIFICATION LETTER AND DIRECTOR APPROVAL • DISABILITY SUPPORT HAS NO FEES</span>
           <span>•</span>
           <span>VERITAS • SCIENTIA • JUSTITIA</span>
         </div>
