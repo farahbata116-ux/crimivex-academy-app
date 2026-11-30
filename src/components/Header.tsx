@@ -68,8 +68,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
     { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />, badge: 'Gemini 3.6' },
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
-    { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
-    { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
     { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
   ];
 
@@ -88,36 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
         <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
-          {/* Quick Role Switcher */}
-          <div className="flex items-center bg-zinc-950 border border-cyan-500/30 p-0.5 text-[10px]">
-            <button
-              onClick={() => {
-                setUserRole?.('student');
-                setActiveTab('cadet-dossier');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              LEARNER
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('instructor');
-                setActiveTab('instructor-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              INSTRUCTOR
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('admin');
-                setActiveTab('admin-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              ADMIN
-            </button>
-          </div>
+          <span className="text-slate-300">LEARNER PORTAL · SECURE SIGN-IN SETUP</span>
           <span className="opacity-40">|</span>
           <span className="text-slate-200">CADET #{cadet.badgeNumber}</span>
         </div>
