@@ -94,7 +94,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         ? 'Disability Card'
         : reason === 'Orphan'
           ? 'Orphan Status Certificate'
-          : refereeType === 'Chief' || refereeType === 'DCC' || refereeType === 'DO'
+          : refereeType === 'Chief' || refereeType === 'Deputy County Commissioner (DCC)' || refereeType === 'District Officer (DO)'
             ? 'Government Admin Recommendation'
             : 'Financial Hardship Letter';
 
