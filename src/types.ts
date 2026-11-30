@@ -225,6 +225,15 @@ export interface CadetBadge {
 
 export interface CadetProfile {
   name: string;
+  accountType?: 'individual' | 'institutional' | 'instructor';
+  institutionName?: string;
+  registrationPathway?: 'standard' | 'financial_assistance' | 'disability_support' | 'instructor_application';
+  registrationReviewStatus?: 'draft' | 'pending_director_review' | 'awaiting_payment' | 'submitted_for_payment' | 'approved' | 'rejected';
+  financialAidReasonText?: string;
+  refereeType?: string;
+  refereeName?: string;
+  refereeComments?: string;
+  accommodationNeeds?: string;
   badgeNumber: string;
   email: string;
   phone?: string;
