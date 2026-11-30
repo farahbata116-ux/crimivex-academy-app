@@ -377,19 +377,12 @@ export default function App() {
             <CadetDossierView cadet={cadet} badges={CADET_BADGES} />
           )}
 
-          {activeTab === 'instructor-dashboard' && (
-            <InstructorDashboardView
-              courses={courses}
-              onAddCourse={(newC) => setCourses([newC, ...courses])}
-            />
-          )}
-
-          {activeTab === 'admin-dashboard' && (
-            <AdminDashboardView
-              cadet={cadet}
-              courses={courses}
-              onUpdateCadet={setCadet}
-            />
+          {(activeTab === 'instructor-dashboard' || activeTab === 'admin-dashboard') && (
+            <section className="mx-auto max-w-2xl rounded-2xl border border-[#168BCB]/30 bg-white p-6 text-slate-800 shadow-xl">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#168BCB]">CRIMIVEX ACADEMY · ACCESS CONTROL</p>
+              <h2 className="mt-2 text-2xl font-extrabold">Protected workspace</h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">Instructor and Director workspaces are temporarily locked while secure sign-in, database-backed accounts and role permissions are connected. No administrator privileges are granted by selecting a menu item.</p>
+            </section>
           )}
 
           {activeTab === 'workshops' && (
