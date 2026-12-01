@@ -26,9 +26,11 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
   // VERITAS response language: applies to all AI learning modes.
   const [responseLanguage, setResponseLanguage] = useState('English');
   const veritasLanguages = [
-    'English', 'Kiswahili', 'Somali', 'Arabic', 'Amharic', 'Hausa',
-    'Yoruba', 'Zulu', 'French', 'Hindi', 'Urdu', 'Bengali',
-    'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian'
+    'English', 'Kiswahili', 'Somali', 'Amharic', 'Hausa', 'Yoruba',
+    'Zulu', 'Igbo', 'Oromo', 'Kinyarwanda', 'Shona', 'Wolof',
+    'Arabic', 'French', 'Afrikaans', 'Hindi', 'Urdu', 'Bengali',
+    'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian', 'Vietnamese',
+    'Thai', 'Malay', 'Tamil', 'Persian'
   ];
 
   // Interrogation Mode State
@@ -220,12 +222,12 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             <option value="English">English</option>
           </optgroup>
           <optgroup label="African languages">
-            {veritasLanguages.filter((language) => ['Kiswahili', 'Somali', 'Arabic', 'Amharic', 'Hausa', 'Yoruba', 'Zulu', 'French'].includes(language)).map((language) => (
+            {veritasLanguages.filter((language) => ['Kiswahili', 'Somali', 'Amharic', 'Hausa', 'Yoruba', 'Zulu', 'Igbo', 'Oromo', 'Kinyarwanda', 'Shona', 'Wolof', 'Arabic', 'French', 'Afrikaans'].includes(language)).map((language) => (
               <option key={language} value={language}>{language}</option>
             ))}
           </optgroup>
           <optgroup label="Asian languages">
-            {veritasLanguages.filter((language) => ['Hindi', 'Urdu', 'Bengali', 'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian'].includes(language)).map((language) => (
+            {veritasLanguages.filter((language) => ['Hindi', 'Urdu', 'Bengali', 'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian', 'Vietnamese', 'Thai', 'Malay', 'Tamil', 'Persian'].includes(language)).map((language) => (
               <option key={language} value={language}>{language}</option>
             ))}
           </optgroup>
