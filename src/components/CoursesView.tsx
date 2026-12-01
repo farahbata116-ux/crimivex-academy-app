@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
-  Clock, 
   Users, 
   Star, 
   Award, 
@@ -93,10 +92,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
         return a.title.localeCompare(b.title);
       case 'title-desc':
         return b.title.localeCompare(a.title);
-      case 'duration-asc':
-        return (a.durationHours || 0) - (b.durationHours || 0);
-      case 'duration-desc':
-        return (b.durationHours || 0) - (a.durationHours || 0);
       case 'enrolled-desc':
         return b.enrolledCount - a.enrolledCount;
       case 'fee-asc':
@@ -191,8 +186,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </ul>
 
                 <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span className="text-zinc-400">DURATION:</span>
-                  <span className="text-white font-bold">{activeCourse.duration}</span>
+                  <span className="text-zinc-400">LEARNING FORMAT:</span>
+                  <span className="text-cyan-400 font-bold">SELF-PACED</span>
                 </div>
               </div>
 
@@ -266,7 +261,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                               <div className="flex-1">
                                 <p className="font-bold uppercase tracking-wider">{les.title}</p>
                                 <span className="text-[10px] font-mono opacity-80 mt-0.5 inline-block">
-                                  {les.duration} • {les.type.toUpperCase()}
+                                  {les.type.toUpperCase()}
                                 </span>
                               </div>
                             </button>
@@ -294,9 +289,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       </h1>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs px-3 py-1 bg-zinc-900 text-zinc-300 border border-white/10 font-mono flex items-center space-x-1.5 uppercase font-bold">
-                        <Clock className="w-3.5 h-3.5 text-red-500" />
-                        <span>{activeLesson.duration}</span>
+                      <span className="text-xs px-3 py-1 bg-zinc-900 text-cyan-400 border border-cyan-500/30 font-mono uppercase font-bold">
+                        SELF-PACED LESSON
                       </span>
                     </div>
                   </div>
@@ -571,8 +565,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 <option value="rating-desc">Highest Rated ⭐</option>
                 <option value="title-asc">Title (A to Z)</option>
                 <option value="title-desc">Title (Z to A)</option>
-                <option value="duration-asc">Duration (Shortest first)</option>
-                <option value="duration-desc">Duration (Longest first)</option>
                 <option value="enrolled-desc">Popularity (Most Enrolled)</option>
                 <option value="fee-asc">Tuition Fee</option>
               </select>
