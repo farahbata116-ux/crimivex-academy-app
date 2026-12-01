@@ -23,6 +23,14 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 }) => {
   const [activeMode, setActiveMode] = useState<'interrogation' | 'case_analysis' | 'tutor'>('interrogation');
 
+  // VERITAS response language: applies to all AI learning modes.
+  const [responseLanguage, setResponseLanguage] = useState('English');
+  const veritasLanguages = [
+    'English', 'Kiswahili', 'Somali', 'Arabic', 'Amharic', 'Hausa',
+    'Yoruba', 'Zulu', 'French', 'Hindi', 'Urdu', 'Bengali',
+    'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian'
+  ];
+
   // Interrogation Mode State
   const [suspectName, setSuspectName] = useState<string>(
     initialInterrogationTarget?.suspect.name || 'Victor Kroll'
@@ -77,6 +85,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           caseContext,
           chatHistory: chatMessages.map((m) => ({ role: m.sender, content: m.text })),
           cadetQuestion: userText,
+          responseLanguage,
         }),
       });
 
@@ -117,6 +126,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           evidenceList: [analysisEvidence],
           suspectStatement: analysisSuspectQuote,
           question: analysisQuestion,
+          responseLanguage,
         }),
       });
 
@@ -146,6 +156,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         body: JSON.stringify({
           topic: tutorTopic,
           question: tutorQuestion,
+          responseLanguage,
         }),
       });
 
@@ -186,6 +197,39 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             Conduct cognitive interviewing simulations with AI suspects, perform automated evidence evaluation, and consult Lead Instructor Farah Abdi Hassan.
           </p>
         </div>
+      </div>
+
+      {/* VERITAS language selector */}
+      <div className="bg-white border border-[#E5E7EB] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1">
+          <label htmlFor="veritas-response-language" className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+            VERITAS response language
+          </label>
+          <p className="text-xs text-gray-600 mt-1">
+            Choose the language VERITAS uses for its AI responses. You can change it at any time.
+          </p>
+        </div>
+        <select
+          id="veritas-response-language"
+          value={responseLanguage}
+          onChange={(e) => setResponseLanguage(e.target.value)}
+          className="w-full sm:w-64 rounded border border-[#009EDB] bg-white px-3 py-2 text-sm text-[#222222] focus:outline-none focus:ring-2 focus:ring-[#009EDB]"
+          aria-label="Choose VERITAS response language"
+        >
+          <optgroup label="Default">
+            <option value="English">English</option>
+          </optgroup>
+          <optgroup label="African languages">
+            {veritasLanguages.filter((language) => ['Kiswahili', 'Somali', 'Arabic', 'Amharic', 'Hausa', 'Yoruba', 'Zulu', 'French'].includes(language)).map((language) => (
+              <option key={language} value={language}>{language}</option>
+            ))}
+          </optgroup>
+          <optgroup label="Asian languages">
+            {veritasLanguages.filter((language) => ['Hindi', 'Urdu', 'Bengali', 'Mandarin Chinese', 'Japanese', 'Korean', 'Indonesian'].includes(language)).map((language) => (
+              <option key={language} value={language}>{language}</option>
+            ))}
+          </optgroup>
+        </select>
       </div>
 
       {/* Mode Switcher */}
