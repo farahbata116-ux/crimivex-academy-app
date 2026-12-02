@@ -380,10 +380,7 @@ export default function App() {
           )}
 
           {activeTab === 'admin-dashboard' && (
-            <>
-              <AdminDashboardView cadet={cadet} courses={courses} onUpdateCadet={setCadet} />
-              <SponsorshipAdminView />
-            </>
+            <SponsorshipAdminView />
           )}
 
           {activeTab === 'workshops' && (
