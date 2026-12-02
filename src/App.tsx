@@ -77,7 +77,8 @@ export default function App() {
               docName: doc.docName,
               docType: doc.docType,
               uploadDate: new Date().toISOString().split('T')[0],
-              status: 'Verified & Approved',
+              // Selecting a file only records its filename; it is not uploaded or verified.
+              status: 'Under Review',
             },
             ...prev.uploadedVerificationDocs,
           ]
