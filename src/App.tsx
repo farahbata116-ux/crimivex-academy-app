@@ -32,6 +32,7 @@ import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
 import { RegistrationModal } from './components/RegistrationModal';
+import { SponsorshipAdminView } from './components/SponsorshipAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
@@ -379,11 +380,10 @@ export default function App() {
           )}
 
           {activeTab === 'admin-dashboard' && (
-            <AdminDashboardView
-              cadet={cadet}
-              courses={courses}
-              onUpdateCadet={setCadet}
-            />
+            <>
+              <AdminDashboardView cadet={cadet} courses={courses} onUpdateCadet={setCadet} />
+              <SponsorshipAdminView />
+            </>
           )}
 
           {activeTab === 'workshops' && (
