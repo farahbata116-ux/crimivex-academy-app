@@ -52,11 +52,11 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
     setTimeout(() => {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(
         JSON.stringify({
-          system: "CRIMIVEX Academy Database Snapshot",
+          system: "CRIMIVEX Academy local preview export — not a server database backup",
           exportTimestamp: new Date().toISOString(),
           cadetProfile: cadet,
           courseRegistryCount: courses.length,
-          securityStandard: "AES-256 Cryptographic Verification & SHA-256 Hashing",
+          securityStandard: "Local preview export only; encryption and independent security certification have not been verified",
           founder: "Farah Abdi Hassan",
           contact: "farahbata116@gmail.com"
         }, null, 2)
@@ -69,7 +69,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
       downloadAnchor.remove();
 
       setIsExporting(false);
-      setBackupStatus("✅ Full System Backup snapshot generated and downloaded successfully.");
+      setBackupStatus("Local preview data export downloaded. This is not a verified or encrypted server backup.");
       setTimeout(() => setBackupStatus(null), 6000);
     }, 1200);
   };
@@ -78,7 +78,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
     setIsRestoring(true);
     setTimeout(() => {
       setIsRestoring(false);
-      setBackupStatus("✅ System database restored successfully from latest verified snapshot (CRIM-SNAP-2026-0804).");
+      setBackupStatus("Restore is a demonstration only. No live server database or verified backup is connected to this control.");
       setTimeout(() => setBackupStatus(null), 6000);
     }, 1500);
   };
@@ -100,18 +100,9 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
     }
   };
 
-  // Activity Log Audit Trail with complete event categories
+  // Activity Log Audit Trail — live event collection is not connected
   const [auditFilter, setAuditFilter] = useState<string>('all');
-  const [auditLogs, setAuditLogs] = useState([
-    { id: 'LOG-8801', timestamp: '2026-08-04 19:42:10', category: 'User Login', event: 'Learner Auth Login Success (Badge #8492)', user: 'Farah Abdi Hassan', ip: '197.232.14.88', status: 'Success' },
-    { id: 'LOG-8802', timestamp: '2026-08-04 18:30:15', category: 'Account Creation', event: 'New Learner Account Registered (Hassan Ali Noor)', user: 'Hassan Ali Noor', ip: '41.90.88.19', status: 'Completed' },
-    { id: 'LOG-8803', timestamp: '2026-08-04 17:12:04', category: 'Course Enrollment', event: 'Enrolled in CRIM101 – Introduction to Criminology', user: 'James Omondi', ip: '102.210.65.12', status: 'Confirmed' },
-    { id: 'LOG-8804', timestamp: '2026-08-04 16:04:22', category: 'Assessment Submission', event: 'Knowledge Assessment Submitted (Module 10 - Score: 100%)', user: 'Farah Abdi Hassan', ip: '197.232.14.88', status: 'Evaluated' },
-    { id: 'LOG-8805', timestamp: '2026-08-04 15:20:00', category: 'Certificate Generation', event: 'Certificate Generated: CRIM-CERT-2026-1049', user: 'System Automated', ip: '127.0.0.1 (Server)', status: 'Issued & Hashed' },
-    { id: 'LOG-8806', timestamp: '2026-08-04 14:10:45', category: 'Payment Confirmation', event: 'Payment Receipt Validated via M-PESA Code QKJ91899ZZ', user: 'James Omondi', ip: '102.210.65.12', status: 'Verified' },
-    { id: 'LOG-8807', timestamp: '2026-08-04 11:05:30', category: 'Admin Action', event: 'Approved 100% Free Financial Aid Waiver (APP-2026-8801)', user: 'Farah Abdi Hassan (Admin)', ip: '197.232.14.88', status: 'Executed' },
-    { id: 'LOG-8808', timestamp: '2026-08-04 09:00:00', category: 'System Backup', event: 'Encrypted Database Backup Snapshot Generated', user: 'Automated System', ip: '127.0.0.1 (Server)', status: 'Success' },
-  ]);
+  const [auditLogs] = useState<{ id: string; timestamp: string; category: string; event: string; user: string; ip: string; status: string }[]>([]);
 
   const filteredLogs = auditLogs.filter(log => 
     auditFilter === 'all' || log.category === auditFilter
@@ -513,7 +504,13 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800 text-[11px]">
-                  {filteredLogs.map((log) => (
+                  {filteredLogs.length === 0 ? (
+                    <tr>
+                      <td className="p-4 text-center text-slate-400" colSpan={7}>
+                        No live audit records are available. This preview is not connected to a production security-event logging service.
+                      </td>
+                    </tr>
+                  ) : filteredLogs.map((log) => (
                     <tr key={log.id} className="hover:bg-zinc-950">
                       <td className="p-3 text-cyan-400 font-bold">{log.id}</td>
                       <td className="p-3 text-slate-400">{log.timestamp}</td>
