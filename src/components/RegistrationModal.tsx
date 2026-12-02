@@ -148,7 +148,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="cadet@crimivex.academy"
+                    placeholder="Enter your email address"
                     className="w-full bg-black border border-white/10 pl-9 pr-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
                   />
                 </div>
@@ -162,7 +162,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+254 700 000 000"
+                    placeholder="Enter phone number (optional)"
                     className="w-full bg-black border border-white/10 pl-9 pr-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
                   />
                 </div>
