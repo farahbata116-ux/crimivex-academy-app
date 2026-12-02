@@ -110,7 +110,7 @@ Classical criminology, pioneered by Cesare Beccaria and Jeremy Bentham, asserts 
 - **Certainty**: The likelihood of being apprehended.
 - **Swiftness (Celerity)**: The speed with which punishment follows the act.
 - **Severity**: The proportionality of the penalty to fit the crime.`,
-            isCompleted: true,
+            isCompleted: false,
           }
         ]
       },
@@ -134,7 +134,7 @@ Every transfer of physical evidence must be meticulously documented from the mom
 2. Time, Date, and Precise Location of Collection
 3. Full Name and Rank of Evidence Specialist
 4. Purpose of Transfer & Destination Laboratory`,
-            isCompleted: true,
+            isCompleted: false,
             quiz: [
               {
                 id: 'q101-2',
