@@ -71,172 +71,16 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   const [activeAdminTab, setActiveAdminTab] = useState<'overview' | 'students' | 'admissions' | 'analytics' | 'payments' | 'certificates' | 'security'>('overview');
 
   // Student Accounts List
-  const [studentsList, setStudentsList] = useState<StudentAccount[]>([
-    {
-      id: 'STU-1001',
-      name: cadet.name,
-      badgeNumber: cadet.badgeNumber || '8492',
-      email: cadet.email,
-      nationalId: cadet.nationalId || '38920144',
-      financialStatus: cadet.financialStatus || 'Standard Cadet',
-      status: 'Active',
-      enrolledCoursesCount: cadet.enrolledCourses.length || 3,
-      xpPoints: cadet.xp || 3450,
-      registeredDate: '2026-01-15',
-      notes: 'Active session user with complete profile verification.'
-    },
-    {
-      id: 'STU-1002',
-      name: 'James Omondi',
-      badgeNumber: '8492',
-      email: 'james.omondi@example.com',
-      nationalId: '34901823',
-      financialStatus: 'Standard Student (KSh 3,000)',
-      status: 'Active',
-      enrolledCoursesCount: 2,
-      xpPoints: 2100,
-      registeredDate: '2026-02-10',
-      notes: 'Fee payment confirmed via M-PESA QKJ91899ZZ.'
-    },
-    {
-      id: 'STU-1003',
-      name: 'Amina Said',
-      badgeNumber: '9103',
-      email: 'amina.said@example.com',
-      nationalId: '37819204',
-      financialStatus: 'Person with Disability (PWD)',
-      status: 'Active',
-      enrolledCoursesCount: 4,
-      xpPoints: 4800,
-      registeredDate: '2026-03-01',
-      notes: 'Approved 100% PWD Scholarship Aid Waiver.'
-    },
-    {
-      id: 'STU-1004',
-      name: 'Hassan Ali Noor',
-      badgeNumber: '7712',
-      email: 'hassan.noor@example.com',
-      nationalId: '38291044',
-      financialStatus: 'Orphan Student',
-      status: 'Active',
-      enrolledCoursesCount: 1,
-      xpPoints: 950,
-      registeredDate: '2026-08-04',
-      notes: '100% Fee waiver application verified by local Chief.'
-    },
-    {
-      id: 'STU-1005',
-      name: 'Kipchumba Bett',
-      badgeNumber: '6109',
-      email: 'kipchumba.bett@example.com',
-      nationalId: '31092844',
-      financialStatus: 'Standard Student (KSh 3,000)',
-      status: 'Suspended',
-      enrolledCoursesCount: 1,
-      xpPoints: 300,
-      registeredDate: '2026-05-12',
-      notes: 'Account flagged for academic policy review.'
-    }
-  ]);
+  const [studentsList, setStudentsList] = useState<StudentAccount[]>([]);
 
   // Admissions Applications Queue
-  const [applications, setApplications] = useState<AdmissionApplication[]>([
-    {
-      id: 'APP-2026-8801',
-      applicantName: 'Hassan Ali Noor',
-      email: 'hassan.noor@example.com',
-      nationalId: '38291044',
-      phone: '+254 712 345 678',
-      preferredCourseId: 'CRIM101',
-      preferredCourseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
-      financialStatus: 'Orphan Student',
-      appliedDate: '2026-08-04',
-      status: 'Pending Review',
-      uploadedDocuments: ['Orphan_Status_Certificate_Chief.pdf'],
-      notes: 'Submitted local chief verification letter for 100% tuition waiver.'
-    },
-    {
-      id: 'APP-2026-8802',
-      applicantName: 'Grace Muthoni',
-      email: 'grace.muthoni@example.com',
-      nationalId: '36512903',
-      phone: '+254 722 987 654',
-      preferredCourseId: 'CYBER-301',
-      preferredCourseTitle: 'Cybersecurity & Digital Forensics Fundamentals',
-      financialStatus: 'Person with Disability (PWD)',
-      appliedDate: '2026-08-03',
-      status: 'Pending Review',
-      uploadedDocuments: ['NCPWD_Disability_Registration_Card.pdf'],
-      notes: 'NCPWD card attached for full scholarship waiver.'
-    },
-    {
-      id: 'APP-2026-8803',
-      applicantName: 'Brian Wanjala',
-      email: 'brian.wanjala@example.com',
-      nationalId: '34901823',
-      phone: '+254 733 112 233',
-      preferredCourseId: 'CSI-101',
-      preferredCourseTitle: 'Crime Scene Investigation & Evidence Handling',
-      financialStatus: 'Standard Student (KSh 3,000)',
-      appliedDate: '2026-08-02',
-      status: 'Approved',
-      uploadedDocuments: ['National_ID_Copy.pdf']
-    }
-  ]);
+  const [applications, setApplications] = useState<AdmissionApplication[]>([]);
 
   // Certificate Issuance Ledger State
-  const [certificates, setCertificates] = useState<CertificateRecord[]>([
-    {
-      certId: 'CRIM-CERT-2026-1049',
-      studentName: 'Farah Abdi Hassan',
-      studentBadge: '8492',
-      courseCode: 'CRIM101',
-      courseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
-      issueDate: '2026-08-01',
-      grade: 'Distinction (Score: 100%)',
-      modulesCompleted: 10,
-      verificationHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-      instructorName: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
-    },
-    {
-      certId: 'CRIM-CERT-2026-1050',
-      studentName: 'James Omondi',
-      studentBadge: '8492',
-      courseCode: 'CSI101',
-      courseTitle: 'Crime Scene Investigation Fundamentals',
-      issueDate: '2026-07-28',
-      grade: 'High Credit (Score: 88%)',
-      modulesCompleted: 8,
-      verificationHash: '8f4e3c2b1a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f',
-      instructorName: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
-    }
-  ]);
+  const [certificates, setCertificates] = useState<CertificateRecord[]>([]);
 
   // Announcements State
-  const [announcements, setAnnouncements] = useState<AcademyAnnouncement[]>([
-    {
-      id: 'ANN-2026-01',
-      title: 'CRIM101 Capstone Examination Schedule & Certificate Release',
-      author: 'Farah Abdi Hassan (Founder)',
-      date: '2026-08-04',
-      audience: 'All Students',
-      content: 'All enrolled cadets in CRIM101 must complete Module 10 final evaluation to receive official CRIMIVEX Academy certificates of completion.',
-      priority: 'High'
-    },
-    {
-      id: 'ANN-2026-02',
-      title: 'Financial Aid & 100% Tuition Waiver Application Window',
-      author: 'Admissions Office',
-      date: '2026-08-02',
-      audience: 'Financial Aid Scholars',
-      content: 'Orphans, Persons with Disabilities, and Financially Disadvantaged cadets can submit verification documents for 100% tuition coverage.',
-      priority: 'Normal'
-    }
-  ]);
+  const [announcements, setAnnouncements] = useState<AcademyAnnouncement[]>([]);
 
   // Forms State
   const [newCertStudent, setNewCertStudent] = useState('');
@@ -390,6 +234,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   return (
     <div className="space-y-8 animate-fadeIn text-left">
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono">
+        <strong className="uppercase">Prototype notice:</strong> This dashboard is not connected to a live student database, payment gateway, certificate registry, admissions queue or support system. No live student, financial or award records are available here. Changes made in this interface are not a substitute for a secured production administration system.
+      </div>
       {/* Header Banner */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-6 md:p-8 relative overflow-hidden shadow-2xl">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
@@ -511,20 +358,20 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">TOTAL REGISTERED CADETS</span>
-              <div className="text-2xl font-black text-cyan-400">1,420</div>
-              <span className="text-[10px] text-emerald-400 block font-bold">+18% this month</span>
+              <div className="text-2xl font-black text-cyan-400">+</div>
+              <span className="text-[10px] text-emerald-400 block font-bold">Live analytics not connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">ACTIVE ENROLLED CADETS</span>
-              <div className="text-2xl font-black text-white">1,350</div>
-              <span className="text-[10px] text-slate-400 block font-bold">95.1% activity index</span>
+              <div className="text-2xl font-black text-white">Not connected</div>
+              <span className="text-[10px] text-slate-400 block font-bold">No live learner analytics</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">COMPLETED COURSES</span>
-              <div className="text-2xl font-black text-emerald-400">840</div>
-              <span className="text-[10px] text-slate-400 block font-bold">Passed final capstone</span>
+              <div className="text-2xl font-black text-emerald-400">Not connected</div>
+              <span className="text-[10px] text-slate-400 block font-bold">No verified course completion records</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
@@ -532,31 +379,31 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <div className="text-2xl font-black text-yellow-400">
                 {applications.filter(a => a.status === 'Pending Review').length}
               </div>
-              <span className="text-[10px] text-yellow-500/80 block font-bold">Financial aid queue</span>
+              <span className="text-[10px] text-yellow-500/80 block font-bold">No live admissions queue connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">TOTAL COURSE REVENUE</span>
-              <div className="text-2xl font-black text-emerald-400">KSh 4,260,000</div>
-              <span className="text-[10px] text-slate-400 block font-bold">M-PESA / Bank verified</span>
+              <div className="text-2xl font-black text-emerald-400">Not connected</div>
+              <span className="text-[10px] text-slate-400 block font-bold">No payment gateway connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">CERTIFICATES ISSUED</span>
-              <div className="text-2xl font-black text-cyan-400">{certificates.length + 1048}</div>
-              <span className="text-[10px] text-cyan-400/80 block font-bold">Public QR verified</span>
+              <div className="text-2xl font-black text-cyan-400">{certificates.length}</div>
+              <span className="text-[10px] text-cyan-400/80 block font-bold">No live certificate registry connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">SUPPORT TICKETS</span>
-              <div className="text-2xl font-black text-white">4 OPEN</div>
-              <span className="text-[10px] text-slate-400 block font-bold">Average resolution: 2 hrs</span>
+              <div className="text-2xl font-black text-white">Not connected</div>
+              <span className="text-[10px] text-slate-400 block font-bold">No live support system connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">ACADEMY ANNOUNCEMENTS</span>
               <div className="text-2xl font-black text-cyan-400">{announcements.length}</div>
-              <span className="text-[10px] text-slate-400 block font-bold">Broadcast active</span>
+              <span className="text-[10px] text-slate-400 block font-bold">No live broadcast service connected</span>
             </div>
           </div>
 
@@ -1079,21 +926,21 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
-              <span className="text-slate-400 text-[10px] uppercase block">100% SCHOLARSHIP WAIVERS</span>
-              <div className="text-2xl font-black text-cyan-400">KSh 2,050,000</div>
-              <span className="text-[10px] text-cyan-400/80 block">100% Free aid for 410 scholars</span>
+              <span className="text-slate-400 text-[10px] uppercase block">FINANCIAL ASSISTANCE AWARDS</span>
+              <div className="text-2xl font-black text-cyan-400">Not connected</div>
+              <span className="text-[10px] text-cyan-400/80 block">No verified award records connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
               <span className="text-slate-400 text-[10px] uppercase block">CERTIFICATE REVENUE</span>
-              <div className="text-2xl font-black text-white">KSh 840,000</div>
-              <span className="text-[10px] text-slate-500 block">Verified credentials issued</span>
+              <div className="text-2xl font-black text-white">Not connected</div>
+              <span className="text-[10px] text-slate-500 block">No certificate registry connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
               <span className="text-slate-400 text-[10px] uppercase block">UNPAID BALANCE PENDING</span>
-              <div className="text-2xl font-black text-yellow-400">KSh 120,000</div>
-              <span className="text-[10px] text-yellow-500/80 block">40 student installments</span>
+              <div className="text-2xl font-black text-yellow-400">Not connected</div>
+              <span className="text-[10px] text-yellow-500/80 block">No payment ledger connected</span>
             </div>
           </div>
 
@@ -1103,7 +950,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <h3 className="text-base font-black text-white uppercase tracking-wider">
                 RECENT STUDENT TRANSACTION CONFIRMATION LOGS
               </h3>
-              <span className="text-[11px] text-slate-400">Official Gateway: M-PESA Paybill 889100 / Bank Transfer</span>
+              <span className="text-[11px] text-slate-400">No payment gateway is connected to this prototype</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -1121,71 +968,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800 text-slate-300">
-                  <tr className="hover:bg-slate-900/40">
-                    <td className="p-3 font-bold text-white">CRIM-TXN-2026-98124</td>
-                    <td className="p-3 font-bold text-white">{cadet.name}</td>
-                    <td className="p-3 text-cyan-400">#{cadet.badgeNumber}</td>
-                    <td className="p-3">CRIM101 - Introduction to Criminology</td>
-                    <td className="p-3 font-bold text-emerald-400">
-                      {cadet.financialStatus !== 'Standard Cadet' ? 'KSh 0 (100% Aid)' : 'KSh 3,000'}
-                    </td>
-                    <td className="p-3 text-slate-400 font-bold">QKJ91827XX</td>
-                    <td className="p-3">
-                      <span className="bg-emerald-950 border border-emerald-500/50 text-emerald-400 px-2 py-0.5 text-[10px] font-bold uppercase">
-                        CONFIRMED
-                      </span>
-                    </td>
-                    <td className="p-3 text-right">
-                      <button
-                        onClick={() => alert(`Transaction CRIM-TXN-2026-98124 is verified and logged in official audit ledger.`)}
-                        className="px-2.5 py-1 bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 text-[10px] font-bold uppercase"
-                      >
-                        AUDIT DETAILS
-                      </button>
-                    </td>
-                  </tr>
-
-                  <tr className="hover:bg-slate-900/40">
-                    <td className="p-3 font-bold text-white">CRIM-TXN-2026-98125</td>
-                    <td className="p-3 font-bold text-white">James Omondi</td>
-                    <td className="p-3 text-cyan-400">#8492</td>
-                    <td className="p-3">CSI101 - Crime Scene Investigation</td>
-                    <td className="p-3 font-bold text-emerald-400">KSh 3,000</td>
-                    <td className="p-3 text-slate-400 font-bold">QKJ91899ZZ</td>
-                    <td className="p-3">
-                      <span className="bg-emerald-950 border border-emerald-500/50 text-emerald-400 px-2 py-0.5 text-[10px] font-bold uppercase">
-                        CONFIRMED
-                      </span>
-                    </td>
-                    <td className="p-3 text-right">
-                      <button
-                        onClick={() => alert(`Transaction CRIM-TXN-2026-98125 is verified.`)}
-                        className="px-2.5 py-1 bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 text-[10px] font-bold uppercase"
-                      >
-                        AUDIT DETAILS
-                      </button>
-                    </td>
-                  </tr>
-
-                  <tr className="hover:bg-slate-900/40">
-                    <td className="p-3 font-bold text-white">CRIM-TXN-2026-98126</td>
-                    <td className="p-3 font-bold text-white">Brian Wanjala</td>
-                    <td className="p-3 text-cyan-400">#7719</td>
-                    <td className="p-3">CRIM101 - Introduction to Criminology</td>
-                    <td className="p-3 font-bold text-yellow-400">KSh 3,000</td>
-                    <td className="p-3 text-slate-400 font-bold">MPESA-PENDING</td>
-                    <td className="p-3">
-                      <span className="bg-yellow-950 border border-yellow-500/50 text-yellow-400 px-2 py-0.5 text-[10px] font-bold uppercase">
-                        PENDING VERIFICATION
-                      </span>
-                    </td>
-                    <td className="p-3 text-right">
-                      <button
-                        onClick={() => alert(`Approved M-PESA payment for Brian Wanjala.`)}
-                        className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] uppercase"
-                      >
-                        CONFIRM PAYMENT
-                      </button>
+                  <tr>
+                    <td className="p-4 text-center text-slate-400" colSpan={8}>
+                      No verified payment transactions are available. This prototype is not connected to a payment gateway or live transaction ledger.
                     </td>
                   </tr>
                 </tbody>
