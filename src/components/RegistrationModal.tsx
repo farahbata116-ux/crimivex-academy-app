@@ -212,8 +212,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 {[
                   { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course 3,000sh • Cert 2,000sh' },
                   { id: 'Orphan Student', label: 'Orphan Student', sub: 'Request assistance • review required' },
-                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: '100% FREE Sponsorship' },
-                  { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: '100% FREE Sponsorship' },
+                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Assistance request • review required' },
+                  { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: 'Assistance request • review required' },
                 ].map((item) => (
                   <button
                     type="button"
