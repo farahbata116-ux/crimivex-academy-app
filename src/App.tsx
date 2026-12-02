@@ -66,23 +66,11 @@ export default function App() {
   };
 
   // Handle Cadet Registration
-  const handleRegister = (updatedProfile: Partial<CadetProfile>, doc?: { docName: string; docType: any }) => {
+  const handleRegister = (updatedProfile: Partial<CadetProfile>) => {
     setCadet((prev) => ({
       ...prev,
       ...updatedProfile,
-      uploadedVerificationDocs: doc
-        ? [
-            {
-              id: `doc-${Date.now()}`,
-              docName: doc.docName,
-              docType: doc.docType,
-              uploadDate: new Date().toISOString().split('T')[0],
-              // Selecting a file only records its filename; it is not uploaded or verified.
-              status: 'Under Review',
-            },
-            ...prev.uploadedVerificationDocs,
-          ]
-        : prev.uploadedVerificationDocs,
+      uploadedVerificationDocs: prev.uploadedVerificationDocs,
     }));
     showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
   };
@@ -108,22 +96,15 @@ export default function App() {
   const handleApplyAid = (
     courseId: string,
     status: FinancialStatusCategory,
-    docName: string,
-    docType: string,
+    _docName: string,
+    _docType: string,
     reason: string
   ) => {
+    // A front-end request is not an approval. Do not unlock courses or mark documents verified.
     setCourses((prev) =>
       prev.map((c) =>
         c.id === courseId
-          ? {
-              ...c,
-              isEnrolled: true,
-              certificatePaid: true,
-              enrollmentType: 'financial_aid',
-              financialAidStatus: 'approved',
-              financialAidReason: reason,
-              uploadedDocName: docName,
-            }
+          ? { ...c, financialAidStatus: 'pending', financialAidReason: reason }
           : c
       )
     );
@@ -131,28 +112,18 @@ export default function App() {
     setCadet((prev) => ({
       ...prev,
       financialStatus: status,
-      uploadedVerificationDocs: [
-        {
-          id: `doc-${Date.now()}`,
-          docName,
-          docType: docType as any,
-          uploadDate: new Date().toISOString().split('T')[0],
-          status: 'Verified & Approved',
-        },
-        ...prev.uploadedVerificationDocs,
-      ],
       recentActivity: [
         {
           id: `act-${Date.now()}`,
-          action: `Applied for 100% Free Financial Aid Sponsorship (${docName})`,
+          action: 'Submitted a financial-assistance request for review',
           timestamp: 'Just now',
-          xpGained: 150,
+          xpGained: 0,
         },
         ...prev.recentActivity,
       ],
     }));
 
-    showToast('💚 100% Free Financial Aid Sponsorship approved! Course unlocked.');
+    showToast('Assistance request noted in this session — pending manual review. No waiver or course access has been granted.');
   };
 
   // Handle lesson completion & XP award
