@@ -358,7 +358,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">TOTAL REGISTERED CADETS</span>
-              <div className="text-2xl font-black text-cyan-400">+</div>
+              <div className="text-2xl font-black text-cyan-400">Not connected</div>
               <span className="text-[10px] text-emerald-400 block font-bold">Live analytics not connected</span>
             </div>
 
@@ -921,8 +921,8 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
               <span className="text-slate-400 text-[10px] uppercase block">TOTAL COURSE REVENUE</span>
-              <div className="text-2xl font-black text-emerald-400">KSh 4,260,000</div>
-              <span className="text-[10px] text-slate-500 block">From paid course enrollments</span>
+              <div className="text-2xl font-black text-emerald-400">Not connected</div>
+              <span className="text-[10px] text-slate-500 block">No payment records connected</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
