@@ -406,7 +406,7 @@ export default function App() {
           <span>•</span>
           <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
           <span>•</span>
-          <span>FREE SPONSORSHIP FOR ORPHANS, DISABILITIES & FINANCIAL HARDSHIP (DOCUMENT REVIEW REQUIRED)</span>
+          <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
           <span>•</span>
           <span>VERITAS • SCIENTIA • JUSTITIA</span>
         </div>
