@@ -39,6 +39,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [step, setStep] = useState<'form' | 'success'>('form');
   const [promoCode, setPromoCode] = useState(() => new URLSearchParams(window.location.search).get('promo') || '');
   const [promoError, setPromoError] = useState('');
+  const [submissionReference, setSubmissionReference] = useState('');
 
   if (!isOpen) return null;
 
@@ -78,6 +79,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       if (!response.ok) {
         throw new Error(result.error || 'Unable to submit your application. Please try again.');
       }
+      setSubmissionReference(result.application?.submission_reference || '');
       const newDoc = docName ? { docName, docType } : undefined;
       onRegister({
         name,
@@ -278,7 +280,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <p className="text-xs font-mono text-emerald-300 uppercase font-bold">
                       {docName ? `Attached: ${docName}` : 'CLICK TO UPLOAD VERIFICATION DOCUMENT'}
                     </p>
-                    <p className="text-[10px] text-zinc-500 font-mono">PDF, PNG, JPG or DOC (Max 10MB)</p>
+                    <p className="text-[10px] text-amber-300 font-mono">File upload is not enabled yet. Only the filename is recorded; do not rely on this form to transmit sensitive documents.</p>
                   </div>
                 </div>
               </div>
@@ -318,19 +320,19 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             <div className="space-y-2">
               <span className="text-xs font-mono font-black uppercase text-red-500 tracking-widest">
-                REGISTRATION CONFIRMED
+                APPLICATION RECEIVED
               </span>
               <h2 className="text-3xl font-black text-white uppercase tracking-tight">
                 WELCOME TO CRIMIVEX ACADEMY
               </h2>
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
-                Your Cadet ID has been generated: <strong className="text-white">{cadet.badgeNumber}</strong>. 
+                Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. 
                 {cadet.promoCodeUsed === 'CRIMIDEC26' && (
                   <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
                   <span className="text-emerald-400 font-bold block mt-2">
-                    ✓ Document proof ({docType}) received for verification! Your 100% Free Financial Aid Sponsorship is active.
+                    Your selected assistance category is recorded for review. No sponsorship is active until the Academy reviews and confirms eligibility. The document filename is recorded only; the file itself has not been uploaded or verified.
                   </span>
                 ) : (
                   <span className="block mt-2 text-zinc-300">
