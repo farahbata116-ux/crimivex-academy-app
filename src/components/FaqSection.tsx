@@ -62,8 +62,8 @@ const FAQ_DATA: FaqItem[] = [
   {
     id: 'faq-reg-2',
     category: 'Registration & Enrollment',
-    question: 'Who qualifies for the 100% Free Learning Support Program?',
-    answer: 'Orphans, Persons with Disabilities (PWD), and financially disadvantaged learners qualify for 100% free training fee waivers. Applicants must upload supporting verification documents (e.g., local Chief status letter, NCPWD disability card) during registration or course enrollment.'
+    question: 'Who can request financial assistance?',
+    answer: 'Learners experiencing financial hardship, orphaned learners and persons with disabilities may request consideration for assistance. Every request is subject to eligibility review, available funding and written confirmation. No waiver is guaranteed. Secure document submission is not yet available, so do not send sensitive records through the website.'
   },
 
   // Training Programs
@@ -85,7 +85,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-pay-1',
     category: 'Payment Information',
     question: 'What are the training program fees?',
-    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Learners approved under the Learning Support Program pay KSh 0.'
+    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Any financial assistance is discretionary and only applies after written approval; no fee waiver is currently guaranteed.'
   },
   {
     id: 'faq-pay-2',
