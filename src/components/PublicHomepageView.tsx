@@ -202,10 +202,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2 font-mono text-xs">
             <div className="text-emerald-400 font-bold flex items-center space-x-2">
               <Gift className="w-4 h-4" />
-              <span>100% FREE AID</span>
+              <span>FINANCIAL ASSISTANCE</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Full tuition waivers for Orphans, Persons with Disabilities, and financially disadvantaged students.
+              Eligible learners may request financial assistance. All requests are subject to review, available funding and written confirmation; no waiver is guaranteed.
             </p>
           </div>
 
