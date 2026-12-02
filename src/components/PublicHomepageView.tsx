@@ -345,9 +345,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 2
               </div>
               <div>
-                <strong className="text-white block text-sm">100% Free Financial Aid Policy</strong>
+                <strong className="text-white block text-sm">Financial Assistance Requests</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  No deserving student is left behind. Orphans, PWDs, and low-income cadets receive complete fee waivers upon verification.
+                  Applicants may request assistance. Eligibility and any award are subject to review, available funding and written confirmation; no waiver is guaranteed.
                 </p>
               </div>
             </li>
