@@ -240,6 +240,7 @@ export interface CadetProfile {
   certificatesCount: number;
   isRegistered: boolean;
   registrationDate?: string;
+  promoCodeUsed?: string;
   financialStatus: FinancialStatusCategory;
   uploadedVerificationDocs: {
     id: string;
