@@ -1,16 +1,11 @@
-import React, { useState } from 'react';
-import { CadetProfile, CadetBadge, CertificateRecord } from '../types';
-import { CertificateModal } from './CertificateModal';
+import React from 'react';
+import { CadetProfile, CadetBadge } from '../types';
 import { 
   Award, 
   ShieldCheck, 
   CheckCircle2, 
   Zap, 
   Flame, 
-  Printer, 
-  Sparkles,
-  BookOpen,
-  Calendar,
   Lock
 } from 'lucide-react';
 
@@ -21,23 +16,6 @@ interface CadetDossierViewProps {
 }
 
 export const CadetDossierView: React.FC<CadetDossierViewProps> = ({ cadet, badges, onNavigateToVerify }) => {
-  const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
-
-  const sampleCertRecord: CertificateRecord = {
-    certId: `CRIM-CERT-${cadet.badgeNumber || '2026-101'}`,
-    studentName: cadet.name,
-    studentBadge: cadet.badgeNumber,
-    courseCode: 'CRIM101',
-    courseTitle: 'CRIM101 – Introduction to Criminology and Criminal Justice',
-    issueDate: 'August 04, 2026',
-    grade: 'Distinction (Score: 100%)',
-    modulesCompleted: 10,
-    verificationHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    status: 'Valid',
-    instructorName: 'Farah Abdi Hassan',
-    instructorTitle: 'Founder & Lead Instructor, CRIMIVEX Academy'
-  };
-
   const xpPercent = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
 
   return (
@@ -70,14 +48,8 @@ export const CadetDossierView: React.FC<CadetDossierViewProps> = ({ cadet, badge
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => setShowCertificateModal(true)}
-              className="px-6 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center space-x-2 transition"
-            >
-              <Printer className="w-4 h-4" />
-              <span>GENERATE OFFICIAL CERTIFICATE</span>
-            </button>
+          <div className="border border-white/10 bg-black/40 px-4 py-3 text-xs text-zinc-400 font-mono">
+            CERTIFICATES ISSUED: {cadet.certificatesCount}. No sample or unearned certificate is generated.
           </div>
         </div>
 
@@ -178,15 +150,6 @@ export const CadetDossierView: React.FC<CadetDossierViewProps> = ({ cadet, badge
           </div>
         </div>
       </div>
-
-      {/* Official Certificate Modal */}
-      {showCertificateModal && (
-        <CertificateModal
-          certificate={sampleCertRecord}
-          onClose={() => setShowCertificateModal(false)}
-          onNavigateToVerify={onNavigateToVerify}
-        />
-      )}
 
     </div>
   );
