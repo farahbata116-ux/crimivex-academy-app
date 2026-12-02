@@ -621,7 +621,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {sortedCourses.map((course) => {
-                const isFree = cadet.financialStatus !== 'Standard Cadet';
+                const isFree = false; // A selected assistance category never grants an automatic fee waiver.
 
                 return (
                   <div
@@ -656,13 +656,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="absolute top-4 right-4 text-right">
                           <div className="bg-black/90 border border-white/20 px-3 py-1.5 text-xs font-mono font-black uppercase">
                             {isFree ? (
-                              <span className="text-emerald-400">100% FREE (SPONSORED)</span>
+                              <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
                             ) : (
                               <span className="text-white">COURSE: KSh {course.courseFee || 3000}</span>
                             )}
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
-                            CERTIFICATE: {isFree ? 'FREE' : `KSh ${course.certificateFee || 2000}`}
+                            CERTIFICATE: KSh {course.certificateFee || 2000} unless a waiver is confirmed in writing
                           </span>
                         </div>
 
