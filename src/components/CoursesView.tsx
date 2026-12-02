@@ -512,7 +512,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 }`}
               >
                 <HeartHandshake className="w-3.5 h-3.5" />
-                <span>100% FREE AID ELIGIBLE</span>
+                <span>FINANCIAL ASSISTANCE REQUESTS</span>
               </button>
             </div>
 
