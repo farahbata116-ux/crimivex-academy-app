@@ -27,10 +27,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   cadet,
   onRegister,
 }) => {
-  const [name, setName] = useState(cadet.name || '');
-  const [email, setEmail] = useState(cadet.email || '');
-  const [phone, setPhone] = useState(cadet.phone || '');
-  const [nationalId, setNationalId] = useState(cadet.nationalId || '');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [nationalId, setNationalId] = useState('');
   const [financialStatus, setFinancialStatus] = useState<FinancialStatusCategory>(cadet.financialStatus || 'Standard Cadet');
   const [docType, setDocType] = useState<'Disability Card' | 'Orphan Status Certificate' | 'Financial Hardship Letter' | 'Government Admin Recommendation'>('Financial Hardship Letter');
   const [docFile, setDocFile] = useState<File | null>(null);
