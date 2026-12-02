@@ -13,7 +13,7 @@ async function verifyScrypt(password:string,stored:string){
  if(!salt||!digest||N<2||N>1048576||r<1||r>32||p<1||p>16)return false;
  const expected=decodeHashPart(digest);
  if(!expected.length||expected.length>128)return false;
- try{const actual=await scrypt(password,decodeHashPart(salt),expected.length,{N,r,p,maxmem:128*1024*1024}) as Buffer;return safeEqual(actual.toString('hex'),expected.toString('hex'));}catch{return false;}
+ try{const actual=await new Promise<Buffer>((resolve,reject)=>crypto.scrypt(password,decodeHashPart(salt),expected.length,{N,r,p,maxmem:128*1024*1024},(err,key)=>err?reject(err):resolve(key as Buffer)));return safeEqual(actual.toString('hex'),expected.toString('hex'));}catch{return false;}
 }
 export async function verify(email:string,password:string){
  const allowed=(process.env.CRIMIVEX_ADMIN_EMAIL||'').toLowerCase().trim(),hash=(process.env.CRIMIVEX_ADMIN_PASSWORD_HASH||'').trim();
