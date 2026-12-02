@@ -120,7 +120,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <span className="text-2xl font-black text-cyan-400 block">01</span>
                 <h3 className="text-xs font-bold text-white uppercase">FREE ACCOUNT REGISTRATION</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Register at CRIMIVEX Academy 100% free with your email and basic details to issue your cadet ID (#CADET).
+                  Create a learner account at no charge using your own details.
                 </p>
               </div>
 
@@ -136,7 +136,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <span className="text-2xl font-black text-cyan-400 block">03</span>
                 <h3 className="text-xs font-bold text-white uppercase">PAYMENT OR AID SPONSORSHIP</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Pay tuition fees via M-PESA/Bank or apply for 100% free financial aid waiver with documents.
+                  Review the published course fees. Payment is not currently enabled here; assistance requests are considered separately and require written confirmation.
                 </p>
               </div>
 
@@ -198,7 +198,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                     <span className="text-emerald-400 font-bold">KSh 0.00</span>
                   </div>
                   <p className="text-slate-300 text-[11px]">
-                    100% fee waiver covering tuition & certificate for eligible orphans, persons with disabilities, and disadvantaged students.
+                    Assistance may be requested. Any waiver is discretionary and only active after eligibility and funding are confirmed in writing.
                   </p>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <span>ACADEMY EQUALITY & INCLUSION PROGRAM</span>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-                100% FREE FINANCIAL AID SPONSORSHIP
+                FINANCIAL ASSISTANCE — REQUEST & REVIEW
               </h2>
               <p className="text-slate-400 text-xs font-mono mt-1 max-w-2xl">
                 We ensure zero financial barriers for deserving students. Learners may request assistance. Eligibility, any award amount and available places must be reviewed and confirmed in writing; no waiver is guaranteed.
