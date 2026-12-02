@@ -50,7 +50,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalizedPromoCode = promoCode.trim().toUpperCase();
     if (normalizedPromoCode && normalizedPromoCode !== 'CRIMIDEC26') {
@@ -59,29 +59,43 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     }
     setPromoError('');
     setIsSubmitting(true);
-
-    setTimeout(() => {
-      const isFreeAid = financialStatus !== 'Standard Cadet';
-      const newDoc = docName ? { docName, docType } : undefined;
-
-      onRegister(
-        {
-          name,
+    try {
+      const response = await fetch('/api/sponsorship', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: name,
           email,
           phone,
-          nationalId,
           financialStatus,
-          promoCodeUsed: normalizedPromoCode || undefined,
-          isRegistered: true,
-          registrationDate: new Date().toISOString().split('T')[0],
-          badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-        },
-        newDoc
-      );
-
-      setIsSubmitting(false);
+          promoCode: normalizedPromoCode || null,
+          supportingDocumentType: docName ? docType : null,
+          supportingDocumentName: docName || null,
+          applicantConsent: true,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to submit your application. Please try again.');
+      }
+      const newDoc = docName ? { docName, docType } : undefined;
+      onRegister({
+        name,
+        email,
+        phone,
+        nationalId,
+        financialStatus,
+        promoCodeUsed: normalizedPromoCode || undefined,
+        isRegistered: true,
+        registrationDate: new Date().toISOString().split('T')[0],
+        badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+      }, newDoc);
       setStep('success');
-    }, 800);
+    } catch (error) {
+      setPromoError(error instanceof Error ? error.message : 'Submission failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
