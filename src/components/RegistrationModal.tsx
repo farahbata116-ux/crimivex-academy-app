@@ -6,7 +6,6 @@ import {
   Mail, 
   Phone, 
   FileText, 
-  Upload, 
   CheckCircle2, 
   X, 
   HeartHandshake,
@@ -32,9 +31,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [phone, setPhone] = useState('');
   const [nationalId, setNationalId] = useState('');
   const [financialStatus, setFinancialStatus] = useState<FinancialStatusCategory>(cadet.financialStatus || 'Standard Cadet');
-  const [docType, setDocType] = useState<'Disability Card' | 'Orphan Status Certificate' | 'Financial Hardship Letter' | 'Government Admin Recommendation'>('Financial Hardship Letter');
-  const [docFile, setDocFile] = useState<File | null>(null);
-  const [docName, setDocName] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'form' | 'success'>('form');
   const [promoCode, setPromoCode] = useState(() => new URLSearchParams(window.location.search).get('promo') || '');
@@ -42,14 +38,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [submissionReference, setSubmissionReference] = useState('');
 
   if (!isOpen) return null;
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setDocFile(file);
-      setDocName(file.name);
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,8 +58,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           phone,
           financialStatus,
           promoCode: normalizedPromoCode || null,
-          supportingDocumentType: docName ? docType : null,
-          supportingDocumentName: docName || null,
+          supportingDocumentType: null,
+          supportingDocumentName: null,
           applicantConsent: true,
         }),
       });
@@ -80,7 +68,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         throw new Error(result.error || 'Unable to submit your application. Please try again.');
       }
       setSubmissionReference(result.application?.submission_reference || '');
-      const newDoc = docName ? { docName, docType } : undefined;
       onRegister({
         name,
         email,
@@ -91,7 +78,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         isRegistered: true,
         registrationDate: new Date().toISOString().split('T')[0],
         badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-      }, newDoc);
+      });
       setStep('success');
     } catch (error) {
       setPromoError(error instanceof Error ? error.message : 'Submission failed. Please try again.');
@@ -131,7 +118,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 FREE STUDENT CADET REGISTRATION
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Registration at CRIMIVEX Academy is <strong>100% FREE</strong>. Create your official student cadet profile to access text-based digital course readers, handbooks, and apply for financial aid.
+                Creating a learner profile is free. Course tuition and optional certificate fees are listed separately. You may submit a financial-assistance request for review; selecting a category does not guarantee a waiver.
               </p>
             </div>
 
@@ -146,7 +133,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Farah Abdi Hassan"
+                    placeholder="Enter your full name"
                     className="w-full bg-black border border-white/10 pl-9 pr-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
                   />
                 </div>
@@ -218,14 +205,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <span>TUITION & FINANCIAL ASSISTANCE CATEGORY</span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                Design registration is <strong>FREE</strong>. Standard mini-courses are KSh 3,000 and KSh 2,000 for verified certificates. 
-                <span className="text-emerald-400 font-bold"> Orphans, persons with disabilities (PWD), or financially disadvantaged students receive 100% FREE courses & certificates upon document verification.</span>
+                Creating a learner profile is free. Listed standard mini-course tuition is KSh 3,000 and an optional certificate fee is KSh 2,000. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition or certificates.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 {[
                   { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course 3,000sh • Cert 2,000sh' },
-                  { id: 'Orphan Student', label: 'Orphan Student', sub: '100% FREE Sponsorship' },
+                  { id: 'Orphan Student', label: 'Orphan Student', sub: 'Request assistance • review required' },
                   { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: '100% FREE Sponsorship' },
                   { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: '100% FREE Sponsorship' },
                 ].map((item) => (
@@ -251,37 +237,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <div className="bg-emerald-950/40 border border-emerald-500/40 p-4 space-y-3">
                 <div className="flex items-center space-x-2 text-xs font-black text-emerald-400 uppercase tracking-wider font-mono">
                   <FileText className="w-4 h-4" />
-                  <span>SUPPORTING DOCUMENT UPLOAD FOR 100% FREE WAIVER</span>
+                  <span>SUPPORTING DOCUMENTS — NOT ACCEPTED THROUGH THIS FORM</span>
                 </div>
                 <p className="text-[11px] text-zinc-300">
-                  Please attach supporting proof (e.g., Disability ID Card, Guardian Death Certificate, Local Administrator Recommendation, or Hardship Letter) to qualify for 100% free tuition & certificates.
+                  You may be asked for relevant supporting evidence during a later review. Secure document submission is not available yet. Do not enter or send National ID details, medical records, death certificates, or other sensitive documents through this form.
                 </p>
 
-                <div className="space-y-2">
-                  <select
-                    value={docType}
-                    onChange={(e: any) => setDocType(e.target.value)}
-                    className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500"
-                  >
-                    <option value="Financial Hardship Letter">Financial Hardship Letter</option>
-                    <option value="Disability Card">Disability Card / PWD Certificate</option>
-                    <option value="Orphan Status Certificate">Orphan Status Certificate / Death Cert</option>
-                    <option value="Government Admin Recommendation">Local Chief / Admin Recommendation</option>
-                  </select>
-
-                  <div className="relative border border-dashed border-emerald-500/50 bg-black/60 p-4 text-center cursor-pointer hover:bg-black transition">
-                    <input
-                      type="file"
-                      onChange={handleFileChange}
-                      accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
-                      className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                    />
-                    <Upload className="w-6 h-6 mx-auto text-emerald-400 mb-1" />
-                    <p className="text-xs font-mono text-emerald-300 uppercase font-bold">
-                      {docName ? `Attached: ${docName}` : 'CLICK TO UPLOAD VERIFICATION DOCUMENT'}
-                    </p>
-                    <p className="text-[10px] text-amber-300 font-mono">File upload is not enabled yet. Only the filename is recorded; do not rely on this form to transmit sensitive documents.</p>
-                  </div>
                 </div>
               </div>
             )}
@@ -305,7 +266,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>COMPLETE FREE REGISTRATION</span>
+                    <span>SUBMIT REGISTRATION</span>
                   </>
                 )}
               </button>
