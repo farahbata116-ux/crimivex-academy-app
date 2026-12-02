@@ -37,6 +37,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [docName, setDocName] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'form' | 'success'>('form');
+  const [promoCode, setPromoCode] = useState(() => new URLSearchParams(window.location.search).get('promo') || '');
+  const [promoError, setPromoError] = useState('');
 
   if (!isOpen) return null;
 
@@ -50,6 +52,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const normalizedPromoCode = promoCode.trim().toUpperCase();
+    if (normalizedPromoCode && normalizedPromoCode !== 'CRIMIDEC26') {
+      setPromoError('That code is not recognised. Check the code and try again.');
+      return;
+    }
+    setPromoError('');
     setIsSubmitting(true);
 
     setTimeout(() => {
@@ -63,6 +71,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           phone,
           nationalId,
           financialStatus,
+          promoCodeUsed: normalizedPromoCode || undefined,
           isRegistered: true,
           registrationDate: new Date().toISOString().split('T')[0],
           badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -166,6 +175,24 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
                 />
               </div>
+            </div>
+
+            {/* December 2026 promotional code */}
+            <div className="bg-cyan-950/40 border border-cyan-500/40 p-4 space-y-2">
+              <label className="text-[10px] font-mono uppercase text-cyan-300 font-bold">DECEMBER 2026 PROMOTIONAL CODE (OPTIONAL)</label>
+              <input
+                type="text"
+                value={promoCode}
+                onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoError(''); }}
+                placeholder="Enter CRIMIDEC26"
+                maxLength={24}
+                className="w-full bg-black border border-cyan-500/30 px-3 py-2 text-xs font-mono text-white uppercase focus:outline-none focus:border-cyan-400"
+              />
+              {promoError && <p role="alert" className="text-xs text-red-400">{promoError}</p>}
+              {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
+                <p className="text-[11px] text-cyan-200">Code recognised. Your application will be considered for the first-10 eligible learner training-fee sponsorship campaign. Approval is subject to review and confirmation; this code does not itself grant a waiver.</p>
+              )}
+              <p className="text-[10px] text-zinc-400">Campaign code: CRIMIDEC26 • December 2026 • limited to 10 eligible learners.</p>
             </div>
 
             {/* Financial Status & Sponsorship Category */}
@@ -284,6 +311,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </h2>
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
                 Your Cadet ID has been generated: <strong className="text-white">{cadet.badgeNumber}</strong>. 
+                {cadet.promoCodeUsed === 'CRIMIDEC26' && (
+                  <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
+                )}
                 {financialStatus !== 'Standard Cadet' ? (
                   <span className="text-emerald-400 font-bold block mt-2">
                     ✓ Document proof ({docType}) received for verification! Your 100% Free Financial Aid Sponsorship is active.
