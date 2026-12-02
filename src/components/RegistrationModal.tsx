@@ -17,7 +17,7 @@ interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
   cadet: CadetProfile;
-  onRegister: (updatedProfile: Partial<CadetProfile>, doc?: { docName: string; docType: any }) => void;
+  onRegister: (updatedProfile: Partial<CadetProfile>) => void;
 }
 
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({
@@ -243,7 +243,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   You may be asked for relevant supporting evidence during a later review. Secure document submission is not available yet. Do not enter or send National ID details, medical records, death certificates, or other sensitive documents through this form.
                 </p>
 
-                </div>
               </div>
             )}
 
@@ -281,7 +280,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             <div className="space-y-2">
               <span className="text-xs font-mono font-black uppercase text-red-500 tracking-widest">
-                APPLICATION RECEIVED
+                APPLICATION RECEIVED — PENDING REVIEW
               </span>
               <h2 className="text-3xl font-black text-white uppercase tracking-tight">
                 WELCOME TO CRIMIVEX ACADEMY
@@ -293,7 +292,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
                   <span className="text-emerald-400 font-bold block mt-2">
-                    Your selected assistance category is recorded for review. No sponsorship is active until the Academy reviews and confirms eligibility. The document filename is recorded only; the file itself has not been uploaded or verified.
+                    Your selected assistance category is recorded for manual review. No sponsorship or fee waiver has been approved. Supporting documents have not been collected or verified.
                   </span>
                 ) : (
                   <span className="block mt-2 text-zinc-300">
