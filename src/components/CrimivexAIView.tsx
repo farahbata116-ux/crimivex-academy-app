@@ -7,7 +7,6 @@ import {
   FileSearch, 
   HelpCircle, 
   AlertTriangle, 
-  Activity, 
   Sparkles, 
   CheckCircle2, 
   User,
@@ -34,11 +33,10 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
     initialInterrogationTarget?.caseFile.summary || 'Ransomware outbreak at Apex Logistics server room.'
   );
 
-  const [chatMessages, setChatMessages] = useState<{ sender: 'cadet' | 'suspect'; text: string; eval?: any }[]>([
+  const [chatMessages, setChatMessages] = useState<{ sender: 'cadet' | 'suspect'; text: string }[]>([
     {
       sender: 'suspect',
-      text: "I told the officers already. I was at home sleeping. I don't know anything about any ransomware script.",
-      eval: { deceptionScore: 42, stressLevel: 'Medium', microExpression: 'Glanced downward away from camera' }
+      text: "I told the officers already. I was at home sleeping. I don't know anything about any ransomware script."
     }
   ]);
   const [cadetQuestion, setCadetQuestion] = useState<string>('');
@@ -84,7 +82,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
       if (res.ok && data.reply) {
         setChatMessages((prev) => [
           ...prev,
-          { sender: 'suspect', text: data.reply, eval: data.evaluation }
+          { sender: 'suspect', text: data.reply }
         ]);
       } else {
         setChatMessages((prev) => [
@@ -162,8 +160,6 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
     }
   };
 
-  const lastEval = chatMessages[chatMessages.length - 1]?.eval || { deceptionScore: 40, stressLevel: 'Medium', microExpression: 'None' };
-
   return (
     <div className="space-y-6">
       
@@ -173,7 +169,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
             <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
-              CRIMIVEX GEMINI 3.6 FORENSIC INTELLIGENCE SYSTEM
+              CRIMIVEX AI LEARNING ASSISTANT
             </span>
             <span className="px-2 py-0.5 bg-black text-zinc-300 font-mono text-[9px] uppercase border border-white/10 font-bold">
               EDUCATIONAL TRAINING TOOL
@@ -183,9 +179,14 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             AI SUSPECT INTERROGATOR & FORENSIC TUTOR
           </h1>
           <p className="text-xs text-zinc-400 mt-1 font-light">
-            Conduct cognitive interviewing simulations with AI suspects, perform automated evidence evaluation, and consult Lead Instructor Farah Abdi Hassan.
+            Practice fictional interview scenarios, explore evidence reasoning, and ask study questions. AI outputs are educational drafts—not expert findings or statements from the founder.
           </p>
         </div>
+      </div>
+
+      <div role="note" className="border border-amber-500/50 bg-amber-950/30 p-4 text-xs leading-relaxed text-amber-100">
+        <strong className="block mb-1 uppercase tracking-wider">Educational simulation only</strong>
+        Use fictional training scenarios only. Do not submit real case files, identifiable personal information, confidential evidence, or live investigation details. AI responses may be inaccurate and must not be treated as forensic findings, lie-detection results, legal advice, or expert testimony.
       </div>
 
       {/* Mode Switcher */}
@@ -193,7 +194,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         {[
           { id: 'interrogation', label: 'INTERACTIVE SUSPECT INTERROGATOR', icon: <MessageSquare className="w-4 h-4" /> },
           { id: 'case_analysis', label: 'AI CASE REPORT GENERATOR', icon: <FileSearch className="w-4 h-4" /> },
-          { id: 'tutor', label: 'INSTRUCTOR FARAH ABDI HASSAN Q&A', icon: <HelpCircle className="w-4 h-4" /> },
+          { id: 'tutor', label: 'CRIMIVEX ACADEMY AI TUTOR', icon: <HelpCircle className="w-4 h-4" /> },
         ].map((m) => {
           const isActive = activeMode === m.id;
           return (
@@ -293,51 +294,35 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             </div>
           </div>
 
-          {/* Right: Realtime Psychological & Deception Meter Panel */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="bg-zinc-900 border border-white/10 p-6 space-y-4 shadow-xl">
-              <h4 className="text-xs font-black text-red-500 font-mono uppercase tracking-widest flex items-center space-x-2">
-                <Activity className="w-4 h-4" />
-                <span>AI DECEPTION & TELEMETRY</span>
+          {/* Right: Scientific-integrity guidance; no automated credibility scoring */}
+          <aside className="lg:col-span-4 space-y-4">
+            <div className="bg-zinc-900 border border-amber-500/40 p-6 space-y-3 shadow-xl">
+              <h4 className="text-xs font-black text-amber-300 font-mono uppercase tracking-widest">
+                INTERVIEWING & EVIDENCE LIMITATIONS
               </h4>
-
-              <div className="space-y-3 bg-black p-4 border border-white/10 font-mono">
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-mono">
-                    <span className="text-zinc-400 uppercase">Deception Prob:</span>
-                    <span className="font-black text-red-500">{lastEval.deceptionScore || 45}%</span>
-                  </div>
-                  <div className="w-full bg-zinc-800 h-2 overflow-hidden">
-                    <div
-                      className="bg-red-600 h-full transition-all duration-500"
-                      style={{ width: `${lastEval.deceptionScore || 45}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex justify-between text-xs font-mono pt-2 border-t border-white/10">
-                  <span className="text-zinc-400 uppercase">Voice Stress:</span>
-                  <span className="font-black text-white uppercase">{lastEval.stressLevel || 'Medium'}</span>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 text-xs font-mono">
-                  <span className="text-zinc-400 block mb-1 uppercase">Micro-expression:</span>
-                  <span className="text-zinc-200 italic">"{lastEval.microExpression || 'Rapid eye flutter'}"</span>
-                </div>
-              </div>
-
-              {/* Suspect Target Settings */}
-              <div className="space-y-2 pt-2">
-                <label className="text-xs font-black text-zinc-400 font-mono uppercase tracking-wider">Target Suspect Name:</label>
-                <input
-                  type="text"
-                  value={suspectName}
-                  onChange={(e) => setSuspectName(e.target.value)}
-                  className="w-full bg-black border border-white/10 p-3 text-xs text-white font-mono uppercase focus:border-red-600"
-                />
+              <p className="text-xs leading-relaxed text-zinc-200">
+                This fictional role-play does not measure deception, stress, credibility, or micro-expressions. Text generated by an AI cannot establish whether a person is truthful or guilty.
+              </p>
+              <p className="text-xs leading-relaxed text-zinc-400">
+                Focus on open, non-leading questions; document the person's actual words; seek independent corroboration; and consider alternative explanations.
+              </p>
+              <div className="border-t border-white/10 pt-3 text-[11px] text-amber-200">
+                No deception percentage or psychological assessment is generated by this exercise.
               </div>
             </div>
-          </div>
+
+            {/* Suspect Target Settings */}
+            <div className="bg-zinc-900 border border-white/10 p-6 space-y-2">
+              <label className="text-xs font-black text-zinc-400 font-mono uppercase tracking-wider">Fictional role-play character:</label>
+              <input
+                type="text"
+                value={suspectName}
+                onChange={(e) => setSuspectName(e.target.value)}
+                maxLength={100}
+                className="w-full bg-black border border-white/10 p-3 text-xs text-white font-mono uppercase focus:border-red-600"
+              />
+            </div>
+          </aside>
         </div>
       )}
 
@@ -347,10 +332,10 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           <div className="border-b border-white/10 pb-4">
             <h3 className="text-lg font-black text-white uppercase tracking-tighter flex items-center space-x-2">
               <FileSearch className="w-5 h-5 text-red-500" />
-              <span>FORENSIC DIRECTOR CASE EVALUATION ENGINE</span>
+              <span>AI-ASSISTED CASE STUDY (TRAINING ONLY)</span>
             </h3>
             <p className="text-xs text-zinc-400 font-mono uppercase">
-              Submit raw crime scene facts to Gemini for authoritative forensic review.
+              Use fictional training details to explore questions and investigative steps. Do not submit real case evidence or personal data.
             </p>
           </div>
 
@@ -400,7 +385,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               {analysisReport ? (
                 <div className="space-y-3 font-mono text-xs leading-relaxed text-zinc-200">
                   <h4 className="text-xs font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
-                    OFFICIAL FORENSIC EVALUATION REPORT - FARAH ABDI HASSAN, FOUNDER & INSTRUCTOR
+                    AI-GENERATED TRAINING NOTE — NOT A FORENSIC REPORT
                   </h4>
                   <div className="whitespace-pre-line text-zinc-300">
                     {analysisReport}
@@ -422,7 +407,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           <div className="border-b border-white/10 pb-4">
             <h3 className="text-lg font-black text-white uppercase tracking-tighter flex items-center space-x-2">
               <HelpCircle className="w-5 h-5 text-red-500" />
-              <span>INSTRUCTOR FARAH ABDI HASSAN CONSULTATION</span>
+              <span>CRIMIVEX AI STUDY ASSISTANT</span>
             </h3>
             <p className="text-xs text-zinc-400 font-mono uppercase">
               Ask any question on criminology theory, legal admissibility, physical evidence standards, or criminal law.
@@ -457,13 +442,13 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{isAskingTutor ? 'CONSULTING INSTRUCTOR FARAH...' : 'ASK INSTRUCTOR FARAH ABDI HASSAN'}</span>
+              <span>{isAskingTutor ? 'CONSULTING INSTRUCTOR FARAH...' : 'ASK CRIMIVEX AI TUTOR'}</span>
             </button>
 
             {tutorAnswer && (
               <div className="p-6 bg-black border border-white/10 text-xs space-y-3 leading-relaxed text-zinc-200 font-mono">
                 <h4 className="font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
-                  INSTRUCTOR FARAH ABDI HASSAN'S LECTURE EXPLANATION:
+                  AI-GENERATED STUDY EXPLANATION:
                 </h4>
                 <div className="whitespace-pre-line text-zinc-300">
                   {tutorAnswer}
