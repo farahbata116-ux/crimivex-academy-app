@@ -7,7 +7,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "256kb" }));
 
 const PORT = 3000;
 
@@ -37,7 +37,19 @@ app.get("/api/health", (req, res) => {
 // AI Case File Analysis Endpoint
 app.post("/api/ai/analyze-case", async (req, res) => {
   try {
-    const { caseTitle, evidenceList, suspectStatement, question } = req.body;
+    const { caseTitle, evidenceList, suspectStatement, question } = req.body || {};
+    const validOptionalText = (value: unknown, max: number) =>
+      value === undefined || value === null || (typeof value === "string" && value.length <= max);
+    if (
+      !validOptionalText(caseTitle, 200) ||
+      !validOptionalText(suspectStatement, 2000) ||
+      !validOptionalText(question, 2000) ||
+      !Array.isArray(evidenceList) ||
+      evidenceList.length > 20 ||
+      evidenceList.some((item: unknown) => typeof item !== "string" || item.length > 2000)
+    ) {
+      return res.status(400).json({ error: "Invalid training input. Use text within the stated limits." });
+    }
     const ai = getGenAI();
 
     if (!ai) {
@@ -46,18 +58,20 @@ app.post("/api/ai/analyze-case", async (req, res) => {
       });
     }
 
-    const prompt = `You are Farah Abdi Hassan, Founder & Instructor at CRIMIVEX Academy.
-Provide an expert educational forensic analysis of the following case:
-Case Title: ${caseTitle || "Unspecified Case"}
-Evidence Collected: ${JSON.stringify(evidenceList || [])}
-Suspect Statement: ${suspectStatement || "None provided"}
-Cadet Inquiry: ${question || "Provide a comprehensive forensic evaluation and breakdown of key leads."}
+    const prompt = `You are an AI study assistant for CRIMIVEX Academy. Do not claim to be the founder, an instructor, a forensic examiner, or a legal professional.
+Treat the supplied material as fictional training content only. If it appears to contain real case details or identifiable personal information, do not analyse it; remind the user to use synthetic examples.
+Do not determine guilt, authenticity, admissibility, identity, or legal liability. Do not present generated content as an expert finding.
+Case Title: ${caseTitle || "Unspecified fictional training case"}
+Training Evidence Notes: ${JSON.stringify(evidenceList || [])}
+Fictional Statement: ${suspectStatement || "None provided"}
+Learning Question: ${question || "Identify useful questions for further study."}
 
-Structure your response clearly with:
-1. **Primary Educational Assessment**: Summary of evidence integrity and key findings.
-2. **Inconsistencies & Red Flags**: Discrepancies between physical evidence and testimonies.
-3. **Recommended Next Investigative Steps**: Strategic instructions for the cadet.
-4. **Relevant Criminology Science & Legal Precedent**: Educational takeaway explaining the criminological concepts applied.`;
+Structure your response as:
+1. **Information supplied**: Restate only what the training prompt says.
+2. **Assumptions and unknowns**: Identify what cannot be concluded.
+3. **Alternative explanations**: Offer plausible competing interpretations.
+4. **Learning questions**: Suggest cautious, lawful next questions for a fictional exercise.
+5. **Scientific limitations**: Explain why this AI output is not a forensic examination or expert opinion.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
@@ -74,7 +88,13 @@ Structure your response clearly with:
 // AI Dynamic Case Generator Endpoint
 app.post("/api/ai/generate-case", async (req, res) => {
   try {
-    const { difficulty, track } = req.body;
+    const { difficulty, track } = req.body || {};
+    if (
+      (difficulty !== undefined && (typeof difficulty !== "string" || difficulty.length > 40)) ||
+      (track !== undefined && (typeof track !== "string" || track.length > 100))
+    ) {
+      return res.status(400).json({ error: "Invalid training case settings." });
+    }
     const ai = getGenAI();
 
     if (!ai) {
@@ -83,7 +103,7 @@ app.post("/api/ai/generate-case", async (req, res) => {
       });
     }
 
-    const prompt = `Generate an interactive mystery training case file for Crimivex Academy cadets.
+    const prompt = `Generate a fictional, synthetic interactive mystery training case for CRIMIVEX Academy learners. Do not use real people, real case identifiers, or real personal data. Mark the scenario as fictional in its summary.
 Specialized Track: ${track || "Cyber Forensics & Homicide"}
 Difficulty: ${difficulty || "Intermediate"}
 
@@ -143,7 +163,19 @@ Respond strictly in valid JSON format matching this schema:
 // AI Interrogation Simulation Endpoint
 app.post("/api/ai/interrogate-suspect", async (req, res) => {
   try {
-    const { suspectName, suspectRole, caseContext, chatHistory, cadetQuestion } = req.body;
+    const { suspectName, suspectRole, caseContext, chatHistory, cadetQuestion } = req.body || {};
+    const validText = (value: unknown, max: number) => typeof value === "string" && value.length <= max;
+    if (
+      !validText(suspectName, 100) ||
+      !validText(suspectRole, 100) ||
+      !validText(caseContext, 2000) ||
+      !validText(cadetQuestion, 1000) ||
+      !Array.isArray(chatHistory) ||
+      chatHistory.length > 12 ||
+      chatHistory.some((item: any) => !item || !["cadet", "suspect"].includes(item.role) || !validText(item.content, 1000))
+    ) {
+      return res.status(400).json({ error: "Invalid interview simulation input." });
+    }
     const ai = getGenAI();
 
     if (!ai) {
@@ -152,38 +184,20 @@ app.post("/api/ai/interrogate-suspect", async (req, res) => {
       });
     }
 
-    const prompt = `You are roleplaying as suspect "${suspectName}" (${suspectRole}) in a criminal investigation.
-Case Context: ${caseContext}
-Previous Chat History: ${JSON.stringify(chatHistory || [])}
+    const prompt = `You are role-playing a wholly fictional character in a CRIMIVEX Academy interview-skills exercise.
+Character: ${suspectName} (${suspectRole})
+Fictional scenario context: ${caseContext}
+Previous role-play messages: ${JSON.stringify(chatHistory)}
+Learner question: "${cadetQuestion}"
 
-The cadet asking you a question is an investigator at Crimivex Academy.
-Cadet's Question: "${cadetQuestion}"
-
-Respond in character. Be realistic: if you are guilty or hiding something, show subtle defensive cues, hesitation, or calculated misdirection. If defensive, react accordingly. Keep responses concise (2-4 sentences max).
-
-Also include a secret JSON metadata header at the end formatted as [EVALUATION: {"deceptionScore": 0-100, "stressLevel": "Low/Medium/High", "microExpression": "brief psychological cue"}].`;
+Respond in character in 2–4 sentences. Keep the scenario fictional. Do not generate, infer, score, or label deception, truthfulness, guilt, stress, credibility, eye contact, body language, or micro-expressions. Do not provide hidden evaluation metadata. The character's words are invented dialogue and are not evidence about any real person.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
       contents: prompt,
     });
 
-    const rawText = response.text || "";
-    let replyText = rawText;
-    let evaluation = { deceptionScore: 45, stressLevel: "Medium", microExpression: "Avoided direct eye contact" };
-
-    const evalMatch = rawText.match(/\[EVALUATION:\s*({.*?})\]/s);
-    if (evalMatch && evalMatch[1]) {
-      try {
-        evaluation = JSON.parse(evalMatch[1]);
-        replyText = rawText.replace(/\[EVALUATION:\s*({.*?})\]/s, "").trim();
-      } catch (e) {
-        // Fallback cleanup if JSON parse fails
-        replyText = rawText.replace(/\[EVALUATION:.*$/s, "").trim();
-      }
-    }
-
-    res.json({ reply: replyText, evaluation });
+    res.json({ reply: response.text || "The fictional character has no response for this turn." });
   } catch (err: any) {
     console.error("AI Interrogation error:", err);
     res.status(500).json({ error: err.message || "Failed to process interrogation response." });
@@ -193,7 +207,13 @@ Also include a secret JSON metadata header at the end formatted as [EVALUATION: 
 // AI Academy Tutor Endpoint
 app.post("/api/ai/tutor", async (req, res) => {
   try {
-    const { question, topic } = req.body;
+    const { question, topic } = req.body || {};
+    if (
+      typeof question !== "string" || question.trim().length === 0 || question.length > 2000 ||
+      (topic !== undefined && (typeof topic !== "string" || topic.length > 120))
+    ) {
+      return res.status(400).json({ error: "Enter a question of up to 2,000 characters and a topic of up to 120 characters." });
+    }
     const ai = getGenAI();
 
     if (!ai) {
@@ -202,15 +222,11 @@ app.post("/api/ai/tutor", async (req, res) => {
       });
     }
 
-    const prompt = `You are Farah Abdi Hassan, Founder & Lead Instructor at CRIMIVEX Academy.
-The cadet is asking about: Topic: ${topic || "General Forensics & Criminology"}
-Question: "${question}"
+    const prompt = `You are the CRIMIVEX Academy AI study assistant, not Farah Abdi Hassan and not a human instructor.
+Topic: ${topic || "General Forensics & Criminology"}
+Learner question: "${question}"
 
-Provide an authoritative, detailed educational answer with:
-- Clear criminological principles and legal standards.
-- Practical application in criminal investigation or court testimony.
-- Key terminology definitions.
-- Keep tone professional, academic, encouraging, and rigorous.`;
+Provide a clear educational explanation, define key terms, identify uncertainty, and distinguish general learning information from jurisdiction-specific legal advice or real forensic conclusions. Do not claim to issue official findings, professional opinions, or institutional decisions.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
