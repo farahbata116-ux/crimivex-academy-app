@@ -64,9 +64,10 @@
 
 ## 6. Engineering verification
 
-- [x] Add a GitHub Actions workflow for TypeScript and production-build checks.
+- [x] Add a GitHub Actions workflow for automated tests, TypeScript and production-build checks.
+- [x] Add automated catalogue, quiz-answer, unique-ID and lesson-progress tests.
 - [x] Vercel production build command completed on the earlier preview commit.
-- [ ] GitHub Actions TypeScript check must pass on the latest branch head.
+- [ ] Latest GitHub Actions run must pass the automated test suite, TypeScript check and production build.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes.
 - [ ] Review latest deployment logs and runtime errors.
 - [x] Split major Academy sections into lazy-loaded chunks; initial entry chunk reduced to approximately 428 kB (121 kB gzip) in the passing CI build.
