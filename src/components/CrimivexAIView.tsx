@@ -6,10 +6,7 @@ import {
   Send, 
   FileSearch, 
   HelpCircle, 
-  AlertTriangle, 
-  Activity, 
   Sparkles, 
-  CheckCircle2, 
   User,
   ShieldAlert
 } from 'lucide-react';
