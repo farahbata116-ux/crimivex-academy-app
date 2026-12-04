@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
@@ -15,30 +15,30 @@ import {
   UPCOMING_WORKSHOPS 
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
-import { CoursesView } from './components/CoursesView';
-import { ForensicLabView } from './components/ForensicLabView';
-import { ColdCasesView } from './components/ColdCasesView';
-import { CrimivexAIView } from './components/CrimivexAIView';
-import { CadetDossierView } from './components/CadetDossierView';
-import { WorkshopsView } from './components/WorkshopsView';
-import { UserRole } from './types';
-import { InstructorDashboardView } from './components/InstructorDashboardView';
-import { AdminDashboardView } from './components/AdminDashboardView';
-import { AboutView } from './components/AboutView';
-import { AdmissionAidView } from './components/AdmissionAidView';
-import { VerifyCertificateView } from './components/VerifyCertificateView';
-import { ContactView } from './components/ContactView';
-import { PublicHomepageView } from './components/PublicHomepageView';
-import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
-import { SecurityPrivacyView } from './components/SecurityPrivacyView';
 import { RegistrationModal } from './components/RegistrationModal';
-import { PromoCampaignLanding } from './components/PromoCampaignLanding';
-import { SponsorshipAdminView } from './components/SponsorshipAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
+
+const CoursesView = React.lazy(() => import('./components/CoursesView').then((m) => ({ default: m.CoursesView })));
+const ForensicLabView = React.lazy(() => import('./components/ForensicLabView').then((m) => ({ default: m.ForensicLabView })));
+const ColdCasesView = React.lazy(() => import('./components/ColdCasesView').then((m) => ({ default: m.ColdCasesView })));
+const CrimivexAIView = React.lazy(() => import('./components/CrimivexAIView').then((m) => ({ default: m.CrimivexAIView })));
+const CadetDossierView = React.lazy(() => import('./components/CadetDossierView').then((m) => ({ default: m.CadetDossierView })));
+const WorkshopsView = React.lazy(() => import('./components/WorkshopsView').then((m) => ({ default: m.WorkshopsView })));
+const InstructorDashboardView = React.lazy(() => import('./components/InstructorDashboardView').then((m) => ({ default: m.InstructorDashboardView })));
+const AboutView = React.lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
+const AdmissionAidView = React.lazy(() => import('./components/AdmissionAidView').then((m) => ({ default: m.AdmissionAidView })));
+const VerifyCertificateView = React.lazy(() => import('./components/VerifyCertificateView').then((m) => ({ default: m.VerifyCertificateView })));
+const ContactView = React.lazy(() => import('./components/ContactView').then((m) => ({ default: m.ContactView })));
+const PublicHomepageView = React.lazy(() => import('./components/PublicHomepageView').then((m) => ({ default: m.PublicHomepageView })));
+const StudentSuccessNewsView = React.lazy(() => import('./components/StudentSuccessNewsView').then((m) => ({ default: m.StudentSuccessNewsView })));
+const SecurityPrivacyView = React.lazy(() => import('./components/SecurityPrivacyView').then((m) => ({ default: m.SecurityPrivacyView })));
+const SponsorshipAdminView = React.lazy(() => import('./components/SponsorshipAdminView').then((m) => ({ default: m.SponsorshipAdminView })));
+const PromoCampaignLanding = React.lazy(() => import('./components/PromoCampaignLanding').then((m) => ({ default: m.PromoCampaignLanding })));
+
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
@@ -253,7 +253,7 @@ export default function App() {
   if (isPromoCampaign) {
     return (
       <div className="min-h-screen bg-[#080d14]">
-        <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
+        <Suspense fallback={<div className="p-8 text-cyan-300 font-mono">Loading campaign page…</div>}><PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} /></Suspense>
         <RegistrationModal
           isOpen={isRegistrationOpen}
           onClose={() => setIsRegistrationOpen(false)}
@@ -300,6 +300,7 @@ export default function App() {
 
         {/* Primary Main Content Area */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-cyan-300 font-mono text-xs uppercase tracking-widest">Loading Academy section…</div>}>
           {activeTab === 'home' && (
             <PublicHomepageView
               courses={courses}
@@ -381,6 +382,7 @@ export default function App() {
           {activeTab === 'workshops' && (
             <WorkshopsView workshops={UPCOMING_WORKSHOPS} />
           )}
+          </Suspense>
         </main>
       </div>
 
@@ -422,16 +424,16 @@ export default function App() {
         <div className="flex whitespace-nowrap text-white font-black text-xs uppercase tracking-wider space-x-8 animate-pulse">
           <span className="flex items-center space-x-2">
             <Shield className="w-4 h-4" />
-            <span>CRIMIVEX ACADEMY • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN</span>
+            <span>CRIMIVEX ACADEMY • FOUNDER & CURRICULUM DIRECTOR: FARAH ABDI HASSAN</span>
           </span>
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>APPLICATION INTAKE: PAUSED | COURSE TUITION LISTED: KSH 3,000 | PAYMENT DISABLED | CERTIFICATE SERVICE: NOT AVAILABLE</span>
           <span>•</span>
           <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
           <span>•</span>
-          <span>VERITAS • SCIENTIA • JUSTITIA</span>
+          <span>LEARN. INVESTIGATE. LEAD.</span>
         </div>
       </footer>
     </div>
