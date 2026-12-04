@@ -760,7 +760,229 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     description: 'Examine victim-offender dynamics, victim precipitation theory, legal protections, and victim assistance programs within legal systems.',
     progressPercent: 0,
     isEnrolled: false,
-    modules: []
+    modules: [
+  {
+    "id": "vict-mod-1",
+    "title": "Module 1: Foundations of Victimology",
+    "description": "Examine victimology as an evidence-informed field while avoiding stereotypes and victim-blaming.",
+    "lessons": [
+      {
+        "id": "vict-les-1",
+        "title": "1.1 Victimology, Impact and Ethical Principles",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Define victimology and distinguish evidence-based analysis from assumptions about victims.",
+        "keyConcepts": [
+          "Victimology",
+          "Victimisation",
+          "Primary and secondary victimisation",
+          "Dignity",
+          "Non-discrimination"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Define victimology and describe its scope.\n- Distinguish primary from secondary victimisation.\n- Explain why victim-blaming and stereotypes undermine ethical practice.\n\n## Core lesson\nVictimology examines patterns, contexts and consequences of victimisation, the needs and rights of people affected by crime, and the responses of institutions and communities. It considers social, economic, psychological and legal dimensions without assuming that a person's behaviour caused an offence.\n\nPrimary victimisation refers to harm associated with the offence itself. Secondary victimisation can arise from harmful or insensitive responses by institutions, service providers, media or other people. Examples may include disbelief, unnecessary repetition of traumatic accounts, discriminatory treatment or unjustified disclosure of private information.\n\nEthical practice recognises each person's dignity, autonomy, privacy and individual circumstances. Avoid labels that reduce a person to their victim status. Do not infer credibility, responsibility or risk from identity, clothing, relationships or lifestyle.\n\n## Training scenario\nA case discussion begins to speculate that a complainant caused the incident by being in a particular place. Redirect the discussion to verified facts, context and the conduct under investigation without assigning blame.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-1",
+            "question": "What is an example of secondary victimisation?",
+            "options": [
+              "The original offence",
+              "A harmful or insensitive institutional response that adds further harm",
+              "A neutral record of an interview",
+              "A person's decision to seek support"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Secondary victimisation can result from harmful responses after the original offence, including insensitive or discriminatory treatment."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vict-mod-2",
+    "title": "Module 2: Victims' Rights and Access to Justice",
+    "description": "Understand rights-based principles and the importance of accessible, fair and respectful processes.",
+    "lessons": [
+      {
+        "id": "vict-les-2",
+        "title": "2.1 Rights, Information and Procedural Fairness",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Explore dignity, information, participation, privacy and access to support, subject to applicable law.",
+        "keyConcepts": [
+          "Dignity and respect",
+          "Information rights",
+          "Participation",
+          "Privacy",
+          "Equality before the law",
+          "Access to support"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Identify common rights-based principles relevant to people affected by crime.\n- Explain why accurate information and accessible services matter.\n- Recognise that specific legal rights vary by jurisdiction.\n\n## Core lesson\nRights-based responses commonly emphasise dignity, respect, non-discrimination, safety, privacy, access to information, appropriate participation in proceedings and referral to available support. The precise rights, procedures and remedies depend on the law of the jurisdiction and the person's circumstances.\n\nPeople should receive clear information about available processes, realistic choices and the limits of confidentiality. Information should be communicated in accessible language and, where available, appropriate interpretation or disability accommodations should be considered.\n\nA victim-support worker or investigator should not promise a particular prosecution outcome, compensation award or protection measure. Explain the process accurately and refer legal questions to qualified legal practitioners or authorised services.\n\n## Training scenario\nA person asks whether reporting guarantees an arrest. Explain that reporting enables an authorised process but does not guarantee a particular investigative or court outcome.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-2",
+            "question": "How should a practitioner respond when asked whether reporting guarantees a prosecution?",
+            "options": [
+              "Promise that prosecution will occur",
+              "Avoid answering and end the discussion",
+              "Explain the process accurately and avoid promising an outcome",
+              "Tell the person to publish the allegation online"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Practitioners should provide accurate information and never guarantee investigative or judicial outcomes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vict-mod-3",
+    "title": "Module 3: Trauma-Informed Communication",
+    "description": "Apply respectful communication that supports choice, safety and control.",
+    "lessons": [
+      {
+        "id": "vict-les-3",
+        "title": "3.1 Trauma-Informed Interviewing and Communication",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Understand supportive communication, informed choice and the limits of non-specialist roles.",
+        "keyConcepts": [
+          "Safety",
+          "Trustworthiness",
+          "Choice",
+          "Collaboration",
+          "Empowerment",
+          "Cultural humility"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Describe core trauma-informed principles.\n- Identify communication practices that may reduce avoidable distress.\n- Explain why interviewers should avoid leading, coercive or repetitive questioning.\n\n## Core lesson\nTrauma-informed practice recognises that trauma may affect memory, emotion, attention and a person's sense of safety, but responses vary. There is no single behaviour that proves whether a person has or has not experienced trauma or whether an account is true.\n\nSupportive communication includes explaining one's role, describing what will happen next, seeking informed agreement where required, offering appropriate breaks, using open and non-leading questions, listening without judgement and avoiding unnecessary repetition. Do not pressure a person to disclose details beyond the purpose and authority of the interaction.\n\nTrauma-informed practice does not mean abandoning fair investigative procedures. Record statements accurately, distinguish the person's words from the practitioner's interpretation, and refer clinical needs to qualified professionals.\n\n## Training scenario\nA person pauses during an interview. Offer a break and explain available options without pressuring them to continue or interpreting the pause as evidence of deception.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-3",
+            "question": "Which response best reflects trauma-informed communication?",
+            "options": [
+              "Demand immediate detailed disclosure",
+              "Use leading questions to fill gaps",
+              "Explain choices, listen respectfully and offer a break when appropriate",
+              "Treat one emotional reaction as proof of truth or deception"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Trauma-informed communication prioritises safety, choice, respect and non-leading engagement."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vict-mod-4",
+    "title": "Module 4: Victim Support, Referral and Safeguarding",
+    "description": "Recognise support needs and understand referral, safeguarding and professional boundaries.",
+    "lessons": [
+      {
+        "id": "vict-les-4",
+        "title": "4.1 Support Needs, Referral Pathways and Safeguarding",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Identify when specialist health, psychosocial, legal or protection services may be needed.",
+        "keyConcepts": [
+          "Needs assessment",
+          "Referral",
+          "Safeguarding",
+          "Informed consent",
+          "Confidentiality limits",
+          "Professional boundaries"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Identify common categories of support that may be relevant after victimisation.\n- Explain the purpose of referral and safeguarding procedures.\n- Recognise the limits of confidentiality and non-specialist roles.\n\n## Core lesson\nSupport needs are individual and may include urgent medical care, psychosocial support, safe accommodation, legal information, interpretation, disability support, child protection or practical assistance. Ask what support the person wants where it is safe and appropriate to do so. Do not assume that every person needs the same service.\n\nReferrals should use authorised and reputable services. Explain what information may be shared, why it is needed and any legal or safeguarding limits. Follow mandatory reporting and child-protection requirements applicable to the jurisdiction. Do not investigate safeguarding concerns beyond your role; escalate them through the proper channel.\n\nMaintain professional boundaries. Do not offer personal guarantees, collect unnecessary sensitive information, or promise absolute confidentiality when law or immediate safety duties may require disclosure.\n\n## Training scenario\nA young person discloses a concern that may trigger child-protection duties. Follow the designated safeguarding procedure and refer to the authorised safeguarding lead rather than conducting an independent informal investigation.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-4",
+            "question": "What is the appropriate response when a disclosure raises a child-safeguarding concern?",
+            "options": [
+              "Keep it secret in all circumstances",
+              "Conduct an independent interrogation",
+              "Follow the applicable safeguarding procedure and notify the authorised lead",
+              "Share the details publicly to obtain advice"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Safeguarding concerns must be handled through the authorised procedures and legal duties that apply."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vict-mod-5",
+    "title": "Module 5: Vulnerability, Diversity and Special Considerations",
+    "description": "Consider individual circumstances without stereotyping or making unsupported assumptions.",
+    "lessons": [
+      {
+        "id": "vict-les-5",
+        "title": "5.1 Accessibility, Inclusion and Individualised Support",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Recognise barriers to access and adapt communication within lawful and professional limits.",
+        "keyConcepts": [
+          "Accessibility",
+          "Disability inclusion",
+          "Age-appropriate practice",
+          "Language access",
+          "Cultural humility",
+          "Intersectionality"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Identify barriers that may prevent people from accessing support.\n- Explain the value of individualised accommodations.\n- Distinguish cultural awareness from stereotyping.\n\n## Core lesson\nBarriers may relate to language, disability, age, transport, cost, stigma, immigration concerns, digital access or distrust of institutions. Ask about communication and access needs respectfully rather than guessing. Use qualified interpreters where available; do not rely on children, alleged perpetrators or unqualified bystanders to interpret sensitive information.\n\nChildren and adults with specific support needs may require procedures adapted to their age, communication and legal status. Follow specialist safeguarding and interview protocols. Cultural humility means remaining open to the person's own explanation and avoiding assumptions based on group membership.\n\n## Training scenario\nA person has limited proficiency in the interview language. Arrange an appropriate interpreter according to policy and explain confidentiality and the interpreter's role.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-5",
+            "question": "What is the best way to identify a person's communication accommodation needs?",
+            "options": [
+              "Assume based on appearance",
+              "Ask respectfully and arrange appropriate support under policy",
+              "Ask a family member to interpret every sensitive detail",
+              "Avoid communicating with the person"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Needs should be identified respectfully and addressed through appropriate, authorised accommodations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vict-mod-6",
+    "title": "Module 6: Recovery, Institutional Response and Evaluation",
+    "description": "Examine recovery-oriented support and assess whether services are accessible and accountable.",
+    "lessons": [
+      {
+        "id": "vict-les-6",
+        "title": "6.1 Recovery, Community Support and Service Evaluation",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Understand that recovery is individual and evaluate support services using ethical indicators.",
+        "keyConcepts": [
+          "Recovery-oriented practice",
+          "Social support",
+          "Service coordination",
+          "Feedback",
+          "Confidentiality",
+          "Outcome evaluation"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain why recovery pathways differ between individuals.\n- Identify features of coordinated and respectful support.\n- Describe ethical ways to evaluate victim-support services.\n\n## Core lesson\nRecovery is not linear and cannot be prescribed as a fixed timetable. People may benefit from different combinations of health, psychosocial, legal, family, community and practical support. Respect autonomy and do not define success solely by whether a person participates in a criminal justice process.\n\nService evaluation may consider accessibility, timeliness, respectful treatment, referral completion, safety planning where appropriate, user feedback and whether confidentiality is protected. Collect only information necessary for a legitimate purpose, explain how it will be used, and report findings in a way that protects identities.\n\nInstitutional accountability includes responding to complaints, learning from service gaps, protecting staff and service users, and improving referral coordination without overstating outcomes.\n\n## Training scenario\nA service reports a high number of referrals but has no information about whether people could access the referred services. Identify this as a limitation and recommend privacy-preserving follow-up measures.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "vict-q-6",
+            "question": "Which is an ethical approach to evaluating victim-support services?",
+            "options": [
+              "Publish identifiable case details",
+              "Measure service accessibility and user feedback while protecting privacy",
+              "Treat prosecution as the only successful outcome",
+              "Assume all clients recover on the same timetable"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Evaluation should examine service quality and access while protecting confidentiality and recognising diverse outcomes."
+          }
+        ]
+      }
+    ]
+  }
+]
   }
 ];
 
