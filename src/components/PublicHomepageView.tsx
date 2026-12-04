@@ -468,7 +468,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>ACADEMY NEWSLETTER SUBSCRIPTION</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Subscribe to receive new course releases, forensic lab updates, and masterclass schedules directly to your inbox.
+              Newsletter signup is not connected in this prototype. No email address is stored or subscribed here.
             </p>
 
             {newsletterSubscribed ? (
@@ -479,6 +479,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             ) : (
               <form onSubmit={handleSubscribe} className="flex gap-2">
                 <input
+                  disabled
                   type="email"
                   required
                   placeholder="Enter your email address..."
@@ -487,6 +488,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   className="bg-zinc-950 border border-slate-700 text-white px-3 py-2 outline-none flex-1 text-xs"
                 />
                 <button
+                  disabled
                   type="submit"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs"
                 >
