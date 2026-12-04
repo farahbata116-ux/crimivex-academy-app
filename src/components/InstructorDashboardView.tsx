@@ -239,7 +239,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 FACULTY ACTION CENTER
               </h3>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Create new course modules, upload digital reading materials, or grade cadet submissions.
+                Manage draft curriculum in this browser session. No live submissions, grading records or learner database are connected.
               </p>
             </div>
             <button
@@ -504,16 +504,16 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-cyan-400 font-bold uppercase block border-b border-slate-800 pb-2">
-                TOP ENROLLED COURSES
+                COURSE ENROLMENT DATA
               </span>
               <ul className="space-y-2 text-slate-300">
                 <li className="flex justify-between">
                   <span>CRIM101: Introduction to Criminology</span>
-                  <span className="font-bold text-white">1,420 Cadets</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
                   <span>CSI-101: Crime Scene Investigation</span>
-                  <span className="font-bold text-white">890 Cadets</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
                   <span>CYBER-301: Cybersecurity Bootcamp</span>
