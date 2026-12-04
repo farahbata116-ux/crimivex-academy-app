@@ -188,7 +188,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                   {certificate.instructorName || 'Farah Abdi Hassan'}
                 </p>
                 <p className="text-[9px] text-slate-400 uppercase">
-                  {certificate.instructorTitle || 'Founder & Lead Instructor, CRIMIVEX Academy'}
+                  {certificate.instructorTitle || 'Founder & Curriculum Director, CRIMIVEX Academy'}
                 </p>
                 <p className="text-[9px] text-slate-400 font-mono">farahbata116@gmail.com</p>
               </div>
