@@ -157,7 +157,7 @@ export default function App() {
         if (c.id === caseId) {
           return {
             ...c,
-            status: isCorrect ? 'Solved' : 'Open Cold Case',
+            status: isCorrect ? 'Training Exercise Completed' : 'Training Simulation',
             solutionSubmitted: true,
             userAnswerIndex: selectedIndex,
             isCorrect,
@@ -175,16 +175,16 @@ export default function App() {
         recentActivity: [
           {
             id: `act-${Date.now()}`,
-            action: `Solved Case File #${caseId}`,
+            action: `Completed fictional training exercise ${caseId}`,
             timestamp: 'Just now',
             xpGained: 500,
           },
           ...prev.recentActivity,
         ],
       }));
-      showToast('🏆 Case Solved! +500 XP & Investigator Merit Awarded.');
+      showToast('Correct training answer! +500 session points.');
     } else {
-      showToast('❌ Incorrect deduction. Re-evaluate evidence items & suspect statements.');
+      showToast('Not quite. Review the synthetic observations and stated limitations.');
     }
   };
 
@@ -194,33 +194,9 @@ export default function App() {
     setActiveTab('crimivex-ai');
   };
 
-  // Generate dynamic case using Gemini backend
-  const handleGenerateAiCase = async (difficulty: string, track: string) => {
-    setIsGeneratingAiCase(true);
-    try {
-      const res = await fetch('/api/ai/generate-case', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ difficulty, track }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.caseData && data.caseData.title) {
-        const newCase: CaseFile = {
-          ...data.caseData,
-          status: 'Open Cold Case',
-          coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-        };
-        setCases((prev) => [newCase, ...prev]);
-        showToast(`✨ Gemini Generated New Training Case: ${newCase.title}`);
-      } else {
-        showToast(`Error generating case: ${data.error || 'Server error'}`);
-      }
-    } catch (e: any) {
-      showToast(`Error: ${e.message}`);
-    } finally {
-      setIsGeneratingAiCase(false);
-    }
+  // AI case generation is intentionally paused until access controls and usage limits are approved.
+  const handleGenerateAiCase = async (_difficulty: string, _track: string) => {
+    showToast('AI case generation is paused. No model request was sent.');
   };
 
   if (isPromoCampaign) {
