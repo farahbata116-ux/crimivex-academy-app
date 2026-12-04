@@ -1,155 +1,55 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Calendar, Clock, Info } from 'lucide-react';
 import { LiveWorkshop } from '../types';
-import { 
-  Calendar, 
-  Video, 
-  Users, 
-  Clock, 
-  Send, 
-  MessageSquare, 
-  CheckCircle2,
-  Sparkles
-} from 'lucide-react';
 
 interface WorkshopsViewProps {
   workshops: LiveWorkshop[];
 }
 
 export const WorkshopsView: React.FC<WorkshopsViewProps> = ({ workshops }) => {
-  const [selectedWorkshop, setSelectedWorkshop] = useState<LiveWorkshop>(workshops[0]);
-  const [userQuestion, setUserQuestion] = useState<string>('');
-  const [submittedQuestions, setSubmittedQuestions] = useState<string[]>([
-    'How do we handle chain of custody when dealing with cloud-hosted encrypted containers?',
-    'What is the legal precedent for AI-generated facial reconstruction in court?'
-  ]);
-  const [isJoined, setIsJoined] = useState<boolean>(false);
-
-  const handleAskQuestion = () => {
-    if (!userQuestion.trim()) return;
-    setSubmittedQuestions([...submittedQuestions, userQuestion.trim()]);
-    setUserQuestion('');
-  };
-
   return (
-    <div className="space-y-6">
-      
-      {/* Header Banner */}
-      <div className="bg-zinc-900 border border-white/10 p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping" />
-            <span className="text-xs font-mono uppercase tracking-widest text-red-500 font-black">
-              CRIMIVEX LIVE MASTERCLASSES & WEBINARS
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-white uppercase tracking-tighter mt-1">
-            REAL-TIME FACULTY MASTERCLASSES & EXPERT Q&A
-          </h1>
-          <p className="text-xs text-zinc-400 mt-1 font-light">
-            Join interactive sessions led by leading forensic directors, FBI behaviorists, and cyber intelligence experts.
-          </p>
+    <div className="space-y-8 animate-fadeIn">
+      <header className="bg-[#111111] border border-cyan-500/40 p-8 space-y-3">
+        <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest">
+          <Calendar className="w-4 h-4" />
+          <span>Workshop schedule</span>
         </div>
-      </div>
+        <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
+          ACADEMY WORKSHOPS
+        </h1>
+        <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+          Scheduled educational sessions will be listed here after dates, speakers and delivery arrangements are confirmed.
+        </p>
+      </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Main Live Stream Player Area */}
-        <div className="lg:col-span-8 bg-zinc-900 border border-white/10 p-6 space-y-4 shadow-2xl">
-          {/* Simulated Video Player */}
-          <div className="relative aspect-video bg-black overflow-hidden border border-white/10 group">
-            <img
-              src={selectedWorkshop.thumbnailUrl}
-              alt={selectedWorkshop.title}
-              className="w-full h-full object-cover opacity-50"
-            />
-            
-            <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
-              <span className="px-3 py-1 bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-widest shadow-md">
-                ● LIVE BROADCAST
-              </span>
-              <span className="px-3 py-1 bg-black text-white font-mono text-[10px] font-bold border border-white/10 uppercase tracking-widest">
-                {selectedWorkshop.attendees} CADETS ONLINE
-              </span>
-            </div>
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/60 backdrop-blur-[2px]">
-              {!isJoined ? (
-                <div className="space-y-3 max-w-md">
-                  <h3 className="text-xl font-black text-white uppercase tracking-tighter">
-                    {selectedWorkshop.title}
-                  </h3>
-                  <p className="text-xs text-zinc-300 font-mono">
-                    SPEAKER: {selectedWorkshop.speaker} ({selectedWorkshop.speakerTitle})
-                  </p>
-                  <button
-                    onClick={() => setIsJoined(true)}
-                    className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 mx-auto transition shadow-lg"
-                  >
-                    <Video className="w-4 h-4" />
-                    <span>ENTER LIVE MASTERCLASS AUDITORIUM</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <span className="w-12 h-12 bg-emerald-600 text-white flex items-center justify-center mx-auto text-xl font-black">
-                    ✓
-                  </span>
-                  <p className="text-base font-black text-white uppercase tracking-wider">
-                    CONNECTED TO CRIMIVEX ENCRYPTED MASTERCLASS STREAM
-                  </p>
-                  <p className="text-xs text-zinc-400 font-mono">Audio & Video feed synchronized.</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <h2 className="text-lg font-black text-white uppercase tracking-tighter">
-              {selectedWorkshop.title}
-            </h2>
-            <p className="text-xs text-zinc-400 font-light">
-              {selectedWorkshop.topic}
+      {workshops.length === 0 ? (
+        <section className="border border-amber-500/40 bg-amber-950/20 p-6 flex gap-3 text-amber-100">
+          <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div>
+            <h2 className="text-sm font-black uppercase">No workshops currently scheduled</h2>
+            <p className="text-xs leading-relaxed text-amber-100/80 mt-1">
+              No upcoming Academy workshops, live streams, speakers or Q&A sessions are currently confirmed. This page does not provide a live broadcast or question-submission service.
             </p>
           </div>
-        </div>
-
-        {/* Right: Live Q&A Box */}
-        <div className="lg:col-span-4 bg-zinc-900 border border-white/10 p-5 space-y-4 shadow-xl flex flex-col justify-between h-[520px]">
-          <h3 className="text-xs font-black text-red-500 font-mono uppercase tracking-widest flex items-center space-x-2">
-            <MessageSquare className="w-4 h-4" />
-            <span>LIVE Q&A QUEUE</span>
-          </h3>
-
-          <div className="flex-1 space-y-2 overflow-y-auto no-scrollbar bg-black p-3 border border-white/10 text-xs">
-            {submittedQuestions.map((q, idx) => (
-              <div key={idx} className="p-3 bg-zinc-900 border border-white/10 text-zinc-300">
-                <span className="text-[10px] font-mono text-red-500 font-black block uppercase tracking-widest">
-                  CADET Q#{idx + 1}
-                </span>
-                <p className="font-light mt-1">{q}</p>
+        </section>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {workshops.map((workshop) => (
+            <article key={workshop.id} className="bg-[#111111] border border-white/10 p-6 space-y-3">
+              <h2 className="text-lg font-black text-white uppercase">{workshop.title}</h2>
+              <p className="text-xs text-slate-300 leading-relaxed">{workshop.topic}</p>
+              <div className="flex items-center gap-2 text-xs text-cyan-300 font-mono">
+                <Calendar className="w-4 h-4" /> {workshop.date}
               </div>
-            ))}
-          </div>
-
-          <div className="space-y-2 pt-2">
-            <input
-              type="text"
-              placeholder="Submit a question to Farah Abdi Hassan..."
-              value={userQuestion}
-              onChange={(e) => setUserQuestion(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleAskQuestion()}
-              className="w-full bg-black border border-white/10 px-4 py-3 text-xs text-white placeholder-zinc-500 font-mono uppercase focus:outline-none focus:border-red-600"
-            />
-            <button
-              onClick={handleAskQuestion}
-              className="w-full py-3 bg-red-600 hover:bg-white hover:text-black text-white text-xs font-black uppercase tracking-widest transition flex items-center justify-center space-x-1.5"
-            >
-              <Send className="w-3.5 h-3.5 text-white" />
-              <span>SUBMIT QUESTION</span>
-            </button>
-          </div>
+              <div className="flex items-center gap-2 text-xs text-cyan-300 font-mono">
+                <Clock className="w-4 h-4" /> {workshop.time}
+              </div>
+              <p className="text-xs text-slate-400">Speaker details: {workshop.speaker} — {workshop.speakerTitle}</p>
+              <p className="text-[11px] text-amber-300 font-mono uppercase">Schedule entry only — no live stream or Q&A service is connected.</p>
+            </article>
+          ))}
         </div>
-      </div>
-
+      )}
     </div>
   );
 };
