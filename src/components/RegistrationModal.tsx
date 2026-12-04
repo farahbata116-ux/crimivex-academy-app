@@ -29,7 +29,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [nationalId, setNationalId] = useState('');
+  const [consent, setConsent] = useState(false);
   const [financialStatus, setFinancialStatus] = useState<FinancialStatusCategory>(cadet.financialStatus || 'Standard Cadet');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'form' | 'success'>('form');
@@ -46,6 +46,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       setPromoError('That code is not recognised. Check the code and try again.');
       return;
     }
+    if (!consent) {
+      setPromoError('Please read the data-use notice and provide consent before submitting.');
+      return;
+    }
     setPromoError('');
     setIsSubmitting(true);
     try {
@@ -60,7 +64,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           promoCode: normalizedPromoCode || null,
           supportingDocumentType: null,
           supportingDocumentName: null,
-          applicantConsent: true,
+          applicantConsent: consent,
         }),
       });
       const result = await response.json();
@@ -72,12 +76,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         name,
         email,
         phone,
-        nationalId,
         financialStatus,
         promoCodeUsed: normalizedPromoCode || undefined,
-        isRegistered: true,
-        registrationDate: new Date().toISOString().split('T')[0],
-        badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
       });
       setStep('success');
     } catch (error) {
@@ -115,10 +115,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight pt-1">
-                FREE STUDENT CADET REGISTRATION
+                LEARNER APPLICATION — MANUAL REVIEW
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Creating a learner profile is free. Course tuition and optional certificate fees are listed separately. You may submit a financial-assistance request for review; selecting a category does not guarantee a waiver.
+                This form submits a sponsorship/assistance application for manual review. It does not create a permanent learner account, approve funding, activate course access or issue a certificate. Online payment is not enabled.
               </p>
             </div>
 
@@ -168,16 +168,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono uppercase text-zinc-400 font-bold">NATIONAL ID / STUDENT NO.</label>
-                <input
-                  type="text"
-                  value={nationalId}
-                  onChange={(e) => setNationalId(e.target.value)}
-                  placeholder="ID or Index Number"
-                  className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
-                />
-              </div>
             </div>
 
             {/* December 2026 promotional code */}
@@ -205,12 +195,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <span>TUITION & FINANCIAL ASSISTANCE CATEGORY</span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                Creating a learner profile is free. Listed standard mini-course tuition is KSh 3,000 and an optional certificate fee is KSh 2,000. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition or certificates.
+                The listed standard mini-course tuition is KSh 3,000. Certificate issuance is not available. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 {[
-                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course 3,000sh • Cert 2,000sh' },
+                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course fee listed • no certificate service' },
                   { id: 'Orphan Student', label: 'Orphan Student', sub: 'Request assistance • review required' },
                   { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Assistance request • review required' },
                   { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: 'Assistance request • review required' },
@@ -246,6 +236,16 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </div>
             )}
 
+            <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-3">
+              <p className="text-[11px] text-slate-200 leading-relaxed">
+                <strong>Data-use notice:</strong> When you submit, your name, email, optional phone number, selected assistance category and optional campaign code are sent to CRIMIVEX Academy's application service. If the database service is configured, the application details and a related audit entry are stored for application review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. The full retention period and data-protection procedures must be confirmed in the Academy's published privacy notice.
+              </p>
+              <label className="flex items-start gap-2 text-xs text-white">
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+                <span>I have read this data-use notice and consent to the processing of the listed application information for review and follow-up.</span>
+              </label>
+            </div>
+
             {/* Buttons */}
             <div className="flex justify-end space-x-3 pt-2">
               <button
@@ -261,11 +261,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
               >
                 {isSubmitting ? (
-                  <span>REGISTERING CADET...</span>
+                  <span>SUBMITTING APPLICATION...</span>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>SUBMIT REGISTRATION</span>
+                    <span>SUBMIT APPLICATION</span>
                   </>
                 )}
               </button>
@@ -286,8 +286,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 WELCOME TO CRIMIVEX ACADEMY
               </h2>
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
-                Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. 
-                {cadet.promoCodeUsed === 'CRIMIDEC26' && (
+                Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. No permanent learner account or cadet number has been created. 
+                {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
                   <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
