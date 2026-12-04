@@ -7,6 +7,7 @@
 ## 1. Curriculum and learning content
 
 - [x] Reconcile the source catalogue: six course records, not thirteen.
+- [x] Source-level count: 50 modules, 51 lessons and 43 knowledge checks; no duplicate IDs detected.
 - [x] Populate CSI-101: 8 modules / 8 lessons / 8 knowledge checks.
 - [x] Populate CRIM-202: 6 modules / 6 lessons / 6 knowledge checks.
 - [x] Populate CYBER-301: 10 modules / 10 lessons / 10 knowledge checks.
