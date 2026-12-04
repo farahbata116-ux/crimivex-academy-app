@@ -140,7 +140,7 @@ export const ForensicLabView: React.FC = () => {
                 <span>Latent Ridge Minutiae Extraction Station</span>
               </h3>
               <p className="text-xs text-slate-400">
-                Click directly on the latent print image to pinpoint 12 Galton minutiae (bifurcations, ridge endings, dots).
+                Place up to 12 illustrative markers on this synthetic fingerprint image. Marker placement is not a validated minutiae extraction.
               </p>
             </div>
             <button
@@ -195,7 +195,7 @@ export const ForensicLabView: React.FC = () => {
             {/* Suspect Database Comparison Area */}
             <div className="lg:col-span-6 space-y-4">
               <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">
-                Select Suspect Reference Record for Automated AFIS Check:
+                Choose a Preset Teaching Example (Not an AFIS Database):
               </h4>
 
               <div className="space-y-2">
@@ -219,7 +219,7 @@ export const ForensicLabView: React.FC = () => {
                     <div>
                       <p>{s.name}</p>
                       <span className="text-[10px] text-slate-400 font-mono">
-                        Pattern: {s.printType} • AFIS Quality: {s.quality}
+                        Pattern: {s.printType} • Teaching label: {s.quality}
                       </span>
                     </div>
                     {selectedSuspectPrint === s.id && (
@@ -231,7 +231,6 @@ export const ForensicLabView: React.FC = () => {
 
               <button
                 onClick={handleVerifyPrint}
-                disabled={markedMinutiae.length < 3}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs transition disabled:opacity-50 shadow-md"
               >
                 Review Preset Training Scenario
@@ -481,7 +480,7 @@ export const ForensicLabView: React.FC = () => {
               <span>Cyber Hex Dump & File Signature Inspector</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Detect spoofed file extensions, hidden malware payloads, and steganography at offset 0x00.
+              Review synthetic file-signature examples. Header bytes alone cannot establish malware presence, hidden content, or file safety.
             </p>
           </div>
 
@@ -491,9 +490,9 @@ export const ForensicLabView: React.FC = () => {
                 Select Recovered Forensic File Sample:
               </label>
               {[
-                { id: 'preset1', name: 'company_logo.png', magic: '4D 5A 90 00', realType: 'Disguised Executable (.EXE)' },
-                { id: 'preset2', name: 'financial_statement.pdf', magic: '25 50 44 46', realType: 'Valid PDF Document' },
-                { id: 'preset3', name: 'invoice_stego.jpg', magic: 'FF D8 FF E0', realType: 'JPEG with Hidden AES Steganography Payload' },
+                { id: 'preset1', name: 'company_logo.png', magic: '4D 5A 90 00', realType: 'MZ signature (PE-format indicator)' },
+                { id: 'preset2', name: 'financial_statement.pdf', magic: '25 50 44 46', realType: 'PDF header signature present' },
+                { id: 'preset3', name: 'invoice_sample.jpg', magic: 'FF D8 FF E0', realType: 'JPEG signature; hidden content not assessed' },
               ].map((p) => (
                 <button
                   key={p.id}
@@ -530,7 +529,7 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">00000020:</span> 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F | not be run in DO
                   </div>
                   <div className="p-3 bg-rose-950/60 border border-rose-500/50 rounded-xl text-rose-200 text-xs">
-                    ⚠ SECURITY ALERT: File extension is renamed to .PNG, but magic bytes 4D 5A (MZ) indicate a Windows PE Executable Payload!
+                    TRAINING OBSERVATION: The filename ends in .PNG but the sample begins with MZ bytes, a PE-format indicator. This prefix alone does not establish malware or file behaviour.
                   </div>
                 </div>
               )}
@@ -541,7 +540,7 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">00000000:</span> 25 50 44 46 2D 31 2E 37 0D 0A 25 D0 D4 C5 D8 0D | %PDF-1.7..%.....
                   </div>
                   <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-emerald-200 text-xs">
-                    ✓ VALID FORMAT: %PDF header signature verified. No anomaly detected.
+                    TRAINING OBSERVATION: A PDF header prefix is present. This sample does not validate the complete file, its integrity, or its safety.
                   </div>
                 </div>
               )}
@@ -555,7 +554,7 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">000003F0:</span> 41 45 53 5F 4B 45 59 3A 20 30 78 39 39 46 46 32 | AES_KEY: 0x99FF2
                   </div>
                   <div className="p-3 bg-amber-950/60 border border-amber-500/50 rounded-xl text-amber-200 text-xs">
-                    🔍 STEGANOGRAPHY DETECTED: Embedded AES Encryption Key string hidden in trailing JPEG EXIF metadata segment.
+                    TRAINING OBSERVATION: This synthetic example displays metadata-like text. It does not perform steganography detection or establish that hidden data exists.
                   </div>
                 </div>
               )}
