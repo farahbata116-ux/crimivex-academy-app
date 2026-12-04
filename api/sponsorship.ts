@@ -1,6 +1,7 @@
 import {neon} from '@neondatabase/serverless';
 import crypto from 'node:crypto';
 export default async function handler(req:any,res:any){
+ res.setHeader('Cache-Control','no-store');
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
  if(process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED!=='true')return res.status(503).json({error:'Application intake is paused pending approval and publication of the complete privacy notice and retention policy'});
  if(!process.env.DATABASE_URL)return res.status(503).json({error:'Application service not configured'});
