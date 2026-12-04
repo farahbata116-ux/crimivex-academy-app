@@ -143,6 +143,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   return (
     <div className="space-y-6">
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono">Prototype notice: enrolment, lesson progress and XP are held in this browser session only. There is no connected permanent learner database, payment service or certificate registry.</div>
       
       {/* If Course Syllabus & Interactive Reader View is active */}
       {activeCourse ? (
@@ -739,11 +740,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                         {/* Instructor Profile Details */}
                         <div className="flex items-start space-x-3 pt-4 border-t border-white/10">
-                          <img
-                            src={course.instructor.avatar}
-                            alt={course.instructor.name}
-                            className="w-10 h-10 border border-white/20 object-cover shrink-0"
-                          />
+                          {course.instructor.avatar ? (
+                            <img
+                              src={course.instructor.avatar}
+                              alt={course.instructor.name}
+                              className="w-10 h-10 border border-white/20 object-cover shrink-0"
+                            />
+                          ) : (
+                            <div className="w-10 h-10 border border-white/20 bg-zinc-950 text-cyan-400 flex items-center justify-center text-xs font-black shrink-0">FA</div>
+                          )}
                           <div className="space-y-0.5">
                             <p className="text-xs font-black uppercase text-white tracking-wider">
                               INSTRUCTOR: {course.instructor.name}
