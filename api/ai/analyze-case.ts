@@ -8,14 +8,16 @@ export default async function handler(req: any, res: any) {
   }
 
   const body = req.body || {};
-  const caseTitle = boundedText(body.caseTitle, 200, 'Unspecified training case');
+  const suppliedCaseTitle = boundedText(body.caseTitle, 200);
+  const caseTitle = suppliedCaseTitle || 'Unspecified training case';
   const evidenceList = Array.isArray(body.evidenceList)
     ? body.evidenceList.slice(0, 20).map((item: unknown) => boundedText(item, 1500)).filter(Boolean)
     : [];
   const suspectStatement = boundedText(body.suspectStatement, 2000, 'No statement supplied');
-  const question = boundedText(body.question, 2000, 'Identify the main educational issues and limitations.');
+  const suppliedQuestion = boundedText(body.question, 2000);
+  const question = suppliedQuestion || 'Identify the main educational issues and limitations.';
 
-  if (!caseTitle && evidenceList.length === 0 && !question) {
+  if (!suppliedCaseTitle && evidenceList.length === 0 && !suppliedQuestion) {
     return res.status(400).json({ error: 'Provide a training case title, evidence summary or question.' });
   }
 
