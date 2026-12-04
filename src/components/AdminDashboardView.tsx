@@ -234,7 +234,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-xs font-mono">
-              Founder: <strong>Farah Abdi Hassan (Founder & Lead Instructor)</strong> | Project contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
+              Founder: <strong>Farah Abdi Hassan (Founder & Curriculum Director)</strong> | Project contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
             </p>
           </div>
 
@@ -1217,7 +1217,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 </h3>
                 <ul className="space-y-2 text-slate-300 text-[11px]">
                   <li className="flex justify-between border-b border-slate-900 pb-1">
-                    <span>Founder & Lead Instructor:</span>
+                    <span>Founder & Curriculum Director:</span>
                     <span className="text-white font-bold">Farah Abdi Hassan</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
