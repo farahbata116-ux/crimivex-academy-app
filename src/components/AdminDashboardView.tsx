@@ -742,7 +742,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                       className="bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold uppercase px-5 py-2.5 flex items-center space-x-2 transition"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>APPROVE ADMISSION & 100% AID WAIVER</span>
+                      <span>MARK REQUEST APPROVED (LOCAL PREVIEW)</span>
                     </button>
                     <button
                       onClick={() => handleRejectAdmission(app.id)}
