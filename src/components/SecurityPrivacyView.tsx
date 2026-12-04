@@ -1,4 +1,5 @@
 import React from 'react';
+import { CadetProfile, Course } from '../types';
 import {
   ShieldCheck,
   Lock,
@@ -11,7 +12,9 @@ import {
   Info
 } from 'lucide-react';
 
-export const SecurityPrivacyView: React.FC = () => {
+interface SecurityPrivacyViewProps { cadet: CadetProfile; courses: Course[]; }
+
+export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = (_props) => {
   return (
     <div className="space-y-8 animate-fadeIn text-left font-sans">
       <header className="bg-[#111111] border border-cyan-500/40 p-7 space-y-3">
