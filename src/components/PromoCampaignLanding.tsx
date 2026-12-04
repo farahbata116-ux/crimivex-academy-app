@@ -7,14 +7,14 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
   <main className="min-h-screen bg-[#071421] text-white">
     <style>{`
       @keyframes crimivex-flag-wave {
-        0%, 100% { transform: perspective(180px) rotateY(-12deg) skewY(-2deg); }
-        50% { transform: perspective(180px) rotateY(12deg) skewY(2deg); }
+        0%, 100% { transform: perspective(220px) rotateY(-24deg) rotateZ(-4deg) skewY(-6deg) scaleX(0.94); }
+        50% { transform: perspective(220px) rotateY(24deg) rotateZ(4deg) skewY(6deg) scaleX(1.04); }
       }
       @keyframes crimivex-headline-scroll {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
       }
-      .crimivex-flag-wave { display: inline-block; transform-origin: left center; animation: crimivex-flag-wave 1.8s ease-in-out infinite; }
+      .crimivex-flag-wave { display: inline-block; transform-origin: left center; animation: crimivex-flag-wave 1.05s ease-in-out infinite; will-change: transform; }
       .crimivex-headline-track { display: flex; width: max-content; animation: crimivex-headline-scroll 28s linear infinite; }
       .crimivex-breaking-strip:hover .crimivex-headline-track { animation-play-state: paused; }
       @media (prefers-reduced-motion: reduce) {
