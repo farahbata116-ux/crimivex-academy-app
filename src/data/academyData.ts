@@ -18,7 +18,7 @@ export const INITIAL_CADET_PROFILE: CadetProfile = {
   xp: 0,
   nextRankXp: 1000,
   streakDays: 0,
-  solvedCasesCount: 0,
+  completedTrainingScenariosCount: 0,
   completedLessonsCount: 0,
   accuracyRate: 0,
   certificatesCount: 0,
