@@ -3,7 +3,7 @@ import { Course, CaseFile, CadetProfile, LiveWorkshop, CadetBadge } from '../typ
 export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
   title: 'Founder & Instructor, CRIMIVEX Academy',
-  avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=250&q=80',
+  avatar: '',
   bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Develops independent educational materials in criminology, criminal justice, forensic science and cybersecurity, with emphasis on ethical learning and evidence limitations.'
 };
 
