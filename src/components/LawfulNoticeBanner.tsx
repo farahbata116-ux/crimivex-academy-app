@@ -14,7 +14,7 @@ export const LawfulNoticeBanner: React.FC = () => {
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-black uppercase tracking-widest text-cyan-400 font-mono">
-                CRIMIVEX ACADEMY DIRECTIVE
+                CRIMIVEX ACADEMY STATUS
               </span>
               <span className="text-[9px] font-mono px-2 py-0.5 bg-zinc-900 text-slate-300 border border-slate-700/60 uppercase font-bold">
                 Criminology • Criminal Justice • Forensic Science • Cybersecurity
@@ -32,18 +32,18 @@ export const LawfulNoticeBanner: React.FC = () => {
         {/* Right Fee Quick Badge */}
         <div className="flex flex-wrap md:flex-nowrap items-center gap-3 shrink-0">
           <div className="bg-zinc-950 border border-cyan-500/30 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">STUDENT REGISTRATION</span>
-            <span className="text-xs font-black text-cyan-400 uppercase">100% FREE (KSh 0)</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">REGISTRATION STATUS</span>
+            <span className="text-xs font-black text-cyan-400 uppercase">FEE LISTED: KSh 0 • INTAKE PAUSED</span>
           </div>
 
           <div className="bg-zinc-950 border border-slate-700/60 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">MINI-COURSE TUITION</span>
-            <span className="text-xs font-black text-slate-100 uppercase">KSh 3,000 / course</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">COURSE TUITION</span>
+            <span className="text-xs font-black text-slate-100 uppercase">KSh 3,000 listed • PAYMENT DISABLED</span>
           </div>
 
           <div className="bg-zinc-950 border border-emerald-500/40 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL SUPPORT REQUESTS</span>
-            <span className="text-xs font-black text-emerald-400 uppercase">SUBJECT TO REVIEW</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL-ASSISTANCE INTAKE</span>
+            <span className="text-xs font-black text-emerald-400 uppercase">PAUSED</span>
           </div>
         </div>
 
