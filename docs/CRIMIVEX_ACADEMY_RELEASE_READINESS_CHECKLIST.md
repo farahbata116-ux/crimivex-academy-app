@@ -82,6 +82,8 @@
 - [ ] Perform responsive browser acceptance on a small Android viewport and desktop.
 - [ ] Approve AI access controls, rate limits and usage budgets before enabling CRIMIVEX_AI_ENABLED.
 - [ ] Test all AI routes with the configured provider key and confirm safe 503/502 handling.
+- [x] Add a best-effort per-instance administrator login throttle and test repeated failed attempts.
+- [ ] Configure platform-level administrator and AI API rate limiting before production release.
 - [ ] Verify admin and sponsorship API routes, authentication and database persistence with non-sensitive test data.
 
 ## 7. Documentation
