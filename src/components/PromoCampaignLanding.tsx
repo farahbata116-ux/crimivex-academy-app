@@ -5,10 +5,26 @@ interface Props { onApply: () => void; }
 
 export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
   <main className="min-h-screen bg-[#071421] text-white">
+    <style>{`
+      @keyframes crimivex-flag-wave {
+        0%, 100% { transform: perspective(180px) rotateY(-12deg) skewY(-2deg); }
+        50% { transform: perspective(180px) rotateY(12deg) skewY(2deg); }
+      }
+      @keyframes crimivex-headline-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .crimivex-flag-wave { display: inline-block; transform-origin: left center; animation: crimivex-flag-wave 1.8s ease-in-out infinite; }
+      .crimivex-headline-track { display: flex; width: max-content; animation: crimivex-headline-scroll 28s linear infinite; }
+      .crimivex-breaking-strip:hover .crimivex-headline-track { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .crimivex-flag-wave, .crimivex-headline-track { animation: none; }
+      }
+    `}</style>
     <header className="border-b border-[#D4AF37]/30 bg-[#081B2A] px-5 py-4">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-3xl" aria-label="Kenyan flag">🇰🇪</span>
+          <span className="crimivex-flag-wave text-4xl" role="img" aria-label="Kenyan flag waving">🇰🇪</span>
           <div>
             <p className="text-lg font-black tracking-[0.12em] text-white">CRIMIVEX <span className="text-[#D4AF37]">ACADEMY</span></p>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CCDE6]">Learn. Investigate. Lead.</p>
@@ -17,6 +33,16 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
         <span className="hidden rounded border border-[#D4AF37]/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E7D28A] sm:inline">Kenya • December 2026</span>
       </div>
     </header>
+
+    <div className="crimivex-breaking-strip flex overflow-hidden border-y border-[#D4AF37]/50 bg-[#B42318] py-2.5" role="region" aria-label="Campaign announcement">
+      <span className="shrink-0 bg-[#7F1D1D] px-4 text-xs font-black uppercase tracking-[0.16em] text-white">Breaking News</span>
+      <div className="min-w-0 overflow-hidden">
+        <div className="crimivex-headline-track whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.12em] text-white">
+          <span className="px-6">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+        </div>
+      </div>
+    </div>
 
     <section className="mx-auto max-w-6xl px-5 pb-14 pt-8 md:pb-20 md:pt-14">
       <div className="mb-8 flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9CCDE6]">
