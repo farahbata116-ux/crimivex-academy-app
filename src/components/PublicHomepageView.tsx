@@ -156,7 +156,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">SUPPORT REQUESTS</span>
-              <span className="text-cyan-400 font-black text-base">Requests reviewed individually</span>
+              <span className="text-cyan-400 font-black text-base">Assistance intake paused</span>
             </div>
           </div>
 
