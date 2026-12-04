@@ -10,6 +10,8 @@ import {
   FileCheck
 } from 'lucide-react';
 
+const FINANCIAL_AID_INTAKE_ENABLED = false;
+
 interface FinancialAidModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -35,6 +37,7 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!FINANCIAL_AID_INTAKE_ENABLED) return;
     onApplyAid(course.id, category, '', '', reason);
     setIsSubmitted(true);
   };
@@ -67,13 +70,14 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
                 </div>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight pt-1">
-                FINANCIAL ASSISTANCE REQUEST — REVIEW REQUIRED
+                FINANCIAL ASSISTANCE INTAKE — PAUSED
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Applicants may request financial assistance. All requests are subject to eligibility review, available funding and written confirmation. Submitting this form does not guarantee a waiver, enrolment or a free certificate.
+                Financial-assistance intake is paused until the privacy notice, data-handling process and retention rules are approved. No request submitted here will be stored or reviewed.
               </p>
             </div>
 
+            <div className="border border-amber-500/50 bg-amber-950/30 p-3 text-amber-100 text-xs font-mono">INTAKE PAUSED — do not enter personal, medical or identity details. No request can be submitted from this prototype.</div>
             {/* Selected Course Banner */}
             <div className="bg-black/80 border border-white/10 p-3 flex items-center justify-between">
               <div>
@@ -85,6 +89,7 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
               </span>
             </div>
 
+            <fieldset disabled={!FINANCIAL_AID_INTAKE_ENABLED} className="space-y-5">
             {/* Category Selection */}
             <div className="space-y-2">
               <label className="text-[10px] font-mono uppercase text-zinc-300 font-bold">SELECT YOUR ASSISTANCE CATEGORY *</label>
@@ -123,6 +128,7 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
               />
             </div>
 
+            </fieldset>
             {/* Actions */}
             <div className="flex justify-end space-x-3 pt-2">
               <button
@@ -134,10 +140,11 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
               </button>
               <button
                 type="submit"
+                disabled={!FINANCIAL_AID_INTAKE_ENABLED}
                 className="px-8 py-3 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
               >
                 <FileCheck className="w-4 h-4" />
-                <span>SUBMIT ASSISTANCE REQUEST</span>
+                <span>INTAKE PAUSED</span>
               </button>
             </div>
           </form>
@@ -150,13 +157,13 @@ export const FinancialAidModal: React.FC<FinancialAidModalProps> = ({
 
             <div className="space-y-2">
               <span className="text-xs font-mono font-black uppercase text-emerald-400 tracking-widest">
-                REQUEST RECORDED — PENDING REVIEW
+                INTAKE PAUSED — NO REQUEST STORED
               </span>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight">
                 NO WAIVER HAS BEEN APPROVED
               </h2>
               <p className="text-xs text-zinc-300 font-mono max-w-md mx-auto leading-relaxed">
-                Your assistance request for <strong className="text-white">{category}</strong> has been noted in this session for review. This demo does not yet provide a secure document-upload workflow or a persistent application record. No fee waiver, certificate or course access is granted by this request.
+                No assistance request was submitted or stored. The intake service remains disabled pending privacy and retention approval.
               </p>
             </div>
 
