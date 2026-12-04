@@ -781,7 +781,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   metrics: [
                     { course: "CRIM101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
                     { course: "CSI101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
-                    { course: "CYBER301", enrolled: Not connected, completionRate: "Not connected", avgScore: "Not connected" }
+                    { course: "CYBER301", enrolled: "Not connected", completionRate: "Not connected", avgScore: "Not connected" }
                   ]
                 };
                 exportDataJSON(report, `CRIMIVEX_Course_Analytics_${new Date().toISOString().split('T')[0]}`);
