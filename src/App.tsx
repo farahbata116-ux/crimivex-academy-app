@@ -128,19 +128,28 @@ export default function App() {
     showToast('Assistance request noted in this session — pending manual review. No waiver or course access has been granted.');
   };
 
-  // Handle lesson completion & XP award
-  const handleCompleteLesson = (courseId: string, lessonId: string) => {
-    const xpEarned = 150;
+  // Handle lesson completion & XP award (session-only prototype progress).
+  const handleCompleteLesson = (courseId: string, lessonId: string, xpEarned = 150) => {
+    const existingCourse = courses.find((course) => course.id === courseId);
+    const existingLesson = existingCourse?.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === lessonId);
+    if (!existingCourse || !existingLesson || existingLesson.isCompleted) return;
+
     setCourses((prev) =>
-      prev.map((c) => {
-        if (c.id === courseId) {
-          const updatedModules = c.modules.map((m) => ({
-            ...m,
-            lessons: m.lessons.map((l) => (l.id === lessonId ? { ...l, isCompleted: true } : l)),
-          }));
-          return { ...c, modules: updatedModules, progressPercent: Math.min(100, (c.progressPercent || 0) + 25) };
-        }
-        return c;
+      prev.map((course) => {
+        if (course.id !== courseId) return course;
+        const updatedModules = course.modules.map((module) => ({
+          ...module,
+          lessons: module.lessons.map((lesson) =>
+            lesson.id === lessonId ? { ...lesson, isCompleted: true } : lesson
+          ),
+        }));
+        const totalLessons = updatedModules.reduce((total, module) => total + module.lessons.length, 0);
+        const completedLessons = updatedModules.reduce(
+          (total, module) => total + module.lessons.filter((lesson) => lesson.isCompleted).length,
+          0
+        );
+        const progressPercent = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+        return { ...course, modules: updatedModules, progressPercent };
       })
     );
 
@@ -148,9 +157,7 @@ export default function App() {
       const newXp = prev.xp + xpEarned;
       const newLevel = newXp >= prev.nextRankXp ? prev.level + 1 : prev.level;
       const newNextRankXp = newXp >= prev.nextRankXp ? prev.nextRankXp + 2500 : prev.nextRankXp;
-      
-      showToast(`🎉 Lesson Completed! +${xpEarned} XP Earned.`);
-
+      showToast(`Lesson marked complete in this session. +${xpEarned} XP.`);
       return {
         ...prev,
         xp: newXp,
@@ -160,7 +167,7 @@ export default function App() {
         recentActivity: [
           {
             id: `act-${Date.now()}`,
-            action: `Completed lesson in course`,
+            action: 'Completed a lesson in the current session',
             timestamp: 'Just now',
             xpGained: xpEarned,
           },
