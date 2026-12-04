@@ -69,7 +69,7 @@
 - [x] Keep the Gemini API key server-side through a shared client helper.
 - [x] Disable AI requests by default unless CRIMIVEX_AI_ENABLED=true is explicitly configured.
 - [x] Remove AI deception scoring, stress scoring, micro-expression claims and human-instructor impersonation.
-- [x] Add automated catalogue, quiz-answer, unique-ID and lesson-progress tests.
+- [x] Add automated catalogue, quiz-answer, unique-ID, lesson-progress and AI-route method/validation/default-off tests.
 - [x] Vercel production build command completed on the earlier preview commit.
 - [ ] Latest GitHub Actions run must pass the automated test suite, TypeScript check and production build.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes.
