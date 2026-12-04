@@ -94,6 +94,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = (_props) 
             <li>No payment gateway or live transaction-verification service is connected.</li>
             <li>Certificate issuance, printing, downloading, sharing and verification are disabled.</li>
             <li>No operational certificate registry is connected.</li>
+            <li>Sponsorship award creation is disabled until funding, eligibility rules and written award terms are confirmed.</li>
             <li>No accredited certificate or professional qualification is issued by this prototype.</li>
           </ul>
         </article>
