@@ -67,7 +67,7 @@ Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simpl
 
 ## 8. Applications, privacy and account limitations
 
-The sponsorship application endpoint can store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. The form does not send National ID or upload supporting documents. The current Admin Dashboard is not connected to the protected application-review API. A draft data-handling notice documents the known flow; the full privacy policy, retention schedule, data-subject rights process and controller/processor details remain to be approved before public intake is treated as production-ready.
+The sponsorship application endpoint is designed to store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. Public intake is currently paused in both the form and API until the full privacy policy, retention schedule, data-subject rights process and controller/processor details are approved. The form does not send National ID or upload supporting documents. The current Admin Dashboard is not connected to the protected application-review API.
 
 Learner profile, enrolment, progress and XP interactions are prototype/session-only unless a verified persistent service is implemented. The payment gateway and certificate registry are not connected. Certificate issuance and verification actions are disabled.
 
