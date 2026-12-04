@@ -65,6 +65,9 @@
 ## 6. Engineering verification
 
 - [x] Add a GitHub Actions workflow for automated tests, TypeScript and production-build checks.
+- [x] Add Vercel-compatible serverless AI routes for tutor, case analysis, fictional interview role-play and synthetic case generation.
+- [x] Keep the Gemini API key server-side through a shared client helper.
+- [x] Remove AI deception scoring, stress scoring, micro-expression claims and human-instructor impersonation.
 - [x] Add automated catalogue, quiz-answer, unique-ID and lesson-progress tests.
 - [x] Vercel production build command completed on the earlier preview commit.
 - [ ] Latest GitHub Actions run must pass the automated test suite, TypeScript check and production build.
@@ -75,7 +78,8 @@
 - [ ] Add and commit a reproducible dependency lockfile before production release.
 - [ ] Confirm no secrets or private environment values are exposed.
 - [ ] Perform responsive browser acceptance on a small Android viewport and desktop.
-- [ ] Verify all API routes, authentication and data persistence with non-sensitive test data.
+- [ ] Test all AI routes with the configured provider key and confirm safe 503/502 handling.
+- [ ] Verify admin and sponsorship API routes, authentication and database persistence with non-sensitive test data.
 
 ## 7. Documentation
 
