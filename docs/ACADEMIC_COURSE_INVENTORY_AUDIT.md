@@ -55,3 +55,14 @@ The review branch now contains an eight-module CSI-101 curriculum draft:
 - Content is educational and stresses lawful authority, safety, impartiality, documentation and the limits of forensic conclusions.
 
 This is committed on `quality/forensic-lab-accuracy`; it is not yet part of `main` or the production release. The curriculum still requires editorial review, source/reference review, TypeScript/build checks, learner-flow testing and mobile acceptance testing.
+
+
+### Additional curriculum build progress — CRIM-202
+
+The review branch also now contains a six-module Victimology & Support Systems curriculum draft:
+
+- 6 modules, 6 lessons and 6 knowledge checks.
+- Topics include victimology foundations, rights and procedural fairness, trauma-informed communication, support and safeguarding referrals, accessibility and inclusion, and recovery-oriented service evaluation.
+- The lessons avoid victim-blaming, unsupported credibility judgments, promises of legal outcomes and disclosure beyond professional or legal authority.
+
+This work is also limited to the review branch. CRIM-202 remains empty on the audited `main` baseline until the draft is reviewed, tested and merged through the release process.
