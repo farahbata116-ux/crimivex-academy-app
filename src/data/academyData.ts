@@ -1415,7 +1415,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-1",
         "title": "1.1 Digital Evidence and Forensic Principles",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Explain digital evidence, authority, integrity and impartiality.",
         "keyConcepts": [
@@ -1452,7 +1452,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-2",
         "title": "2.1 Preservation and Acquisition Strategy",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Describe preservation priorities and acquisition documentation.",
         "keyConcepts": [
@@ -1489,7 +1489,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-3",
         "title": "3.1 File Systems and Metadata",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Explain common file-system structures, timestamps and metadata limitations.",
         "keyConcepts": [
@@ -1526,7 +1526,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-4",
         "title": "4.1 Operating System Artefact Examination",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Identify categories of operating-system and application artefacts.",
         "keyConcepts": [
@@ -1563,7 +1563,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-5",
         "title": "5.1 Mobile Forensics Fundamentals",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Describe mobile evidence sources and the limits of access and interpretation.",
         "keyConcepts": [
@@ -1600,7 +1600,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-6",
         "title": "6.1 Network Forensic Concepts",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Explain packet, flow, DNS and proxy evidence and their limitations.",
         "keyConcepts": [
@@ -1637,7 +1637,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-7",
         "title": "7.1 Analysis, Quality Assurance and Expert Reporting",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Describe validation, peer review and transparent forensic reporting.",
         "keyConcepts": [
@@ -1674,7 +1674,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
       {
         "id": "for401-les-8",
         "title": "8.1 Digital Forensics and Incident Response Capstone",
-        "duration": "4 hours guided study and applied practice",
+        "duration": "3 hours 45 minutes guided study and applied practice",
         "type": "lecture",
         "description": "Prepare an end-to-end, scoped and documented training examination.",
         "keyConcepts": [
