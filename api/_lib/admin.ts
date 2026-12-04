@@ -1,7 +1,5 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { promisify } from 'node:util';
-const scrypt = promisify(crypto.scrypt);
 function safeEqual(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);}
 function decodeHashPart(v:string){return /^[a-f0-9]+$/i.test(v)&&v.length%2===0?Buffer.from(v,'hex'):Buffer.from(v.replace(/-/g,'+').replace(/_/g,'/'),'base64');}
 async function verifyScrypt(password:string,stored:string){
