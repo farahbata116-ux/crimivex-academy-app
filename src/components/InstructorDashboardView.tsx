@@ -438,7 +438,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               <span>DIRECT STUDENT ANNOUNCEMENTS & QUERY BROADCAST</span>
             </h2>
             <p className="text-xs text-slate-300 font-mono mt-1">
-              Broadcast official academic notices, assignment updates, or lecture materials to all enrolled cadets.
+              Create a local announcement draft in this browser session. No broadcast or learner-notification service is connected.
             </p>
           </div>
 
