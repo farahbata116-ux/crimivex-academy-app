@@ -73,7 +73,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
       level: 'Intermediate Field',
       instructor: {
         name: 'Farah Abdi Hassan',
-        title: 'Founder & Lead Instructor',
+        title: 'Founder & Curriculum Director',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
       },
       duration: newDuration,
@@ -114,7 +114,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-xs font-mono max-w-2xl">
-              Lead Instructor: <strong>Farah Abdi Hassan</strong> | Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
+              Curriculum Director: <strong>Farah Abdi Hassan</strong> | Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
             </p>
           </div>
 
