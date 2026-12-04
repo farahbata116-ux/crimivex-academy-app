@@ -4,7 +4,7 @@ export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
   title: 'Founder & Curriculum Director, CRIMIVEX Academy',
   avatar: '',
-  bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Develops independent educational materials in criminology, criminal justice, forensic science and cybersecurity, with emphasis on ethical learning and evidence limitations.'
+  bio: 'Founder and Curriculum Director of CRIMIVEX Academy. Develops independent educational materials in criminology, criminal justice, forensic science and cybersecurity, with emphasis on ethical learning and evidence limitations.'
 };
 
 export const INITIAL_CADET_PROFILE: CadetProfile = {
