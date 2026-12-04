@@ -176,7 +176,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             AI LEARNING ASSISTANT
           </h1>
           <p className="text-xs text-zinc-400 mt-1 font-light">
-            Explore fictional interview role-play, educational case analysis and topic explanations. AI output is not a human assessment, legal advice or professional opinion.
+            Explore fictional interview role-play, educational case analysis and topic explanations. AI output is generated text, may be inaccurate and is not a human assessment, legal advice or professional opinion. Server-side AI access requires a configured provider key.
           </p>
         </div>
       </div>
@@ -324,7 +324,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 bg-black border border-white/10 p-5 space-y-4">
               <div className="space-y-1">
-                <label className="text-xs text-zinc-300 font-black uppercase tracking-wider">Case Title:</label>
+                <label className="text-xs text-zinc-300 font-black uppercase tracking-wider">Synthetic Scenario Title:</label>
                 <input
                   type="text"
                   value={analysisCaseTitle}
@@ -383,7 +383,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         </div>
       )}
 
-      {/* MODE 3: TUTOR PROFESSOR VANCE */}
+      {/* MODE 3: AI LEARNING TUTOR */}
       {activeMode === 'tutor' && (
         <div className="bg-zinc-900 border border-white/10 p-6 space-y-6 shadow-2xl">
           <div className="border-b border-white/10 pb-4">
