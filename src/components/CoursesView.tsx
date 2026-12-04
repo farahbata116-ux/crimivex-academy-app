@@ -458,6 +458,18 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   )}
 
+                  {(!activeLesson.quiz || activeLesson.quiz.length === 0) && !activeLesson.isCompleted && (
+                    <button
+                      onClick={() => onCompleteLesson(activeCourse.id, activeLesson.id, 150)}
+                      className="px-6 py-3 bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-widest"
+                    >
+                      MARK LESSON COMPLETE IN THIS SESSION
+                    </button>
+                  )}
+                  {activeLesson.isCompleted && (
+                    <p className="text-xs text-emerald-300 font-mono">Lesson marked complete in this browser session. Progress is not stored in a permanent learner account.</p>
+                  )}
+
                   {/* Ask AI Professor Button */}
                   <div className="bg-black border border-white/10 p-5 flex items-center justify-between">
                     <div className="flex items-center space-x-3">
@@ -686,7 +698,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           </span>
                           <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10 text-red-500">
                             <Star className="w-3.5 h-3.5 fill-red-500" />
-                            <span>{course.rating}</span>
+                            <span>{course.rating > 0 ? course.rating.toFixed(1) : 'Not yet rated'}</span>
                           </span>
                         </div>
                       </div>
@@ -787,7 +799,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
         </div>
       )}
 
-      {/* Official Certificate Printable Preview Modal */}
+      {/* Session-only learning progress summary (not a credential) */}
       {showCertificateModal && activeCourse && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-zinc-900 border-2 border-red-600 max-w-2xl w-full p-8 space-y-6 text-center shadow-2xl relative">
