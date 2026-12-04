@@ -45,6 +45,14 @@
 
 **Editorial caution:** This is an international declaration. It does not replace applicable Kenyan law, service-provider safeguarding protocols or current clinical guidance.
 
+## Kenya privacy and data-protection references
+
+- Kenya Law, [Data Protection Act, 2019 (Cap. 411C)](https://kenyalaw.org/akn/ke/act/2019/24/) — current consolidated Act reference.
+- Office of the Data Protection Commissioner, [Data Protection Laws in Kenya](https://www.odpc.go.ke/data-protection-laws-kenya/) — official index of the Act and 2021 regulations.
+- ODPC, [Guidelines](https://odpc.go.ke/guidelines-2/) — includes guidance on consent, data protection policies, cross-border transfers, data protection officers and other processing contexts.
+
+**Editorial caution:** These sources identify relevant Kenyan instruments and guidance; they do not establish whether CRIMIVEX Academy must register as a controller/processor or whether a particular lawful basis applies. Obtain a case-specific assessment before enabling application intake.
+
 ## Source maintenance
 
 - Check the issuing organisation's current version before each curriculum release.
