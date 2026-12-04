@@ -80,7 +80,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           </span>
           <h2 className="text-xl md:text-2xl text-white font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-300 font-bold max-w-2xl">
-            Use promotional code <strong className="text-cyan-300">CRIMIDEC26</strong> to register interest in possible training-fee support. Any support depends on available funding, eligibility review and written confirmation; no sponsorship is guaranteed.
+            The <strong className="text-cyan-300">CRIMIDEC26</strong> code is a campaign reference only. Application intake is paused and no sponsorship is currently being awarded.
           </p>
           <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not confirm funding, waive fees or cover certificate charges.</p>
         </div>
@@ -205,7 +205,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>FINANCIAL ASSISTANCE</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Eligible learners may request financial assistance. All requests are subject to review, available funding and written confirmation; no waiver is guaranteed.
+              Financial-assistance intake is paused. No new requests are currently accepted.
             </p>
           </div>
 
@@ -293,7 +293,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-white font-black text-sm">
                     {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Support requests subject to review)</span>
+                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Assistance intake paused)</span>
                   </span>
                 </div>
 
@@ -347,7 +347,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Financial Assistance Requests</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Applicants may request assistance. Eligibility and any award are subject to review, available funding and written confirmation; no waiver is guaranteed.
+                  Assistance applications are not currently being accepted. Any future programme would require confirmed funding, published eligibility rules and written terms.
                 </p>
               </div>
             </li>
