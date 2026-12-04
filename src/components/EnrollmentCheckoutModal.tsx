@@ -52,8 +52,8 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
               <strong className="text-white">KSh {courseFee.toLocaleString()}</strong>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Optional certificate processing (listed)</span>
-              <strong className="text-white">KSh {certificateFee.toLocaleString()}</strong>
+              <span className="text-slate-300">Certificate service</span>
+              <strong className="text-white">Not available</strong>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             <ShieldAlert className="w-4 h-4" />
             PAYMENT AND ENROLLMENT CHECKOUT NOT ENABLED
           </div>
-          <p>Do not send money using Paybill, bank-account or card details shown in older materials. This page cannot accept or verify payments, issue receipts, approve scholarships or activate course access. Official payment instructions will be published only when a verified payment channel is operational.</p>
+          <p>Do not send money using Paybill, bank-account or card details shown in older materials. This page cannot accept or verify payments, issue receipts, approve scholarships, activate permanent course access or issue certificates. Official payment instructions will be published only when a verified payment channel is operational.</p>
         </div>
 
         <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-2 text-xs text-slate-200">
