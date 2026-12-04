@@ -68,7 +68,9 @@
 - [ ] GitHub Actions TypeScript check must pass on the latest branch head.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes.
 - [ ] Review latest deployment logs and runtime errors.
-- [ ] Address or explicitly accept the 668 kB initial JavaScript chunk warning.
+- [x] Split major Academy sections into lazy-loaded chunks; initial entry chunk reduced to approximately 428 kB (121 kB gzip) in the passing CI build.
+- [ ] Review the remaining dependency-level `punycode` deprecation warning.
+- [ ] Add and commit a reproducible dependency lockfile before production release.
 - [ ] Confirm no secrets or private environment values are exposed.
 - [ ] Perform responsive browser acceptance on a small Android viewport and desktop.
 - [ ] Verify all API routes, authentication and data persistence with non-sensitive test data.
