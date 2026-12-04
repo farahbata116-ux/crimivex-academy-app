@@ -234,7 +234,7 @@ export interface CadetProfile {
   nextRankXp: number;
   level: number;
   streakDays: number;
-  solvedCasesCount: number;
+  completedTrainingScenariosCount: number;
   completedLessonsCount: number;
   accuracyRate: number;
   certificatesCount: number;
