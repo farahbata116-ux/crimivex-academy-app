@@ -357,7 +357,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
       <div className="border-t border-slate-800 pt-6 text-center font-mono text-xs text-slate-400 space-y-1">
         <p className="text-slate-300 font-bold uppercase">CRIMIVEX ACADEMY • INDEPENDENT, UNREGISTERED EDUCATIONAL INITIATIVE IN DEVELOPMENT</p>
         <p className="text-[11px]">
-          Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity | Founder & Lead Instructor: Farah Abdi Hassan
+          Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity | Founder & Curriculum Director: Farah Abdi Hassan
         </p>
         <p className="text-[10px] text-slate-500">Payment and document-verification channels will be published here when operational.</p>
       </div>
