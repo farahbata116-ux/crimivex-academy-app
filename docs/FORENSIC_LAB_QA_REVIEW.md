@@ -62,3 +62,22 @@ The review branch now includes draft curricula for CYBER-301 (10 modules), CYBER
 - [ ] Review the preview deployment and runtime logs before merge.
 
 **Current status:** content and documentation committed; automated build/deployment checks and manual learner-flow tests remain pending. No release approval is recorded.
+
+
+## Public-facing accuracy and application-flow review
+
+- Removed fabricated learner testimonials, completion totals, satisfaction percentages, scholarship counts and unverified announcements.
+- Replaced unsupported founder qualifications and learner totals with a factual founder/project description.
+- Clarified non-accredited status, educational-only simulations and the absence of an operational certificate registry.
+- Disabled certificate issuance and verification controls; certificate preview actions are not available as credentials.
+- Corrected progress to derive from completed lessons and added a completion action for lessons without quizzes.
+- Clarified that learner progress and XP are session-only; admin/instructor controls are local prototype state.
+- Added explicit consent to the sponsorship application form and removed the unnecessary National ID field.
+- Documented that the sponsorship API stores submitted application details and an audit-log entry when the database is configured; the current Admin Dashboard is not connected to the review API.
+- Added a draft data-handling notice and release checklist.
+
+## Remaining blockers
+- Full privacy notice, data controller details, lawful basis, retention period, data-subject rights process and processor disclosure need approval.
+- Authenticated admin application-review UI is not connected.
+- TypeScript check and latest preview build must pass after all changes.
+- Manual mobile/desktop browser acceptance and subject-matter review remain outstanding.
