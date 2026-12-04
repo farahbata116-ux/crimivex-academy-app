@@ -34,7 +34,7 @@ Respond in character in 2–4 concise sentences, while remaining suitable for an
     return res.status(200).json({ reply });
   } catch (error) {
     if (error instanceof GeminiNotConfiguredError) {
-      return res.status(503).json({ error: 'AI service is not configured. The learning interface remains available without AI.' });
+      return res.status(503).json({ error: 'AI service is currently disabled or not configured. The learning interface remains available without AI.' });
     }
     console.error('CRIMIVEX AI role-play request failed:', error instanceof Error ? error.message : 'Unknown error');
     return res.status(502).json({ error: 'The AI service could not complete this role-play. Please try again later.' });
