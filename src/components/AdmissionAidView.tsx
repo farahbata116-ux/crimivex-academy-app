@@ -315,7 +315,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-5 py-2.5 transition flex items-center space-x-2"
                 >
                   <HeartHandshake className="w-4 h-4" />
-                  <span>REQUEST FINANCIAL ASSISTANCE</span>
+                  <span>ASSISTANCE INTAKE PAUSED</span>
                 </button>
               )}
             </div>
