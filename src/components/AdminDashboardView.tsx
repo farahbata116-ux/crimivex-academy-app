@@ -132,25 +132,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   const handleIssueCertificate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newCertStudent) return;
-    const certCode = `CRIM-CERT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    const newCert: CertificateRecord = {
-      certId: certCode,
-      studentName: newCertStudent,
-      studentBadge: newCertBadge || '8000',
-      courseCode: newCertCourse,
-      courseTitle: newCertCourseTitle,
-      issueDate: new Date().toISOString().split('T')[0],
-      grade: 'Distinction (Score: 95%)',
-      modulesCompleted: 10,
-      verificationHash: `hash-${Math.random().toString(36).substring(2)}${Date.now()}`,
-      instructorName: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
-    };
-    setCertificates([newCert, ...certificates]);
-    setNewCertStudent('');
-    setNewCertBadge('');
+    window.alert('Certificate issuance is disabled in this prototype. The authorised certificate registry and issuer controls are not connected.');
   };
 
   const handleCreateAnnouncement = (e: React.FormEvent) => {
@@ -258,8 +240,8 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
           <div className="bg-zinc-950 border border-cyan-500/30 p-4 font-mono text-xs space-y-1 text-right shadow-lg shrink-0">
             <span className="text-slate-400 text-[10px] block uppercase">ADMIN PRIVILEGES</span>
-            <span className="text-emerald-400 font-black block text-sm">FULL CONTROL GRANTED</span>
-            <span className="text-slate-400 text-[10px] block uppercase">SERIAL: CRIM-ADM-2026-8809</span>
+            <span className="text-emerald-400 font-black block text-sm">PROTOTYPE ONLY</span>
+            <span className="text-slate-400 text-[10px] block uppercase">NO PRODUCTION ADMIN ID</span>
           </div>
         </div>
 
@@ -415,37 +397,37 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <Activity className="w-5 h-5 text-cyan-400" />
                   <span>ACADEMY SYSTEM PERFORMANCE SUMMARY</span>
                 </h3>
-                <span className="text-cyan-400 font-bold text-[10px]">REAL-TIME TELEMETRY</span>
+                <span className="text-cyan-400 font-bold text-[10px]">LIVE TELEMETRY NOT CONNECTED</span>
               </div>
 
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>CRIM101 Student Completion Progress</span>
-                    <span className="text-cyan-400">78% Rate</span>
+                    <span className="text-cyan-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-cyan-500 h-full w-[78%]" />
+                    <div className="bg-cyan-500 h-full w-0" />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>CSI101 Crime Scene Investigation Lab Enrollees</span>
-                    <span className="text-emerald-400">65% Rate</span>
+                    <span className="text-emerald-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-emerald-500 h-full w-[65%]" />
+                    <div className="bg-emerald-500 h-full w-0" />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>Cybersecurity & OSINT Bootcamp Progress</span>
-                    <span className="text-yellow-400">52% Rate</span>
+                    <span className="text-yellow-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-yellow-500 h-full w-[52%]" />
+                    <div className="bg-yellow-500 h-full w-0" />
                   </div>
                 </div>
               </div>
@@ -798,8 +780,8 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   exportDate: new Date().toISOString(),
                   metrics: [
                     { course: "CRIM101", enrolled: 1420, completionRate: "78%", avgScore: "86.4%" },
-                    { course: "CSI101", enrolled: 980, completionRate: "65%", avgScore: "82.1%" },
-                    { course: "CYBER301", enrolled: 650, completionRate: "52%", avgScore: "79.8%" }
+                    { course: "CSI101", enrolled: Not connected, completionRate: "65%", avgScore: "Not connected" },
+                    { course: "CYBER301", enrolled: Not connected, completionRate: "52%", avgScore: "Not connected" }
                   ]
                 };
                 exportDataJSON(report, `CRIMIVEX_Course_Analytics_${new Date().toISOString().split('T')[0]}`);
@@ -861,17 +843,17 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CSI101 – Crime Scene Investigation</td>
-                    <td className="p-3 font-bold text-cyan-400">980 Cadets</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
                     <td className="p-3 text-emerald-400 font-bold">65%</td>
-                    <td className="p-3 text-emerald-400 font-bold">82.1%</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
                     <td className="p-3 font-bold text-white">637</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CYBER301 – Cybersecurity & Digital Forensics</td>
-                    <td className="p-3 font-bold text-cyan-400">650 Cadets</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
                     <td className="p-3 text-yellow-400 font-bold">52%</td>
-                    <td className="p-3 text-emerald-400 font-bold">79.8%</td>
-                    <td className="p-3 font-bold text-white">338</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                 </tbody>
               </table>
