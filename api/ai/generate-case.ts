@@ -90,7 +90,7 @@ export default async function handler(req: any, res: any) {
     return res.status(200).json({ caseData });
   } catch (error) {
     if (error instanceof GeminiNotConfiguredError) {
-      return res.status(503).json({ error: 'AI service is not configured. The learning interface remains available without AI.' });
+      return res.status(503).json({ error: 'AI service is currently disabled or not configured. The learning interface remains available without AI.' });
     }
     console.error('CRIMIVEX AI case-generation request failed:', error instanceof Error ? error.message : 'Unknown error');
     return res.status(502).json({ error: 'The AI service could not generate a training case. Please try again later.' });
