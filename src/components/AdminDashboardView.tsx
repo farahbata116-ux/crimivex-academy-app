@@ -217,7 +217,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-8 animate-fadeIn text-left">
       <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono">
-        <strong className="uppercase">Prototype notice:</strong> This dashboard is not connected to a live student database, payment gateway, certificate registry, admissions queue or support system. No live student, financial or award records are available here. Changes made in this interface are not a substitute for a secured production administration system.
+        <strong className="uppercase">Prototype notice:</strong> This dashboard is not connected to the sponsorship-application review API, learner database, payment gateway, certificate registry or support system. The public sponsorship endpoint may store applications and audit entries when its database is configured, but this interface does not display those records. Changes made here are local prototype state, not production administration actions.
       </div>
       {/* Header Banner */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-6 md:p-8 relative overflow-hidden shadow-2xl">
