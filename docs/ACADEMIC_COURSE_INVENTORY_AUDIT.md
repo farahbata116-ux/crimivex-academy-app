@@ -1,68 +1,59 @@
 # CRIMIVEX Academy — Academic Course Inventory Audit
 
 **Audit baseline:** `main` at `c167918f8596fd3276daa28adc8f5e8fe35d2b42`  
-**Source:** `src/data/academyData.ts`  
-**Audit status:** Source inventory completed; course content expansion is in progress  
-**Scope:** Top-level records in `ACADEMY_COURSES`, not promotional topics or video-library briefs.
+**Review branch:** `quality/forensic-lab-accuracy`  
+**Scope:** Six existing top-level records in `ACADEMY_COURSES`; this audit does not create or imply additional courses.
 
-## Verified source inventory
+## Course inventory and branch progress
 
-The current source contains six top-level course records, not thirteen:
+| Course ID | Course | Declared modules | Main baseline | Review branch |
+|---|---|---:|---:|---:|
+| CRIM-101 | Introduction to Criminology and Criminal Justice | 10 | 10 populated | Existing |
+| CSI-101 | Crime Scene Investigation Fundamentals | 8 | Empty | 8 modules / 8 lessons / 8 checks |
+| CYBER-301 | Cybersecurity Bootcamp | 10 | Empty | 10 modules / 10 lessons / 10 checks |
+| CYBER-302 | Threat Intelligence & Cyber Reconnaissance | 8 | Empty | 8 modules / 8 lessons / 8 checks |
+| FOR-401 | Digital Forensics & Incident Response | 8 | Empty | 8 modules / 8 lessons / 8 checks |
+| CRIM-202 | Victimology & Support Systems | 6 | Empty | 6 modules / 6 lessons / 6 checks |
 
-| Course ID | Course title | Declared modules | Modules currently populated |
-|---|---|---:|---:|
-| CRIM-101 | Introduction to Criminology and Criminal Justice | 10 | 10 |
-| CSI-101 | Crime Scene Investigation Fundamentals | 8 | 0 |
-| CYBER-301 | Cybersecurity Bootcamp | 10 | 0 |
-| CYBER-302 | Threat Intelligence & Cyber Reconnaissance | 8 | 0 |
-| FOR-401 | Digital Forensics & Incident Response | 8 | 0 |
-| CRIM-202 | Victimology & Support Systems | Not yet reconciled | 0 |
+**Verified catalogue count:** six course records. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
 
-**Important:** CRIM-101 has ten module records and eleven lesson records in the inspected source. The five remaining course records currently have empty `modules` arrays. A course title and declared module count do not mean the course content is available to learners.
+## Separate video-library briefs
 
-## Separate video-library curriculum
+The separate video-library topic categories are production briefs, not additional course records or completed video assets. They must not be counted as delivered courses or published videos.
 
-The video library contains twelve topic categories and lesson-topic briefs, including forensic science, crime scene investigation, fingerprint examination, DNA and biological evidence, forensic chemistry, ballistics, questioned documents, digital forensics, trace evidence, criminal investigation, evidence management and practical simulations.
+## Review-branch content delivered
 
-These are production briefs marked `Needs production`, not twelve additional course records and not completed videos. They must not be counted as delivered courses.
+### CSI-101 — Crime Scene Investigation Fundamentals
+Eight modules cover lawful authority and ethics, safety, contamination prevention, documentation, search planning, evidence handling, chain of custody, and reporting limitations. Each module has one lesson and one knowledge check. The material is educational and does not authorise real-world scene work.
 
-## Release requirements
+### CRIM-202 — Victimology & Support Systems
+Six modules cover victimology foundations, rights and procedural fairness, trauma-informed communication, safeguarding and referral, accessibility, and recovery-oriented evaluation. The lessons avoid victim-blaming, unsupported credibility judgments and guarantees of legal outcomes.
 
-- Populate each approved course with its declared modules and lessons.
-- Verify learning objectives, reading content, quizzes, answer explanations and references.
-- Review forensic and legal content for jurisdictional accuracy and scientific limitations.
-- Confirm the course catalogue count against the approved Academy curriculum before claiming thirteen courses.
-- Keep video production briefs separate from courses and from published video media.
-- Test lesson navigation, quiz scoring, progress persistence and responsive layouts.
-- Update the Product Guide Book only after the actual course content is reconciled.
+### CYBER-301 — Cybersecurity Bootcamp
+Ten modules cover defensive foundations, risk assessment, networking, identity and access, hardening, monitoring, incident response, vulnerability management, cloud/mobile protection and governance. Exercises are designed around synthetic scenarios and authorised environments; they do not instruct unauthorised access or exploitation.
 
-## Immediate build order
+### CYBER-302 — Threat Intelligence & Cyber Reconnaissance
+Eight modules cover intelligence requirements, threat modelling, responsible public-source research, IOC interpretation, feed quality, analytic bias, reporting and programme governance. OSINT guidance emphasises lawful passive collection, privacy minimisation, provenance and corroboration.
 
-1. Complete CSI-101 as the first additional populated course.
-2. Complete CRIM-202 and reconcile its declared module count.
-3. Complete FOR-401 with digital-evidence integrity and lawful procedure emphasis.
-4. Complete CYBER-301 and CYBER-302 as distinct defensive learning tracks.
-5. Reconcile and verify the final course catalogue against the approved 13-course target, without inventing unapproved course titles.
+### FOR-401 — Digital Forensics & Incident Response
+Eight modules cover authority and ethics, preservation and acquisition planning, file systems and metadata, operating-system artefacts, mobile evidence, network evidence, validation and reporting, and an integrated case-file capstone. Hashes and artefacts are explained with their limitations; no training exercise is presented as a real forensic examination.
 
+## Duration and instructional design note
 
-## Review-branch build progress
+The three newly populated specialist courses use structured guided-study blocks matching their declared course-hour totals: CYBER-301 (40 hours), CYBER-302 (32 hours), and FOR-401 (30 hours). The CSI-101 and CRIM-202 lesson records currently show shorter reading durations than their declared course-hour totals. Those two course-hour claims require an explicit activity/assessment breakdown or a conservative duration correction before release; do not silently treat reading time as the full course workload.
 
-The review branch now contains an eight-module CSI-101 curriculum draft:
+## Release and verification gates
 
-- 8 modules and 8 lessons.
-- 8 knowledge-check questions with answer explanations.
-- Topics include lawful authority and ethics, scene safety, scene security and contamination prevention, documentation, search planning, evidence handling, chain of custody, and reporting limitations.
-- Content is educational and stresses lawful authority, safety, impartiality, documentation and the limits of forensic conclusions.
+- [ ] Editorial review by a qualified subject-matter reviewer.
+- [ ] Add and verify authoritative references, with jurisdiction and access dates where relevant.
+- [ ] Confirm course duration, assignments, assessment weighting and pass rules.
+- [ ] Verify lesson navigation, quiz scoring, progress persistence and enrolment flow.
+- [ ] Run TypeScript and production build checks.
+- [ ] Run responsive browser acceptance tests on mobile and desktop.
+- [ ] Review access control, data handling, privacy and certificate claims.
+- [ ] Reconcile any claim of a thirteen-course catalogue against approved source records.
+- [ ] Review the preview deployment before merge or release.
 
-This is committed on `quality/forensic-lab-accuracy`; it is not yet part of `main` or the production release. The curriculum still requires editorial review, source/reference review, TypeScript/build checks, learner-flow testing and mobile acceptance testing.
+## Status
 
-
-### Additional curriculum build progress — CRIM-202
-
-The review branch also now contains a six-module Victimology & Support Systems curriculum draft:
-
-- 6 modules, 6 lessons and 6 knowledge checks.
-- Topics include victimology foundations, rights and procedural fairness, trauma-informed communication, support and safeguarding referrals, accessibility and inclusion, and recovery-oriented service evaluation.
-- The lessons avoid victim-blaming, unsupported credibility judgments, promises of legal outcomes and disclosure beyond professional or legal authority.
-
-This work is also limited to the review branch. CRIM-202 remains empty on the audited `main` baseline until the draft is reviewed, tested and merged through the release process.
+Content is committed to the review branch only. It is not merged into `main`, and no production release is claimed by this document.
