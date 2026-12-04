@@ -1967,12 +1967,12 @@ export const COLD_CASES: CaseFile[] = [
     suspects: [
       {
         id: 's1',
-        name: 'Victor Kroll',
+        name: 'Fictional Account Holder A',
         role: 'Fictional test account',
         age: 42,
         occupation: 'IT Specialist',
         alibi: 'Synthetic profile detail only; no real person or alibi is represented.',
-        suspicionLevel: 'Prime Suspect',
+        suspicionLevel: 'Unverified Lead',
         avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80',
         notes: 'The scenario provides no verified attribution evidence.',
         keyQuote: '"I was not logged into the administrator portal at 02:00 AM."'
@@ -1986,7 +1986,7 @@ export const COLD_CASES: CaseFile[] = [
         description: 'Synthetic sample: filename extension is .png while the first bytes are 4D 5A. This is an observation requiring validation; it does not establish malware, execution or intent.',
         foundLocation: '/var/www/uploads/assets/',
         collectedBy: 'Synthetic training dataset',
-        chainOfCustodyVerified: true,
+        chainOfCustodyVerified: false,
       }
     ],
     forensicPuzzle: {
