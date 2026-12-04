@@ -688,7 +688,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             )}
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
-                            CERTIFICATE: KSh {course.certificateFee || 2000} unless a waiver is confirmed in writing
+                            CERTIFICATE: NOT AVAILABLE — REGISTRY NOT CONNECTED
                           </span>
                         </div>
 
