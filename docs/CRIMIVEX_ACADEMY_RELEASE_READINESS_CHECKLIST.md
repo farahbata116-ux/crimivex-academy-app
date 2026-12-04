@@ -13,7 +13,8 @@
 - [x] Populate CYBER-302: 8 modules / 8 lessons / 8 knowledge checks.
 - [x] Populate FOR-401: 8 modules / 8 lessons / 8 knowledge checks.
 - [x] Reconcile course duration metadata to conservative workload estimates.
-- [ ] Subject-matter expert review and authoritative reference validation.
+- [x] Create an initial authoritative source register for all six courses.
+- [ ] Subject-matter expert review, Kenya-specific legal references and lesson-level citation validation.
 - [ ] Test every lesson, knowledge check, answer index and explanation in the browser.
 
 ## 2. Forensic and cyber accuracy
