@@ -28,6 +28,11 @@ test('the source catalogue contains exactly the six approved course records', ()
     const quizzes = lessons.flatMap((lesson) => lesson.quiz || []);
     const actual = [course.modules.length, lessons.length, quizzes.length];
     assert.deepEqual(actual, expected.get(course.id), course.id);
+    assert.equal(course.totalModules, course.modules.length, course.id + ' totalModules metadata');
+    assert.ok(course.durationHours > 0, course.id + ' duration must be positive');
+    assert.equal(course.enrolledCount, 0, course.id + ' must not invent enrolment counts');
+    assert.equal(course.rating, 0, course.id + ' must not invent ratings');
+    assert.ok(course.isEnrolled !== true, course.id + ' must not preload learner enrolment');
     assert.ok(course.modules.every((module) => module.lessons.length > 0), `${course.id} contains an empty module`);
     assert.ok(lessons.every((lesson) => lesson.isCompleted !== true), `${course.id} contains pre-completed learner data`);
     for (const quiz of quizzes) {
@@ -57,7 +62,10 @@ test('no fictional learner achievements or unconfirmed workshops are preloaded',
   assert.ok(CADET_BADGES.every((badge) => badge.unlocked === false));
   assert.equal(UPCOMING_WORKSHOPS.length, 0);
   assert.ok(COLD_CASES.every((caseFile) => caseFile.title.toLowerCase().includes('fictional')));
+  assert.ok(COLD_CASES.every((caseFile) => caseFile.status === 'Training Simulation'));
+  assert.ok(COLD_CASES.every((caseFile) => caseFile.location.toLowerCase().includes('fictional')));
   assert.ok(COLD_CASES.every((caseFile) => caseFile.suspects.every((suspect) => suspect.suspicionLevel === 'Unverified Lead')));
+  assert.ok(COLD_CASES.every((caseFile) => caseFile.evidence.every((item) => item.chainOfCustodyVerified === false)));
 });
 
 test('boundedText trims and limits untrusted request values', () => {
