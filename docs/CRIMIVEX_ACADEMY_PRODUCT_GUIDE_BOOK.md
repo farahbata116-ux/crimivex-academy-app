@@ -20,7 +20,7 @@ The inspected application source contains six course records:
 - FOR-401 — Digital Forensics & Incident Response
 - CRIM-202 — Victimology & Support Systems
 
-The review branch contains curriculum drafts for all six records. This does not mean every course is approved, accredited, released or fully tested. The catalogue count must not be inflated to match a proposed thirteen-course target.
+The review branch contains curriculum drafts for all six records: 50 modules, 51 lessons and 43 knowledge checks in total. CRIM-101 has 10 modules, 11 lessons and 3 knowledge checks; the five other courses have one knowledge check per module. This does not mean every course is approved, accredited, released or fully tested. The catalogue count must not be inflated to match a proposed thirteen-course target.
 
 ## 3. Learning pathways
 
