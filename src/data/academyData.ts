@@ -378,7 +378,301 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     description: 'Learn physical crime scene cordon establishment, latent fingerprint powder development, shoe print casting, and meticulous evidence packaging.',
     progressPercent: 0,
     isEnrolled: false,
-    modules: []
+    modules: [
+  {
+    "id": "csi-mod-1",
+    "title": "Module 1: Foundations, Ethics and Legal Authority",
+    "description": "Understand the purpose, limits and lawful foundations of a crime scene investigation.",
+    "lessons": [
+      {
+        "id": "csi-les-1",
+        "title": "1.1 The Role and Responsibilities of a Crime Scene Investigator",
+        "duration": "25 mins read",
+        "type": "lecture",
+        "description": "Distinguish scene examination from deciding guilt, and identify ethical and legal responsibilities.",
+        "keyConcepts": [
+          "Objectivity",
+          "Legal authority",
+          "Impartiality",
+          "Scope of examination",
+          "Competence"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain the purpose of a crime scene examination.\n- Distinguish factual observations from interpretations and opinions.\n- Explain why investigators must work within lawful authority, training and assigned roles.\n\n## Core lesson\nA crime scene investigator documents, identifies, collects and preserves potentially relevant material in accordance with applicable law, policy and validated procedures. The investigator does not decide guilt. Findings must be impartial, reproducible where possible, and reported with their limitations.\n\nThe scope of an examination must be authorised. Investigators should not exceed the authority granted by law, warrant, consent or applicable procedure. Where authority or safety is unclear, pause and seek direction from the responsible supervisor.\n\n## Ethical practice\n- Maintain objectivity and record observations accurately.\n- Do not alter, exaggerate, conceal or selectively report findings.\n- Separate direct observations, measurements, inferences and limitations.\n- Protect confidential information and respect affected persons.\n- Refer work outside your competence to qualified personnel.\n\n## Training scenario\nA trainee notices an item that appears relevant but lies outside the authorised examination area. The correct response is to document the issue and notify the responsible officer, not independently expand the search.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-1",
+            "question": "What is the primary responsibility of a crime scene investigator?",
+            "options": [
+              "Determine the suspect's guilt",
+              "Document and preserve potentially relevant material impartially within lawful authority",
+              "Guarantee that every item will be admitted in court",
+              "Conduct searches beyond the authorised area"
+            ],
+            "correctAnswer": 1,
+            "explanation": "The investigator documents and preserves material impartially and within the authority and procedures that apply."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-2",
+    "title": "Module 2: Scene Safety and Initial Assessment",
+    "description": "Recognise hazards, establish priorities and coordinate a safe initial response.",
+    "lessons": [
+      {
+        "id": "csi-les-2",
+        "title": "2.1 Safety, Scene Assessment and First Response",
+        "duration": "25 mins read",
+        "type": "lecture",
+        "description": "Apply a safety-first approach before scene documentation or evidence activity.",
+        "keyConcepts": [
+          "Dynamic risk assessment",
+          "Emergency response",
+          "Scene boundaries",
+          "PPE",
+          "Incident briefing"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Identify why life safety takes priority over evidence recovery.\n- Describe a basic hazard assessment.\n- Explain the purpose of controlled scene boundaries and briefings.\n\n## Core lesson\nThe first priority at any incident is the safety and preservation of life. Emergency medical care, fire response and control of immediate hazards take precedence over evidence collection. Investigators should not enter an unsafe environment merely to preserve evidence.\n\nA scene assessment considers visible hazards, environmental conditions, biological or chemical risks, structural instability, traffic, electricity and other site-specific dangers. Follow agency safety procedures and use appropriate protective equipment. If a hazard is unknown or beyond training, withdraw and request specialist assistance.\n\nScene boundaries should be practical, documented and controlled by the responsible authority. Access should be limited to authorised personnel and recorded according to local procedure.\n\n## Training scenario\nA scene contains an injured person and an uncertain chemical odour. The appropriate priority is emergency response and specialist hazard assessment, not immediate evidence collection.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-2",
+            "question": "What takes priority when an investigator arrives at a scene where a person may be injured?",
+            "options": [
+              "Photographing every item",
+              "Collecting trace evidence",
+              "Preserving life and arranging appropriate emergency response",
+              "Interviewing all witnesses"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Life safety and emergency care take priority over evidence activity."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-3",
+    "title": "Module 3: Scene Security and Contamination Prevention",
+    "description": "Understand access control, contamination risks and protective measures.",
+    "lessons": [
+      {
+        "id": "csi-les-3",
+        "title": "3.1 Scene Preservation and Contamination Control",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Explain how avoidable movement and contact can compromise material and context.",
+        "keyConcepts": [
+          "Scene log",
+          "Contamination",
+          "Cross-transfer",
+          "Protective equipment",
+          "Controlled access"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain how contamination and unnecessary movement can affect evidence.\n- Describe the purpose of an access log.\n- Identify basic contamination-control principles.\n\n## Core lesson\nA scene can be changed by weather, people, emergency activity and investigator movement. Record relevant changes and actions. Limit access to authorised personnel, maintain an entry and exit record where required, and establish clear movement routes in accordance with scene-specific procedures.\n\nUse suitable protective equipment and change gloves between items or tasks when required by validated protocols. Avoid placing equipment on potential evidence surfaces. Separate items to prevent cross-transfer, and use clean tools or validated decontamination procedures as appropriate.\n\nContamination prevention is not a guarantee that contamination cannot occur. Potential contamination events must be documented honestly and assessed by qualified personnel.\n\n## Training scenario\nA responder crosses a marked area before the scene log is started. Record the known movement, identify the person if possible, and notify the scene lead. Do not erase or conceal the event.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-3",
+            "question": "Why should scene access be controlled and documented?",
+            "options": [
+              "To prevent all future challenges to evidence",
+              "To record who entered and help assess possible disturbance or contamination",
+              "To allow investigators to exclude inconvenient observations",
+              "To replace the chain-of-custody record"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Access records help reconstruct scene activity and assess possible disturbance or contamination; they do not guarantee integrity."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-4",
+    "title": "Module 4: Scene Documentation and Photography",
+    "description": "Create accurate contemporaneous records of the scene and its condition.",
+    "lessons": [
+      {
+        "id": "csi-les-4",
+        "title": "4.1 Notes, Photography, Sketches and Measurements",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Understand complementary forms of scene documentation and their limitations.",
+        "keyConcepts": [
+          "Contemporaneous notes",
+          "Overall photographs",
+          "Mid-range photographs",
+          "Close-up photographs",
+          "Scale",
+          "Sketch legend"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain why documentation should begin as early as practicable.\n- Distinguish overall, mid-range and close-up photographs.\n- Identify essential elements of a scene sketch and field notes.\n\n## Core lesson\nDocumentation should preserve the scene as observed, including relevant conditions, dates, times, personnel, actions and changes. Notes should be factual, legible, contemporaneous where practicable, and corrected transparently under applicable policy.\n\nPhotographs commonly include overall views to show context, mid-range views to show relationships, and close-up views to show detail. Where appropriate, capture close-up images with and without a scale, keeping the scale in the same plane as the feature being recorded. Follow local photography protocols and preserve original image files and metadata.\n\nA sketch supplements photographs. It should identify the location, orientation, relevant measurements, symbols, legend, author and date. A sketch is not a substitute for accurate measurements or photographs.\n\n## Training scenario\nA close-up photograph shows an object but not its location. Add contextual views and a measured sketch rather than relying on the close-up alone.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-4",
+            "question": "What is the purpose of an overall scene photograph?",
+            "options": [
+              "Show the broad context and spatial layout",
+              "Replace all measurements",
+              "Prove who committed the offence",
+              "Show microscopic detail"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Overall photographs document broad scene context and layout; mid-range and close-up views provide additional detail."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-5",
+    "title": "Module 5: Search Planning and Evidence Recognition",
+    "description": "Plan systematic searches and recognise potential evidence without over-interpreting it.",
+    "lessons": [
+      {
+        "id": "csi-les-5",
+        "title": "5.1 Search Strategies and Evidence Recognition",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Compare common search patterns and explain why search choice depends on scene conditions.",
+        "keyConcepts": [
+          "Search plan",
+          "Grid search",
+          "Line search",
+          "Spiral search",
+          "Zone search",
+          "Context"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Describe common systematic search patterns.\n- Explain how scene size, terrain, staffing and purpose influence search planning.\n- Distinguish a potential evidential item from a confirmed forensic finding.\n\n## Core lesson\nSearch strategies may include line or strip, grid, zone or quadrant, and spiral patterns. No single pattern is suitable for every scene. The scene lead selects and documents a method appropriate to the environment, available personnel, safety and search objective.\n\nSearchers should communicate coverage, avoid unnecessary movement, and record areas that could not be examined. An object is only a potential item of interest until its relevance and characteristics are assessed. Avoid assumptions based solely on appearance or location.\n\n## Training scenario\nA large multi-room training scene has separate teams. A zone plan assigns each team a defined area and requires a handover of searched and unsearched locations.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-5",
+            "question": "Which factor should guide selection of a scene search pattern?",
+            "options": [
+              "The pattern that looks most impressive",
+              "Scene layout, terrain, safety, resources and search objective",
+              "The assumption that evidence is evenly distributed",
+              "The desire to finish without documentation"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Search planning should reflect the actual scene, safety, available resources and the purpose of the search."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-6",
+    "title": "Module 6: Evidence Recognition, Collection and Packaging Principles",
+    "description": "Understand documentation, separation and preservation principles for different evidence types.",
+    "lessons": [
+      {
+        "id": "csi-les-6",
+        "title": "6.1 Evidence Handling and Packaging Fundamentals",
+        "duration": "35 mins read",
+        "type": "lecture",
+        "description": "Apply general evidence-handling principles and recognise when specialist procedures are required.",
+        "keyConcepts": [
+          "Unique item identifier",
+          "Separate packaging",
+          "Packaging integrity",
+          "Biological evidence",
+          "Trace evidence",
+          "Digital evidence"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain why items are documented before collection where practicable.\n- Describe the need to package items separately when appropriate.\n- Recognise that packaging requirements depend on evidence type and validated procedures.\n\n## Core lesson\nBefore collection, record an item's location, condition and relationship to the scene. Assign a unique identifier and document the collector, date, time and method according to applicable policy. Use suitable tools and packaging selected for the evidence type and any laboratory requirements.\n\nItems should generally be packaged separately where cross-transfer is possible. Biological materials may require specific drying, temperature, moisture-control and packaging procedures determined by validated protocols and qualified personnel. Digital devices require specialist handling to preserve data and avoid unintended changes. Do not apply one generic packaging method to every evidence type.\n\nSeal and label packages using the approved process. Any opening, resealing, transfer or change in condition must be documented.\n\n## Training scenario\nTwo items with possible trace material are placed together in one container. Identify the cross-transfer risk and explain why separate packaging may be required under the applicable procedure.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-6",
+            "question": "Why may two evidential items need separate packaging?",
+            "options": [
+              "To make the evidence bags look uniform",
+              "To reduce the risk of cross-transfer and preserve item identity",
+              "To avoid assigning item numbers",
+              "To remove the need for sealing"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Separate packaging can reduce cross-transfer and helps preserve the identity and integrity of each item."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-7",
+    "title": "Module 7: Chain of Custody and Evidence Continuity",
+    "description": "Record possession, transfer, storage and access throughout the evidence lifecycle.",
+    "lessons": [
+      {
+        "id": "csi-les-7",
+        "title": "7.1 Chain-of-Custody Records and Continuity",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Identify the information required to account for evidence handling and transfers.",
+        "keyConcepts": [
+          "Item identity",
+          "Custody transfer",
+          "Date and time",
+          "Purpose of transfer",
+          "Secure storage",
+          "Discrepancy reporting"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Explain the purpose of a chain-of-custody record.\n- Identify core information for each transfer.\n- Describe how to respond to a discrepancy without altering the record.\n\n## Core lesson\nA chain-of-custody record documents the identity and handling history of an item. Depending on local policy, it records the item identifier, description, person releasing it, person receiving it, date and time, purpose, location and relevant seal condition. Secure storage and access controls support continuity.\n\nA complete record does not by itself prove that an item was correctly collected or analysed. It allows reviewers to assess handling history alongside other documentation. Missing, inconsistent or mistaken entries must be reported and corrected transparently under policy; never backdate, fabricate or conceal a transfer.\n\n## Training scenario\nA transfer record is missing the receiving person's signature. Preserve the original record, report the omission, and follow the authorised correction procedure.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-7",
+            "question": "What should an investigator do when a custody record contains an omission?",
+            "options": [
+              "Fill it in later as if it was completed at the time",
+              "Destroy the record and create a clean one",
+              "Report it and follow the authorised transparent correction process",
+              "Ignore it if the item appears sealed"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Record discrepancies must be disclosed and corrected transparently under the applicable procedure."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csi-mod-8",
+    "title": "Module 8: Reporting, Review and Courtroom Readiness",
+    "description": "Prepare clear, balanced reports and understand the limits of forensic conclusions.",
+    "lessons": [
+      {
+        "id": "csi-les-8",
+        "title": "8.1 Forensic Reporting, Limitations and Professional Testimony",
+        "duration": "30 mins read",
+        "type": "lecture",
+        "description": "Communicate methods, observations, results, limitations and uncertainty accurately.",
+        "keyConcepts": [
+          "Objective reporting",
+          "Method description",
+          "Limitations",
+          "Uncertainty",
+          "Disclosure",
+          "Expert competence"
+        ],
+        "contentMarkdown": "## Learning objectives\n- Structure a clear and impartial scene report.\n- Distinguish observations, results, interpretations and conclusions.\n- Explain why limitations and uncertainty must be disclosed.\n\n## Core lesson\nA report should identify the assignment and authority, personnel, scene conditions, methods used, items documented or collected, relevant observations, transfers, deviations and limitations. It should be clear enough for another qualified person to understand what was done and what was not done.\n\nDo not claim that a method proves more than its scientific basis supports. Distinguish an observation from an inference and identify alternative explanations where relevant. Disclose limitations, inconclusive findings, contamination concerns and procedural deviations. Testimony must remain within the witness's actual training, experience and assigned role.\n\n## Training scenario\nA trainee is asked whether a scene photograph proves who handled an object. The appropriate response is that the photograph documents appearance and location at a point in time; it does not independently identify the person who handled the object.\n\n## Knowledge check\n",
+        "quiz": [
+          {
+            "id": "csi-q-8",
+            "question": "What should a responsible forensic report do when a result is limited or inconclusive?",
+            "options": [
+              "Omit the result",
+              "Convert the result into a definitive conclusion",
+              "Disclose the limitation and explain what can and cannot be concluded",
+              "Use stronger language to avoid uncertainty"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Transparent reporting includes limitations and avoids conclusions that exceed the available scientific support."
+          }
+        ]
+      }
+    ]
+  }
+]
   },
   {
     id: 'CYBER-301',
