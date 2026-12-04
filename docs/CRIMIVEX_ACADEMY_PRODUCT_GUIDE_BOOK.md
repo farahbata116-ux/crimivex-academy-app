@@ -67,9 +67,9 @@ Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simpl
 
 ## 8. Applications, privacy and account limitations
 
-The sponsorship application endpoint is designed to store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. Public intake is currently paused in both the form and API until the full privacy policy, retention schedule, data-subject rights process and controller/processor details are approved. The form does not send National ID or upload supporting documents. The current Admin Dashboard is not connected to the protected application-review API.
+The sponsorship application endpoint is designed to store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. Public intake is currently paused in both the form and API until the full privacy policy, retention schedule, data-subject rights process and controller/processor details are approved. The public API remains disabled unless the explicit environment flag CRIMIVEX_APPLICATION_INTAKE_ENABLED is set to true after approval. The form does not send National ID or upload supporting documents. The admin tab renders the dedicated SponsorshipAdminView, which calls the protected application-review API after administrator sign-in. The separate generic AdminDashboardView component is not the active review interface.
 
-Learner profile, enrolment, progress and XP interactions are prototype/session-only unless a verified persistent service is implemented. The payment gateway and certificate registry are not connected. Certificate issuance and verification actions are disabled.
+Learner profile, enrolment, progress and XP interactions are prototype/session-only unless a verified persistent service is implemented. The payment gateway and certificate registry are not connected. Certificate issuance and verification actions are disabled. Administrator authentication accepts bcrypt or scrypt password hashes only and requires a session secret of at least 32 characters.
 
 ## 9. Product readiness
 
