@@ -75,10 +75,12 @@ export const ForensicLabView: React.FC = () => {
     }, 200);
   };
 
-  // Bloodstain Angle Calculation: arcsin(Width / Length) in degrees
-  const clampedW = Math.min(stainWidth, stainLength);
-  const impactAngleRad = Math.asin(clampedW / stainLength);
-  const impactAngleDeg = (impactAngleRad * (180 / Math.PI)).toFixed(1);
+  // Idealised ellipse estimate is only valid when measured width does not exceed length.
+  const dimensionsValid = stainWidth <= stainLength;
+  const impactAngleRad = dimensionsValid ? Math.asin(stainWidth / stainLength) : null;
+  const impactAngleDeg = impactAngleRad === null
+    ? null
+    : (impactAngleRad * (180 / Math.PI)).toFixed(1);
 
   return (
     <div className="space-y-6">
@@ -365,10 +367,10 @@ export const ForensicLabView: React.FC = () => {
           <div className="border-b border-slate-800 pb-4">
             <h3 className="text-base font-bold text-slate-100 font-serif flex items-center space-x-2">
               <Target className="w-5 h-5 text-amber-400" />
-              <span>Comparison Microscope (Bullet & Shell Striation Alignment)</span>
+              <span>Illustrative Striation Alignment Exercise</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Align microscopic land and groove striation marks between crime scene bullet and suspect test-fired bullet.
+              Explore side-by-side orientation using synthetic graphics. These illustrations are not recovered toolmarks and cannot identify a firearm.
             </p>
           </div>
 
@@ -412,7 +414,7 @@ export const ForensicLabView: React.FC = () => {
 
               <div className="text-center">
                 <span className="text-xs font-mono text-slate-400">
-                  Striation Groove Alignment Error: {Math.abs(bulletRotation)}°
+                  Illustrative orientation adjustment: {Math.abs(bulletRotation)}°
                 </span>
               </div>
             </div>
@@ -457,12 +459,12 @@ export const ForensicLabView: React.FC = () => {
                 onClick={() => setBulletRotation(0)}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 font-bold text-xs transition shadow-md"
               >
-                Auto-Align Micro-Striations (0°)
+                Set Illustrative Alignment (0°)
               </button>
 
               {bulletRotation === 0 && (
                 <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-xs text-emerald-200 font-mono">
-                  ✓ STRIATION MATCH CONFIRMED: Microscopic scratches on land and grooves match test firing from seized Glock 19 (Serial #GK-9921).
+                  TRAINING SCENARIO: The two synthetic drawings share a preset visual pattern. Setting rotation to 0° is not a microscopic comparison and cannot identify a firearm or link evidence to a person.
                 </div>
               )}
             </div>
@@ -568,10 +570,10 @@ export const ForensicLabView: React.FC = () => {
           <div className="border-b border-slate-800 pb-4">
             <h3 className="text-base font-bold text-slate-100 font-serif flex items-center space-x-2">
               <Activity className="w-5 h-5 text-amber-400" />
-              <span>Bloodstain Pattern Angle of Impact Calculator</span>
+              <span>Bloodstain Pattern Angle Estimate (Idealised Ellipse)</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Calculate the angle of impact (α) using Balthazard's trigonometric ratio: sin(α) = Width / Length.
+              For a suitable, clearly defined elliptical stain, an idealised geometric estimate uses sin(α) = width / length. This estimate alone cannot determine source, velocity, or event sequence.
             </p>
           </div>
 
@@ -613,16 +615,19 @@ export const ForensicLabView: React.FC = () => {
 
               <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl font-mono text-xs space-y-2">
                 <p className="text-amber-400 font-bold">TRIGONOMETRIC RESULT:</p>
-                <p>Ratio (W/L) = {(clampedW / stainLength).toFixed(4)}</p>
+                <p>Ratio (W/L) = {dimensionsValid ? (stainWidth / stainLength).toFixed(4) : 'Invalid dimensions'}</p>
                 <p className="text-base font-bold text-slate-100">
-                  Impact Angle ($\alpha$) = <span className="text-amber-400">{impactAngleDeg}°</span>
+                  Geometric estimate = <span className="text-amber-400">{dimensionsValid ? impactAngleDeg + '°' : 'Not calculated'}</span>
                 </p>
+                {!dimensionsValid && (
+                  <p className="text-rose-300">Width must not exceed length. Check the measurements before calculating.</p>
+                )}
               </div>
             </div>
 
             <div className="lg:col-span-7 bg-slate-950 border border-slate-800 p-6 rounded-xl flex flex-col items-center justify-center">
               <span className="text-xs font-mono text-slate-400 mb-4">
-                VISUAL SPATTER ELLIPSE TRAJECTORY AT {impactAngleDeg}°
+                IDEALISED ELLIPSE VISUALISATION {dimensionsValid ? 'AT ' + impactAngleDeg + '°' : '(INVALID DIMENSIONS)'}
               </span>
 
               {/* Ellipse Graphic */}
@@ -630,17 +635,17 @@ export const ForensicLabView: React.FC = () => {
                 <div
                   style={{
                     width: `${stainLength * 4}px`,
-                    height: `${clampedW * 4}px`,
+                    height: `${stainWidth * 4}px`,
                     borderRadius: '50%',
                   }}
                   className="bg-rose-600/80 border-2 border-rose-400 shadow-[0_0_15px_rgba(225,29,72,0.6)] transition-all duration-300 flex items-center justify-center text-[10px] font-mono text-slate-100 font-bold"
                 >
-                  {impactAngleDeg}°
+                  {dimensionsValid ? impactAngleDeg + '°' : 'Check dimensions'}
                 </div>
               </div>
 
               <p className="text-[11px] text-slate-400 mt-4 text-center">
-                An impact angle of {impactAngleDeg}° indicates a {Number(impactAngleDeg) > 60 ? 'high-velocity perpendicular impact' : 'glancing low-angle spatter trajectory'}.
+                This is an idealised geometric estimate only. Do not infer impact velocity, force, direction of travel, or event sequence from this value alone.
               </p>
             </div>
           </div>
