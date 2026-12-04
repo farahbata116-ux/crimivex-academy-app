@@ -4,7 +4,7 @@ export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
   title: 'Founder & Instructor, CRIMIVEX Academy',
   avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=250&q=80',
-  bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Specializes in criminology theory, physical evidence preservation, and modern criminal justice frameworks for professional development.'
+  bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Develops independent educational materials in criminology, criminal justice, forensic science and cybersecurity, with emphasis on ethical learning and evidence limitations.'
 };
 
 export const INITIAL_CADET_PROFILE: CadetProfile = {
@@ -51,9 +51,9 @@ export const ACADEMY_COURSES: Course[] = [
     totalModules: 10,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Certified Criminology Foundation Scholar',
+    badgeEarned: 'Criminology Foundations Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-    description: 'An authoritative introduction to criminology and criminal justice systems. Explore Classical and Positivist criminological theories, elements of crime, due process, physical evidence standards, text-based reading materials, assignments, and ethical law enforcement practices.',
+    description: 'An introductory learning course on criminology and criminal justice systems. Explore Classical and Positivist criminological theories, elements of crime, due process, physical evidence standards, text-based reading materials, assignments, and ethical law enforcement practices.',
     progressPercent: 0,
     isEnrolled: false,
     enrollmentType: 'paid',
@@ -335,7 +335,7 @@ The state acts as a guardian or parent for juveniles who are neglected or delinq
             contentMarkdown: `### CRIM101 Master Capstone Exam
 Congratulations on reaching the final module of CRIM101 – Introduction to Criminology and Criminal Justice!
 
-Upon completing this evaluation and achieving a passing grade, your official CRIMIVEX Academy Certificate of Completion will be generated and logged in the public registry.
+Any completion record or certificate feature remains subject to future implementation and registry controls. This prototype does not issue or verify accredited qualifications.
 
 > *Signed: Farah Abdi Hassan, Founder & Lead Instructor, CRIMIVEX Academy*`,
             isCompleted: false,
@@ -373,9 +373,9 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     totalModules: 8,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Certified Crime Scene Documentation Specialist',
+    badgeEarned: 'Crime Scene Documentation Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
-    description: 'Learn physical crime scene cordon establishment, latent fingerprint powder development, shoe print casting, and meticulous evidence packaging.',
+    description: 'Study lawful scene management, safety, documentation, search planning, evidence handling, chain of custody and impartial reporting. This course is educational and does not qualify learners to conduct operational scene examinations.',
     progressPercent: 0,
     isEnrolled: false,
     modules: [
@@ -677,7 +677,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
   {
     id: 'CYBER-301',
     title: 'Cybersecurity Bootcamp',
-    subtitle: 'Intensive hands-on training covering network security fundamentals, threat vectors, system hardening, and defense protocols.',
+    subtitle: 'Structured defensive learning covering network security, risk, identity, system hardening, monitoring and incident response through synthetic scenarios.',
     category: 'Cybersecurity Education',
     level: 'Intermediate Field',
     instructor: FARAH_INSTRUCTOR,
@@ -689,7 +689,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     totalModules: 10,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Certified Cybersecurity Practitioner',
+    badgeEarned: 'Cybersecurity Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
     description: 'Comprehensive cybersecurity bootcamp focusing on defensive posture, vulnerability management, threat landscapes, and incident response fundamentals.',
     progressPercent: 0,
@@ -1082,9 +1082,9 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     totalModules: 8,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Threat Intelligence Analyst',
+    badgeEarned: 'Threat Intelligence Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    description: 'Master threat intelligence feeds, MITRE ATT&CK framework mapping, indicator of compromise (IOC) extraction, and threat actor profiling.',
+    description: 'Study threat intelligence requirements, responsible public-source research, indicator context, defensive behaviour mapping, analytic confidence and reporting.',
     progressPercent: 0,
     isEnrolled: false,
     modules: [
@@ -1389,7 +1389,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
   {
     id: 'FOR-401',
     title: 'Digital Forensics & Incident Response',
-    subtitle: 'Extract digital evidence from file systems, memory dumps, network packets, and mobile artifacts.',
+    subtitle: 'Study digital evidence authority, preservation, acquisition planning, operating-system and mobile artefacts, network records, validation and reporting limitations.',
     category: 'Cyber Forensics & OSINT',
     level: 'Senior Specialist',
     instructor: FARAH_INSTRUCTOR,
@@ -1401,9 +1401,9 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     totalModules: 8,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Digital Forensics Examiner',
+    badgeEarned: 'Digital Forensics Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-    description: 'Deep dive into digital evidence extraction, disk imaging analysis, timeline creation, and courtroom admissible forensic reporting.',
+    description: 'An educational introduction to digital-evidence preservation, file-system and metadata concepts, timeline interpretation, network and mobile artefacts, validation and transparent reporting. No real device examination or legal admissibility determination is performed.',
     progressPercent: 0,
     isEnrolled: false,
     modules: [
@@ -1720,9 +1720,9 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     totalModules: 6,
     enrolledCount: 0,
     rating: 0,
-    badgeEarned: 'Victim Advocacy Specialist',
+    badgeEarned: 'Victimology Learning Milestone (Non-accredited)',
     coverImage: 'https://images.unsplash.com/photo-1436450412740-6b988f486c6b?auto=format&fit=crop&w=800&q=80',
-    description: 'Examine victim-offender dynamics, victim precipitation theory, legal protections, and victim assistance programs within legal systems.',
+    description: 'Study victimology foundations, rights and procedural fairness, trauma-informed communication, safeguarding, accessibility and support-service evaluation.',
     progressPercent: 0,
     isEnrolled: false,
     modules: [
@@ -2008,9 +2008,9 @@ export const CADET_BADGES: CadetBadge[] = [
     id: 'badge-1',
     title: 'Criminology Foundation',
     category: 'Criminal Justice Fundamentals',
-    earnedDate: '2026-08-02',
+    earnedDate: undefined,
     icon: 'BookOpen',
-    description: 'Enrolled in CRIM101 and completed Module 1 Legal Frameworks.',
+    description: 'Example badge definition only; learner achievement data is not connected.',
     unlocked: false,
   },
   {
@@ -2033,18 +2033,4 @@ export const CADET_BADGES: CadetBadge[] = [
   }
 ];
 
-export const UPCOMING_WORKSHOPS: LiveWorkshop[] = [
-  {
-    id: 'ws-101',
-    title: 'CRIMIVEX Academic Orientation: Criminology Career Paths & Study Methods',
-    speaker: 'Farah Abdi Hassan',
-    speakerTitle: 'Founder & Instructor, CRIMIVEX Academy',
-    date: 'Saturday, Aug 8',
-    time: '14:00 EAT (60 mins)',
-    status: 'LIVE NOW',
-    attendees: 1,
-    topic: 'An introduction to course expectations, financial aid fee waivers for disadvantaged students, and criminological research methods.',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
-    zoomUrlPlaceholder: 'https://crimivex.academy/live/orientation'
-  }
-];
+export const UPCOMING_WORKSHOPS: LiveWorkshop[] = [];
