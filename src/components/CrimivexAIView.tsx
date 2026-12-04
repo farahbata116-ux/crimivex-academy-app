@@ -165,7 +165,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         <div>
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full #168BCB animate-pulse" />
-            <span className="text-xs font-mono font-black uppercase tracking-widest #80BCE5">
+            <span className="text-xs font-mono font-black uppercase tracking-widest text-[#80BCE5]">
               CRIMIVEX AI-ASSISTED LEARNING TOOLS
             </span>
             <span className="px-2 py-0.5 bg-black text-zinc-300 font-mono text-[9px] uppercase border border-white/10 font-bold">
@@ -195,7 +195,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               onClick={() => setActiveMode(m.id as any)}
               className={`flex-1 w-full py-3 text-xs font-black uppercase tracking-wider flex items-center justify-center space-x-2 transition ${
                 isActive
-                  ? '#168BCB #168BCB text-white shadow-lg'
+                  ? 'bg-[#168BCB] border-[#168BCB] text-white shadow-lg'
                   : 'bg-black text-zinc-400 hover:text-white hover:bg-zinc-800 border border-white/10'
               }`}
             >
@@ -214,7 +214,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             {/* Header */}
             <div className="bg-black p-4 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 #168BCB border #168BCB flex items-center justify-center font-black text-white text-xs uppercase tracking-wider">
+                <div className="w-10 h-10 bg-[#168BCB] border border-[#168BCB] flex items-center justify-center font-black text-white text-xs uppercase tracking-wider">
                   ROLE-PLAY
                 </div>
                 <div>
@@ -278,12 +278,12 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 value={cadetQuestion}
                 onChange={(e) => setCadetQuestion(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendInterrogation()}
-                className="flex-1 bg-zinc-900 border border-white/10 px-4 py-3 text-xs text-white placeholder-zinc-500 font-mono uppercase focus:outline-none focus:#168BCB"
+                className="flex-1 bg-zinc-900 border border-white/10 px-4 py-3 text-xs text-white placeholder-zinc-500 font-mono uppercase focus:outline-none focus:border-[#168BCB]"
               />
               <button
                 onClick={handleSendInterrogation}
                 disabled={isInterrogating || !cadetQuestion.trim()}
-                className="px-6 py-3 #168BCB hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-1.5 disabled:opacity-50"
+                className="px-6 py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-1.5 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">ASK</span>
@@ -356,7 +356,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               <button
                 onClick={handleRunCaseAnalysis}
                 disabled={isAnalyzing}
-                className="w-full py-3 #168BCB hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center justify-center space-x-2 shadow-md"
+                className="w-full py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center justify-center space-x-2 shadow-md"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isAnalyzing ? 'GENERATING EDUCATIONAL ANALYSIS...' : 'GENERATE EDUCATIONAL ANALYSIS'}</span>
@@ -421,7 +421,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             <button
               onClick={handleAskTutor}
               disabled={isAskingTutor}
-              className="px-8 py-3 #168BCB hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
+              className="px-8 py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
             >
               <Sparkles className="w-4 h-4" />
               <span>{isAskingTutor ? 'GENERATING EDUCATIONAL RESPONSE...' : 'ASK AI LEARNING ASSISTANT'}</span>
