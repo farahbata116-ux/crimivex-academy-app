@@ -1954,12 +1954,12 @@ Any completion record or certificate feature remains subject to future implement
 export const COLD_CASES: CaseFile[] = [
   {
     id: 'CASE-8821',
-    title: 'Educational Case File: The Disguised Binary Incident',
+    title: 'Fictional Educational Case File: File-Header Anomaly',
     codename: 'SIMULATION-01',
     track: 'Cyber Forensics & OSINT',
     difficulty: 'Intermediate',
     status: 'Open Cold Case',
-    summary: 'A company server recorded an anomaly where an image file uploaded to the public directory contained hidden binary headers. Cadets analyze magic bytes to determine file manipulation.',
+    summary: 'A synthetic training dataset contains a file whose extension and header bytes appear inconsistent. Learners describe the observation and identify what additional validation would be required; the exercise does not establish malware or intent.',
     location: 'Educational Training Server Lab',
     timestamp: 'August 2026',
     victim: 'Training Server Database',
@@ -1968,13 +1968,13 @@ export const COLD_CASES: CaseFile[] = [
       {
         id: 's1',
         name: 'Victor Kroll',
-        role: 'Former Systems Administrator',
+        role: 'Fictional test account',
         age: 42,
         occupation: 'IT Specialist',
-        alibi: 'Claims he was off duty during the upload log timestamp.',
+        alibi: 'Synthetic profile detail only; no real person or alibi is represented.',
         suspicionLevel: 'Prime Suspect',
         avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80',
-        notes: 'Had access credentials to server directory.',
+        notes: 'The scenario provides no verified attribution evidence.',
         keyQuote: '"I was not logged into the administrator portal at 02:00 AM."'
       }
     ],
@@ -1983,9 +1983,9 @@ export const COLD_CASES: CaseFile[] = [
         id: 'EV-8821-A',
         name: 'File Header Sample (uploaded_image.png)',
         type: 'Hex Dump',
-        description: 'File extension displays .png, but header magic bytes offset 0x00 reads 4D 5A (Windows Executable header MZ).',
+        description: 'Synthetic sample: filename extension is .png while the first bytes are 4D 5A. This is an observation requiring validation; it does not establish malware, execution or intent.',
         foundLocation: '/var/www/uploads/assets/',
-        collectedBy: 'Forensic Lab Student',
+        collectedBy: 'Synthetic training dataset',
         chainOfCustodyVerified: true,
       }
     ],
@@ -1993,12 +1993,12 @@ export const COLD_CASES: CaseFile[] = [
       question: 'Based on the hex dump of uploaded_image.png (magic bytes 4D 5A), what anomaly is present?',
       options: [
         'The file is an unaltered JPEG photo',
-        'The magic bytes 4D 5A indicate it is an executable binary file disguised with a .png extension',
+        'The first bytes resemble an MZ header despite the .png extension; file type and intent require further validation',
         'The file is an audio recording',
         'The file was created on a Linux server'
       ],
       correctIndex: 1,
-      explanation: 'The header offset 0x00 displays "4D 5A" which corresponds to DOS/Windows Executable (MZ) format header. Renaming an executable payload to .png is a common evasion technique.'
+      explanation: 'The bytes 4D 5A are associated with an MZ/DOS executable header. A short signature is only an initial clue: validate the full file structure and context. It does not prove that the file is malicious, executed or deliberately disguised.'
     }
   }
 ];
