@@ -74,7 +74,7 @@ export default function App() {
       ...updatedProfile,
       uploadedVerificationDocs: prev.uploadedVerificationDocs,
     }));
-    showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
+    showToast('Profile details updated in this browser session only. Permanent account registration is not connected.');
   };
 
   // Handle Course Enrollment Confirmation
@@ -85,13 +85,13 @@ export default function App() {
           ? {
               ...c,
               isEnrolled: true,
-              certificatePaid: withCertificate || isFreeAid,
+              certificatePaid: false,
               enrollmentType: isFreeAid ? 'financial_aid' : 'paid',
             }
           : c
       )
     );
-    showToast('🎓 Course enrollment confirmed! Access granted to full syllabus.');
+    showToast('Course access is available in this browser session only. No payment or permanent enrolment record was created.');
   };
 
   // Handle Financial Aid Sponsorship Request
