@@ -149,15 +149,15 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </div>
             <div>
               <span className="text-slate-400 text-[9px] block uppercase">DATE ISSUED</span>
-              <span className="text-white font-bold">{certificate.issueDate}</span>
+              <span className="text-white font-bold">Not issued — prototype record only</span>
             </div>
             <div>
               <span className="text-slate-400 text-[9px] block uppercase">GRADE / SCORE</span>
-              <span className="text-emerald-400 font-bold">{certificate.grade}</span>
+              <span className="text-emerald-400 font-bold">Not assessed</span>
             </div>
             <div>
               <span className="text-slate-400 text-[9px] block uppercase">STATUS</span>
-              <span className="text-emerald-400 font-bold uppercase">{certificate.status}</span>
+              <span className="text-emerald-400 font-bold uppercase">Not verified</span>
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                 </div>
                 <div className="text-[9px] text-slate-300 font-mono break-all leading-tight">
                   <span className="text-cyan-400 font-bold block mb-0.5">NOT ISSUED — REGISTRY NOT CONNECTED</span>
-                  {certificate.verificationHash.slice(0, 32)}...
+                  Not available — registry not connected
                 </div>
               </div>
             </div>
