@@ -121,12 +121,7 @@ export default function App() {
             lesson.id === lessonId ? { ...lesson, isCompleted: true } : lesson
           ),
         }));
-        const totalLessons = updatedModules.reduce((total, module) => total + module.lessons.length, 0);
-        const completedLessons = updatedModules.reduce(
-          (total, module) => total + module.lessons.filter((lesson) => lesson.isCompleted).length,
-          0
-        );
-        const progressPercent = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+        const progressPercent = calculateCourseProgress(updatedModules);
         return { ...course, modules: updatedModules, progressPercent };
       })
     );
