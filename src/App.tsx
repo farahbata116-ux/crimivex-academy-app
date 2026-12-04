@@ -5,7 +5,8 @@ import {
   CaseFile, 
   CadetProfile, 
   Suspect,
-  FinancialStatusCategory
+  FinancialStatusCategory,
+  UserRole
 } from './types';
 import { 
   INITIAL_CADET_PROFILE, 
@@ -96,36 +97,13 @@ export default function App() {
 
   // Handle Financial Aid Sponsorship Request
   const handleApplyAid = (
-    courseId: string,
-    status: FinancialStatusCategory,
+    _courseId: string,
+    _status: FinancialStatusCategory,
     _docName: string,
     _docType: string,
-    reason: string
+    _reason: string
   ) => {
-    // A front-end request is not an approval. Do not unlock courses or mark documents verified.
-    setCourses((prev) =>
-      prev.map((c) =>
-        c.id === courseId
-          ? { ...c, financialAidStatus: 'pending', financialAidReason: reason }
-          : c
-      )
-    );
-
-    setCadet((prev) => ({
-      ...prev,
-      financialStatus: status,
-      recentActivity: [
-        {
-          id: `act-${Date.now()}`,
-          action: 'Submitted a financial-assistance request for review',
-          timestamp: 'Just now',
-          xpGained: 0,
-        },
-        ...prev.recentActivity,
-      ],
-    }));
-
-    showToast('Assistance request noted in this session — pending manual review. No waiver or course access has been granted.');
+    showToast('Financial-assistance intake is paused. No request was submitted or stored.');
   };
 
   // Handle lesson completion & XP award (session-only prototype progress).
@@ -431,7 +409,7 @@ export default function App() {
           <span>•</span>
           <span>APPLICATION INTAKE: PAUSED | COURSE TUITION LISTED: KSH 3,000 | PAYMENT DISABLED | CERTIFICATE SERVICE: NOT AVAILABLE</span>
           <span>•</span>
-          <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
+          <span>FINANCIAL-ASSISTANCE INTAKE PAUSED PENDING PRIVACY APPROVAL</span>
           <span>•</span>
           <span>LEARN. INVESTIGATE. LEAD.</span>
         </div>
