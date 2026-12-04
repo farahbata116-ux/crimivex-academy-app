@@ -1953,38 +1953,38 @@ Any completion record or certificate feature remains subject to future implement
 
 export const COLD_CASES: CaseFile[] = [
   {
-    id: 'CASE-8821',
+    id: 'SIM-CASE-01',
     title: 'Fictional Educational Case File: File-Header Anomaly',
     codename: 'SIMULATION-01',
     track: 'Cyber Forensics & OSINT',
     difficulty: 'Intermediate',
-    status: 'Open Cold Case',
+    status: 'Training Simulation',
     summary: 'A synthetic training dataset contains a file whose extension and header bytes appear inconsistent. Learners describe the observation and identify what additional validation would be required; the exercise does not establish malware or intent.',
-    location: 'Educational Training Server Lab',
-    timestamp: 'August 2026',
-    victim: 'Training Server Database',
+    location: 'Fictional training environment',
+    timestamp: 'Synthetic scenario date',
+    victim: 'Synthetic training environment',
     coverImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
     suspects: [
       {
         id: 's1',
         name: 'Fictional Account Holder A',
         role: 'Fictional test account',
-        age: 42,
-        occupation: 'IT Specialist',
+        age: 0,
+        occupation: 'Synthetic profile',
         alibi: 'Synthetic profile detail only; no real person or alibi is represented.',
         suspicionLevel: 'Unverified Lead',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80',
+        avatar: '',
         notes: 'The scenario provides no verified attribution evidence.',
         keyQuote: '"I was not logged into the administrator portal at 02:00 AM."'
       }
     ],
     evidence: [
       {
-        id: 'EV-8821-A',
+        id: 'SIM-EV-01',
         name: 'File Header Sample (uploaded_image.png)',
         type: 'Hex Dump',
         description: 'Synthetic sample: filename extension is .png while the first bytes are 4D 5A. This is an observation requiring validation; it does not establish malware, execution or intent.',
-        foundLocation: '/var/www/uploads/assets/',
+        foundLocation: 'Synthetic training dataset; no physical scene',
         collectedBy: 'Synthetic training dataset',
         chainOfCustodyVerified: false,
       }
