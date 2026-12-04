@@ -83,6 +83,10 @@ A course is not release-ready solely because source content exists. Readiness re
 7. Successful TypeScript and production build checks.
 8. Preview deployment review and release approval.
 
-## 10. Document control
+## 10. References
+
+An initial authoritative reference register is maintained in `docs/ACADEMY_AUTHORITATIVE_REFERENCES.md`. It includes NIJ crime-scene guidance, NIST cybersecurity and incident-response publications, MITRE ATT&CK, SWGDE digital-evidence best practices and the UN victims' rights declaration. These sources are reference materials only; they do not endorse CRIMIVEX Academy. Kenya-specific legal authorities and expert review remain required.
+
+## 11. Document control
 
 This guide book describes the review-branch curriculum and known limits. Update it when the actual source, interface, assessment rules or product scope changes. Do not describe proposed features as delivered or untested work as verified.
