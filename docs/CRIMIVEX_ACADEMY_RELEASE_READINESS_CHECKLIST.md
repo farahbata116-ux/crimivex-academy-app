@@ -45,7 +45,10 @@
 - [x] Clarify the admin dashboard is not connected to the application-review API.
 - [ ] Approve data controller details, lawful basis, retention, rights process, processor disclosure and security controls.
 - [ ] Approve privacy requirements and explicitly decide whether public application intake may be re-enabled.
-- [ ] Connect authenticated application review UI to the protected API and test it.
+- [x] Dedicated SponsorshipAdminView is connected to the protected application-review API.
+- [ ] Test authenticated sign-in, list retrieval, status updates, audit entries and award-slot handling with configured credentials and non-sensitive test data.
+- [x] Remove weak SHA-256 password-hash fallback; require bcrypt or scrypt and a session secret of at least 32 characters.
+- [x] Add no-store response headers to application and admin endpoints.
 - [ ] Security review of public submission endpoint, admin session and database permissions.
 
 ## 5. Application behaviour
