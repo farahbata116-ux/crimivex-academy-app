@@ -44,7 +44,7 @@
 - [x] Document actual API fields and database tables in the draft data-handling notice.
 - [x] Clarify the admin dashboard is not connected to the application-review API.
 - [ ] Approve data controller details, lawful basis, retention, rights process, processor disclosure and security controls.
-- [ ] Decide whether public application intake may be enabled.
+- [ ] Approve privacy requirements and explicitly decide whether public application intake may be re-enabled.
 - [ ] Connect authenticated application review UI to the protected API and test it.
 - [ ] Security review of public submission endpoint, admin session and database permissions.
 
