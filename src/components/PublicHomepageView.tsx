@@ -129,7 +129,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               className="bg-zinc-900 hover:bg-zinc-800 border-2 border-slate-700 hover:border-cyan-500 text-white font-mono font-bold text-xs md:text-sm uppercase tracking-wider px-6 py-4 transition flex items-center space-x-2"
             >
               <BookOpen className="w-5 h-5 text-cyan-400" />
-              <span>BROWSE TRAINING PROGRAMS</span>
+              <span>BROWSE COURSES</span>
             </button>
 
             <button
@@ -279,7 +279,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Level: <strong>{course.level}</strong></span>
                   </div>
                   <div className="flex justify-between text-slate-400 text-[11px]">
-                    <span>Assessment: <strong>Quizzes & Capstone Exam</strong></span>
+                    <span>Assessment: <strong>Module knowledge checks</strong></span>
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-cyan-400 font-bold text-[11px]">
@@ -293,7 +293,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-white font-black text-sm">
                     {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Free with Support)</span>
+                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Support requests subject to review)</span>
                   </span>
                 </div>
 
