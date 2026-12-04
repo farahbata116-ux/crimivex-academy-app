@@ -529,15 +529,15 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               <ul className="space-y-2 text-slate-300">
                 <li className="flex justify-between">
                   <span>Average Pass Rate</span>
-                  <span className="font-bold text-emerald-400">94.2%</span>
+                  <span className="font-bold text-emerald-400">Not connected</span>
                 </li>
                 <li className="flex justify-between">
                   <span>Certificate registry</span>
-                  <span className="font-bold text-white">Not connected Validated</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Financial Aid Recipients</span>
-                  <span className="font-bold text-cyan-400">410 Students (100% Waiver)</span>
+                  <span>Financial-aid award records</span>
+                  <span className="font-bold text-cyan-400">Not connected</span>
                 </li>
               </ul>
             </div>
