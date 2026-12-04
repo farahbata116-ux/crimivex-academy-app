@@ -77,7 +77,7 @@ export const AboutView: React.FC = () => {
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
             <span className="text-slate-500 text-[10px] uppercase font-bold block">FOUNDER & INSTRUCTOR</span>
             <h3 className="text-base font-black text-white uppercase">Farah Abdi Hassan</h3>
-            <span className="text-slate-400 text-[10px] block">Lead Academic Faculty & Director</span>
+            <span className="text-slate-400 text-[10px] block">Founder & Curriculum Director</span>
           </div>
 
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
@@ -188,7 +188,7 @@ export const AboutView: React.FC = () => {
               <span>Intellectual Property</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              All course materials, videos, assessments, logos, certificates, and learning resources are the intellectual property of CRIMIVEX Academy unless otherwise stated. Unauthorized copying, distribution, or commercial use is prohibited.
+              CRIMIVEX Academy materials may include original work and third-party content subject to separate rights. Ownership and permitted use must be identified for each asset; third-party rights are not transferred to the Academy.
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export const AboutView: React.FC = () => {
               <span>Privacy</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              The Academy collects only the information necessary to provide educational services and protect user accounts. Personal information is handled in accordance with the Academy's Privacy Policy.
+              The prototype has no verified live learner database. Before collecting real learner data, CRIMIVEX Academy must publish and implement an appropriate privacy notice, lawful basis, retention rules and data-security controls.
             </p>
           </div>
 
@@ -218,7 +218,7 @@ export const AboutView: React.FC = () => {
 
         {/* Acceptance Notice */}
         <div className="bg-cyan-950/40 border border-cyan-500/50 p-4 text-cyan-300 text-xs font-bold uppercase tracking-wider text-center">
-          ACCEPTANCE: By creating an account or using the CRIMIVEX Academy app, you acknowledge that you have read, understood, and agreed to these Legal & Compliance terms.
+          PROJECT NOTICE: This information describes a development prototype. It is not a substitute for a complete, legally reviewed privacy policy or terms of service.
         </div>
       </div>
 
@@ -290,7 +290,7 @@ export const AboutView: React.FC = () => {
             </h2>
           </div>
           <span className="text-xs font-mono bg-red-600 text-white px-3 py-1 font-bold uppercase tracking-widest">
-            LEAD ACADEMIC FACULTY
+            FOUNDER & CURRICULUM DIRECTOR
           </span>
         </div>
 
@@ -299,8 +299,8 @@ export const AboutView: React.FC = () => {
           <div className="space-y-4">
             <div className="relative border border-white/20 overflow-hidden bg-zinc-900 group">
               <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
-                alt="Farah Abdi Hassan - Founder & Instructor"
+                src="" 
+                alt="Founder profile image not provided"
                 className="w-full h-80 object-cover object-top grayscale hover:grayscale-0 transition duration-500"
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
