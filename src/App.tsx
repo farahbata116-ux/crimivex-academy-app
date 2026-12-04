@@ -54,7 +54,7 @@ export default function App() {
 
   // Modal States
   const isPromoCampaign = new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26';
-  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(isPromoCampaign);
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(false);
   const [isMobileAppModalOpen, setIsMobileAppModalOpen] = useState<boolean>(false);
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
