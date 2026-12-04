@@ -769,7 +769,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <span>COURSE ENROLLMENT & PERFORMANCE ANALYTICS</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Comprehensive data on student completion rates, assessment averages, and course popularity metrics.
+                Live enrolment, completion, assessment and popularity data are not connected. No learner analytics are displayed or exported.
               </p>
             </div>
 
@@ -779,9 +779,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   academy: "CRIMIVEX Academy",
                   exportDate: new Date().toISOString(),
                   metrics: [
-                    { course: "CRIM101", enrolled: 1420, completionRate: "78%", avgScore: "86.4%" },
-                    { course: "CSI101", enrolled: Not connected, completionRate: "65%", avgScore: "Not connected" },
-                    { course: "CYBER301", enrolled: Not connected, completionRate: "52%", avgScore: "Not connected" }
+                    { course: "CRIM101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
+                    { course: "CSI101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
+                    { course: "CYBER301", enrolled: Not connected, completionRate: "Not connected", avgScore: "Not connected" }
                   ]
                 };
                 exportDataJSON(report, `CRIMIVEX_Course_Analytics_${new Date().toISOString().split('T')[0]}`);
@@ -797,14 +797,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">MOST POPULAR COURSE</span>
               <div className="text-lg font-black text-white">CRIM101 – Intro to Criminology</div>
-              <div className="text-2xl font-black text-cyan-400">1,420 Cadets</div>
-              <p className="text-[10px] text-slate-400">100% Online Self-Paced Format</p>
+              <div className="text-2xl font-black text-cyan-400">Not connected</div>
+              <p className="text-[10px] text-slate-400">Self-paced learning prototype</p>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">AVERAGE ASSESSMENT PASS RATE</span>
               <div className="text-lg font-black text-white">Academy Quiz Average</div>
-              <div className="text-2xl font-black text-emerald-400">84.5% Score</div>
+              <div className="text-2xl font-black text-emerald-400">Not connected</div>
               <p className="text-[10px] text-slate-400">Passing score benchmark: 70%+</p>
             </div>
 
@@ -836,22 +836,22 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <tbody className="divide-y divide-slate-800 text-slate-200">
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CRIM101 – Introduction to Criminology</td>
-                    <td className="p-3 font-bold text-cyan-400">1,420 Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">78%</td>
-                    <td className="p-3 text-emerald-400 font-bold">86.4%</td>
-                    <td className="p-3 font-bold text-white">1,050</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CSI101 – Crime Scene Investigation</td>
                     <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">65%</td>
                     <td className="p-3 text-emerald-400 font-bold">Not connected</td>
-                    <td className="p-3 font-bold text-white">637</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CYBER301 – Cybersecurity & Digital Forensics</td>
                     <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
-                    <td className="p-3 text-yellow-400 font-bold">52%</td>
+                    <td className="p-3 text-yellow-400 font-bold">Not connected</td>
                     <td className="p-3 text-emerald-400 font-bold">Not connected</td>
                     <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
@@ -889,7 +889,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   totalScholarshipsKSh: 2050000,
                   certificateFeesKSh: 840000,
                   unpaidBalancesKSh: 120000,
-                  verifiedTransactionsCount: 1420
+                  verifiedTransactionsCount: 'Not connected'
                 };
                 exportDataJSON(financialReport, `CRIMIVEX_Financial_Audit_Report_${new Date().toISOString().split('T')[0]}`);
               }}
@@ -969,10 +969,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Award className="w-5 h-5 text-cyan-400" />
-                <span>OFFICIAL CERTIFICATE GENERATION & VERIFICATION LEDGER</span>
+                <span>CERTIFICATE REGISTRY STATUS</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Issue, track, validate, or revoke official CRIMIVEX Academy certificates with unique document identification serials.
+                Certificate issuance is disabled. The authorised registry, verification service and issuer controls are not connected.
               </p>
             </div>
 
