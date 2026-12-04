@@ -4,6 +4,8 @@ import analyzeCase from '../api/ai/analyze-case';
 import generateCase from '../api/ai/generate-case';
 import interrogate from '../api/ai/interrogate-suspect';
 import tutor from '../api/ai/tutor';
+import sponsorship from '../api/sponsorship';
+import adminApplications from '../api/admin/applications';
 
 function mockResponse() {
   const response: any = {
@@ -70,4 +72,25 @@ test('AI serverless routes validate required learner input', async () => {
     if (previous === undefined) delete process.env.CRIMIVEX_AI_ENABLED;
     else process.env.CRIMIVEX_AI_ENABLED = previous;
   }
+});
+
+test('public sponsorship intake remains paused by default', async () => {
+  const previous = process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+  delete process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+  try {
+    const res = mockResponse();
+    await sponsorship({ method: 'POST', body: {} }, res);
+    assert.equal(res.statusCode, 503);
+    assert.equal(res.headers['Cache-Control'], 'no-store');
+  } finally {
+    if (previous === undefined) delete process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+    else process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED = previous;
+  }
+});
+
+test('sponsorship application records cannot be read without an administrator session', async () => {
+  const res = mockResponse();
+  await adminApplications({ method: 'GET', headers: {} }, res);
+  assert.equal(res.statusCode, 401);
+  assert.equal(res.headers['Cache-Control'], 'no-store');
 });
