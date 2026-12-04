@@ -33,7 +33,7 @@ export const AboutView: React.FC = () => {
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-sm font-mono mt-2 max-w-3xl leading-relaxed">
-              To provide accessible, ethical, and professional learning in criminology, criminal justice, forensic science, and cybersecurity through modern digital education.
+              To provide accessible, ethical, and educational learning materials in criminology, criminal justice, forensic science and cybersecurity through modern digital education.
             </p>
           </div>
           <div className="bg-zinc-950 border border-cyan-500/30 p-4 font-mono text-xs space-y-1 text-right shadow-md">
@@ -106,7 +106,7 @@ export const AboutView: React.FC = () => {
         <div className="bg-zinc-950 border-l-4 border-cyan-500 p-5 space-y-2">
           <span className="text-cyan-400 font-bold uppercase text-[11px] block">OUR MISSION</span>
           <p className="text-white text-sm leading-relaxed font-bold">
-            "To provide accessible, ethical, and professional learning in criminology, criminal justice, forensic science, and cybersecurity through modern digital education."
+            "To provide accessible, ethical, and educational learning materials in criminology, criminal justice, forensic science and cybersecurity through modern digital education."
           </p>
         </div>
       </div>
