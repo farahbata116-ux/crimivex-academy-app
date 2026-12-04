@@ -16,6 +16,10 @@ Never paste these values into chat, source files, screenshots or issue comments.
 
 The shared Gemini client returns HTTP 503 unless `CRIMIVEX_AI_ENABLED=true` is explicitly configured and `GEMINI_API_KEY` is present. Keep AI disabled until request authentication or abuse controls, rate limiting, usage budgets and provider error handling are reviewed. Never expose the Gemini key in browser code.
 
+## Sponsorship award gate
+
+The administrator API rejects award creation unless `CRIMIVEX_SPONSORSHIP_AWARDS_ENABLED=true`. Keep this flag unset until a real funding commitment, eligibility rules, award terms and a documented approval process exist. The review interface keeps award actions disabled by default.
+
 ## Public application intake gate
 
 The public form and API are intentionally paused. The API returns HTTP 503 unless `CRIMIVEX_APPLICATION_INTAKE_ENABLED=true` is explicitly configured. Do not enable that flag until the full privacy notice, lawful basis, data retention schedule, data-subject request process, data controller details and processor disclosure have been approved and published.
