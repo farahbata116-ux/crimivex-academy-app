@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT || 3000);
 
 function sendAiError(res: any, error: unknown, label: string) {
   if (error instanceof GeminiNotConfiguredError) {
-    return res.status(503).json({ error: "AI service is not configured. The learning interface remains available without AI." });
+    return res.status(503).json({ error: "AI service is currently disabled or not configured. The learning interface remains available without AI." });
   }
   console.error(label, error instanceof Error ? error.message : "Unknown error");
   return res.status(502).json({ error: "The AI service could not complete this request. Please try again later." });
