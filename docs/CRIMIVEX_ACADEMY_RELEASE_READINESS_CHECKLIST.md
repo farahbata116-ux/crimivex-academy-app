@@ -1,0 +1,82 @@
+# CRIMIVEX Academy — Release Readiness Checklist
+
+**Review branch:** `quality/forensic-lab-accuracy`  
+**Base branch:** `main`  
+**Status:** Preview candidate; not approved for production release.
+
+## 1. Curriculum and learning content
+
+- [x] Reconcile the source catalogue: six course records, not thirteen.
+- [x] Populate CSI-101: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Populate CRIM-202: 6 modules / 6 lessons / 6 knowledge checks.
+- [x] Populate CYBER-301: 10 modules / 10 lessons / 10 knowledge checks.
+- [x] Populate CYBER-302: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Populate FOR-401: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Reconcile course duration metadata to conservative workload estimates.
+- [ ] Subject-matter expert review and authoritative reference validation.
+- [ ] Test every lesson, knowledge check, answer index and explanation in the browser.
+
+## 2. Forensic and cyber accuracy
+
+- [x] Remove unsupported fingerprint AFIS and match-probability claims.
+- [x] Clarify DNA lanes are synthetic and do not establish match probability.
+- [x] Clarify ballistics alignment is not firearm identification.
+- [x] Clarify cyber file signatures do not establish malware or intent.
+- [x] Correct bloodstain ellipse handling and remove unsupported velocity/direction claims.
+- [x] Label cold-case content as fictional and training-only.
+- [ ] Independent forensic subject-matter review of all five lab simulations.
+
+## 3. Institutional and public-facing accuracy
+
+- [x] State the Academy is independent, unregistered and in development.
+- [x] State it is not accredited, not a forensic laboratory and does not award government-accredited degrees.
+- [x] Remove fabricated learner testimonials, enrolment counts, satisfaction scores and scholarship totals.
+- [x] Remove unverified workshop announcements and mark the workshop list empty.
+- [x] Disable certificate issuance, printing, download, sharing and verification actions.
+- [x] Remove unsupported certificate fees and claims from learner-facing flows.
+- [x] Clarify progress, XP, admin and instructor interface actions are prototype/session-only where applicable.
+- [ ] Approve and publish complete legal terms and privacy notice.
+
+## 4. Privacy, identity and applications
+
+- [x] Remove unnecessary National ID field from the application form.
+- [x] Add explicit consent for the application data submitted to the API.
+- [x] Document actual API fields and database tables in the draft data-handling notice.
+- [x] Clarify the admin dashboard is not connected to the application-review API.
+- [ ] Approve data controller details, lawful basis, retention, rights process, processor disclosure and security controls.
+- [ ] Decide whether public application intake may be enabled.
+- [ ] Connect authenticated application review UI to the protected API and test it.
+- [ ] Security review of public submission endpoint, admin session and database permissions.
+
+## 5. Application behaviour
+
+- [x] Correct lesson progress to derive from completed lessons rather than a fixed 25% increment.
+- [x] Prevent duplicate XP for already completed lessons in the current session.
+- [x] Add a completion action for lessons without a quiz.
+- [x] Clarify progress and profile changes are session-only.
+- [ ] Verify learner progress persistence and account lifecycle before any production learner-data claims.
+- [ ] Test mobile and desktop registration, enrolment, lesson, quiz and admin flows.
+
+## 6. Engineering verification
+
+- [x] Add a GitHub Actions workflow for TypeScript and production-build checks.
+- [x] Vercel production build command completed on the earlier preview commit.
+- [ ] GitHub Actions TypeScript check must pass on the latest branch head.
+- [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes.
+- [ ] Review latest deployment logs and runtime errors.
+- [ ] Address or explicitly accept the 668 kB initial JavaScript chunk warning.
+- [ ] Confirm no secrets or private environment values are exposed.
+- [ ] Perform responsive browser acceptance on a small Android viewport and desktop.
+- [ ] Verify all API routes, authentication and data persistence with non-sensitive test data.
+
+## 7. Documentation
+
+- [x] Academic course inventory audit updated.
+- [x] Forensic lab QA review updated.
+- [x] CRIMIVEX Academy Product Guide Book draft created.
+- [x] Draft data-handling notice created.
+- [x] This release checklist records status and evidence.
+
+## Release decision
+
+**Not production-ready yet.** The review branch is a preview candidate only. Production release requires the outstanding legal/privacy, authenticated application-review, TypeScript, latest deployment, runtime, subject-matter and browser acceptance gates to pass. The PR must remain unmerged until these are resolved.
