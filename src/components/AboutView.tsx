@@ -24,7 +24,7 @@ export const AboutView: React.FC = () => {
           <div>
             <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-2">
               <Shield className="w-4 h-4 text-cyan-400" />
-              <span>OFFICIAL ACADEMY OVERVIEW & PROFILE</span>
+              <span>INDEPENDENT PROJECT OVERVIEW</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
               CRIMIVEX ACADEMY PROFILE
@@ -54,7 +54,7 @@ export const AboutView: React.FC = () => {
             </h2>
           </div>
           <span className="bg-cyan-500 text-black px-3 py-1 font-black text-xs uppercase tracking-widest">
-            OFFICIAL PROFILE
+            DEVELOPMENT PROFILE
           </span>
         </div>
 
@@ -83,7 +83,7 @@ export const AboutView: React.FC = () => {
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
             <span className="text-slate-500 text-[10px] uppercase font-bold block">TRAINING PROGRAMS</span>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              Professional short courses, certificate programs, and digital learning opportunities designed to provide practical knowledge and career-focused skills.
+              Self-paced learning materials and educational simulations are in development. No accreditation or professional qualification is claimed.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export const AboutView: React.FC = () => {
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
             <span className="text-slate-500 text-[10px] uppercase font-bold block">CERTIFICATE VERIFICATION</span>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              Secure certificate validation system to support authenticity and verification of issued certificates.
+              The certificate registry is not connected. No certificate is verified by this prototype.
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export const AboutView: React.FC = () => {
             </div>
           </div>
           <span className="bg-cyan-500 text-black px-3 py-1 font-black text-xs uppercase tracking-widest">
-            OFFICIAL TERMS & POLICIES
+            PROJECT INFORMATION & LIMITATIONS
           </span>
         </div>
 
@@ -137,7 +137,7 @@ export const AboutView: React.FC = () => {
               <span>About CRIMIVEX Academy</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              CRIMIVEX Academy is an independent online professional training academy that delivers self-paced learning in Criminology, Criminal Justice, Forensic Science, Cybersecurity, and related professional fields.
+              CRIMIVEX Academy is an independent, unregistered educational initiative in development, creating self-paced educational materials in criminology, criminal justice, forensic science and cybersecurity.
             </p>
           </div>
 
@@ -148,10 +148,10 @@ export const AboutView: React.FC = () => {
               <span>Legal Status</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              CRIMIVEX Academy is not currently an accredited university and does not award bachelor's, master's, doctoral, or other academic degree qualifications.
+              CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not an accredited institution or forensic laboratory.
             </p>
             <p className="text-slate-400 leading-relaxed text-[10px] pt-1">
-              Certificates issued by CRIMIVEX Academy are Certificates of Completion or Professional Training Certificates for the specific course completed. They are not government-recognized academic degrees unless expressly authorized by the relevant regulatory authority.
+              The prototype does not currently operate an authorised certificate registry. No government-accredited degree or qualification is awarded. Any future learning-completion document must be clearly described as non-accredited.
             </p>
           </div>
 
@@ -229,7 +229,7 @@ export const AboutView: React.FC = () => {
           <span>OFFICIAL LEGAL DISCLAIMER & ACADEMIC NOTICE</span>
         </div>
         <p className="text-xs md:text-sm font-mono leading-relaxed text-amber-200/90 pl-8">
-          "CRIMIVEX Academy is an independent online education and professional training platform. Courses provide skills development and professional learning. Certificates issued by CRIMIVEX Academy are certificates of completion and are not equivalent to government-accredited diplomas or degrees unless formally recognized by relevant authorities."
+          "CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not accredited, is not a forensic laboratory and does not award government-accredited degrees or qualifications. Course materials and simulations are educational only."
         </p>
       </div>
 
@@ -242,7 +242,7 @@ export const AboutView: React.FC = () => {
           </div>
           <h3 className="text-xl font-black text-white uppercase tracking-wider">OUR MISSION</h3>
           <p className="text-xs text-zinc-400 font-mono leading-relaxed">
-            To deliver structured, high-quality, text-based professional education in criminology, forensic science, and cybersecurity—democratizing access for aspiring investigators, legal scholars, and IT security professionals regardless of financial background.
+            To develop accessible, ethical, text-based learning materials in criminology, criminal justice, forensic science and cybersecurity.
           </p>
         </div>
 
@@ -253,7 +253,7 @@ export const AboutView: React.FC = () => {
           </div>
           <h3 className="text-xl font-black text-white uppercase tracking-wider">OUR VISION</h3>
           <p className="text-xs text-zinc-400 font-mono leading-relaxed">
-            To become a premier independent online academy recognized globally for equipping cadets with analytical rigor, ethical forensic practices, and digital intelligence capabilities needed in modern justice systems.
+            To grow a responsible independent educational resource that encourages critical thinking, evidence integrity, lawful practice and digital awareness.
           </p>
         </div>
 
@@ -270,7 +270,7 @@ export const AboutView: React.FC = () => {
             </li>
             <li className="flex items-center space-x-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
-              <span><strong>Accessibility:</strong> 100% Free aid for orphans & disadvantaged students.</span>
+              <span><strong>Accessibility:</strong> Consider support requests when funding is available; no waiver is guaranteed.</span>
             </li>
             <li className="flex items-center space-x-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
@@ -319,8 +319,8 @@ export const AboutView: React.FC = () => {
                 <span className="text-red-400 font-bold">farahbata116@gmail.com</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-zinc-500 uppercase">STUDENTS MENTORED</span>
-                <span className="text-white font-bold">1,400+ Global Cadets</span>
+                <span className="text-zinc-500 uppercase">LEARNER RECORDS</span>
+                <span className="text-white font-bold">Not connected</span>
               </div>
             </div>
           </div>
@@ -355,7 +355,7 @@ export const AboutView: React.FC = () => {
                 <span>INSTRUCTOR BIOGRAPHY</span>
               </h4>
               <p className="text-xs text-zinc-300 font-mono leading-relaxed bg-zinc-900/60 p-4 border border-white/5">
-                Farah Abdi Hassan is the visionary Founder & Lead Instructor of CRIMIVEX Academy. Driven by a passion for accessible legal literacy, forensic truth, and cyber threat awareness, Farah established CRIMIVEX Academy as an independent, text-focused professional learning platform. With extensive background in criminology theories, criminal law frameworks, and digital footprint analysis, Farah designs comprehensive reading curricula, interactive case simulations, and evidence documentation standards.
+                Farah Abdi Hassan is the founder of CRIMIVEX Academy. He is developing an independent educational initiative focused on criminology, criminal justice, forensic science and cybersecurity learning materials. The current work includes curriculum drafting, educational case scenarios and evidence-documentation learning resources. The Academy's status and limitations are stated openly; no institutional accreditation, forensic-laboratory status or learner totals are claimed.
               </p>
             </div>
 
@@ -369,12 +369,12 @@ export const AboutView: React.FC = () => {
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Advanced Studies in Criminology</strong>
-                    Focus on crime causation theories, criminal profiling, and societal deterrence models.
+                    <strong className="text-zinc-200 block">Independent learning and research interests</strong>
+                    Criminology, criminal justice, forensic science and cybersecurity.
                   </li>
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Criminal Law & Due Process</strong>
-                    Specializing in rules of evidence, chain of custody protocols, and legal ethics.
+                    <strong className="text-zinc-200 block">Curriculum development</strong>
+                    Preparing introductory learning materials with emphasis on lawful process, evidence integrity and ethical limitations.
                   </li>
                 </ul>
               </div>
@@ -387,12 +387,12 @@ export const AboutView: React.FC = () => {
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Certified Forensic Evidence Specialist</strong>
-                    Expertise in physical trace analysis, latent prints, and scene cordoning.
+                    <strong className="text-zinc-200 block">No Academy-issued forensic credential claimed</strong>
+                    The Academy is an educational initiative, not a certifying forensic body.
                   </li>
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Cyber Intelligence & OSINT Analyst</strong>
-                    Specializing in digital forensics headers, OSINT investigations, and threat intelligence.
+                    <strong className="text-zinc-200 block">Founder learning record</strong>
+                    Refer to the founder's current CV for separately documented third-party certificates; none are presented as CRIMIVEX professional certification.
                   </li>
                 </ul>
               </div>
