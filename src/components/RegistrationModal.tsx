@@ -128,6 +128,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </p>
             </div>
 
+            <div className="border border-amber-500/50 bg-amber-950/30 p-3 text-amber-100 text-xs font-mono">APPLICATION INTAKE PAUSED. The form is read-only until the complete privacy notice and retention policy are approved. No details entered here will be submitted.</div>
+            <fieldset disabled={!APPLICATION_INTAKE_ENABLED} className="space-y-5">
             {/* General Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -252,6 +254,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </label>
             </div>
 
+            </fieldset>
             {/* Buttons */}
             <div className="flex justify-end space-x-3 pt-2">
               <button
