@@ -208,6 +208,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs pt-2">
           {onNavigateToVerify && (
             <button
+              disabled
               onClick={() => {
                 onClose();
                 onNavigateToVerify(certificate.certId);
@@ -221,27 +222,30 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
 
           <div className="flex items-center space-x-3 ml-auto">
             <button
+              disabled
               onClick={handleShare}
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <Share2 className="w-4 h-4 text-cyan-400" />
-              <span>SHARE LINK</span>
+              <span>SHARING DISABLED</span>
             </button>
 
             <button
+              disabled
               onClick={handleDownload}
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>DOWNLOAD JSON RECEIPT</span>
+              <span>DOWNLOAD DISABLED</span>
             </button>
 
             <button
+              disabled
               onClick={handlePrint}
               className="bg-cyan-500 hover:bg-cyan-400 text-black font-black px-6 py-2.5 flex items-center space-x-2 uppercase transition shadow-lg"
             >
               <Printer className="w-4 h-4" />
-              <span>PRINT / SAVE PDF</span>
+              <span>PRINT DISABLED</span>
             </button>
           </div>
         </div>
