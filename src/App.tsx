@@ -171,7 +171,7 @@ export default function App() {
       setCadet((prev) => ({
         ...prev,
         xp: prev.xp + 500,
-        solvedCasesCount: prev.solvedCasesCount + 1,
+        completedTrainingScenariosCount: prev.completedTrainingScenariosCount + 1,
         recentActivity: [
           {
             id: `act-${Date.now()}`,
