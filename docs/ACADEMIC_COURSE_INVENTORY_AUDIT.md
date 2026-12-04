@@ -8,12 +8,12 @@
 
 | Course ID | Course | Declared modules | Main baseline | Review branch |
 |---|---|---:|---:|---:|
-| CRIM-101 | Introduction to Criminology and Criminal Justice | 10 | 10 populated | Existing |
-| CSI-101 | Crime Scene Investigation Fundamentals | 8 | Empty | 8 modules / 8 lessons / 8 checks |
+| CRIM-101 | Introduction to Criminology and Criminal Justice | 10 | 10 populated | Existing; approximately 6 hours recorded lesson workload |
+| CSI-101 | Crime Scene Investigation Fundamentals | 8 | Empty | 8 modules / 8 lessons / 8 checks; approximately 4 hours |
 | CYBER-301 | Cybersecurity Bootcamp | 10 | Empty | 10 modules / 10 lessons / 10 checks |
 | CYBER-302 | Threat Intelligence & Cyber Reconnaissance | 8 | Empty | 8 modules / 8 lessons / 8 checks |
 | FOR-401 | Digital Forensics & Incident Response | 8 | Empty | 8 modules / 8 lessons / 8 checks |
-| CRIM-202 | Victimology & Support Systems | 6 | Empty | 6 modules / 6 lessons / 6 checks |
+| CRIM-202 | Victimology & Support Systems | 6 | Empty | 6 modules / 6 lessons / 6 checks; approximately 3.5 hours |
 
 **Verified catalogue count:** six course records. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
 
@@ -40,7 +40,11 @@ Eight modules cover authority and ethics, preservation and acquisition planning,
 
 ## Duration and instructional design note
 
-The three newly populated specialist courses use structured guided-study blocks matching their declared course-hour totals: CYBER-301 (40 hours), CYBER-302 (32 hours), and FOR-401 (30 hours). The CSI-101 and CRIM-202 lesson records currently show shorter reading durations than their declared course-hour totals. Those two course-hour claims require an explicit activity/assessment breakdown or a conservative duration correction before release; do not silently treat reading time as the full course workload.
+The three newly populated specialist courses use structured guided-study blocks matching their declared course-hour totals: CYBER-301 (40 hours), CYBER-302 (32 hours), and FOR-401 (30 hours). The course metadata for CRIM-101, CSI-101 and CRIM-202 has been conservatively aligned to the recorded lesson workload (approximately 6, 4 and 3.5 hours respectively). These are estimates, not independently timed learner results; reassess after structured assignments and learner testing are added.
+
+## Duration reconciliation
+
+The source metadata now uses conservative self-paced estimates for CRIM-101 (6 hours), CSI-101 (4 hours) and CRIM-202 (3.5 hours), based on the displayed lesson durations. CYBER-301 is 40 hours, CYBER-302 is 32 hours, and FOR-401 is 30 hours with guided-study blocks aligned to those totals. All estimates require learner testing before they are presented as measured completion times.
 
 ## Release and verification gates
 
