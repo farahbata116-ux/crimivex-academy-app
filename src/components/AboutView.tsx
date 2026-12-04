@@ -280,7 +280,7 @@ export const AboutView: React.FC = () => {
         </div>
       </div>
 
-      {/* Founder & Instructor Profile */}
+      {/* Founder & Curriculum Director Profile */}
       <div className="bg-[#111111] border border-white/10 p-8 space-y-8 relative overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center space-x-3">
@@ -304,7 +304,7 @@ export const AboutView: React.FC = () => {
               </div>
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
                 <h3 className="text-xl font-black text-white uppercase tracking-wider">FARAH ABDI HASSAN</h3>
-                <p className="text-xs font-mono text-red-500 font-bold uppercase tracking-wider">Founder & Lead Instructor</p>
+                <p className="text-xs font-mono text-red-500 font-bold uppercase tracking-wider">Founder & Curriculum Director</p>
               </div>
             </div>
 
