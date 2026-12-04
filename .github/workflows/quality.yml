@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Automated data and progress tests
+        run: npm test
       - name: TypeScript check
         run: npm run lint
       - name: Production build
