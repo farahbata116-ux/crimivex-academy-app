@@ -226,7 +226,7 @@ export const AboutView: React.FC = () => {
       <div className="bg-amber-950/40 border-2 border-amber-600/50 p-6 text-amber-100 space-y-3">
         <div className="flex items-center space-x-3 text-amber-500 font-black text-sm uppercase tracking-wider">
           <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-          <span>OFFICIAL LEGAL DISCLAIMER & ACADEMIC NOTICE</span>
+          <span>LEGAL STATUS & EDUCATIONAL NOTICE</span>
         </div>
         <p className="text-xs md:text-sm font-mono leading-relaxed text-amber-200/90 pl-8">
           "CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not accredited, is not a forensic laboratory and does not award government-accredited degrees or qualifications. Course materials and simulations are educational only."
@@ -364,7 +364,7 @@ export const AboutView: React.FC = () => {
               <div className="bg-zinc-900 border border-white/10 p-4 space-y-3">
                 <div className="flex items-center space-x-2 text-white font-black text-xs uppercase tracking-wider">
                   <GraduationCap className="w-4 h-4 text-red-500" />
-                  <span>ACADEMIC BACKGROUND</span>
+                  <span>RESEARCH & CURRICULUM WORK</span>
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
@@ -382,7 +382,7 @@ export const AboutView: React.FC = () => {
               <div className="bg-zinc-900 border border-white/10 p-4 space-y-3">
                 <div className="flex items-center space-x-2 text-white font-black text-xs uppercase tracking-wider">
                   <FileCheck className="w-4 h-4 text-red-500" />
-                  <span>PROFESSIONAL CERTIFICATIONS</span>
+                  <span>DOCUMENTED LEARNING</span>
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
