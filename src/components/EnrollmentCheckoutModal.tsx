@@ -70,16 +70,13 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             <HeartHandshake className="w-4 h-4" />
             FINANCIAL ASSISTANCE
           </div>
-          <p>You may submit an assistance request for manual review. A category selection does not automatically grant a waiver. Any award requires eligibility review, available funding and written confirmation.</p>
+          <p>Financial-assistance intake is paused pending approval of the privacy notice and retention policy. No new requests are accepted and no award is currently available.</p>
           <button
             type="button"
-            onClick={() => {
-              onClose();
-              onOpenFinancialAid();
-            }}
+            disabled
             className="w-full px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-black uppercase tracking-widest transition"
           >
-            REQUEST FINANCIAL ASSISTANCE
+            ASSISTANCE INTAKE PAUSED
           </button>
         </div>
 
