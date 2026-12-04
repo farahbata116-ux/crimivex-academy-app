@@ -61,17 +61,21 @@ Learners must:
 - State uncertainty and limitations; never claim unsupported forensic certainty.
 - Avoid unauthorised scanning, account access, device examination or collection of private information.
 
-## 7. Forensic simulation disclaimer
+## 7. AI learning assistant limitations
+
+AI outputs are generated educational text and may be inaccurate. The assistant must not be treated as a human instructor, investigator, lawyer, forensic examiner or expert witness. The fictional interview role-play cannot assess truthfulness, deception, guilt, credibility, stress or micro-expressions. Case-analysis outputs are not forensic reports, legal advice or validated conclusions. Do not submit personal, confidential or real case evidence.
+
+## 8. Forensic simulation disclaimer
 
 Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simplified educational illustrations. Their outputs are not validated forensic conclusions, AFIS matches, DNA match statistics, firearm identifications, malware verdicts or determinations of event sequence. They must not be used in real investigations or legal proceedings.
 
-## 8. Applications, privacy and account limitations
+## 9. Applications, privacy and account limitations
 
 The sponsorship application endpoint is designed to store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. Public intake is currently paused in both the form and API until the full privacy policy, retention schedule, data-subject rights process and controller/processor details are approved. The public API remains disabled unless the explicit environment flag CRIMIVEX_APPLICATION_INTAKE_ENABLED is set to true after approval. The form does not send National ID or upload supporting documents. The admin tab renders the dedicated SponsorshipAdminView, which calls the protected application-review API after administrator sign-in. The separate generic AdminDashboardView component is not the active review interface.
 
 Learner profile, enrolment, progress and XP interactions are prototype/session-only unless a verified persistent service is implemented. The payment gateway and certificate registry are not connected. Certificate issuance and verification actions are disabled. Administrator authentication accepts bcrypt or scrypt password hashes only and requires a session secret of at least 32 characters.
 
-## 9. Product readiness
+## 10. Product readiness
 
 A course is not release-ready solely because source content exists. Readiness requires:
 1. Editorial and subject-matter review.
@@ -83,10 +87,10 @@ A course is not release-ready solely because source content exists. Readiness re
 7. Successful TypeScript and production build checks.
 8. Preview deployment review and release approval.
 
-## 10. References
+## 11. References
 
 An initial authoritative reference register is maintained in `docs/ACADEMY_AUTHORITATIVE_REFERENCES.md`. It includes NIJ crime-scene guidance, NIST cybersecurity and incident-response publications, MITRE ATT&CK, SWGDE digital-evidence best practices and the UN victims' rights declaration. These sources are reference materials only; they do not endorse CRIMIVEX Academy. Kenya-specific legal authorities and expert review remain required.
 
-## 11. Document control
+## 12. Document control
 
 This guide book describes the review-branch curriculum and known limits. Update it when the actual source, interface, assessment rules or product scope changes. Do not describe proposed features as delivered or untested work as verified.
