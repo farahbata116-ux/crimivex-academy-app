@@ -11,6 +11,8 @@ import {
   ShieldAlert
 } from 'lucide-react';
 
+const AI_REQUESTS_ENABLED = false;
+
 interface CrimivexAIViewProps {
   initialInterrogationTarget?: { suspect: Suspect; caseFile: CaseFile } | null;
 }
@@ -51,7 +53,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
   // Send Interrogation Question
   const handleSendInterrogation = async () => {
-    if (!cadetQuestion.trim() || isInterrogating) return;
+    if (!AI_REQUESTS_ENABLED || !cadetQuestion.trim() || isInterrogating) return;
 
     const userText = cadetQuestion.trim();
     setCadetQuestion('');
@@ -95,7 +97,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
   // Run AI Case Analysis
   const handleRunCaseAnalysis = async () => {
-    if (isAnalyzing) return;
+    if (!AI_REQUESTS_ENABLED || isAnalyzing) return;
     setIsAnalyzing(true);
     setAnalysisReport(null);
 
@@ -126,7 +128,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
   // Ask AI Tutor
   const handleAskTutor = async () => {
-    if (!tutorQuestion.trim() || isAskingTutor) return;
+    if (!AI_REQUESTS_ENABLED || !tutorQuestion.trim() || isAskingTutor) return;
     setIsAskingTutor(true);
     setTutorAnswer(null);
 
@@ -173,10 +175,12 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             AI LEARNING ASSISTANT
           </h1>
           <p className="text-xs text-zinc-400 mt-1 font-light">
-            Explore fictional interview role-play, educational case analysis and topic explanations. AI output is generated text, may be inaccurate and is not a human assessment, legal advice or professional opinion. Server-side AI access requires a configured provider key.
+            Explore fictional interview role-play, educational case analysis and topic explanations. AI output is generated text, may be inaccurate and is not a human assessment, legal advice or professional opinion.
           </p>
         </div>
       </div>
+
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs leading-relaxed">AI REQUESTS PAUSED — the server-side AI routes remain disabled until access controls, rate limits and usage budgets are approved. No live model request can be made from this interface.</div>
 
       {/* Mode Switcher */}
       <div className="flex flex-col sm:flex-row items-center gap-2 bg-zinc-900 border border-white/10 p-2">
@@ -271,7 +275,8 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             <div className="p-4 bg-black border-t border-white/10 flex items-center space-x-2">
               <input
                 type="text"
-                placeholder="Ask a question in the fictional training scenario..."
+                disabled={!AI_REQUESTS_ENABLED}
+                placeholder="AI requests are paused"
                 value={cadetQuestion}
                 onChange={(e) => setCadetQuestion(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendInterrogation()}
@@ -279,7 +284,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               />
               <button
                 onClick={handleSendInterrogation}
-                disabled={isInterrogating || !cadetQuestion.trim()}
+                disabled={!AI_REQUESTS_ENABLED || isInterrogating || !cadetQuestion.trim()}
                 className="px-6 py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-1.5 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
@@ -324,6 +329,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 <label className="text-xs text-zinc-300 font-black uppercase tracking-wider">Synthetic Scenario Title:</label>
                 <input
                   type="text"
+                  disabled={!AI_REQUESTS_ENABLED}
                   value={analysisCaseTitle}
                   onChange={(e) => setAnalysisCaseTitle(e.target.value)}
                   className="w-full bg-zinc-900 border border-white/10 p-3 text-xs text-white font-mono uppercase"
@@ -334,6 +340,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 <label className="text-xs text-zinc-300 font-black uppercase tracking-wider">Synthetic training observations:</label>
                 <textarea
                   rows={3}
+                  disabled={!AI_REQUESTS_ENABLED}
                   value={analysisEvidence}
                   onChange={(e) => setAnalysisEvidence(e.target.value)}
                   className="w-full bg-zinc-900 border border-white/10 p-3 text-xs text-white font-mono uppercase"
@@ -344,6 +351,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 <label className="text-xs text-zinc-300 font-black uppercase tracking-wider">Learner question:</label>
                 <input
                   type="text"
+                  disabled={!AI_REQUESTS_ENABLED}
                   value={analysisQuestion}
                   onChange={(e) => setAnalysisQuestion(e.target.value)}
                   className="w-full bg-zinc-900 border border-white/10 p-3 text-xs text-white font-mono uppercase"
@@ -352,7 +360,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
               <button
                 onClick={handleRunCaseAnalysis}
-                disabled={isAnalyzing}
+                disabled={!AI_REQUESTS_ENABLED || isAnalyzing}
                 className="w-full py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center justify-center space-x-2 shadow-md"
               >
                 <Sparkles className="w-4 h-4" />
@@ -417,7 +425,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
             <button
               onClick={handleAskTutor}
-              disabled={isAskingTutor}
+              disabled={!AI_REQUESTS_ENABLED || isAskingTutor}
               className="px-8 py-3 bg-[#168BCB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
             >
               <Sparkles className="w-4 h-4" />
