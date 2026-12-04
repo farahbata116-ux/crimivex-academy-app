@@ -15,7 +15,7 @@
 | FOR-401 | Digital Forensics & Incident Response | 8 | Empty | 8 modules / 8 lessons / 8 checks |
 | CRIM-202 | Victimology & Support Systems | 6 | Empty | 6 modules / 6 lessons / 6 checks; approximately 3.5 hours |
 
-**Verified catalogue count:** six course records. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
+**Verified catalogue count:** six course records, 50 modules, 51 lessons and 43 knowledge checks in the current review-branch source. CRIM-101 has 10 modules, 11 lessons and 3 knowledge checks; each of the five newly populated courses has one knowledge check per module. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
 
 ## Separate video-library briefs
 
@@ -42,14 +42,11 @@ Eight modules cover authority and ethics, preservation and acquisition planning,
 
 The three newly populated specialist courses use structured guided-study blocks matching their declared course-hour totals: CYBER-301 (40 hours), CYBER-302 (32 hours), and FOR-401 (30 hours). The course metadata for CRIM-101, CSI-101 and CRIM-202 has been conservatively aligned to the recorded lesson workload (approximately 6, 4 and 3.5 hours respectively). These are estimates, not independently timed learner results; reassess after structured assignments and learner testing are added.
 
-## Duration reconciliation
-
-The source metadata now uses conservative self-paced estimates for CRIM-101 (6 hours), CSI-101 (4 hours) and CRIM-202 (3.5 hours), based on the displayed lesson durations. CYBER-301 is 40 hours, CYBER-302 is 32 hours, and FOR-401 is 30 hours with guided-study blocks aligned to those totals. All estimates require learner testing before they are presented as measured completion times.
-
 ## Release and verification gates
 
 - [ ] Editorial review by a qualified subject-matter reviewer.
-- [ ] Add and verify authoritative references, with jurisdiction and access dates where relevant.
+- [x] Add an initial authoritative reference register covering all six courses and Kenyan data-protection sources.
+- [ ] Verify lesson-level citations, jurisdiction and current source versions.
 - [ ] Confirm course duration, assignments, assessment weighting and pass rules.
 - [ ] Verify lesson navigation, quiz scoring, progress persistence and enrolment flow.
 - [ ] Run TypeScript and production build checks.
