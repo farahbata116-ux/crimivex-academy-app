@@ -54,7 +54,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = (_props) 
             <li>The dedicated sponsorship-review API requires an administrator session.</li>
             <li>Supported password hashes are bcrypt or scrypt; SHA-256-only password hashes are rejected.</li>
             <li>The session secret must be configured with at least 32 characters.</li>
-            <li>The session cookie is configured as HttpOnly, Secure and SameSite=Strict.</li>
+            <li>The session cookie is configured as HttpOnly, Secure and SameSite=Strict. Failed sign-ins are throttled with a hashed-IP, in-memory limit per warm function instance; this is best-effort only and not a substitute for platform-level rate limiting.</li>
             <li>Administrator sign-in and database-backed review still require end-to-end testing with configured credentials.</li>
           </ul>
         </article>
