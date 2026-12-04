@@ -226,7 +226,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   <button
                     onClick={() => setShowCertificateModal(true)}
                     disabled={(activeCourse.progressPercent || 0) < 100}
-                    className="w-full py-2 bg-red-600 hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full py-2 bg-[#168BCB] hover:bg-[#80BCE5] hover:text-[#222222] text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Printer className="w-4 h-4" />
                     <span>{(activeCourse.progressPercent || 0) === 100 ? 'VIEW SESSION PROGRESS SUMMARY' : 'COMPLETE ALL LESSONS TO VIEW SUMMARY'}</span>
@@ -782,16 +782,16 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             onClick={() => onEnrollClick(course)}
                             className="w-full py-3.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                           >
-                            <span>ENROLL NOW ({isFree ? 'FREE' : '3,000 sh'})</span>
+                            <span>VIEW COURSE & FEES</span>
                             <ChevronRight className="w-4 h-4" />
                           </button>
 
                           <button
-                            onClick={() => onFinancialAidClick(course)}
-                            className="w-full py-3.5 bg-zinc-900 border border-emerald-500/40 hover:border-emerald-500 text-emerald-400 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 transition"
+                            disabled
+                            className="w-full py-3.5 bg-zinc-900 border border-amber-500/40 text-amber-200 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 opacity-60 cursor-not-allowed"
                           >
                             <HeartHandshake className="w-4 h-4" />
-                            <span>FREE AID SPONSORSHIP</span>
+                            <span>ASSISTANCE INTAKE PAUSED</span>
                           </button>
                         </div>
                       )}
