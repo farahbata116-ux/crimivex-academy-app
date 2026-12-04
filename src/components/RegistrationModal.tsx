@@ -246,7 +246,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-3">
               <p className="text-[11px] text-slate-200 leading-relaxed">
-                <strong>Data-use notice:</strong> When you submit, your name, email, optional phone number, selected assistance category and optional campaign code are sent to CRIMIVEX Academy's application service. If the database service is configured, the application details and a related audit entry are stored for application review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. Application intake is paused; this notice is a draft and is not a complete privacy policy.
+                <strong>Data-use notice:</strong> If intake is re-enabled after privacy approval, your name, email, optional phone number, selected assistance category and optional campaign code would be sent to CRIMIVEX Academy's application service. If the database service is configured, application details and an audit entry would be stored for review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. Application intake is paused; this notice is a draft and is not a complete privacy policy.
               </p>
               <label className="flex items-start gap-2 text-xs text-white">
                 <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
