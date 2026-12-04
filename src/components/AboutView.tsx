@@ -37,7 +37,7 @@ export const AboutView: React.FC = () => {
             </p>
           </div>
           <div className="bg-zinc-950 border border-cyan-500/30 p-4 font-mono text-xs space-y-1 text-right shadow-md">
-            <span className="text-slate-400 text-[10px] block uppercase">FOUNDER & LEAD INSTRUCTOR</span>
+            <span className="text-slate-400 text-[10px] block uppercase">FOUNDER & CURRICULUM DIRECTOR</span>
             <span className="text-white font-bold block text-sm">FARAH ABDI HASSAN</span>
             <span className="text-cyan-400 text-[10px] block uppercase font-bold">farahbata116@gmail.com</span>
           </div>
@@ -90,7 +90,7 @@ export const AboutView: React.FC = () => {
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
             <span className="text-slate-500 text-[10px] uppercase font-bold block">LEARNING MODEL</span>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              Online education with structured modules, assessments, learning resources, and student support.
+              Self-paced lesson content and educational simulations. Permanent learner accounts and live student-support services are not connected.
             </p>
           </div>
 
