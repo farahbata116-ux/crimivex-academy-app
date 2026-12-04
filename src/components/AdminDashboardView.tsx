@@ -1131,7 +1131,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-zinc-950 border border-cyan-500/30 p-6 space-y-4">
               <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Bell className="w-4 h-4 text-cyan-400" />
-                <span>BROADCAST NEW ACADEMY ANNOUNCEMENT</span>
+                <span>CREATE LOCAL ANNOUNCEMENT DRAFT</span>
               </h3>
 
               <form onSubmit={handleCreateAnnouncement} className="space-y-4">
@@ -1179,7 +1179,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-6 py-2.5 flex items-center space-x-2"
                   >
                     <Bell className="w-4 h-4" />
-                    <span>BROADCAST ANNOUNCEMENT</span>
+                    <span>SAVE DRAFT IN THIS SESSION</span>
                   </button>
                 </div>
               </form>
