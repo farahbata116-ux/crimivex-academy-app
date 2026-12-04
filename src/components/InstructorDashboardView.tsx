@@ -97,6 +97,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
 
   return (
     <div className="space-y-8 animate-fadeIn">
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono"><strong>Prototype notice:</strong> No live learner database, submissions, grading records, certificate registry or broadcast service is connected. Do not treat local interface changes as official learner records.</div>
       {/* Official Header Block */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-6 md:p-8 relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -531,7 +532,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                   <span className="font-bold text-emerald-400">94.2%</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Certificates Issued</span>
+                  <span>Certificate registry</span>
                   <span className="font-bold text-white">Not connected Validated</span>
                 </li>
                 <li className="flex justify-between">
