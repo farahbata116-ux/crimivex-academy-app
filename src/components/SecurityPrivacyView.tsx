@@ -43,7 +43,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = (_props) 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <article className="bg-[#111111] border border-white/10 p-5 space-y-3 md:col-span-2">
           <div className="flex items-center gap-2 text-cyan-400"><Server className="w-5 h-5" /><h2 className="text-sm font-black text-white uppercase">AI provider and server routes</h2></div>
-          <p className="text-xs text-slate-300 leading-relaxed">The tutor, case-analysis, fictional interview role-play and synthetic case-generation endpoints are implemented as serverless API routes. The Gemini API key is read on the server and is not intended for browser exposure. Live provider calls, quota handling and production runtime behaviour still require end-to-end verification.</p>
+          <p className="text-xs text-slate-300 leading-relaxed">The tutor, case-analysis, fictional interview role-play and synthetic case-generation endpoints are implemented as serverless API routes. The Gemini API key is read on the server and is not intended for browser exposure. AI requests are disabled unless CRIMIVEX_AI_ENABLED=true; this gate remains off until access controls, rate limits and usage budgets are approved. Live provider calls and production runtime behaviour still require end-to-end verification.</p>
         </article>
         <article className="bg-[#111111] border border-white/10 p-5 space-y-3">
           <div className="flex items-center gap-2 text-cyan-400">
