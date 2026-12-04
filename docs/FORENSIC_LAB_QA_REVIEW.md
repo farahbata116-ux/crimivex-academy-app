@@ -78,6 +78,6 @@ The review branch now includes draft curricula for CYBER-301 (10 modules), CYBER
 
 ## Remaining blockers
 - Full privacy notice, data controller details, lawful basis, retention period, data-subject rights process and processor disclosure need approval.
-- Authenticated admin application-review UI is not connected.
+- Dedicated SponsorshipAdminView is connected to the protected application-review API; end-to-end sign-in, review, audit and award-slot tests remain pending.
 - TypeScript check and latest preview build must pass after all changes.
 - Manual mobile/desktop browser acceptance and subject-matter review remain outstanding.
