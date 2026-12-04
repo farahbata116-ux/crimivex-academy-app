@@ -107,7 +107,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
                 <div>
                   <span className="text-[10px] text-cyan-400 font-mono font-black uppercase tracking-widest block">
-                    CRIMIVEX ACADEMY • OFFICIAL ENROLLMENT FORM
+                    CRIMIVEX ACADEMY • APPLICATION FORM
                   </span>
                   <span className="text-[9px] text-slate-400 font-mono">
                     Criminology • Criminal Justice • Forensic Science • Cybersecurity
@@ -296,7 +296,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </span>
                 ) : (
                   <span className="block mt-2 text-zinc-300">
-                    You can now browse mini-courses (3,000 sh) and request completion certificates (2,000 sh).
+                    Your application has been recorded for review. Course access, payment and certificate services are not connected through this prototype. No accredited qualification or certificate has been issued.
                   </span>
                 )}
               </p>
