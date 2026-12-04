@@ -53,6 +53,12 @@ CRIMIVEX Academy is an independent, unregistered educational initiative in devel
 - [Admin and Application Service Configuration](docs/ADMIN_AND_APPLICATION_SERVICE_CONFIGURATION.md)
 - [Release Readiness Checklist](docs/CRIMIVEX_ACADEMY_RELEASE_READINESS_CHECKLIST.md)
 
+## Local quality commands
+
+- `npm test` — catalogue, quiz-index, unique-ID and lesson-progress tests.
+- `npm run lint` — TypeScript check.
+- `npm run build` — Vite client build and server bundle.
+
 ## Development status
 
 All current work is on the `quality/forensic-lab-accuracy` review branch and is not merged into `main`. The branch must pass TypeScript, production build, deployment, privacy, security, subject-matter and browser acceptance checks before any production release is considered.
