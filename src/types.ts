@@ -161,7 +161,7 @@ export interface Suspect {
   age: number;
   occupation: string;
   alibi: string;
-  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect';
+  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect' | 'Unverified Lead';
   avatar: string;
   notes: string;
   keyQuote: string;
