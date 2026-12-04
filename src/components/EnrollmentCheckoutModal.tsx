@@ -20,7 +20,6 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
   if (!isOpen || !course) return null;
 
   const courseFee = course.courseFee || 3000;
-  const certificateFee = course.certificateFee || 2000;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
