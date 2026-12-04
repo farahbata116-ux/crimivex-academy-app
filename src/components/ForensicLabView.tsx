@@ -53,9 +53,9 @@ export const ForensicLabView: React.FC = () => {
 
   const handleVerifyPrint = () => {
     if (selectedSuspectPrint === 2) {
-      setPrintMatchResult('POSITIVE MATCH: 12 Minutiae Points verified against Suspect B (Victor Kroll). Probability: 99.98%.');
+      setPrintMatchResult('TRAINING SCENARIO: Suspect B is the preset teaching example for this exercise. The markers you place are not compared with reference fingerprint data. This is not an AFIS result and no match probability is calculated.');
     } else {
-      setPrintMatchResult('NO MATCH: Ridge count and minutiae patterns do not correspond to this suspect record.');
+      setPrintMatchResult('TRAINING SCENARIO: This preset suspect is not the selected example for this exercise. Marker placement is illustrative only; no fingerprint comparison or exclusion has been performed.');
     }
   };
 
@@ -186,7 +186,7 @@ export const ForensicLabView: React.FC = () => {
               </div>
 
               <span className="text-[11px] text-slate-400 mt-2">
-                Click image to add minutiae marker ({markedMinutiae.length}/12 points pinned)
+                Click image to place illustrative training markers ({markedMinutiae.length}/12)
               </span>
             </div>
 
@@ -232,7 +232,7 @@ export const ForensicLabView: React.FC = () => {
                 disabled={markedMinutiae.length < 3}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs transition disabled:opacity-50 shadow-md"
               >
-                Run AFIS Minutiae Cross-Match Algorithm
+                Review Preset Training Scenario
               </button>
 
               {printMatchResult && (
@@ -241,7 +241,7 @@ export const ForensicLabView: React.FC = () => {
                     ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200'
                     : 'bg-rose-950/60 border-rose-500/50 text-rose-200'
                 }`}>
-                  <p className="font-bold">AFIS ANALYSIS REPORT:</p>
+                  <p className="font-bold">TRAINING SCENARIO REPORT:</p>
                   <p>{printMatchResult}</p>
                 </div>
               )}
@@ -351,7 +351,7 @@ export const ForensicLabView: React.FC = () => {
 
               {gelProgress === 100 && (
                 <div className="mt-4 p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-xs text-emerald-200 text-center font-mono">
-                  ✓ GEL COMPLETED: Lane 2 (Crime Scene DNA) matches Lane 4 (Suspect B: Victor Kroll) at 3 STR Loci. Random Match Probability: 1 in 4.2 Billion.
+                  ✓ SIMULATION COMPLETED: The displayed synthetic training lanes illustrate a possible profile comparison. No validated allele-frequency database or statistical calculation is used, so this exercise does not establish a real match or random match probability.
                 </div>
               )}
             </div>
