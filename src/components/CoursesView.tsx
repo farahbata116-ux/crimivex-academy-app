@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -109,6 +109,18 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   const enrolledCoursesCount = courses.filter((c) => c.isEnrolled).length;
 
+  // Keep the open reader in sync with parent course progress updates.
+  useEffect(() => {
+    if (!activeCourse) return;
+    const latestCourse = courses.find((course) => course.id === activeCourse.id);
+    if (!latestCourse) return;
+    setActiveCourse(latestCourse);
+    if (activeLesson) {
+      const latestLesson = latestCourse.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === activeLesson.id);
+      if (latestLesson) setActiveLesson(latestLesson);
+    }
+  }, [courses]);
+
   const handleSelectCourse = (course: Course) => {
     setActiveCourse(course);
     if (course.modules.length > 0 && course.modules[0].lessons.length > 0) {
@@ -212,10 +224,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                   <button
                     onClick={() => setShowCertificateModal(true)}
-                    className="w-full py-2 bg-red-600 hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2"
+                    disabled={(activeCourse.progressPercent || 0) < 100}
+                    className="w-full py-2 bg-red-600 hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Printer className="w-4 h-4" />
-                    <span>VIEW COMPLETION PREVIEW</span>
+                    <span>{(activeCourse.progressPercent || 0) === 100 ? 'VIEW SESSION PROGRESS SUMMARY' : 'COMPLETE ALL LESSONS TO VIEW SUMMARY'}</span>
                   </button>
                 </div>
               )}
@@ -798,13 +811,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 {cadet.name}
               </h3>
               <p className="text-xs text-zinc-300 font-mono max-w-lg mx-auto leading-relaxed">
-                For successfully completing all requirements, lectures, and examination modules for the mini-course:
+                Current session progress for this learning module is shown below. This is not an issued certificate, verified record, professional licence or academic qualification.
                 <br />
                 <strong className="text-white text-sm block mt-1 uppercase">{activeCourse.title}</strong>
               </p>
 
               <div className="flex justify-between items-center pt-6 text-[10px] font-mono text-zinc-400 border-t border-white/10 uppercase">
-                <span>ISSUED: AUGUST 2026</span>
+                <span>STATUS: SESSION-ONLY PREVIEW</span>
                 <span className="font-black text-red-500">CADET ID #{cadet.badgeNumber}</span>
                 <span>FARAH ABDI HASSAN, FOUNDER & INSTRUCTOR</span>
               </div>
@@ -815,7 +828,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onClick={() => window.print()}
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
               >
-                PRINT / DOWNLOAD CERTIFICATE (PDF)
+                PRINT LEARNING SUMMARY (NOT A CREDENTIAL)
               </button>
             </div>
           </div>
