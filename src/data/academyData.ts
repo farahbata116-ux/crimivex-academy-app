@@ -2,7 +2,7 @@ import { Course, CaseFile, CadetProfile, LiveWorkshop, CadetBadge } from '../typ
 
 export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
-  title: 'Founder & Instructor, CRIMIVEX Academy',
+  title: 'Founder & Curriculum Director, CRIMIVEX Academy',
   avatar: '',
   bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Develops independent educational materials in criminology, criminal justice, forensic science and cybersecurity, with emphasis on ethical learning and evidence limitations.'
 };
@@ -337,7 +337,7 @@ Congratulations on reaching the final module of CRIM101 – Introduction to Crim
 
 Any completion record or certificate feature remains subject to future implementation and registry controls. This prototype does not issue or verify accredited qualifications.
 
-> *Signed: Farah Abdi Hassan, Founder & Lead Instructor, CRIMIVEX Academy*`,
+> *Signed: Farah Abdi Hassan, Founder & Curriculum Director, CRIMIVEX Academy*`,
             isCompleted: false,
             quiz: [
               {
