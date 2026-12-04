@@ -91,16 +91,20 @@ export const ForensicLabView: React.FC = () => {
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
             <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
-              CRIMIVEX VIRTUAL FORENSIC LABORATORY V2.4
+              CRIMIVEX EDUCATIONAL FORENSIC SIMULATIONS
             </span>
           </div>
           <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter mt-1">
-            EVIDENCE EXAMINATION & ANALYTICAL WORKSTATION
+            SIMULATED EVIDENCE CONCEPTS
           </h1>
           <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-light">
-            Analyze latent physical evidence, run genomic DNA electrophoresis, compare ballistic cartridge striations, and decode raw cyber hex payloads in real time.
+            Explore simplified concepts using synthetic teaching data. No real evidence is processed and no outputs are validated for casework.
           </p>
         </div>
+      </div>
+
+      <div className="border border-amber-500/50 bg-amber-950/20 p-4 text-amber-100 text-xs leading-relaxed">
+        <strong className="uppercase">Educational simulation only:</strong> all images, profiles, lanes and outputs are synthetic illustrations. This is not a forensic laboratory, does not examine real evidence and does not produce validated findings, identifications or expert conclusions.
       </div>
 
       {/* Lab Selector Tabs */}
@@ -137,7 +141,7 @@ export const ForensicLabView: React.FC = () => {
             <div>
               <h3 className="text-base font-bold text-slate-100 font-serif flex items-center space-x-2">
                 <Fingerprint className="w-5 h-5 text-amber-400" />
-                <span>Latent Ridge Minutiae Extraction Station</span>
+                <span>Illustrative Fingerprint Marker Exercise</span>
               </h3>
               <p className="text-xs text-slate-400">
                 Place up to 12 illustrative markers on this synthetic fingerprint image. Marker placement is not a validated minutiae extraction.
@@ -192,7 +196,7 @@ export const ForensicLabView: React.FC = () => {
               </span>
             </div>
 
-            {/* Suspect Database Comparison Area */}
+            {/* Preset Teaching Examples */}
             <div className="lg:col-span-6 space-y-4">
               <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">
                 Choose a Preset Teaching Example (Not an AFIS Database):
@@ -200,9 +204,9 @@ export const ForensicLabView: React.FC = () => {
 
               <div className="space-y-2">
                 {[
-                  { id: 1, name: 'Suspect A: Sora Chen', printType: 'Accidental Loop', quality: 'High' },
-                  { id: 2, name: 'Suspect B: Victor Kroll', printType: 'Central Pocket Whorl', quality: 'Verified' },
-                  { id: 3, name: 'Suspect C: Julian Vance-Cross', printType: 'Plain Arch', quality: 'Medium' },
+                  { id: 1, name: 'Training Example A', printType: 'Accidental Loop', quality: 'High' },
+                  { id: 2, name: 'Training Example B', printType: 'Central Pocket Whorl', quality: 'Verified' },
+                  { id: 3, name: 'Training Example C', printType: 'Plain Arch', quality: 'Medium' },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -257,7 +261,7 @@ export const ForensicLabView: React.FC = () => {
           <div className="border-b border-slate-800 pb-4">
             <h3 className="text-base font-bold text-slate-100 font-serif flex items-center space-x-2">
               <Dna className="w-5 h-5 text-amber-400" />
-              <span>DNA Agarose Gel Electrophoresis Chamber</span>
+              <span>Illustrative DNA Electrophoresis Simulation</span>
             </h3>
             <p className="text-xs text-slate-400">
               Negatively charged DNA fragments migrate toward the positive anode (+). Smaller fragments travel faster through the matrix.
@@ -318,9 +322,9 @@ export const ForensicLabView: React.FC = () => {
                 <div className="grid grid-cols-4 gap-4 min-h-[260px] relative">
                   {[
                     { title: 'Lane 1: DNA Ladder', bands: [30, 70, 110, 160, 210] },
-                    { title: 'Lane 2: Crime Evidence', bands: [70, 160, 210] },
-                    { title: 'Lane 3: Suspect A', bands: [30, 110, 160] },
-                    { title: 'Lane 4: Suspect B', bands: [70, 160, 210] },
+                    { title: 'Lane 2: Synthetic Sample', bands: [70, 160, 210] },
+                    { title: 'Lane 3: Training Example A', bands: [30, 110, 160] },
+                    { title: 'Lane 4: Training Example B', bands: [70, 160, 210] },
                   ].map((lane, lIdx) => (
                     <div key={lIdx} className="flex flex-col items-center bg-slate-950/60 rounded-lg p-2 border border-slate-800/80">
                       {/* Well Slot */}
