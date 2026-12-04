@@ -186,7 +186,7 @@ export interface CaseFile {
   codename: string;
   track: CourseTrackCategory;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Master Investigator';
-  status: 'Open Cold Case' | 'Active Investigation' | 'Solved';
+  status: 'Open Cold Case' | 'Active Investigation' | 'Solved' | 'Training Simulation' | 'Training Exercise Completed';
   summary: string;
   location: string;
   timestamp: string;
