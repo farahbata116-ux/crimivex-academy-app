@@ -43,3 +43,15 @@ These are production briefs marked `Needs production`, not twelve additional cou
 3. Complete FOR-401 with digital-evidence integrity and lawful procedure emphasis.
 4. Complete CYBER-301 and CYBER-302 as distinct defensive learning tracks.
 5. Reconcile and verify the final course catalogue against the approved 13-course target, without inventing unapproved course titles.
+
+
+## Review-branch build progress
+
+The review branch now contains an eight-module CSI-101 curriculum draft:
+
+- 8 modules and 8 lessons.
+- 8 knowledge-check questions with answer explanations.
+- Topics include lawful authority and ethics, scene safety, scene security and contamination prevention, documentation, search planning, evidence handling, chain of custody, and reporting limitations.
+- Content is educational and stresses lawful authority, safety, impartiality, documentation and the limits of forensic conclusions.
+
+This is committed on `quality/forensic-lab-accuracy`; it is not yet part of `main` or the production release. The curriculum still requires editorial review, source/reference review, TypeScript/build checks, learner-flow testing and mobile acceptance testing.
