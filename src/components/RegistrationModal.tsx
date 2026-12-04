@@ -13,6 +13,8 @@ import {
   Sparkles
 } from 'lucide-react';
 
+const APPLICATION_INTAKE_ENABLED = false;
+
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -41,6 +43,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!APPLICATION_INTAKE_ENABLED) {
+      setPromoError('Application intake is temporarily paused while the complete privacy notice and retention policy are finalised. No information has been submitted.');
+      return;
+    }
     const normalizedPromoCode = promoCode.trim().toUpperCase();
     if (normalizedPromoCode && normalizedPromoCode !== 'CRIMIDEC26') {
       setPromoError('That code is not recognised. Check the code and try again.');
@@ -118,7 +124,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 LEARNER APPLICATION — MANUAL REVIEW
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                This form submits a sponsorship/assistance application for manual review. It does not create a permanent learner account, approve funding, activate course access or issue a certificate. Online payment is not enabled.
+                This form is a prototype for sponsorship/assistance applications. Intake is temporarily paused until the complete privacy notice and retention policy are approved. It does not create a permanent learner account, approve funding, activate course access or issue a certificate.
               </p>
             </div>
 
@@ -238,7 +244,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-3">
               <p className="text-[11px] text-slate-200 leading-relaxed">
-                <strong>Data-use notice:</strong> When you submit, your name, email, optional phone number, selected assistance category and optional campaign code are sent to CRIMIVEX Academy's application service. If the database service is configured, the application details and a related audit entry are stored for application review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. The full retention period and data-protection procedures must be confirmed in the Academy's published privacy notice.
+                <strong>Data-use notice:</strong> When you submit, your name, email, optional phone number, selected assistance category and optional campaign code are sent to CRIMIVEX Academy's application service. If the database service is configured, the application details and a related audit entry are stored for application review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. Application intake is paused; this notice is a draft and is not a complete privacy policy.
               </p>
               <label className="flex items-start gap-2 text-xs text-white">
                 <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
@@ -257,7 +263,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !APPLICATION_INTAKE_ENABLED}
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
               >
                 {isSubmitting ? (
@@ -265,7 +271,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>SUBMIT APPLICATION</span>
+                    <span>{APPLICATION_INTAKE_ENABLED ? 'SUBMIT APPLICATION' : 'APPLICATION INTAKE PAUSED'}</span>
                   </>
                 )}
               </button>
