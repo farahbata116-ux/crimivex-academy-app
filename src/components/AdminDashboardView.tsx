@@ -686,7 +686,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <span>ADMISSION APPLICATIONS & SCHOLARSHIP FINANCIAL AID REVIEW</span>
             </h2>
             <p className="text-xs text-slate-300 font-mono">
-              Review applicant documentation (Orphan status letters, PWD cards, Chief verification letters) and issue 100% fee waivers.
+              Review assistance requests. No supporting documents are collected through this prototype; any award requires eligibility review, available funding and written confirmation.
             </p>
           </div>
 
@@ -805,14 +805,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <span className="text-slate-400 text-[10px] uppercase block font-bold">AVERAGE ASSESSMENT PASS RATE</span>
               <div className="text-lg font-black text-white">Academy Quiz Average</div>
               <div className="text-2xl font-black text-emerald-400">Not connected</div>
-              <p className="text-[10px] text-slate-400">Passing score benchmark: 70%+</p>
+              <p className="text-[10px] text-slate-400">Assessment threshold is not yet confirmed against the live quiz logic.</p>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">STUDENT RETENTION INDEX</span>
               <div className="text-lg font-black text-white">Weekly Active Cadets</div>
-              <div className="text-2xl font-black text-yellow-400">92.4% Active</div>
-              <p className="text-[10px] text-slate-400">Engaged in reading & quizzes</p>
+              <div className="text-2xl font-black text-yellow-400">Not connected</div>
+              <p className="text-[10px] text-slate-400">No live engagement data connected</p>
             </div>
           </div>
 
@@ -843,14 +843,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CSI101 – Crime Scene Investigation</td>
-                    <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
                     <td className="p-3 text-emerald-400 font-bold">Not connected</td>
                     <td className="p-3 text-emerald-400 font-bold">Not connected</td>
                     <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CYBER301 – Cybersecurity & Digital Forensics</td>
-                    <td className="p-3 font-bold text-cyan-400">Not connected Cadets</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
                     <td className="p-3 text-yellow-400 font-bold">Not connected</td>
                     <td className="p-3 text-emerald-400 font-bold">Not connected</td>
                     <td className="p-3 font-bold text-white">Not connected</td>
@@ -872,7 +872,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <span>TUITION & FINANCIAL MANAGEMENT DASHBOARD</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Monitor student tuition, confirm M-PESA/Bank transaction references, manage financial aid waivers, and export financial audit logs.
+                Payment, transaction verification, financial-aid award and audit systems are not connected. This panel displays no live financial records.
               </p>
             </div>
 
@@ -885,10 +885,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   contact: "farahbata116@gmail.com",
                   reportSerial: `CRIM-FIN-2026-${Math.floor(1000 + Math.random() * 9000)}`,
                   exportDate: new Date().toISOString(),
-                  totalRevenueKSh: 4260000,
-                  totalScholarshipsKSh: 2050000,
-                  certificateFeesKSh: 840000,
-                  unpaidBalancesKSh: 120000,
+                  totalRevenueKSh: 'Not connected',
+                  totalScholarshipsKSh: 'Not connected',
+                  certificateFeesKSh: 'Not connected',
+                  unpaidBalancesKSh: 'Not connected',
                   verifiedTransactionsCount: 'Not connected'
                 };
                 exportDataJSON(financialReport, `CRIMIVEX_Financial_Audit_Report_${new Date().toISOString().split('T')[0]}`);
