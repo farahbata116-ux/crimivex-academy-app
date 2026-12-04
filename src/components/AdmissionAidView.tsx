@@ -280,7 +280,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 FINANCIAL ASSISTANCE — REQUEST & REVIEW
               </h2>
               <p className="text-slate-400 text-xs font-mono mt-1 max-w-2xl">
-                Learners may request consideration for financial assistance. Any award depends on available funding, eligibility review and written confirmation; no waiver or place is guaranteed.
+                Financial-assistance intake is paused. No requests are currently accepted and no sponsorship place is being awarded.
               </p>
             </div>
 
