@@ -1,5 +1,6 @@
 import {verify,sign} from '../_lib/admin';
 export default async function handler(req:any,res:any){
+ res.setHeader('Cache-Control','no-store');
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
  const {email='',password=''}=req.body||{};
  try{if(typeof email!=='string'||typeof password!=='string'||!await verify(email,password))return res.status(401).json({error:'Invalid administrator credentials'});
