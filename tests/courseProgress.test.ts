@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateCourseProgress } from '../src/utils/courseProgress';
+import { boundedText, generateGeminiText, GeminiNotConfiguredError } from '../lib/gemini';
 import { ACADEMY_COURSES, CADET_BADGES, COLD_CASES, UPCOMING_WORKSHOPS } from '../src/data/academyData';
 
 test('course progress is derived from completed lessons, not fixed increments', () => {
@@ -57,4 +58,24 @@ test('no fictional learner achievements or unconfirmed workshops are preloaded',
   assert.equal(UPCOMING_WORKSHOPS.length, 0);
   assert.ok(COLD_CASES.every((caseFile) => caseFile.title.toLowerCase().includes('fictional')));
   assert.ok(COLD_CASES.every((caseFile) => caseFile.suspects.every((suspect) => suspect.suspicionLevel === 'Unverified Lead')));
+});
+
+test('boundedText trims and limits untrusted request values', () => {
+  assert.equal(boundedText('  sample text  ', 20), 'sample text');
+  assert.equal(boundedText('0123456789', 4), '0123');
+  assert.equal(boundedText(42, 10, 'fallback'), 'fallback');
+});
+
+test('AI provider remains disabled unless explicit enablement is configured', async () => {
+  const previous = process.env.CRIMIVEX_AI_ENABLED;
+  delete process.env.CRIMIVEX_AI_ENABLED;
+  try {
+    await assert.rejects(
+      () => generateGeminiText('This test must not call the external provider.'),
+      GeminiNotConfiguredError
+    );
+  } finally {
+    if (previous === undefined) delete process.env.CRIMIVEX_AI_ENABLED;
+    else process.env.CRIMIVEX_AI_ENABLED = previous;
+  }
 });
