@@ -32,6 +32,7 @@ import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
 import { RegistrationModal } from './components/RegistrationModal';
+import { PromoCampaignLanding } from './components/PromoCampaignLanding';
 import { SponsorshipAdminView } from './components/SponsorshipAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
@@ -52,9 +53,8 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Modal States
-  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(() =>
-    new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26'
-  );
+  const isPromoCampaign = new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26';
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(isPromoCampaign);
   const [isMobileAppModalOpen, setIsMobileAppModalOpen] = useState<boolean>(false);
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
@@ -242,6 +242,20 @@ export default function App() {
       setIsGeneratingAiCase(false);
     }
   };
+
+  if (isPromoCampaign) {
+    return (
+      <div className="min-h-screen bg-[#080d14]">
+        <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
+        <RegistrationModal
+          isOpen={isRegistrationOpen}
+          onClose={() => setIsRegistrationOpen(false)}
+          cadet={cadet}
+          onRegister={handleRegister}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={`min-h-screen font-sans flex flex-col justify-between transition-colors duration-200 ${
