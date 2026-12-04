@@ -1,10 +1,11 @@
 import React from 'react';
 import { Award, BookOpen, Clock, Info, ShieldCheck, UserCircle } from 'lucide-react';
-import { CadetBadge, CadetProfile } from '../types';
+import { CadetProfile } from '../types';
+type ProfileBadge = { id: string; title: string; description: string; unlocked: boolean };
 
 interface CadetDossierViewProps {
   cadet: CadetProfile;
-  badges: CadetBadge[];
+  badges: ProfileBadge[];
   onNavigateToVerify: () => void;
 }
 
@@ -111,7 +112,7 @@ export const CadetDossierView: React.FC<CadetDossierViewProps> = ({ cadet, badge
             <div key={badge.id} className="border border-white/10 bg-black/30 p-4 flex items-start gap-3 opacity-60">
               <div className="w-10 h-10 border border-white/10 flex items-center justify-center text-slate-500"><Award className="w-5 h-5" /></div>
               <div>
-                <h3 className="text-xs font-bold text-slate-300">{badge.name}</h3>
+                <h3 className="text-xs font-bold text-slate-300">{badge.title}</h3>
                 <p className="text-[10px] text-slate-500 mt-1">{badge.description}</p>
                 <p className="text-[9px] font-mono text-slate-600 uppercase mt-2">Definition only • Not awarded</p>
               </div>
