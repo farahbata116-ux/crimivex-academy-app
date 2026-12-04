@@ -37,4 +37,4 @@ The separate generic `AdminDashboardView` component is not the active applicatio
 
 ## Security limitations
 
-The code applies basic input validation, administrator session authentication and no-store response headers. These controls do not replace independent security review, rate limiting, monitoring, least-privilege database permissions, backup/restore testing or a documented incident-response process.
+The code applies basic input validation, administrator session authentication and no-store response headers. Login throttling is in-memory and per warm serverless instance only; it is best-effort and does not replace platform-level rate limiting. AI routes remain disabled by default until access controls and usage budgets are approved. These controls do not replace independent security review, monitoring, least-privilege database permissions, backup/restore testing or a documented incident-response process.
