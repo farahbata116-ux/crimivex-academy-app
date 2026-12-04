@@ -311,8 +311,8 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
               {defaultCourse && cadet.financialStatus === 'Standard Cadet' && (
                 <button
-                  onClick={() => onOpenFinancialAid(defaultCourse)}
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-5 py-2.5 transition flex items-center space-x-2"
+                  disabled
+                  className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-black text-xs uppercase px-5 py-2.5 opacity-60 cursor-not-allowed flex items-center space-x-2"
                 >
                   <HeartHandshake className="w-4 h-4" />
                   <span>ASSISTANCE INTAKE PAUSED</span>
