@@ -45,7 +45,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
       modulesCompleted: certificate.modulesCompleted,
       verificationHash: certificate.verificationHash,
       status: certificate.status,
-      legalDisclaimer: "This prototype record is not a certificate, professional licence, accredited qualification or government credential. No authorised certificate registry is connected."
+      legalDisclaimer: "This is a non-functional prototype display, not a certificate, professional licence, accredited qualification or government credential. No authorised certificate registry is connected."
     };
     
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(certJson, null, 2));
@@ -115,7 +115,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </div>
 
             <div className="text-left md:text-right font-mono text-xs space-y-1">
-              <span className="text-slate-400 text-[9px] block uppercase">DOCUMENT SERIAL CODE</span>
+              <span className="text-slate-400 text-[9px] block uppercase">PREVIEW REFERENCE — NOT A REGISTRY ID</span>
               <span className="text-cyan-400 font-black text-sm tracking-widest px-2 py-0.5 bg-zinc-950 border border-cyan-500/40 inline-block">
                 {certificate.certId}
               </span>
@@ -178,10 +178,10 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               </div>
             </div>
 
-            {/* Right: Signature Block */}
+            {/* Right: Project contact — not a signature */}
             <div className="text-center md:text-right space-y-1 border-t md:border-t-0 border-slate-800 pt-3 md:pt-0">
-              <div className="font-serif italic text-lg text-white font-bold tracking-wide">
-                Farah Abdi Hassan
+              <div className="font-mono text-xs text-slate-400 font-bold tracking-wide">
+                PROJECT CONTACT — NOT A SIGNATURE
               </div>
               <div className="border-t border-slate-700 w-48 ml-auto pt-1">
                 <p className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">
@@ -199,7 +199,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           <div className="pt-4 border-t border-slate-800 text-[9px] font-mono text-slate-400 text-center uppercase tracking-wider space-y-1 leading-normal">
             <p className="font-bold text-slate-300">LEGAL STATUS & LIMITATION:</p>
             <p className="max-w-2xl mx-auto text-slate-400">
-              "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+              "No certificate or qualification has been issued. This is a non-functional prototype display only; it does not confirm course completion, professional training, accreditation or government recognition."
             </p>
           </div>
         </div>
