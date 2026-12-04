@@ -21,10 +21,10 @@ export const LawfulNoticeBanner: React.FC = () => {
               </span>
             </div>
             <h3 className="text-sm font-black text-white uppercase tracking-wider">
-              INDEPENDENT PROFESSIONAL EDUCATION & FIELD ACADEMY
+              INDEPENDENT EDUCATIONAL INITIATIVE IN DEVELOPMENT
             </h3>
             <p className="text-xs text-slate-300 font-light leading-relaxed">
-              CRIMIVEX Academy is an independent professional education platform dedicated strictly to <strong>lawful, ethical, and academic instruction</strong> in Criminology, Legal Procedure, Forensic Evidence, and Cybersecurity. All course handbooks, certificates, and student materials carry official CRIMIVEX Academy branding under Lead Instructor <strong>Farah Abdi Hassan</strong>.
+              CRIMIVEX Academy is an independent, unregistered educational initiative in development. It provides learning materials and educational simulations; it is not accredited, is not a forensic laboratory and does not award government-accredited degrees. Founder: <strong>Farah Abdi Hassan</strong>.
             </p>
           </div>
         </div>
@@ -42,8 +42,8 @@ export const LawfulNoticeBanner: React.FC = () => {
           </div>
 
           <div className="bg-zinc-950 border border-emerald-500/40 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL AID SCHOLARSHIP</span>
-            <span className="text-xs font-black text-emerald-400 uppercase">100% FREE WAIVER</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL SUPPORT REQUESTS</span>
+            <span className="text-xs font-black text-emerald-400 uppercase">SUBJECT TO REVIEW</span>
           </div>
         </div>
 
