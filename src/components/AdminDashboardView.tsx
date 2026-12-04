@@ -234,7 +234,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-xs font-mono">
-              Lead Officer: <strong>Farah Abdi Hassan (Founder & Lead Instructor)</strong> | Official Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
+              Founder: <strong>Farah Abdi Hassan (Founder & Lead Instructor)</strong> | Project contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
             </p>
           </div>
 
@@ -1002,7 +1002,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="bg-zinc-950 border-2 border-cyan-500/40 p-6 space-y-4">
             <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
               <Plus className="w-4 h-4 text-cyan-400" />
-              <span>ISSUE NEW ACADEMY CERTIFICATE OF COMPLETION</span>
+              <span>CERTIFICATE ISSUANCE DISABLED</span>
             </h3>
             <form onSubmit={handleIssueCertificate} className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div>
@@ -1048,10 +1048,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <div className="md:col-span-3 flex justify-end">
                 <button
                   type="submit"
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
+                  disabled
+                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Award className="w-4 h-4" />
-                  <span>GENERATE & ISSUE VERIFIED CERTIFICATE</span>
+                  <span>ISSUANCE DISABLED — REGISTRY NOT CONNECTED</span>
                 </button>
               </div>
             </form>
@@ -1191,14 +1192,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <span>ACADEMY DATABASE BACKUP SNAPSHOT</span>
                 </h3>
                 <p className="text-slate-300">
-                  Export encrypted snapshot containing all cadet records, admission applications, financial aid approvals, and certificate database entries.
+                  Download the current local prototype state as plain JSON. This file is not encrypted and contains no connected production records.
                 </p>
                 <button
                   onClick={handleBackupExport}
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold uppercase px-5 py-3 flex items-center space-x-2 transition"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT FULL SYSTEM BACKUP (JSON)</span>
+                  <span>EXPORT LOCAL JSON SNAPSHOT (NOT ENCRYPTED)</span>
                 </button>
 
                 {backupSuccess && (
@@ -1224,12 +1225,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <span className="text-cyan-400 font-bold">farahbata116@gmail.com</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
-                    <span>Data Encryption Standard:</span>
-                    <span className="text-emerald-400 font-bold">AES-256 / SHA-256</span>
+                    <span>Security implementation status:</span>
+                    <span className="text-emerald-400 font-bold">Not independently verified</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
                     <span>Institutional Status:</span>
-                    <span className="text-cyan-400 font-bold">Independent Professional Training</span>
+                    <span className="text-cyan-400 font-bold">Independent, unregistered initiative in development</span>
                   </li>
                 </ul>
               </div>
@@ -1243,7 +1244,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         <p className="font-bold text-slate-400">CRIMIVEX ACADEMY • SYSTEM ADMINISTRATION & ANALYTICS CONTROL CENTER</p>
         <p>FOUNDER & LEAD INSTRUCTOR: FARAH ABDI HASSAN | EMAIL: FARAHBATA116@GMAIL.COM</p>
         <p className="max-w-3xl mx-auto text-slate-500 text-[9px]">
-          "CRIMIVEX Academy is an independent online professional education platform offering short development courses. Certificates confirm skills development and course completion and do not represent government-accredited degrees or diplomas."
+          "CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not accredited, is not a forensic laboratory and does not award government-accredited degrees or qualifications. This dashboard is a prototype."
         </p>
       </div>
     </div>
