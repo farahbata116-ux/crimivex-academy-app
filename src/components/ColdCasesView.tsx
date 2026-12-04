@@ -69,7 +69,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
 
             <div className="flex items-center space-x-3">
               <span className={`text-xs font-mono font-black px-3 py-1 uppercase tracking-widest border ${
-                selectedCase.status === 'Solved'
+                selectedCase.status === 'Training Exercise Completed'
                   ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
                   : 'bg-[#168BCB] border-[#168BCB] text-white'
               }`}>
@@ -333,7 +333,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
 
                     <div className="absolute bottom-3 left-3">
                       <span className={`text-[10px] font-mono font-black px-2.5 py-1 uppercase tracking-wider border ${
-                        c.status === 'Solved'
+                        c.status === 'Training Exercise Completed'
                           ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
                           : 'bg-black border-white/20 text-[#80BCE5]'
                       }`}>
