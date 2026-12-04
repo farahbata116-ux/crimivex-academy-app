@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import analyzeCase from '../api/ai/analyze-case';
+import generateCase from '../api/ai/generate-case';
+import interrogate from '../api/ai/interrogate-suspect';
+import tutor from '../api/ai/tutor';
+
+function mockResponse() {
+  const response: any = {
+    statusCode: 200,
+    headers: {} as Record<string, string>,
+    body: undefined,
+    setHeader(name: string, value: string) { this.headers[name] = value; return this; },
+    status(code: number) { this.statusCode = code; return this; },
+    json(value: unknown) { this.body = value; return this; }
+  };
+  return response;
+}
+
+test('AI serverless routes reject unsupported methods and disable caching', async () => {
+  const handlers = [analyzeCase, generateCase, interrogate, tutor];
+  for (const handler of handlers) {
+    const res = mockResponse();
+    await handler({ method: 'GET', body: {} }, res);
+    assert.equal(res.statusCode, 405);
+    assert.equal(res.headers['Cache-Control'], 'no-store');
+    assert.equal(res.headers['X-Content-Type-Options'], 'nosniff');
+  }
+});
+
+test('AI serverless routes return 503 while the provider gate is off', async () => {
+  const previous = process.env.CRIMIVEX_AI_ENABLED;
+  delete process.env.CRIMIVEX_AI_ENABLED;
+  try {
+    const cases = [
+      [analyzeCase, { caseTitle: 'Synthetic case', question: 'What are the limitations?' }],
+      [generateCase, { track: 'Digital evidence', difficulty: 'Beginner' }],
+      [interrogate, { cadetQuestion: 'What did you observe?' }],
+      [tutor, { topic: 'Criminology', question: 'Define victimology.' }]
+    ] as const;
+
+    for (const [handler, body] of cases) {
+      const res = mockResponse();
+      await handler({ method: 'POST', body }, res);
+      assert.equal(res.statusCode, 503);
+      assert.match(String(res.body?.error || ''), /disabled|not configured/i);
+      assert.equal(res.headers['Cache-Control'], 'no-store');
+    }
+  } finally {
+    if (previous === undefined) delete process.env.CRIMIVEX_AI_ENABLED;
+    else process.env.CRIMIVEX_AI_ENABLED = previous;
+  }
+});
+
+test('AI serverless routes validate required learner input', async () => {
+  const previous = process.env.CRIMIVEX_AI_ENABLED;
+  delete process.env.CRIMIVEX_AI_ENABLED;
+  try {
+    const cases = [
+      [analyzeCase, {}],
+      [interrogate, {}],
+      [tutor, {}]
+    ] as const;
+    for (const [handler, body] of cases) {
+      const res = mockResponse();
+      await handler({ method: 'POST', body }, res);
+      assert.equal(res.statusCode, 400);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.CRIMIVEX_AI_ENABLED;
+    else process.env.CRIMIVEX_AI_ENABLED = previous;
+  }
+});
