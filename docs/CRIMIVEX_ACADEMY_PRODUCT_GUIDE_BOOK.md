@@ -8,12 +8,11 @@
 
 ## 1. Product identity and scope
 
-CRIMIVEX Academy is an independent educational initiative in development focused on criminology, criminal justice, forensic science and cybersecurity learning. It is not an accredited institution, forensic laboratory or provider of government-accredited degrees. Its simulations and case exercises are educational illustrations, not real forensic examinations or operational investigative services.
+CRIMIVEX Academy is an independent, unregistered educational initiative in development focused on criminology, criminal justice, forensic science and cybersecurity learning. It is not an accredited institution, forensic laboratory or provider of government-accredited degrees or qualifications. Its simulations and case exercises are educational illustrations, not real forensic examinations or operational investigative services.
 
 ## 2. Current source catalogue
 
 The inspected application source contains six course records:
-
 - CRIM-101 — Introduction to Criminology and Criminal Justice
 - CSI-101 — Crime Scene Investigation Fundamentals
 - CYBER-301 — Cybersecurity Bootcamp
@@ -23,7 +22,7 @@ The inspected application source contains six course records:
 
 The review branch contains curriculum drafts for all six records. This does not mean every course is approved, accredited, released or fully tested. The catalogue count must not be inflated to match a proposed thirteen-course target.
 
-## 3. Course learning pathways
+## 3. Learning pathways
 
 ### CRIM-101
 Foundational criminology, criminal justice, legal frameworks, crime causation, measurement, victimology, evidence principles, penology and juvenile justice.
@@ -35,7 +34,7 @@ Lawful authority, scene safety, contamination prevention, documentation, search 
 Defensive cybersecurity foundations, risk, networks, identity, endpoint hardening, monitoring, incident response, vulnerability management, cloud/mobile protection and governance.
 
 ### CYBER-302
-Threat intelligence requirements, threat modelling, responsible OSINT, indicator interpretation, feed evaluation, analytic confidence, reporting and governance.
+Threat intelligence requirements, threat modelling, responsible OSINT, indicator interpretation, feed quality, analytic confidence, reporting and governance.
 
 ### FOR-401
 Digital evidence authority, preservation, acquisition planning, file systems, operating-system artefacts, mobile and network evidence, validation, reporting and incident-response case synthesis.
@@ -43,11 +42,15 @@ Digital evidence authority, preservation, acquisition planning, file systems, op
 ### CRIM-202
 Victimology, rights, trauma-informed communication, safeguarding, referral, accessibility, inclusion and recovery-oriented service evaluation.
 
-## 4. Learning and assessment pattern
+## 4. Learning and assessment
 
-The current specialist curriculum draft uses one structured lesson and one knowledge-check question per module. The knowledge checks are formative learning aids and do not alone establish professional competence. Course assessment design, pass thresholds, practical assessment evidence and any certificate eligibility rules must be reviewed against the actual application logic before public claims are made.
+Specialist course drafts currently use one structured lesson and one knowledge-check question per module. CRIM-101 has its existing 11 lessons and current quiz distribution. Knowledge checks are formative learning aids and do not alone establish professional competence. Assessment weighting, pass thresholds and practical assessment requirements require review against actual application logic before public claims are made.
 
-## 5. Safe and ethical use
+## 5. Duration
+
+Course duration metadata has been conservatively aligned to recorded lesson workload for CRIM-101 (approximately 6 hours), CSI-101 (approximately 4 hours) and CRIM-202 (approximately 3.5 hours). CYBER-301, CYBER-302 and FOR-401 use guided-study blocks matching their declared 40-, 32- and 30-hour plans. These are planning estimates, not measured learner completion times; validate them through learner testing.
+
+## 6. Safe and ethical use
 
 Learners must:
 - Work only within lawful authority, defined scope and their competence.
@@ -58,15 +61,17 @@ Learners must:
 - State uncertainty and limitations; never claim unsupported forensic certainty.
 - Avoid unauthorised scanning, account access, device examination or collection of private information.
 
-## 6. Forensic simulation disclaimer
+## 7. Forensic simulation disclaimer
 
 Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simplified educational illustrations. Their outputs are not validated forensic conclusions, AFIS matches, DNA match statistics, firearm identifications, malware verdicts or determinations of event sequence. They must not be used in real investigations or legal proceedings.
 
-## 7. Course duration and references
+## 8. Applications, privacy and account limitations
 
-Course duration metadata has been conservatively aligned to the recorded lesson workload for CRIM-101 (approximately 6 hours), CSI-101 (approximately 4 hours) and CRIM-202 (approximately 3.5 hours). CYBER-301, CYBER-302 and FOR-401 use guided-study blocks matching their declared 40-, 32- and 30-hour plans. These are planning estimates, not measured learner completion times; validate them through learner testing before making time-to-completion claims. Each course also requires authoritative references and subject-matter review; no reference list is represented as independently verified in this draft.
+The sponsorship application endpoint can store a submitted name, email, optional phone, selected assistance category, optional promotional code and consent in `public.sponsorship_applications`, with a related entry in `public.application_audit_log`, when the database is configured. The form does not send National ID or upload supporting documents. The current Admin Dashboard is not connected to the protected application-review API. A draft data-handling notice documents the known flow; the full privacy policy, retention schedule, data-subject rights process and controller/processor details remain to be approved before public intake is treated as production-ready.
 
-## 8. Product readiness
+Learner profile, enrolment, progress and XP interactions are prototype/session-only unless a verified persistent service is implemented. The payment gateway and certificate registry are not connected. Certificate issuance and verification actions are disabled.
+
+## 9. Product readiness
 
 A course is not release-ready solely because source content exists. Readiness requires:
 1. Editorial and subject-matter review.
@@ -78,6 +83,6 @@ A course is not release-ready solely because source content exists. Readiness re
 7. Successful TypeScript and production build checks.
 8. Preview deployment review and release approval.
 
-## 9. Document control
+## 10. Document control
 
 This guide book describes the review-branch curriculum and known limits. Update it when the actual source, interface, assessment rules or product scope changes. Do not describe proposed features as delivered or untested work as verified.
