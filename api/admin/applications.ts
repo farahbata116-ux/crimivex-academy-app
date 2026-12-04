@@ -1,6 +1,7 @@
 import {neon} from '@neondatabase/serverless';
 import {session} from '../_lib/admin';
 export default async function handler(req:any,res:any){
+ res.setHeader('Cache-Control','no-store');
  const admin=session(req.headers.cookie||'');if(!admin)return res.status(401).json({error:'Administrator sign-in required'});
  if(!process.env.DATABASE_URL)return res.status(503).json({error:'Database unavailable'});
  const sql=neon(process.env.DATABASE_URL);
