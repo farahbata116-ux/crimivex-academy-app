@@ -64,7 +64,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
               className="flex items-center space-x-2 text-xs font-black uppercase tracking-widest text-red-500 hover:text-white transition"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>RETURN TO COLD CASES REPOSITORY</span>
+              <span>RETURN TO FICTIONAL CASE STUDIES</span>
             </button>
 
             <div className="flex items-center space-x-3">
@@ -118,7 +118,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
             <div className="space-y-4">
               <h3 className="text-xs font-black text-red-500 uppercase tracking-widest flex items-center space-x-2">
                 <ShieldAlert className="w-4 h-4" />
-                <span>SUSPECT ROSTER & PRELIMINARY INTERROGATIONS ({selectedCase.suspects.length})</span>
+                <span>FICTIONAL SCENARIO PROFILES ({selectedCase.suspects.length})</span>
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -129,15 +129,11 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
                   >
                     <div className="flex items-start justify-between">
                       <div className="flex items-center space-x-3">
-                        <img
-                          src={suspect.avatar}
-                          alt={suspect.name}
-                          className="w-12 h-12 border border-white/20 object-cover"
-                        />
+                        <div className="w-12 h-12 border border-white/20 bg-zinc-900 text-cyan-300 flex items-center justify-center text-xs font-black">{suspect.name.slice(0, 2).toUpperCase()}</div>
                         <div>
                           <h4 className="text-sm font-black uppercase text-white tracking-wider">{suspect.name}</h4>
                           <p className="text-xs text-red-500 font-mono font-bold uppercase">{suspect.role}</p>
-                          <p className="text-[10px] text-zinc-400 font-mono uppercase">AGE {suspect.age} • {suspect.occupation}</p>
+                          <p className="text-[10px] text-zinc-400 font-mono uppercase">SYNTHETIC PROFILE • {suspect.occupation}</p>
                         </div>
                       </div>
                       <span className={`text-[10px] font-mono font-black px-2 py-0.5 uppercase tracking-wider border ${
@@ -161,7 +157,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
                       className="w-full py-2.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span>INTERROGATE WITH CRIMIVEX AI</span>
+                      <span>OPEN FICTIONAL ROLE-PLAY PREVIEW (AI PAUSED)</span>
                     </button>
                   </div>
                 ))}
@@ -172,7 +168,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
             <div className="space-y-4">
               <h3 className="text-xs font-black text-red-500 uppercase tracking-widest flex items-center space-x-2">
                 <FolderGit2 className="w-4 h-4" />
-                <span>EVIDENCE LOCKER ({selectedCase.evidence.length} ITEMS)</span>
+                <span>SYNTHETIC TRAINING DATASET ({selectedCase.evidence.length} ITEMS)</span>
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -197,7 +193,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
               <div className="flex items-center space-x-2 text-red-500 border-b border-white/10 pb-3">
                 <AlertCircle className="w-5 h-5" />
                 <h3 className="text-sm font-black uppercase tracking-wider text-white">
-                  CADET FORENSIC DEDUCTION CHALLENGE (+500 XP)
+                  TRAINING REASONING CHECK (+500 SESSION POINTS)
                 </h3>
               </div>
 
@@ -239,7 +235,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
                   disabled={selectedPuzzleOption === null}
                   className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50"
                 >
-                  SUBMIT OFFICIAL DEDUCTION
+                  SUBMIT TRAINING ANSWER
                 </button>
               ) : (
                 <div className={`p-4 text-xs space-y-1 ${
@@ -248,7 +244,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
                     : 'bg-rose-950 border border-rose-500 text-rose-200'
                 }`}>
                   <p className="font-black uppercase tracking-widest">
-                    {selectedCase.isCorrect ? '✓ CASE SOLVED: 500 XP AWARDED!' : '✗ INCORRECT DEDUCTION'}
+                    {selectedCase.isCorrect ? '✓ CORRECT ANSWER — 500 SESSION POINTS ADDED' : '✗ INCORRECT DEDUCTION'}
                   </p>
                   <p className="text-zinc-300 font-mono">{selectedCase.forensicPuzzle.explanation}</p>
                 </div>
@@ -268,10 +264,10 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
               </div>
               <div>
                 <h2 className="text-xl font-black text-white uppercase tracking-tighter">
-                  CRIMIVEX AI DYNAMIC COLD CASE GENERATOR
+                  AI TRAINING SCENARIO GENERATOR — PAUSED
                 </h2>
                 <p className="text-xs text-zinc-400 font-mono uppercase">
-                  GENERATE PROCEDURAL COLD CASE SCENARIOS POWERED BY GEMINI 3.6 FLASH.
+                  AI CASE GENERATION IS PAUSED PENDING ACCESS CONTROLS AND USAGE LIMITS.
                 </p>
               </div>
             </div>
@@ -279,32 +275,34 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
               <select
                 value={genTrack}
+                disabled
                 onChange={(e) => setGenTrack(e.target.value)}
                 className="w-full sm:w-auto bg-black border border-white/10 px-4 py-2.5 text-xs text-zinc-100 font-mono font-bold uppercase focus:border-red-600"
               >
                 <option value="Cyber Forensics & OSINT">Cyber Forensics & OSINT</option>
                 <option value="Crime Scene Investigation (CSI)">Crime Scene Investigation (CSI)</option>
-                <option value="Criminal Psychology & Profiling">Criminal Psychology & Profiling</option>
+                <option value="Victimology & Support Systems">Victimology & Support Systems</option>
                 <option value="Forensic Chemistry & DNA">Forensic Chemistry & DNA</option>
               </select>
 
               <select
                 value={genDifficulty}
+                disabled
                 onChange={(e) => setGenDifficulty(e.target.value)}
                 className="w-full sm:w-auto bg-black border border-white/10 px-4 py-2.5 text-xs text-zinc-100 font-mono font-bold uppercase focus:border-red-600"
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
-                <option value="Master Investigator">Master Investigator</option>
+                <option value="Advanced">Master Investigator</option>
               </select>
 
               <button
                 onClick={() => onGenerateAiCase(genDifficulty, genTrack)}
-                disabled={isGeneratingAiCase}
+                disabled
                 className="w-full sm:w-auto px-6 py-2.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>{isGeneratingAiCase ? 'GENERATING CASE FILE...' : 'GENERATE NEW CASE FILE'}</span>
+                <span>AI CASE GENERATION PAUSED</span>
               </button>
             </div>
           </div>
@@ -358,7 +356,7 @@ export const ColdCasesView: React.FC<ColdCasesViewProps> = ({
 
                 <div className="p-5 pt-0">
                   <div className="w-full py-3 bg-red-600 hover:bg-white hover:text-black text-white text-xs font-black uppercase tracking-widest flex items-center justify-center space-x-2 transition">
-                    <span>INSPECT CASE FILE</span>
+                    <span>VIEW TRAINING SCENARIO</span>
                     <ChevronRight className="w-4 h-4" />
                   </div>
                 </div>
