@@ -64,7 +64,7 @@ Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simpl
 
 ## 7. Course duration and references
 
-The declared course-hour totals must be checked against the actual guided activities, reading, assessment and learner workload. The current inventory audit records known duration inconsistencies requiring correction before release. Each course also requires authoritative references and subject-matter review; no reference list is represented as independently verified in this draft.
+Course duration metadata has been conservatively aligned to the recorded lesson workload for CRIM-101 (approximately 6 hours), CSI-101 (approximately 4 hours) and CRIM-202 (approximately 3.5 hours). CYBER-301, CYBER-302 and FOR-401 use guided-study blocks matching their declared 40-, 32- and 30-hour plans. These are planning estimates, not measured learner completion times; validate them through learner testing before making time-to-completion claims. Each course also requires authoritative references and subject-matter review; no reference list is represented as independently verified in this draft.
 
 ## 8. Product readiness
 
