@@ -52,7 +52,9 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Modal States
-  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(false);
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(() =>
+    new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26'
+  );
   const [isMobileAppModalOpen, setIsMobileAppModalOpen] = useState<boolean>(false);
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
