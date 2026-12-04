@@ -298,11 +298,10 @@ export const AboutView: React.FC = () => {
           {/* Instructor Image & Quick Meta */}
           <div className="space-y-4">
             <div className="relative border border-white/20 overflow-hidden bg-zinc-900 group">
-              <img 
-                src="" 
-                alt="Founder profile image not provided"
-                className="w-full h-80 object-cover object-top grayscale hover:grayscale-0 transition duration-500"
-              />
+              <div className="w-full h-80 flex items-center justify-center bg-zinc-950 border-b border-white/10">
+                <User className="w-24 h-24 text-cyan-500/60" aria-label="Founder profile placeholder" />
+                <span className="sr-only">No founder photograph has been supplied.</span>
+              </div>
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
                 <h3 className="text-xl font-black text-white uppercase tracking-wider">FARAH ABDI HASSAN</h3>
                 <p className="text-xs font-mono text-red-500 font-bold uppercase tracking-wider">Founder & Lead Instructor</p>
