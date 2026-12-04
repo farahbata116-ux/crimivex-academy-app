@@ -210,7 +210,7 @@ export const AboutView: React.FC = () => {
               <span>Privacy</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              The sponsorship application form sends a name, email, optional phone number, selected assistance category, optional campaign code and consent to the application service. When the database is configured, the application is stored in public.sponsorship_applications and an entry is written to application_audit_log for review and follow-up. The form does not send a National ID number or upload supporting documents. A complete retention schedule and privacy-rights process are not yet published; do not submit sensitive documents or information.
+              The sponsorship application API is designed to store a name, email, optional phone number, selected assistance category, optional campaign code and consent in public.sponsorship_applications, with a related entry in application_audit_log. Public intake is currently paused by both the form and API until the full privacy notice, retention schedule and privacy-rights process are approved. The form does not send a National ID number or upload supporting documents. Do not submit sensitive documents or information.
             </p>
           </div>
 
