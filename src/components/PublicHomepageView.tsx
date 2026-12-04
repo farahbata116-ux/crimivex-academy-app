@@ -80,7 +80,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           </span>
           <h2 className="text-xl md:text-2xl text-white font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-300 font-bold max-w-2xl">
-            Apply using promotional code <strong className="text-cyan-300">CRIMIDEC26</strong> to be considered for 100% training-fee sponsorship. Limited to 10 eligible learners; applications are subject to review and confirmation.
+            Use promotional code <strong className="text-cyan-300">CRIMIDEC26</strong> to register interest in possible training-fee support. Any support depends on available funding, eligibility review and written confirmation; no sponsorship is guaranteed.
           </p>
           <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not confirm funding, waive fees or cover certificate charges.</p>
         </div>
@@ -143,8 +143,8 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
           <div className="pt-6 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
             <div>
-              <span className="text-slate-500 text-[10px] block uppercase">ACADEMY MODEL</span>
-              <span className="text-white font-black text-base">Online Learning Platform</span>
+              <span className="text-slate-500 text-[10px] block uppercase">INITIATIVE STATUS</span>
+              <span className="text-white font-black text-base">Independent initiative in development</span>
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">FOUNDER & INSTRUCTOR</span>
@@ -155,7 +155,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span className="text-emerald-400 font-black text-base">Not yet connected</span>
             </div>
             <div>
-              <span className="text-slate-500 text-[10px] block uppercase">LEARNING SUPPORT</span>
+              <span className="text-slate-500 text-[10px] block uppercase">SUPPORT REQUESTS</span>
               <span className="text-cyan-400 font-black text-base">Requests reviewed individually</span>
             </div>
           </div>
@@ -405,7 +405,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Direct Instructor Guidance</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Direct contact with Founder & Instructor Farah Abdi Hassan via the online cadet portal.
+                  Contact details are provided for project enquiries; no live learner-support portal is connected.
                 </p>
               </div>
             </li>
