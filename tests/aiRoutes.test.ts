@@ -6,6 +6,7 @@ import interrogate from '../api/ai/interrogate-suspect';
 import tutor from '../api/ai/tutor';
 import sponsorship from '../api/sponsorship';
 import adminApplications from '../api/admin/applications';
+import adminLogin from '../api/admin/login';
 
 function mockResponse() {
   const response: any = {
@@ -93,4 +94,27 @@ test('sponsorship application records cannot be read without an administrator se
   await adminApplications({ method: 'GET', headers: {} }, res);
   assert.equal(res.statusCode, 401);
   assert.equal(res.headers['Cache-Control'], 'no-store');
+});
+
+test('administrator sign-in throttles repeated failed attempts per warm function instance', async () => {
+  const previousEmail = process.env.CRIMIVEX_ADMIN_EMAIL;
+  const previousHash = process.env.CRIMIVEX_ADMIN_PASSWORD_HASH;
+  process.env.CRIMIVEX_ADMIN_EMAIL = '';
+  process.env.CRIMIVEX_ADMIN_PASSWORD_HASH = '';
+  try {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const res = mockResponse();
+      await adminLogin({ method: 'POST', headers: { 'x-forwarded-for': '203.0.113.91' }, body: { email: 'wrong@example.test', password: 'incorrect' } }, res);
+      assert.equal(res.statusCode, 401);
+    }
+    const limited = mockResponse();
+    await adminLogin({ method: 'POST', headers: { 'x-forwarded-for': '203.0.113.91' }, body: { email: 'wrong@example.test', password: 'incorrect' } }, limited);
+    assert.equal(limited.statusCode, 429);
+    assert.ok(limited.headers['Retry-After']);
+  } finally {
+    if (previousEmail === undefined) delete process.env.CRIMIVEX_ADMIN_EMAIL;
+    else process.env.CRIMIVEX_ADMIN_EMAIL = previousEmail;
+    if (previousHash === undefined) delete process.env.CRIMIVEX_ADMIN_PASSWORD_HASH;
+    else process.env.CRIMIVEX_ADMIN_PASSWORD_HASH = previousHash;
+  }
 });
