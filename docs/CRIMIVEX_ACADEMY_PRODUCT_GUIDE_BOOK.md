@@ -1,0 +1,83 @@
+# CRIMIVEX Academy — Product Guide Book
+
+**Tagline:** Learn. Investigate. Lead.  
+**Product:** CRIMIVEX Academy  
+**Document type:** Product Guide Book — review draft  
+**Status:** Draft for editorial and operational review  
+**Branch:** `quality/forensic-lab-accuracy`
+
+## 1. Product identity and scope
+
+CRIMIVEX Academy is an independent educational initiative in development focused on criminology, criminal justice, forensic science and cybersecurity learning. It is not an accredited institution, forensic laboratory or provider of government-accredited degrees. Its simulations and case exercises are educational illustrations, not real forensic examinations or operational investigative services.
+
+## 2. Current source catalogue
+
+The inspected application source contains six course records:
+
+- CRIM-101 — Introduction to Criminology and Criminal Justice
+- CSI-101 — Crime Scene Investigation Fundamentals
+- CYBER-301 — Cybersecurity Bootcamp
+- CYBER-302 — Threat Intelligence & Cyber Reconnaissance
+- FOR-401 — Digital Forensics & Incident Response
+- CRIM-202 — Victimology & Support Systems
+
+The review branch contains curriculum drafts for all six records. This does not mean every course is approved, accredited, released or fully tested. The catalogue count must not be inflated to match a proposed thirteen-course target.
+
+## 3. Course learning pathways
+
+### CRIM-101
+Foundational criminology, criminal justice, legal frameworks, crime causation, measurement, victimology, evidence principles, penology and juvenile justice.
+
+### CSI-101
+Lawful authority, scene safety, contamination prevention, documentation, search planning, evidence handling, chain of custody and reporting limitations.
+
+### CYBER-301
+Defensive cybersecurity foundations, risk, networks, identity, endpoint hardening, monitoring, incident response, vulnerability management, cloud/mobile protection and governance.
+
+### CYBER-302
+Threat intelligence requirements, threat modelling, responsible OSINT, indicator interpretation, feed evaluation, analytic confidence, reporting and governance.
+
+### FOR-401
+Digital evidence authority, preservation, acquisition planning, file systems, operating-system artefacts, mobile and network evidence, validation, reporting and incident-response case synthesis.
+
+### CRIM-202
+Victimology, rights, trauma-informed communication, safeguarding, referral, accessibility, inclusion and recovery-oriented service evaluation.
+
+## 4. Learning and assessment pattern
+
+The current specialist curriculum draft uses one structured lesson and one knowledge-check question per module. The knowledge checks are formative learning aids and do not alone establish professional competence. Course assessment design, pass thresholds, practical assessment evidence and any certificate eligibility rules must be reviewed against the actual application logic before public claims are made.
+
+## 5. Safe and ethical use
+
+Learners must:
+- Work only within lawful authority, defined scope and their competence.
+- Use synthetic datasets and designated training environments.
+- Protect personal, confidential and sensitive information.
+- Preserve original records and document methods, assumptions and deviations.
+- Distinguish observations, interpretations and conclusions.
+- State uncertainty and limitations; never claim unsupported forensic certainty.
+- Avoid unauthorised scanning, account access, device examination or collection of private information.
+
+## 6. Forensic simulation disclaimer
+
+Fingerprint, DNA, ballistics, cyber-signature and bloodstain exercises are simplified educational illustrations. Their outputs are not validated forensic conclusions, AFIS matches, DNA match statistics, firearm identifications, malware verdicts or determinations of event sequence. They must not be used in real investigations or legal proceedings.
+
+## 7. Course duration and references
+
+The declared course-hour totals must be checked against the actual guided activities, reading, assessment and learner workload. The current inventory audit records known duration inconsistencies requiring correction before release. Each course also requires authoritative references and subject-matter review; no reference list is represented as independently verified in this draft.
+
+## 8. Product readiness
+
+A course is not release-ready solely because source content exists. Readiness requires:
+1. Editorial and subject-matter review.
+2. Verified references and jurisdictional accuracy.
+3. Working learner navigation and assessment.
+4. Correct progress and enrolment persistence.
+5. Responsive mobile and desktop acceptance.
+6. Security, privacy and access-control review.
+7. Successful TypeScript and production build checks.
+8. Preview deployment review and release approval.
+
+## 9. Document control
+
+This guide book describes the review-branch curriculum and known limits. Update it when the actual source, interface, assessment rules or product scope changes. Do not describe proposed features as delivered or untested work as verified.
