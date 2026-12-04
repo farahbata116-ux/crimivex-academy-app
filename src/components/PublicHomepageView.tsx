@@ -85,10 +85,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not confirm funding, waive fees or cover certificate charges.</p>
         </div>
         <button
-          onClick={onOpenRegister}
-          className="bg-cyan-400 hover:bg-cyan-300 text-black font-black uppercase px-5 py-3 text-xs tracking-wider shrink-0 transition flex items-center space-x-2"
+          disabled
+          className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-black uppercase px-5 py-3 text-xs tracking-wider shrink-0 opacity-60 cursor-not-allowed flex items-center space-x-2"
         >
-          <span>APPLY WITH PROMO CODE</span>
+          <span>APPLICATION INTAKE PAUSED</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -117,11 +117,11 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <button
-              onClick={onOpenRegister}
-              className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs md:text-sm uppercase tracking-wider px-8 py-4 shadow-[0_0_20px_rgba(0,229,255,0.4)] transition flex items-center space-x-2"
+              disabled
+              className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-mono font-black text-xs md:text-sm uppercase tracking-wider px-8 py-4 opacity-60 cursor-not-allowed flex items-center space-x-2"
             >
               <Users className="w-5 h-5" />
-              <span>CREATE ACCOUNT / ENROLL</span>
+              <span>REGISTRATION INTAKE PAUSED</span>
             </button>
 
             <button
@@ -302,13 +302,13 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     onClick={() => onSelectCourseEnroll(course)}
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs transition"
                   >
-                    ENROLL NOW
+                    VIEW COURSE & FEES
                   </button>
                   <button
-                    onClick={() => onSelectCourseAid(course)}
-                    className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 font-bold uppercase px-3 py-2 text-xs transition"
+                    disabled
+                    className="bg-zinc-900 border border-slate-700 text-slate-500 font-bold uppercase px-3 py-2 text-xs opacity-60 cursor-not-allowed"
                   >
-                    APPLY AID
+                    ASSISTANCE INTAKE PAUSED
                   </button>
                 </div>
               </div>
