@@ -38,3 +38,27 @@ This branch is a draft proposal. It must not be treated as merged or released un
 ## Next forensic-lab review scope
 
 After this correction set passes validation, inspect the remaining lab interactions and any additional simulations reported in Academy planning records. Do not add or advertise extra simulations until their existence, scope and educational accuracy are confirmed.
+
+
+## Additional course-content QA scope
+
+The review branch now includes draft curricula for CYBER-301 (10 modules), CYBER-302 (8 modules), and FOR-401 (8 modules). Each module contains a guided lesson and a knowledge check with an explanation. These are source-level curriculum additions, not evidence that the learner interface, quiz engine, persistence or certification flow has passed testing.
+
+### Subject-specific safeguards
+- Cybersecurity material is defensive and bounded to authorised environments and synthetic scenarios.
+- Threat-intelligence material distinguishes indicators from proof, and avoids unsupported actor attribution.
+- OSINT material is limited to responsible public-source research with privacy and provenance safeguards.
+- Digital-forensics material distinguishes artefact observations from attribution and requires authority, preservation, validation and limitations reporting.
+- Hash agreement is not represented as proof of lawful acquisition, completeness, user identity or guilt.
+
+### Outstanding acceptance work
+- [ ] Confirm all 26 new specialist lessons and quiz questions render correctly.
+- [ ] Confirm answer indexes and explanations correspond to the intended correct options.
+- [ ] Confirm the displayed course hours and module workload are consistent.
+- [ ] Add and review authoritative source references for each specialist course.
+- [ ] Test lesson navigation, quiz submission, score thresholds and progress persistence.
+- [ ] Run TypeScript check and production build against the current review-branch head.
+- [ ] Test narrow Android/mobile and desktop layouts.
+- [ ] Review the preview deployment and runtime logs before merge.
+
+**Current status:** content and documentation committed; automated build/deployment checks and manual learner-flow tests remain pending. No release approval is recorded.
