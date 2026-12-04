@@ -20,17 +20,16 @@ export async function verify(email:string,password:string){
  if(!allowed||!hash||email.toLowerCase().trim()!==allowed||!password)return false;
  if(hash.startsWith('$2'))return bcrypt.compare(password,hash);
  if(hash.toLowerCase().includes('scrypt'))return verifyScrypt(password,hash);
- const expected=hash.replace(/^sha256:/i,'').toLowerCase(),actual=crypto.createHash('sha256').update(password).digest('hex');
- return /^[a-f0-9]{64}$/.test(expected)&&safeEqual(actual,expected);
+ return false;
 }
 export function sign(email:string){
- const secret=process.env.CRIMIVEX_SESSION_SECRET;if(!secret)throw new Error('Missing session secret');
+ const secret=process.env.CRIMIVEX_SESSION_SECRET;if(!secret||secret.length<32)throw new Error('Session secret must be configured with at least 32 characters');
  const payload=Buffer.from(JSON.stringify({email,exp:Date.now()+28800000})).toString('base64url');
  return payload+'.'+crypto.createHmac('sha256',secret).update(payload).digest('base64url');
 }
 export function session(cookie=''){
  const token=cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('crimivex_admin='))?.slice(15);if(!token)return null;
- const [p,s]=token.split('.'),secret=process.env.CRIMIVEX_SESSION_SECRET;if(!p||!s||!secret)return null;
+ const [p,s]=token.split('.'),secret=process.env.CRIMIVEX_SESSION_SECRET;if(!p||!s||!secret||secret.length<32)return null;
  if(!safeEqual(s,crypto.createHmac('sha256',secret).update(p).digest('base64url')))return null;
  try{const d=JSON.parse(Buffer.from(p,'base64url').toString());return d.exp>Date.now()&&d.email===(process.env.CRIMIVEX_ADMIN_EMAIL||'').toLowerCase()?d:null;}catch{return null;}
 }
