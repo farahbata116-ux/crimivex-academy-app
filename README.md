@@ -23,7 +23,7 @@ Course content and assessment logic are still under editorial and subject-matter
 - Fictional, synthetic case-study exercises.
 - Course lesson and knowledge-check interfaces.
 - Session-only learner progress and learning points.
-- AI-related server routes and learning-assistant interfaces; availability depends on provider configuration and requires separate functional testing.
+- Serverless AI learning routes for tutor responses, educational case analysis, fictional interview role-play and synthetic case generation; provider access depends on the server-side Gemini API key and still requires live runtime testing.
 - Protected sponsorship-application review interface; public application intake is currently paused.
 
 ## Important limitations
