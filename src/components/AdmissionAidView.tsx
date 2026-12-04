@@ -142,9 +142,9 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">04</span>
-                <h3 className="text-xs font-bold text-white uppercase">INSTANT COURSE & CERTIFICATE ACCESS</h3>
+                <h3 className="text-xs font-bold text-white uppercase">COURSE ACCESS & LEARNING RECORDS</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Unlock reading materials, assignments, quizzes, and downloadable verified completion certificates.
+                  Course access and progress features are prototype-only. No accredited qualification or verified certificate is issued.
                 </p>
               </div>
             </div>
@@ -184,11 +184,11 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-white uppercase">Verified Certificate Processing</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 2,000</span>
+                    <span className="font-bold text-white uppercase">Completion Document Status</span>
+                    <span className="text-cyan-400 font-bold text-sm">Not available</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Official certificate generation with serial validation ID, signed by Founder & Instructor Farah Abdi Hassan.
+                    No authorised certificate registry or issuance process is connected. Do not pay a certificate-processing fee through this prototype.
                   </p>
                 </div>
 
@@ -280,7 +280,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 FINANCIAL ASSISTANCE — REQUEST & REVIEW
               </h2>
               <p className="text-slate-400 text-xs font-mono mt-1 max-w-2xl">
-                We ensure zero financial barriers for deserving students. Learners may request assistance. Eligibility, any award amount and available places must be reviewed and confirmed in writing; no waiver is guaranteed.
+                Learners may request consideration for financial assistance. Any award depends on available funding, eligibility review and written confirmation; no waiver or place is guaranteed.
               </p>
             </div>
 
@@ -328,7 +328,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 CATEGORY A: ORPHAN STUDENTS
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Applicants who have lost one or both parents may request consideration. Evidence requirements, if needed, will be communicated through a secure channel.
+                Applicants who have lost one or both parents may request consideration. Do not upload sensitive documents to this prototype. Any evidence requirements will be communicated only after a secure submission process is available.
               </p>
             </div>
 
@@ -355,7 +355,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
       {/* Official Legal Notice Footer */}
       <div className="border-t border-slate-800 pt-6 text-center font-mono text-xs text-slate-400 space-y-1">
-        <p className="text-slate-300 font-bold uppercase">CRIMIVEX ACADEMY • INDEPENDENT PROFESSIONAL TRAINING PLATFORM</p>
+        <p className="text-slate-300 font-bold uppercase">CRIMIVEX ACADEMY • INDEPENDENT, UNREGISTERED EDUCATIONAL INITIATIVE IN DEVELOPMENT</p>
         <p className="text-[11px]">
           Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity | Founder & Lead Instructor: Farah Abdi Hassan
         </p>
