@@ -134,7 +134,7 @@ export interface Course {
     bio?: string;
   };
   duration: string;
-  durationHours: number; // For sorting by duration
+  durationHours?: number; // Omitted until a defensible workload estimate exists
   prerequisites: string[]; // Required field for course prerequisites
   courseFee: number; // Standard: 3000 KES/sh
   certificateFee: number; // Standard: 2000 KES/sh
