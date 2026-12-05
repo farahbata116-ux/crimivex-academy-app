@@ -19,7 +19,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
 }) => {
   if (!isOpen || !course) return null;
 
-  const courseFee = course.courseFee || 3000;
+  const courseFee = course.courseFee;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -37,7 +37,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             CRIMIVEX ACADEMY • COURSE INFORMATION
           </span>
           <h2 className="text-xl font-black text-white uppercase tracking-tight">
-            COURSE FEES & ENROLLMENT
+            COURSE INFORMATION
           </h2>
         </div>
 
@@ -47,8 +47,8 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
           <p className="text-xs text-slate-400 font-mono">{course.duration} • Instructor: {course.instructor.name}</p>
           <div className="border-t border-slate-800 pt-3 mt-3 space-y-2 text-xs font-mono">
             <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Course tuition (listed)</span>
-              <strong className="text-white">KSh {courseFee.toLocaleString()}</strong>
+              <span className="text-slate-300">Course fee</span>
+              <strong className="text-white">{typeof courseFee === 'number' && courseFee > 0 ? `KSh ${courseFee.toLocaleString()}` : 'Not published'}</strong>
             </div>
             <div className="flex justify-between gap-3">
               <span className="text-slate-300">Certificate service</span>
