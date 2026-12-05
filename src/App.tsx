@@ -8,6 +8,7 @@ import {
   FinancialStatusCategory,
   UserRole
 } from './types';
+import { calculateCourseProgress } from './utils/courseProgress';
 import { 
   INITIAL_CADET_PROFILE, 
   ACADEMY_COURSES, 
