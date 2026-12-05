@@ -63,7 +63,7 @@ Learners must:
 
 ## 7. AI learning assistant limitations
 
-AI outputs are generated educational text and may be inaccurate. The assistant must not be treated as a human instructor, investigator, lawyer, forensic examiner or expert witness. The fictional interview role-play cannot assess truthfulness, deception, guilt, credibility, stress or micro-expressions. Case-analysis outputs are not forensic reports, legal advice or validated conclusions. Do not submit personal, confidential or real case evidence.
+AI outputs are generated educational text and may be inaccurate. Serverless routes exist for tutor responses, educational case analysis, fictional interview role-play and synthetic case generation, but requests are disabled by default until access controls, rate limits and usage budgets are approved. The assistant must not be treated as a human instructor, investigator, lawyer, forensic examiner or expert witness. The fictional interview role-play cannot assess truthfulness, deception, guilt, credibility, stress or micro-expressions. Case-analysis outputs are not forensic reports, legal advice or validated conclusions. Do not submit personal, confidential or real case evidence.
 
 ## 8. Forensic simulation disclaimer
 
@@ -84,7 +84,7 @@ A course is not release-ready solely because source content exists. Readiness re
 4. Correct progress and enrolment persistence.
 5. Responsive mobile and desktop acceptance.
 6. Security, privacy and access-control review.
-7. Successful TypeScript and production build checks.
+7. Successful automated tests, TypeScript checks and production build.
 8. Preview deployment review and release approval.
 
 ## 11. References
