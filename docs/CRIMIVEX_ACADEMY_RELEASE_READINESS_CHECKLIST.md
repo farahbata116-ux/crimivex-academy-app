@@ -77,7 +77,7 @@
 - [ ] Review latest deployment logs and runtime errors.
 - [x] Split major Academy sections into lazy-loaded chunks; initial entry chunk reduced to approximately 428 kB (121 kB gzip) in the passing CI build.
 - [ ] Review the remaining dependency-level `punycode` deprecation warning.
-- [ ] Add and commit a reproducible dependency lockfile before production release.
+- [x] Commit `package-lock.json`; CI uses `npm ci` whenever the lockfile is present.
 - [ ] Confirm no secrets or private environment values are exposed.
 - [ ] Perform responsive browser acceptance on a small Android viewport and desktop.
 - [ ] Approve AI access controls, rate limits and usage budgets before enabling CRIMIVEX_AI_ENABLED.
