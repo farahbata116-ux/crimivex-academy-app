@@ -94,9 +94,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
       case 'title-desc':
         return b.title.localeCompare(a.title);
       case 'duration-asc':
-        return (a.durationHours || 0) - (b.durationHours || 0);
+        if (a.durationHours === undefined) return b.durationHours === undefined ? 0 : 1;
+        if (b.durationHours === undefined) return -1;
+        return a.durationHours - b.durationHours;
       case 'duration-desc':
-        return (b.durationHours || 0) - (a.durationHours || 0);
+        if (a.durationHours === undefined) return b.durationHours === undefined ? 0 : 1;
+        if (b.durationHours === undefined) return -1;
+        return b.durationHours - a.durationHours;
       case 'enrolled-desc':
         return b.enrolledCount - a.enrolledCount;
       case 'fee-asc':
