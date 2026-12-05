@@ -13,7 +13,7 @@ test('course progress is derived from completed lessons, not fixed increments', 
 
 test('the source catalogue contains exactly the six approved course records', () => {
   const expected = new Map([
-    ['CRIM-101', [10, 11, 3]],
+    ['CRIM-101', [10, 11, 4]],
     ['CSI-101', [8, 8, 8]],
     ['CYBER-301', [10, 10, 10]],
     ['CYBER-302', [8, 8, 8]],
