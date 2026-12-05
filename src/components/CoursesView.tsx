@@ -688,7 +688,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             {isFree ? (
                               <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
                             ) : (
-                              <span className="text-white">COURSE: KSh {course.courseFee || 3000}</span>
+                              <span className="text-white">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                             )}
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
