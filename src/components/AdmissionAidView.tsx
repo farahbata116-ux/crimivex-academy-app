@@ -58,11 +58,11 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
           <div className="flex items-center space-x-3">
             {!cadet.isRegistered && (
               <button
-                onClick={onOpenRegistration}
-                className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase tracking-wider px-5 py-3 transition flex items-center space-x-2"
+                type="button"
+                disabled
+                className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-black text-xs uppercase tracking-wider px-5 py-3 opacity-60 cursor-not-allowed flex items-center space-x-2"
               >
-                <span>REGISTER AS CADET</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>REGISTRATION INTAKE PAUSED</span>
               </button>
             )}
           </div>
