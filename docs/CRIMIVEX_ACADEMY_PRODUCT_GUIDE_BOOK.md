@@ -61,7 +61,11 @@ Learners must:
 - State uncertainty and limitations; never claim unsupported forensic certainty.
 - Avoid unauthorised scanning, account access, device examination or collection of private information.
 
-## 7. AI learning assistant limitations
+## 7. API health endpoint
+
+`GET /api/health` and `HEAD /api/health` confirm that the serverless health route responds. The response explicitly reports dependencies as not checked; it does not establish database, AI-provider, payment or other integration availability.
+
+AI learning assistant limitations
 
 AI outputs are generated educational text and may be inaccurate. Serverless routes exist for tutor responses, educational case analysis, fictional interview role-play and synthetic case generation, but requests are disabled by default until access controls, rate limits and usage budgets are approved. The assistant must not be treated as a human instructor, investigator, lawyer, forensic examiner or expert witness. The fictional interview role-play cannot assess truthfulness, deception, guilt, credibility, stress or micro-expressions. Case-analysis outputs are not forensic reports, legal advice or validated conclusions. Do not submit personal, confidential or real case evidence.
 
