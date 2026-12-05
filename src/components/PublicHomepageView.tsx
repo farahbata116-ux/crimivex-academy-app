@@ -470,7 +470,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 />
                 <button
                   disabled
-                  type="submit"
+                  type="button"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs"
                 >
                   SUBSCRIBE
