@@ -302,7 +302,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     onClick={() => onSelectCourseEnroll(course)}
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs transition"
                   >
-                    VIEW COURSE & FEES
+                    VIEW COURSE INFORMATION
                   </button>
                   <button
                     disabled
