@@ -297,7 +297,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
                 Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. No permanent learner account or cadet number has been created. 
                 {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
-                  <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
+                  <span className="text-cyan-300 font-bold block mt-2">Historical code noted for reference only. It does not confer campaign eligibility or a fee waiver.</span>
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
                   <span className="text-emerald-400 font-bold block mt-2">
