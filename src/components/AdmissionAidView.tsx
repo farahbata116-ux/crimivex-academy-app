@@ -45,13 +45,13 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
           <div className="space-y-2">
             <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest">
               <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              <span>CRIMIVEX ACADEMY • FINANCIAL & PAYMENT MANAGEMENT SYSTEM</span>
+              <span>CRIMIVEX ACADEMY • COURSE AND PAYMENT STATUS</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
-              ADMISSIONS, FEES & FINANCIAL ASSISTANCE
+              COURSE INFORMATION & PAYMENT STATUS
             </h1>
             <p className="text-slate-300 text-xs font-mono max-w-3xl leading-relaxed">
-              Tagline: Criminology • Criminal Justice • Forensic Science • Cybersecurity. Course fee information and financial-assistance guidance. Payment processing, verified receipts and secure evidence submission are not yet available through this platform.
+              Course catalogue information only. Registration and assistance intake are paused. No course fee or payment channel is currently published or connected.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 : 'border-transparent text-slate-400 hover:text-white'
             }`}
           >
-            FEE STRUCTURE & PAYMENT METHODS
+            COURSE FEES & PAYMENT STATUS
           </button>
           <button
             onClick={() => setSelectedTab('history')}
@@ -118,9 +118,9 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono">
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">01</span>
-                <h3 className="text-xs font-bold text-white uppercase">FREE ACCOUNT REGISTRATION</h3>
+                <h3 className="text-xs font-bold text-white uppercase">REGISTRATION INTAKE PAUSED</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Create a learner account at no charge using your own details.
+                  New learner registration is currently paused. No permanent account is created through this prototype.
                 </p>
               </div>
 
@@ -134,9 +134,9 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">03</span>
-                <h3 className="text-xs font-bold text-white uppercase">PAYMENT OR AID SPONSORSHIP</h3>
+                <h3 className="text-xs font-bold text-white uppercase">PAYMENT AND ASSISTANCE STATUS</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Review the published course fees. Payment is not currently enabled here; assistance requests are considered separately and require written confirmation.
+                  Course fees are not published. Payment and financial-assistance intake are both paused.
                 </p>
               </div>
 
@@ -144,7 +144,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <span className="text-2xl font-black text-cyan-400 block">04</span>
                 <h3 className="text-xs font-bold text-white uppercase">COURSE ACCESS & LEARNING RECORDS</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Course access and progress features are prototype-only. No accredited qualification or verified certificate is issued.
+                  Course access and progress features are prototype-only. No permanent enrolment, accredited qualification or verified certificate is issued.
                 </p>
               </div>
             </div>
@@ -157,28 +157,28 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
               <div className="flex items-center space-x-3 border-b border-slate-800 pb-3">
                 <CreditCard className="w-5 h-5 text-cyan-400" />
                 <h3 className="text-base font-black text-white uppercase tracking-wider">
-                  2. STANDARD COURSE FEES & PRICING
+                  2. COURSE FEE PUBLICATION STATUS
                 </h3>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-white uppercase">Student Cadet Registration</span>
-                    <span className="text-emerald-400 font-bold">100% FREE</span>
+                    <span className="font-bold text-white uppercase">New Learner Registration</span>
+                    <span className="text-emerald-400 font-bold">INTAKE PAUSED</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Create cadet account, view sample modules, and access cadet community.
+                    New learner registration is paused. No account-registration service is currently offered.
                   </p>
                 </div>
 
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-white uppercase">Course Tuition (CRIM101)</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 3,000</span>
+                    <span className="font-bold text-white uppercase">Course Tuition</span>
+                    <span className="text-cyan-400 font-bold text-sm">Not published</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Full access to 10 course modules, lecture notes, case studies, assignments, and exam access.
+                    No course price has been approved for publication. Do not make payments based on this prototype.
                   </p>
                 </div>
 
@@ -195,10 +195,10 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-cyan-950/40 border border-cyan-500/40 p-3.5 space-y-1">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-cyan-400 uppercase">Financial Assistance</span>
-                    <span className="text-emerald-400 font-bold">KSh 0.00</span>
+                    <span className="text-emerald-400 font-bold">Intake paused</span>
                   </div>
                   <p className="text-slate-300 text-[11px]">
-                    Assistance may be requested. Any waiver is discretionary and only active after eligibility and funding are confirmed in writing.
+                    Financial-assistance applications are not currently accepted. No waiver or sponsorship is available through this prototype.
                   </p>
                 </div>
               </div>
@@ -303,8 +303,8 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                   <span className="text-white font-bold text-sm uppercase block">{cadet.financialStatus}</span>
                   <span className="text-slate-400 text-[11px]">
                     {cadet.financialStatus !== 'Standard Cadet'
-                      ? 'Assistance request noted. Any waiver remains subject to manual review and written confirmation.'
-                      : 'You may request assistance. No waiver is active unless confirmed in writing.'}
+                      ? 'This prototype does not verify or process assistance requests. Intake is paused.'
+                      : 'Assistance intake is paused. No request can be submitted through this prototype.'}
                   </span>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 CATEGORY A: ORPHAN STUDENTS
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Applicants who have lost one or both parents may request consideration. Do not upload sensitive documents to this prototype. Any evidence requirements will be communicated only after a secure submission process is available.
+                This category is not currently accepting applications. Do not upload or send sensitive documents through this prototype.
               </p>
             </div>
 
@@ -337,7 +337,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 CATEGORY B: PERSONS WITH DISABILITY (PWD)
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Applicants with disabilities may request consideration. Evidence requirements, if needed, will be communicated through a secure channel.
+                This category is not currently accepting applications. Do not upload or send sensitive documents through this prototype.
               </p>
             </div>
 
@@ -346,7 +346,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 CATEGORY C: ECONOMIC HARDSHIP
               </span>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                Applicants experiencing financial hardship may request consideration. Evidence requirements, if needed, will be communicated through a secure channel.
+                This category is not currently accepting applications. Do not upload or send sensitive documents through this prototype.
               </p>
             </div>
           </div>
