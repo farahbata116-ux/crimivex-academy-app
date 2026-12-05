@@ -285,7 +285,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
             </div>
 
             <div className="bg-slate-900 border border-cyan-500/30 p-4 text-right font-mono text-xs">
-              <span className="text-cyan-400 font-bold text-sm block">SPONSORSHIPS REMAINING</span>
+              <span className="text-cyan-400 font-bold text-sm block">SPONSORSHIP AVAILABILITY</span>
               <span className="text-white text-xl font-black block">Availability not published</span>
               <span className="text-slate-500 text-[10px] uppercase">Awards subject to written confirmation</span>
             </div>
