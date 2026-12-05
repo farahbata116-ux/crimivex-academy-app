@@ -33,12 +33,12 @@ export const LawfulNoticeBanner: React.FC = () => {
         <div className="flex flex-wrap md:flex-nowrap items-center gap-3 shrink-0">
           <div className="bg-zinc-950 border border-cyan-500/30 p-3 text-left font-mono space-y-0.5 shadow-md">
             <span className="text-[9px] text-slate-400 uppercase font-bold block">REGISTRATION STATUS</span>
-            <span className="text-xs font-black text-cyan-400 uppercase">FEE LISTED: KSh 0 • INTAKE PAUSED</span>
+            <span className="text-xs font-black text-cyan-400 uppercase">FEES NOT PUBLISHED • INTAKE PAUSED</span>
           </div>
 
           <div className="bg-zinc-950 border border-slate-700/60 p-3 text-left font-mono space-y-0.5 shadow-md">
             <span className="text-[9px] text-slate-400 uppercase font-bold block">COURSE TUITION</span>
-            <span className="text-xs font-black text-slate-100 uppercase">KSh 3,000 listed • PAYMENT DISABLED</span>
+            <span className="text-xs font-black text-slate-100 uppercase">COURSE FEE NOT PUBLISHED • PAYMENT DISABLED</span>
           </div>
 
           <div className="bg-zinc-950 border border-emerald-500/40 p-3 text-left font-mono space-y-0.5 shadow-md">
