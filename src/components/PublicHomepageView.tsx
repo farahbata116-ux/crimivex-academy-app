@@ -39,20 +39,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   onSelectCourseEnroll,
   onSelectCourseAid
 }) => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [referralCode] = useState('CRIMIDEC26');
   const [copiedRef, setCopiedRef] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setNewsletterSubscribed(true);
-      setTimeout(() => setNewsletterSubscribed(false), 5000);
-      setNewsletterEmail('');
-    }
-  };
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -443,7 +432,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-[#111111] p-6 border border-slate-800 space-y-4">
             <h4 className="text-base font-black text-white uppercase flex items-center space-x-2">
               <Gift className="w-5 h-5 text-cyan-400" />
-              <span>DECEMBER 2026 PROMOTIONAL CODE</span>
+              <span>ARCHIVED DECEMBER 2026 CAMPAIGN REFERENCE</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
               CRIMIDEC26 is an inactive historical reference only. Applications are paused; entering or sharing the code does not submit an application, create eligibility or guarantee support.
@@ -456,7 +445,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 className="bg-cyan-500 hover:bg-cyan-400 text-black font-black px-3 py-1 uppercase text-[10px] flex items-center space-x-1"
               >
                 <Copy className="w-3 h-3" />
-                <span>{copiedRef ? 'COPIED' : 'COPY PROMO LINK'}</span>
+                <span>{copiedRef ? 'COPIED' : 'COPY REFERENCE LINK'}</span>
               </button>
             </div>
           </div>
@@ -471,20 +460,12 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               Newsletter signup is not connected in this prototype. No email address is stored or subscribed here.
             </p>
 
-            {newsletterSubscribed ? (
-              <div className="bg-emerald-950 border border-emerald-600/40 p-3 text-emerald-400 font-bold flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Thank you! You are subscribed to CRIMIVEX Academy news.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
+            <div className="flex gap-2">
                 <input
                   disabled
                   type="email"
                   required
                   placeholder="Enter your email address..."
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
                   className="bg-zinc-950 border border-slate-700 text-white px-3 py-2 outline-none flex-1 text-xs"
                 />
                 <button
@@ -494,8 +475,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 >
                   SUBSCRIBE
                 </button>
-              </form>
-            )}
+            </div>
           </div>
 
         </div>
