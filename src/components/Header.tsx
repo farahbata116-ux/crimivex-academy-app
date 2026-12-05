@@ -194,13 +194,6 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* Streak */}
-            <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200">
-              <Flame className="w-4 h-4 text-red-600 fill-red-600" />
-              <span className="font-black">{cadet.streakDays}D</span>
-              <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">STREAK</span>
-            </div>
-
             {/* Level & XP */}
             <div 
               onClick={() => setActiveTab('cadet-dossier')}
