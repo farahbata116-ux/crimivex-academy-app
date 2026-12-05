@@ -29,7 +29,12 @@ test('the source catalogue contains exactly the six approved course records', ()
     const actual = [course.modules.length, lessons.length, quizzes.length];
     assert.deepEqual(actual, expected.get(course.id), course.id);
     assert.equal(course.totalModules, course.modules.length, course.id + ' totalModules metadata');
-    assert.ok(course.durationHours > 0, course.id + ' duration must be positive');
+    const expectedHours = new Map([['CRIM-101', 6], ['CSI-101', 4], ['CRIM-202', 3.5]]).get(course.id);
+    if (expectedHours !== undefined) assert.equal(course.durationHours, expectedHours, course.id + ' duration estimate');
+    else {
+      assert.equal(course.durationHours, undefined, course.id + ' must not invent a workload estimate');
+      assert.match(course.duration, /workload not estimated/i, course.id + ' duration label');
+    }
     assert.equal(course.enrolledCount, 0, course.id + ' must not invent enrolment counts');
     assert.equal(course.rating, 0, course.id + ' must not invent ratings');
     assert.ok(course.isEnrolled !== true, course.id + ' must not preload learner enrolment');
