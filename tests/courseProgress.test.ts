@@ -130,7 +130,8 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.doesNotMatch(courses, /FREE STUDENT REGISTRATION|FINANCIAL ASSISTANCE REQUESTS/);
   assert.doesNotMatch(instructor, /courseFee: 3000|certificateFee: 2000|TUITION: KSh/);
   assert.match(instructor, /COURSE FEE:.*Not published/);
-  assert.doesNotMatch(faq, /M-PESA Mobile Money|Direct Bank Transfers|high-resolution PDF certificate|official Android APK|registration is completely free|70% or higher/i);
+  assert.doesNotMatch(faq, /M-PESA Mobile Money|Direct Bank Transfers|high-resolution PDF certificate|registration is completely free|70% or higher/i);
+  assert.match(faq, /no official Android APK or iOS app is currently published/i);
   assert.match(faq, /New learner registration and application intake are currently paused/);
 });
 
