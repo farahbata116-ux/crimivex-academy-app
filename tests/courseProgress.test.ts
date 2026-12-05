@@ -39,6 +39,7 @@ test('the source catalogue contains exactly the six approved course records', ()
     assert.equal(course.enrolledCount, 0, course.id + ' must not invent enrolment counts');
     assert.equal(course.rating, 0, course.id + ' must not invent ratings');
     assert.equal(course.courseFee, undefined, course.id + ' must not publish an unapproved course fee');
+    assert.equal(course.certificateFee, undefined, course.id + ' must not publish a certificate fee while issuance is unavailable');
     assert.ok(course.isEnrolled !== true, course.id + ' must not preload learner enrolment');
     assert.ok(course.modules.every((module) => module.lessons.length > 0), `${course.id} contains an empty module`);
     assert.ok(lessons.every((lesson) => lesson.isCompleted !== true), `${course.id} contains pre-completed learner data`);
@@ -130,6 +131,9 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.doesNotMatch(courses, /FREE STUDENT REGISTRATION|FINANCIAL ASSISTANCE REQUESTS/);
   assert.doesNotMatch(instructor, /courseFee: 3000|certificateFee: 2000|TUITION: KSh/);
   assert.match(instructor, /COURSE FEE:.*Not published/);
+  assert.match(instructor, /totalModules: 0/);
+  assert.match(instructor, /Workload not estimated/);
+  assert.match(instructor, /SYLLABUS EDITOR NOT CONNECTED/);
   assert.doesNotMatch(faq, /M-PESA Mobile Money|Direct Bank Transfers|high-resolution PDF certificate|registration is completely free|70% or higher/i);
   assert.match(faq, /no official Android APK or iOS app is currently published/i);
   assert.match(faq, /New learner registration and application intake are currently paused/);
