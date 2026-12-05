@@ -290,9 +290,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
               <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
+                  <span className="text-slate-500 text-[10px] block uppercase">COURSE FEE</span>
                   <span className="text-white font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
+                    {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'} 
                     <span className="text-[10px] text-cyan-400 font-normal ml-1">(Assistance intake paused)</span>
                   </span>
                 </div>
@@ -393,7 +393,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Gamified XP & Cadet Ranks</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Earn XP, streak badges, and rank advancement from Cadet Level 1 up to Senior Forensic Specialist.
+                  Learner progress indicators are prototype features and do not represent verified competency, professional status or a qualification.
                 </p>
               </div>
             </li>
@@ -446,7 +446,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>DECEMBER 2026 PROMOTIONAL CODE</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
+              CRIMIDEC26 is an inactive historical reference only. Applications are paused; entering or sharing the code does not submit an application, create eligibility or guarantee support.
             </p>
 
             <div className="bg-zinc-950 p-3 border border-slate-700 flex items-center justify-between">
