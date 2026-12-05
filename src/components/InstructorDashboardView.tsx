@@ -43,7 +43,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
   const [isCreatingCourse, setIsCreatingCourse] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState('Criminology & Criminal Justice');
-  const [newDuration, setNewDuration] = useState('6 Weeks (8 Modules)');
+  const [newDuration, setNewDuration] = useState('Workload not estimated');
   const [newDesc, setNewDesc] = useState('');
 
   // Communications state
@@ -77,13 +77,13 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
       },
       duration: newDuration,
-      prerequisites: ['CRIM101 or Equivalent Fundamentals'],
-      totalModules: 6,
+      prerequisites: [],
+      totalModules: 0,
       enrolledCount: 0,
       rating: 0,
-      badgeEarned: 'Learning Completion Milestone (Non-accredited)',
+      badgeEarned: 'No completion record configured',
       coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-      description: newDesc || 'Comprehensive academy course covering theoretical foundations, text-based case studies, assignments, and practical field methodologies.',
+      description: newDesc || 'Draft course description pending curriculum development. Modules and assessments are not configured.',
       modules: []
     };
     if (onAddCourse) onAddCourse(created);
@@ -351,10 +351,11 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 font-mono text-xs">
                   <span className="text-slate-300 font-bold">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                   <button 
-                    onClick={() => alert(`Editing Course Syllabus: ${course.title}`)}
-                    className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white px-3 py-1.5 uppercase font-bold transition"
+                    type="button"
+                    disabled
+                    className="bg-zinc-900 border border-slate-700 text-slate-500 px-3 py-1.5 uppercase font-bold opacity-60 cursor-not-allowed"
                   >
-                    EDIT SYLLABUS
+                    SYLLABUS EDITOR NOT CONNECTED
                   </button>
                 </div>
               </div>
