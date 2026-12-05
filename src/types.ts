@@ -233,11 +233,8 @@ export interface CadetProfile {
   xp: number;
   nextRankXp: number;
   level: number;
-  streakDays: number;
   completedTrainingScenariosCount: number;
   completedLessonsCount: number;
-  accuracyRate: number;
-  certificatesCount: number;
   isRegistered: boolean;
   registrationDate?: string;
   promoCodeUsed?: string;
