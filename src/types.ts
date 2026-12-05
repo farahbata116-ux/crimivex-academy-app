@@ -135,7 +135,7 @@ export interface Course {
   duration: string;
   durationHours?: number; // Omitted until a defensible workload estimate exists
   prerequisites: string[]; // Required field for course prerequisites
-  courseFee: number; // Standard: 3000 KES/sh
+  courseFee?: number; // Only set when a course fee has been formally approved for publication
   certificateFee: number; // Standard: 2000 KES/sh
   totalModules: number;
   enrolledCount: number;
