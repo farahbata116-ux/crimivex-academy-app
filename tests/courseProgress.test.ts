@@ -37,6 +37,7 @@ test('the source catalogue contains exactly the six approved course records', ()
     }
     assert.equal(course.enrolledCount, 0, course.id + ' must not invent enrolment counts');
     assert.equal(course.rating, 0, course.id + ' must not invent ratings');
+    assert.equal(course.courseFee, undefined, course.id + ' must not publish an unapproved course fee');
     assert.ok(course.isEnrolled !== true, course.id + ' must not preload learner enrolment');
     assert.ok(course.modules.every((module) => module.lessons.length > 0), `${course.id} contains an empty module`);
     assert.ok(lessons.every((lesson) => lesson.isCompleted !== true), `${course.id} contains pre-completed learner data`);
@@ -91,4 +92,23 @@ test('AI provider remains disabled unless explicit enablement is configured', as
     if (previous === undefined) delete process.env.CRIMIVEX_AI_ENABLED;
     else process.env.CRIMIVEX_AI_ENABLED = previous;
   }
+});
+
+
+test('inactive public campaign and pricing copy cannot imply an open offer', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const [promo, homepage, admission, checkout] = await Promise.all([
+    readFile(new URL('../src/components/PromoCampaignLanding.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/AdmissionAidView.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/EnrollmentCheckoutModal.tsx', import.meta.url), 'utf8')
+  ]);
+  assert.doesNotMatch(promo, /LEARNER CAMPAIGN IS OPEN|FIRST 10 ELIGIBLE LEARNERS/i);
+  assert.match(promo, /CAMPAIGN INTAKE IS PAUSED/i);
+  assert.doesNotMatch(homepage, /: 'KSh 3,000'/);
+  assert.match(homepage, /Not published/);
+  assert.doesNotMatch(admission, /KSh 3,000|100% FREE/);
+  assert.match(admission, /REGISTRATION INTAKE PAUSED/);
+  assert.match(checkout, /Not published/);
+  assert.doesNotMatch(checkout, /courseFee \|\| 3000/);
 });
