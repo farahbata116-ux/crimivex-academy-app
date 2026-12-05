@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'home', label: 'App Home', icon: <Shield className="w-4 h-4" /> },
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
-    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />, badge: '100% Free Support' },
+    { id: 'admission-aid', label: 'Admission Status', icon: <CreditCard className="w-4 h-4" />, badge: 'Intake paused' },
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
-    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
+    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'No sessions scheduled' },
   ];
 
   const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
