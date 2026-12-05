@@ -98,11 +98,16 @@ test('AI provider remains disabled unless explicit enablement is configured', as
 
 test('inactive public campaign and pricing copy cannot imply an open offer', async () => {
   const { readFile } = await import('node:fs/promises');
-  const [promo, homepage, admission, checkout] = await Promise.all([
+  const [promo, homepage, admission, checkout, courses, faq, notice, registration, app] = await Promise.all([
     readFile(new URL('../src/components/PromoCampaignLanding.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AdmissionAidView.tsx', import.meta.url), 'utf8'),
-    readFile(new URL('../src/components/EnrollmentCheckoutModal.tsx', import.meta.url), 'utf8')
+    readFile(new URL('../src/components/EnrollmentCheckoutModal.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/FaqSection.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/LawfulNoticeBanner.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
   ]);
   assert.doesNotMatch(promo, /LEARNER CAMPAIGN IS OPEN|FIRST 10 ELIGIBLE LEARNERS/i);
   assert.match(promo, /CAMPAIGN INTAKE IS PAUSED/i);
@@ -112,6 +117,12 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.match(admission, /REGISTRATION INTAKE PAUSED/);
   assert.match(checkout, /Not published/);
   assert.doesNotMatch(checkout, /courseFee \|\| 3000/);
+  for (const [name, source] of Object.entries({ courses, faq, notice, registration, app })) {
+    assert.doesNotMatch(source, /KSh 3,000|KSH 3,000|KSh 2,000|KSH 2,000|courseFee \|\| 3000|first-10 eligible learner/i, name + ' must not publish inactive fee or campaign offers');
+  }
+  assert.match(courses, /COURSE FEE:.*Not published/);
+  assert.match(notice, /FEES NOT PUBLISHED/);
+  assert.match(registration, /Application intake is paused/);
 });
 
 
