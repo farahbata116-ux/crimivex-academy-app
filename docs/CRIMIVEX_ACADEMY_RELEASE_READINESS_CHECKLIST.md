@@ -76,12 +76,11 @@
 - [x] Remove AI deception scoring, stress scoring, micro-expression claims and human-instructor impersonation.
 - [x] Add automated catalogue, quiz-answer, unique-ID, lesson-progress, AI-route safety, paused sponsorship intake and protected admin-read tests.
 - [x] Vercel production build command completed on the earlier preview commit.
-- [x] Previous GitHub Actions run passed all 12 automated tests, the TypeScript check and the Vite/client plus Express/server production build.
-- [x] Latest GitHub Actions run passed all 14 automated tests, `npm audit --audit-level=high` (0 vulnerabilities), TypeScript check and production build on commit `7694663a66a598706cd080233c87057aaa4d3c86`.
+- [x] Latest GitHub Actions run #431 passed all 14 automated tests, `npm ci`, `npm audit --audit-level=high` (0 vulnerabilities), `tsc --noEmit`, the Vite production client build and the Express server bundle on commit `9be2b580897c49b415af6763fd3d59a37d84ac5c`.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes. Vercel's deployment API currently refuses new builds with HTTP 402 (`api-deployments-free-per-day`, retry after 24 hours).
 - [x] Identified the last READY preview as stale: it was built from commit `1191a7fa73290da16a54158e9cd25354151cb82e`, not the current PR head. Its page still displayed the older KSh 3,000 fee and campaign language; it is not accepted as current-version browser evidence.
 - [ ] Review deployment logs and runtime errors for the current PR head after a fresh preview becomes available.
-- [x] Split major Academy sections into lazy-loaded chunks; initial entry chunk reduced to approximately 428 kB (121 kB gzip) in the passing CI build.
+- [x] Split major Academy sections into lazy-loaded chunks; latest entry chunk is 426.66 kB (120.26 kB gzip) in the passing CI build.
 - [ ] Review the remaining dependency-level `punycode` deprecation warning (the security audit found 0 vulnerabilities at high severity).
 - [x] Commit `package-lock.json`; CI uses `npm ci` whenever the lockfile is present.
 - [ ] Confirm no secrets or private environment values are exposed.
