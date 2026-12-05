@@ -98,7 +98,7 @@ test('AI provider remains disabled unless explicit enablement is configured', as
 
 test('inactive public campaign and pricing copy cannot imply an open offer', async () => {
   const { readFile } = await import('node:fs/promises');
-  const [promo, homepage, admission, checkout, courses, faq, notice, registration, app] = await Promise.all([
+  const [promo, homepage, admission, checkout, courses, faq, notice, registration, app, header] = await Promise.all([
     readFile(new URL('../src/components/PromoCampaignLanding.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AdmissionAidView.tsx', import.meta.url), 'utf8'),
@@ -107,7 +107,8 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
     readFile(new URL('../src/components/FaqSection.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/LawfulNoticeBanner.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8'),
-    readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
+    readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8')
   ]);
   assert.doesNotMatch(promo, /LEARNER CAMPAIGN IS OPEN|FIRST 10 ELIGIBLE LEARNERS/i);
   assert.match(promo, /CAMPAIGN INTAKE IS PAUSED/i);
@@ -123,6 +124,7 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.match(courses, /COURSE FEE:.*Not published/);
   assert.match(notice, /FEES NOT PUBLISHED/);
   assert.match(registration, /Application intake is paused/);
+  assert.doesNotMatch(header, /100% Free Support|badge: 'LIVE'/i);
 });
 
 
