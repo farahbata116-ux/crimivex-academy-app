@@ -50,6 +50,7 @@ export type AcademyTab =
   | 'home'
   | 'courses' 
   | 'about'
+  | 'publications'
   | 'admission-aid'
   | 'success-news'
   | 'verify-cert'
