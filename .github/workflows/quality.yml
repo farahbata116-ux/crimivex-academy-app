@@ -62,6 +62,8 @@ jobs:
           else
             npm install --no-audit --no-fund
           fi
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=high
       - name: Automated data and progress tests
         run: npm test
       - name: TypeScript check
