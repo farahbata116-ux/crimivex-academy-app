@@ -193,7 +193,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
                 <p className="text-[11px] text-cyan-200">Campaign code recognised for reference only. Application intake is paused; this code does not create an application, confirm funding or grant a fee waiver.</p>
               )}
-              <p className="text-[10px] text-zinc-400">Campaign code: CRIMIDEC26 • December 2026 • limited to 10 eligible learners.</p>
+              <p className="text-[10px] text-zinc-400">Historical campaign reference: CRIMIDEC26 • inactive • no application intake or sponsorship awards.</p>
             </div>
 
             {/* Financial Status & Sponsorship Category */}
@@ -208,9 +208,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 {[
-                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course fee listed • no certificate service' },
-                  { id: 'Orphan Student', label: 'Orphan Student', sub: 'Request assistance • review required' },
-                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Assistance request • review required' },
+                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course fee not published' },
+                  { id: 'Orphan Student', label: 'Orphan Student', sub: 'Intake paused' },
+                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Intake paused' },
                   { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: 'Assistance request • review required' },
                 ].map((item) => (
                   <button
