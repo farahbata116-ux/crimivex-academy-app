@@ -55,7 +55,7 @@ CRIMIVEX Academy is an independent, unregistered educational initiative in devel
 
 ## Local quality commands
 
-- `npm test` — catalogue, quiz-index, unique-ID, lesson-progress and AI-route safety tests.
+- `npm test` — catalogue, quiz-index, unique-ID, lesson-progress, AI-route safety, paused sponsorship intake, protected admin reads and login-throttle tests.
 - `npm run lint` — TypeScript check.
 - `npm run build` — Vite client build and server bundle.
 
