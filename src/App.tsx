@@ -31,6 +31,7 @@ import { ContactView } from './components/ContactView';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
+import { PublicationsView } from './components/PublicationsView';
 import { RegistrationModal } from './components/RegistrationModal';
 import { PromoCampaignLanding } from './components/PromoCampaignLanding';
 import { SponsorshipAdminView } from './components/SponsorshipAdminView';
@@ -318,6 +319,8 @@ export default function App() {
           )}
 
           {activeTab === 'about' && <AboutView />}
+
+          {activeTab === 'publications' && <PublicationsView />}
 
           {activeTab === 'admission-aid' && (
             <AdmissionAidView
