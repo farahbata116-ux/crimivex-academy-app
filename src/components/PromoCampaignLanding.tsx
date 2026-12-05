@@ -39,7 +39,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
       <div className="min-w-0 overflow-hidden">
         <div className="crimivex-headline-track whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.12em] text-white">
           <span className="px-6">🇰🇪 CRIMIVEX ACADEMY CAMPAIGN INTAKE IS PAUSED • PRIVACY NOTICE AND RETENTION POLICY REVIEW PENDING • NO SPONSORSHIP APPLICATIONS ARE CURRENTLY ACCEPTED •</span>
-          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY CAMPAIGN INTAKE IS PAUSED • CRIMIDEC26 IS AN INACTIVE REFERENCE CODE ONLY • NO SPONSORSHIP APPLICATIONS OR AWARDS ARE CURRENTLY AVAILABLE •</span>
         </div>
       </div>
     </div>
@@ -67,9 +67,9 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">An independent, unregistered educational initiative in development, creating self-paced learning materials in criminology, criminal justice, forensic science and cybersecurity. Its simulations are educational illustrations, not operational investigations or real forensic examinations.</p>
 
           <div className="mt-8 border border-[#F28C28]/60 bg-gradient-to-br from-[#222222] to-[#222222] p-5 md:p-7">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F28C28]">Training-fee sponsorship consideration</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F28C28]">Archived campaign reference • inactive</p>
             <p className="mt-3 text-3xl font-black tracking-[0.16em] text-white md:text-4xl">CRIMIDEC26</p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">The CRIMIDEC26 code is retained as a campaign reference only. Application intake is paused pending approval and publication of the full privacy notice and retention policy. No sponsorship place is currently being awarded.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">CRIMIDEC26 is retained only as a historical campaign reference. Applications are not being accepted and no sponsorship is being offered or awarded.</p>
             <button disabled className="mt-6 flex w-full items-center justify-center gap-3 bg-[#168BCB] px-6 py-4 text-sm font-black uppercase tracking-[0.12em] text-white opacity-50 cursor-not-allowed md:w-auto">Application intake paused</button>
           </div>
           <p className="mt-6 border-l-2 border-[#F28C28] pl-3 text-xs leading-5 text-slate-400">CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not accredited, is not a forensic laboratory and does not award government-accredited degrees.</p>
