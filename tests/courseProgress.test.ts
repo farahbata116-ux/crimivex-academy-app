@@ -125,7 +125,8 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.match(courses, /COURSE FEE:.*Not published/);
   assert.match(notice, /FEES NOT PUBLISHED/);
   assert.match(registration, /Application intake is paused/);
-  assert.doesNotMatch(header, /100% Free Support|badge: 'LIVE'/i);
+  assert.doesNotMatch(header, /100% Free Support|badge: 'LIVE'|Gemini 3\.6/i);
+  assert.match(header, /badge: 'AI gated'/);
   assert.doesNotMatch(courses, /FREE STUDENT REGISTRATION|FINANCIAL ASSISTANCE REQUESTS/);
   assert.doesNotMatch(instructor, /courseFee: 3000|certificateFee: 2000|TUITION: KSh/);
   assert.match(instructor, /COURSE FEE:.*Not published/);
