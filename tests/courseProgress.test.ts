@@ -98,7 +98,7 @@ test('AI provider remains disabled unless explicit enablement is configured', as
 
 test('inactive public campaign and pricing copy cannot imply an open offer', async () => {
   const { readFile } = await import('node:fs/promises');
-  const [promo, homepage, admission, checkout, courses, faq, notice, registration, app, header] = await Promise.all([
+  const [promo, homepage, admission, checkout, courses, faq, notice, registration, app, header, instructor] = await Promise.all([
     readFile(new URL('../src/components/PromoCampaignLanding.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AdmissionAidView.tsx', import.meta.url), 'utf8'),
@@ -108,7 +108,8 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
     readFile(new URL('../src/components/LawfulNoticeBanner.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
-    readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8')
+    readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/InstructorDashboardView.tsx', import.meta.url), 'utf8')
   ]);
   assert.doesNotMatch(promo, /LEARNER CAMPAIGN IS OPEN|FIRST 10 ELIGIBLE LEARNERS/i);
   assert.match(promo, /CAMPAIGN INTAKE IS PAUSED/i);
@@ -125,6 +126,11 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.match(notice, /FEES NOT PUBLISHED/);
   assert.match(registration, /Application intake is paused/);
   assert.doesNotMatch(header, /100% Free Support|badge: 'LIVE'/i);
+  assert.doesNotMatch(courses, /FREE STUDENT REGISTRATION|FINANCIAL ASSISTANCE REQUESTS/);
+  assert.doesNotMatch(instructor, /courseFee: 3000|certificateFee: 2000|TUITION: KSh/);
+  assert.match(instructor, /COURSE FEE:.*Not published/);
+  assert.doesNotMatch(faq, /M-PESA Mobile Money|Direct Bank Transfers|high-resolution PDF certificate|official Android APK|registration is completely free|70% or higher/i);
+  assert.match(faq, /New learner registration and application intake are currently paused/);
 });
 
 
