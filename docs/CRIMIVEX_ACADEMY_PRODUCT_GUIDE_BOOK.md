@@ -94,3 +94,8 @@ An initial authoritative reference register is maintained in `docs/ACADEMY_AUTHO
 ## 12. Document control
 
 This guide book describes the review-branch curriculum and known limits. Update it when the actual source, interface, assessment rules or product scope changes. Do not describe proposed features as delivered or untested work as verified.
+
+
+## Current pricing and intake status
+
+No course fee is currently published or approved in the prototype. Unset course prices display as “Not published”; there is no default KSh 3,000 fee. Registration, sponsorship application and financial-assistance intake are paused. No sponsorship award is being offered or awarded.
