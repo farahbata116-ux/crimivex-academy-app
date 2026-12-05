@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { calculateCourseProgress } from '../src/utils/courseProgress';
 import { boundedText, generateGeminiText, GeminiNotConfiguredError } from '../lib/gemini';
 import { ACADEMY_COURSES, CADET_BADGES, COLD_CASES, UPCOMING_WORKSHOPS } from '../src/data/academyData';
+import healthHandler from '../api/health';
 
 test('course progress is derived from completed lessons, not fixed increments', () => {
   assert.equal(calculateCourseProgress([]), 0);
@@ -111,4 +112,37 @@ test('inactive public campaign and pricing copy cannot imply an open offer', asy
   assert.match(admission, /REGISTRATION INTAKE PAUSED/);
   assert.match(checkout, /Not published/);
   assert.doesNotMatch(checkout, /courseFee \|\| 3000/);
+});
+
+
+test('API health endpoint is read-only, cache-disabled and does not claim dependency checks', async () => {
+  const headers: Record<string, string> = {};
+  const res: any = {
+    statusCode: 0,
+    body: undefined,
+    ended: false,
+    setHeader(name: string, value: string) { headers[name] = value; return this; },
+    status(code: number) { this.statusCode = code; return this; },
+    json(value: unknown) { this.body = value; return this; },
+    end() { this.ended = true; return this; }
+  };
+
+  healthHandler({ method: 'GET' }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.status, 'ok');
+  assert.equal(res.body.dependencies, 'not_checked');
+  assert.match(res.body.note, /does not test database, AI-provider, payment/i);
+  assert.equal(headers['Cache-Control'], 'no-store, max-age=0');
+  assert.equal(headers['X-Content-Type-Options'], 'nosniff');
+
+  const denied: any = {
+    statusCode: 0,
+    body: undefined,
+    setHeader() { return this; },
+    status(code: number) { this.statusCode = code; return this; },
+    json(value: unknown) { this.body = value; return this; }
+  };
+  healthHandler({ method: 'POST' }, denied);
+  assert.equal(denied.statusCode, 405);
+  assert.equal(denied.body.error, 'Method not allowed');
 });
