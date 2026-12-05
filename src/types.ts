@@ -76,7 +76,6 @@ export type CourseTrackCategory =
 
 export type FinancialStatusCategory = 
   | 'Standard Cadet'
-  | 'Standard Student (KSh 3,000)'
   | 'Orphan Student'
   | 'Person with Disability (PWD)'
   | 'Financially Disadvantaged'
