@@ -87,7 +87,9 @@
 - [ ] Test all AI routes with the configured provider key and confirm safe 503/502 handling.
 - [x] Add a best-effort per-instance administrator login throttle and test repeated failed attempts.
 - [ ] Configure platform-level administrator and AI API rate limiting before production release.
+- [x] Add and unit-test a read-only `/api/health` endpoint; its response explicitly does not claim external dependency health.
 - [ ] Verify admin and sponsorship API routes, authentication and database persistence with non-sensitive test data.
+- [ ] Confirm `/api/health` returns HTTP 200 on the latest Vercel preview.
 
 ## 7. Documentation
 
