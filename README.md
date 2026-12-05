@@ -23,6 +23,7 @@ Course content and assessment logic are still under editorial and subject-matter
 - Fictional, synthetic case-study exercises.
 - Course lesson and knowledge-check interfaces.
 - Session-only learner progress and learning points.
+- Read-only `/api/health` endpoint reports route availability without claiming dependency checks.
 - Serverless AI learning routes for tutor responses, educational case analysis, fictional interview role-play and synthetic case generation; provider access depends on the server-side Gemini API key and still requires live runtime testing.
 - Protected sponsorship-application review interface; public application intake is currently paused.
 
