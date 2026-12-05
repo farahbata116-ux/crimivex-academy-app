@@ -104,7 +104,9 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
       case 'enrolled-desc':
         return b.enrolledCount - a.enrolledCount;
       case 'fee-asc':
-        return (a.courseFee || 0) - (b.courseFee || 0);
+        if (a.courseFee === undefined) return b.courseFee === undefined ? 0 : 1;
+        if (b.courseFee === undefined) return -1;
+        return a.courseFee - b.courseFee;
       case 'rating-desc':
       default:
         return b.rating - a.rating;
@@ -686,7 +688,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="absolute top-4 right-4 text-right">
                           <div className="bg-black/90 border border-white/20 px-3 py-1.5 text-xs font-mono font-black uppercase">
                             {isFree ? (
-                              <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
+                              <span className="text-amber-200">ASSISTANCE INTAKE PAUSED</span>
                             ) : (
                               <span className="text-white">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                             )}
