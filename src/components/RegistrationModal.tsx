@@ -191,7 +191,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               />
               {promoError && <p role="alert" className="text-xs text-red-400">{promoError}</p>}
               {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
-                <p className="text-[11px] text-cyan-200">Code recognised. Your application will be considered for the first-10 eligible learner training-fee sponsorship campaign. Approval is subject to review and confirmation; this code does not itself grant a waiver.</p>
+                <p className="text-[11px] text-cyan-200">Campaign code recognised for reference only. Application intake is paused; this code does not create an application, confirm funding or grant a fee waiver.</p>
               )}
               <p className="text-[10px] text-zinc-400">Campaign code: CRIMIDEC26 • December 2026 • limited to 10 eligible learners.</p>
             </div>
@@ -203,7 +203,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <span>TUITION & FINANCIAL ASSISTANCE CATEGORY</span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                The listed standard mini-course tuition is KSh 3,000. Certificate issuance is not available. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition.
+                Course fees are not published, and application intake is paused. Certificate issuance is not available. The categories below are explanatory only; selecting one does not create an application, qualify a learner for funding or grant a fee waiver.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
