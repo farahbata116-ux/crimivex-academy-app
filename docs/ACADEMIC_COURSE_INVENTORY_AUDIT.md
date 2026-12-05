@@ -40,7 +40,7 @@ Eight modules cover authority and ethics, preservation and acquisition planning,
 
 ## Duration and instructional design note
 
-The three newly populated specialist courses use structured guided-study blocks matching their declared course-hour totals: CYBER-301 (40 hours), CYBER-302 (32 hours), and FOR-401 (30 hours). The course metadata for CRIM-101, CSI-101 and CRIM-202 has been conservatively aligned to the recorded lesson workload (approximately 6, 4 and 3.5 hours respectively). These are estimates, not independently timed learner results; reassess after structured assignments and learner testing are added.
+The source retains approximate self-paced estimates for CRIM-101 (6 hours), CSI-101 (4 hours) and CRIM-202 (3.5 hours), based on their lesson-duration metadata. CYBER-301, CYBER-302 and FOR-401 have no defensible workload estimate yet; their hour values were removed and the catalogue labels now state that workload is not estimated. Add structured practice and learner-tested time estimates before assigning hours.
 
 ## Release and verification gates
 
