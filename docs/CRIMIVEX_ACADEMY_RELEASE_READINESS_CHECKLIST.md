@@ -44,7 +44,7 @@
 - [x] Remove unnecessary National ID field from the application form.
 - [x] Add explicit consent for the application data submitted to the API.
 - [x] Document actual API fields and database tables in the draft data-handling notice.
-- [x] Clarify the admin dashboard is not connected to the application-review API.
+- [x] Clarify the generic AdminDashboardView is not the active review interface; the dedicated SponsorshipAdminView calls the protected application-review API.
 - [ ] Approve data controller details, lawful basis, retention, rights process, processor disclosure and security controls.
 - [ ] Approve privacy requirements and explicitly decide whether public application intake may be re-enabled.
 - [ ] Confirm a real funding source, eligibility rules and written award terms before enabling sponsorship awards.
