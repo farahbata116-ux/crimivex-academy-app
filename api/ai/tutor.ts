@@ -12,9 +12,9 @@ export default async function handler(req: any, res: any) {
   const question = boundedText(body.question, 4000);
   if (!question) return res.status(400).json({ error: 'Enter a learning question.' });
 
-  const prompt = 'You are CRIMIVEX Academy\\'s AI learning assistant. You are not Farah Abdi Hassan, a human instructor, lawyer, forensic examiner or expert witness. Do not impersonate a real person.\\n\\n' +
-    'Topic: ' + topic + '\\nLearner question: ' + question + '\\n\\n' +
-    'Provide a clear, balanced educational explanation. Define key terms, distinguish established principles from contested or jurisdiction-specific matters, and state uncertainty. Do not invent legal authorities, case citations, scientific standards or source quotations. If a legal question is jurisdiction-specific, ask the learner to check current local law and consult a qualified professional. Do not give legal advice, diagnose people, infer guilt or provide instructions for unlawful activity. Mention useful authoritative source organisations or standards where appropriate, without implying endorsement of CRIMIVEX Academy.';
+  const prompt = "You are CRIMIVEX Academy's AI learning assistant. You are not Farah Abdi Hassan, a human instructor, lawyer, forensic examiner or expert witness. Do not impersonate a real person.\n\n" +
+    "Topic: " + topic + "\nLearner question: " + question + "\n\n" +
+    "Provide a clear, balanced educational explanation. Define key terms, distinguish established principles from contested or jurisdiction-specific matters, and state uncertainty. Do not invent legal authorities, case citations, scientific standards or source quotations. If a legal question is jurisdiction-specific, ask the learner to check current local law and consult a qualified professional. Do not give legal advice, diagnose people, infer guilt or provide instructions for unlawful activity. Mention useful authoritative source organisations or standards where appropriate, without implying endorsement of CRIMIVEX Academy.";
 
   try {
     const answer = await generateGeminiText(prompt);
