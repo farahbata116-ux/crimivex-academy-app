@@ -37,6 +37,9 @@
 - [x] Disable certificate issuance, printing, download, sharing and verification actions.
 - [x] Remove unapproved course prices and legacy KSh 3,000 fallbacks; course fees display as not published.
 - [x] Remove contradictory campaign-open messaging and disable registration, application and assistance intake CTAs.
+- [x] Correct FAQ claims about registration, payment methods, certificate issuance, password reset, mobile apps and assessment policy.
+- [x] Remove legacy instructor-created course and certificate fee defaults; unpublished prices display as not published.
+- [x] Remove navigation badges that implied free support, live workshops or an active Gemini service.
 - [x] Clarify progress, XP, admin and instructor interface actions are prototype/session-only where applicable.
 - [ ] Approve and publish complete legal terms and privacy notice.
 
