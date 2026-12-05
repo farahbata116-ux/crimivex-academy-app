@@ -74,7 +74,7 @@
 - [x] Add automated catalogue, quiz-answer, unique-ID, lesson-progress, AI-route safety, paused sponsorship intake and protected admin-read tests.
 - [x] Vercel production build command completed on the earlier preview commit.
 - [x] Previous GitHub Actions run passed all 12 automated tests, the TypeScript check and the Vite/client plus Express/server production build.
-- [ ] Re-run CI after the latest public-pricing and paused-campaign regression tests (13 expected tests).
+- [ ] Re-run CI after the latest public-pricing and paused-campaign regression tests (13 expected tests). The first run for these changes was cancelled before any jobs were created; a fresh push-triggered run is required.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes. Vercel's deployment API currently refuses new builds with HTTP 402 (`api-deployments-free-per-day`, retry after 24 hours).
 - [x] Identified the last READY preview as stale: it was built from commit `1191a7fa73290da16a54158e9cd25354151cb82e`, not the current PR head. Its page still displayed the older KSh 3,000 fee and campaign language; it is not accepted as current-version browser evidence.
 - [ ] Review deployment logs and runtime errors for the current PR head after a fresh preview becomes available.
