@@ -48,7 +48,7 @@ const FAQ_DATA: FaqItem[] = [
   {
     id: 'faq-gen-3',
     category: 'General Academy Information',
-    question: 'Who is the Founder and Lead Instructor?',
+    question: 'Who founded CRIMIVEX Academy?',
     answer: 'CRIMIVEX Academy was founded by Farah Abdi Hassan, who serves as Founder and Curriculum Director. The learning materials are being developed and reviewed; this description does not claim professional accreditation or subject-matter certification across every discipline.'
   },
 
