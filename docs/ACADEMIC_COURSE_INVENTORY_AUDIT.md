@@ -15,7 +15,7 @@
 | FOR-401 | Digital Forensics & Incident Response | 8 | Empty | 8 modules / 8 lessons / 8 checks |
 | CRIM-202 | Victimology & Support Systems | 6 | Empty | 6 modules / 6 lessons / 6 checks; approximately 3.5 hours |
 
-**Verified catalogue count:** six course records, 50 modules, 51 lessons and 44 knowledge checks in the current review-branch source. CRIM-101 has 10 modules, 11 lessons and 3 knowledge checks; each of the five newly populated courses has one knowledge check per module. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
+**Verified catalogue count:** six course records, 50 modules, 51 lessons and 44 knowledge checks in the current review-branch source. CRIM-101 has 10 modules, 11 lessons and 4 knowledge checks; each of the five newly populated courses has one knowledge check per module. The earlier thirteen-course ambition remains an unverified target; no additional course titles have been invented to reach it.
 
 ## Separate video-library briefs
 
