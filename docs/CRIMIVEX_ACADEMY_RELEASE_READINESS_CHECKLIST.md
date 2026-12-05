@@ -72,7 +72,7 @@
 - [x] Remove AI deception scoring, stress scoring, micro-expression claims and human-instructor impersonation.
 - [x] Add automated catalogue, quiz-answer, unique-ID, lesson-progress, AI-route safety, paused sponsorship intake and protected admin-read tests.
 - [x] Vercel production build command completed on the earlier preview commit.
-- [ ] Latest GitHub Actions run must pass the automated test suite, TypeScript check and production build.
+- [x] Latest GitHub Actions run passed all 12 automated tests, the TypeScript check and the Vite/client plus Express/server production build on the current review-branch head.
 - [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes.
 - [ ] Review latest deployment logs and runtime errors.
 - [x] Split major Academy sections into lazy-loaded chunks; initial entry chunk reduced to approximately 428 kB (121 kB gzip) in the passing CI build.
