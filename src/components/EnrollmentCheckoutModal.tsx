@@ -19,8 +19,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
 }) => {
   if (!isOpen || !course) return null;
 
-  const courseFee = course.courseFee || 3000;
-  const certificateFee = course.certificateFee || 2000;
+  const courseFee = course.courseFee;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -38,7 +37,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             CRIMIVEX ACADEMY • COURSE INFORMATION
           </span>
           <h2 className="text-xl font-black text-white uppercase tracking-tight">
-            COURSE FEES & ENROLLMENT
+            COURSE INFORMATION
           </h2>
         </div>
 
@@ -48,12 +47,12 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
           <p className="text-xs text-slate-400 font-mono">{course.duration} • Instructor: {course.instructor.name}</p>
           <div className="border-t border-slate-800 pt-3 mt-3 space-y-2 text-xs font-mono">
             <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Course tuition (listed)</span>
-              <strong className="text-white">KSh {courseFee.toLocaleString()}</strong>
+              <span className="text-slate-300">Course fee</span>
+              <strong className="text-white">{typeof courseFee === 'number' && courseFee > 0 ? `KSh ${courseFee.toLocaleString()}` : 'Not published'}</strong>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Optional certificate processing (listed)</span>
-              <strong className="text-white">KSh {certificateFee.toLocaleString()}</strong>
+              <span className="text-slate-300">Certificate service</span>
+              <strong className="text-white">Not available</strong>
             </div>
           </div>
         </div>
@@ -63,7 +62,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             <ShieldAlert className="w-4 h-4" />
             PAYMENT AND ENROLLMENT CHECKOUT NOT ENABLED
           </div>
-          <p>Do not send money using Paybill, bank-account or card details shown in older materials. This page cannot accept or verify payments, issue receipts, approve scholarships or activate course access. Official payment instructions will be published only when a verified payment channel is operational.</p>
+          <p>Do not send money using Paybill, bank-account or card details shown in older materials. This page cannot accept or verify payments, issue receipts, approve scholarships, activate permanent course access or issue certificates. Official payment instructions will be published only when a verified payment channel is operational.</p>
         </div>
 
         <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-2 text-xs text-slate-200">
@@ -71,16 +70,13 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             <HeartHandshake className="w-4 h-4" />
             FINANCIAL ASSISTANCE
           </div>
-          <p>You may submit an assistance request for manual review. A category selection does not automatically grant a waiver. Any award requires eligibility review, available funding and written confirmation.</p>
+          <p>Financial-assistance intake is paused pending approval of the privacy notice and retention policy. No new requests are accepted and no award is currently available.</p>
           <button
             type="button"
-            onClick={() => {
-              onClose();
-              onOpenFinancialAid();
-            }}
+            disabled
             className="w-full px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-black uppercase tracking-widest transition"
           >
-            REQUEST FINANCIAL ASSISTANCE
+            ASSISTANCE INTAKE PAUSED
           </button>
         </div>
 

@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
   CaseFile, 
   CadetProfile, 
   Suspect,
-  FinancialStatusCategory
+  FinancialStatusCategory,
+  UserRole
 } from './types';
+import { calculateCourseProgress } from './utils/courseProgress';
 import { 
   INITIAL_CADET_PROFILE, 
   ACADEMY_COURSES, 
@@ -15,30 +17,30 @@ import {
   UPCOMING_WORKSHOPS 
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
-import { CoursesView } from './components/CoursesView';
-import { ForensicLabView } from './components/ForensicLabView';
-import { ColdCasesView } from './components/ColdCasesView';
-import { CrimivexAIView } from './components/CrimivexAIView';
-import { CadetDossierView } from './components/CadetDossierView';
-import { WorkshopsView } from './components/WorkshopsView';
-import { UserRole } from './types';
-import { InstructorDashboardView } from './components/InstructorDashboardView';
-import { AdminDashboardView } from './components/AdminDashboardView';
-import { AboutView } from './components/AboutView';
-import { AdmissionAidView } from './components/AdmissionAidView';
-import { VerifyCertificateView } from './components/VerifyCertificateView';
-import { ContactView } from './components/ContactView';
-import { PublicHomepageView } from './components/PublicHomepageView';
-import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
-import { SecurityPrivacyView } from './components/SecurityPrivacyView';
 import { RegistrationModal } from './components/RegistrationModal';
-import { PromoCampaignLanding } from './components/PromoCampaignLanding';
-import { SponsorshipAdminView } from './components/SponsorshipAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
+
+const CoursesView = React.lazy(() => import('./components/CoursesView').then((m) => ({ default: m.CoursesView })));
+const ForensicLabView = React.lazy(() => import('./components/ForensicLabView').then((m) => ({ default: m.ForensicLabView })));
+const ColdCasesView = React.lazy(() => import('./components/ColdCasesView').then((m) => ({ default: m.ColdCasesView })));
+const CrimivexAIView = React.lazy(() => import('./components/CrimivexAIView').then((m) => ({ default: m.CrimivexAIView })));
+const CadetDossierView = React.lazy(() => import('./components/CadetDossierView').then((m) => ({ default: m.CadetDossierView })));
+const WorkshopsView = React.lazy(() => import('./components/WorkshopsView').then((m) => ({ default: m.WorkshopsView })));
+const InstructorDashboardView = React.lazy(() => import('./components/InstructorDashboardView').then((m) => ({ default: m.InstructorDashboardView })));
+const AboutView = React.lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
+const AdmissionAidView = React.lazy(() => import('./components/AdmissionAidView').then((m) => ({ default: m.AdmissionAidView })));
+const VerifyCertificateView = React.lazy(() => import('./components/VerifyCertificateView').then((m) => ({ default: m.VerifyCertificateView })));
+const ContactView = React.lazy(() => import('./components/ContactView').then((m) => ({ default: m.ContactView })));
+const PublicHomepageView = React.lazy(() => import('./components/PublicHomepageView').then((m) => ({ default: m.PublicHomepageView })));
+const StudentSuccessNewsView = React.lazy(() => import('./components/StudentSuccessNewsView').then((m) => ({ default: m.StudentSuccessNewsView })));
+const SecurityPrivacyView = React.lazy(() => import('./components/SecurityPrivacyView').then((m) => ({ default: m.SecurityPrivacyView })));
+const SponsorshipAdminView = React.lazy(() => import('./components/SponsorshipAdminView').then((m) => ({ default: m.SponsorshipAdminView })));
+const PromoCampaignLanding = React.lazy(() => import('./components/PromoCampaignLanding').then((m) => ({ default: m.PromoCampaignLanding })));
+
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
@@ -74,7 +76,7 @@ export default function App() {
       ...updatedProfile,
       uploadedVerificationDocs: prev.uploadedVerificationDocs,
     }));
-    showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
+    showToast('Profile details updated in this browser session only. Permanent account registration is not connected.');
   };
 
   // Handle Course Enrollment Confirmation
@@ -85,62 +87,43 @@ export default function App() {
           ? {
               ...c,
               isEnrolled: true,
-              certificatePaid: withCertificate || isFreeAid,
+              certificatePaid: false,
               enrollmentType: isFreeAid ? 'financial_aid' : 'paid',
             }
           : c
       )
     );
-    showToast('🎓 Course enrollment confirmed! Access granted to full syllabus.');
+    showToast('Course access is available in this browser session only. No payment or permanent enrolment record was created.');
   };
 
   // Handle Financial Aid Sponsorship Request
   const handleApplyAid = (
-    courseId: string,
-    status: FinancialStatusCategory,
+    _courseId: string,
+    _status: FinancialStatusCategory,
     _docName: string,
     _docType: string,
-    reason: string
+    _reason: string
   ) => {
-    // A front-end request is not an approval. Do not unlock courses or mark documents verified.
-    setCourses((prev) =>
-      prev.map((c) =>
-        c.id === courseId
-          ? { ...c, financialAidStatus: 'pending', financialAidReason: reason }
-          : c
-      )
-    );
-
-    setCadet((prev) => ({
-      ...prev,
-      financialStatus: status,
-      recentActivity: [
-        {
-          id: `act-${Date.now()}`,
-          action: 'Submitted a financial-assistance request for review',
-          timestamp: 'Just now',
-          xpGained: 0,
-        },
-        ...prev.recentActivity,
-      ],
-    }));
-
-    showToast('Assistance request noted in this session — pending manual review. No waiver or course access has been granted.');
+    showToast('Financial-assistance intake is paused. No request was submitted or stored.');
   };
 
-  // Handle lesson completion & XP award
-  const handleCompleteLesson = (courseId: string, lessonId: string) => {
-    const xpEarned = 150;
+  // Handle lesson completion & XP award (session-only prototype progress).
+  const handleCompleteLesson = (courseId: string, lessonId: string, xpEarned = 150) => {
+    const existingCourse = courses.find((course) => course.id === courseId);
+    const existingLesson = existingCourse?.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === lessonId);
+    if (!existingCourse || !existingLesson || existingLesson.isCompleted) return;
+
     setCourses((prev) =>
-      prev.map((c) => {
-        if (c.id === courseId) {
-          const updatedModules = c.modules.map((m) => ({
-            ...m,
-            lessons: m.lessons.map((l) => (l.id === lessonId ? { ...l, isCompleted: true } : l)),
-          }));
-          return { ...c, modules: updatedModules, progressPercent: Math.min(100, (c.progressPercent || 0) + 25) };
-        }
-        return c;
+      prev.map((course) => {
+        if (course.id !== courseId) return course;
+        const updatedModules = course.modules.map((module) => ({
+          ...module,
+          lessons: module.lessons.map((lesson) =>
+            lesson.id === lessonId ? { ...lesson, isCompleted: true } : lesson
+          ),
+        }));
+        const progressPercent = calculateCourseProgress(updatedModules);
+        return { ...course, modules: updatedModules, progressPercent };
       })
     );
 
@@ -148,9 +131,7 @@ export default function App() {
       const newXp = prev.xp + xpEarned;
       const newLevel = newXp >= prev.nextRankXp ? prev.level + 1 : prev.level;
       const newNextRankXp = newXp >= prev.nextRankXp ? prev.nextRankXp + 2500 : prev.nextRankXp;
-      
-      showToast(`🎉 Lesson Completed! +${xpEarned} XP Earned.`);
-
+      showToast(`Lesson marked complete in this session. +${xpEarned} XP.`);
       return {
         ...prev,
         xp: newXp,
@@ -160,7 +141,7 @@ export default function App() {
         recentActivity: [
           {
             id: `act-${Date.now()}`,
-            action: `Completed lesson in course`,
+            action: 'Completed a lesson in the current session',
             timestamp: 'Just now',
             xpGained: xpEarned,
           },
@@ -177,7 +158,7 @@ export default function App() {
         if (c.id === caseId) {
           return {
             ...c,
-            status: isCorrect ? 'Solved' : 'Open Cold Case',
+            status: isCorrect ? 'Training Exercise Completed' : 'Training Simulation',
             solutionSubmitted: true,
             userAnswerIndex: selectedIndex,
             isCorrect,
@@ -191,20 +172,20 @@ export default function App() {
       setCadet((prev) => ({
         ...prev,
         xp: prev.xp + 500,
-        solvedCasesCount: prev.solvedCasesCount + 1,
+        completedTrainingScenariosCount: prev.completedTrainingScenariosCount + 1,
         recentActivity: [
           {
             id: `act-${Date.now()}`,
-            action: `Solved Case File #${caseId}`,
+            action: `Completed fictional training exercise ${caseId}`,
             timestamp: 'Just now',
             xpGained: 500,
           },
           ...prev.recentActivity,
         ],
       }));
-      showToast('🏆 Case Solved! +500 XP & Investigator Merit Awarded.');
+      showToast('Correct training answer! +500 session points.');
     } else {
-      showToast('❌ Incorrect deduction. Re-evaluate evidence items & suspect statements.');
+      showToast('Not quite. Review the synthetic observations and stated limitations.');
     }
   };
 
@@ -214,39 +195,15 @@ export default function App() {
     setActiveTab('crimivex-ai');
   };
 
-  // Generate dynamic case using Gemini backend
-  const handleGenerateAiCase = async (difficulty: string, track: string) => {
-    setIsGeneratingAiCase(true);
-    try {
-      const res = await fetch('/api/ai/generate-case', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ difficulty, track }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.caseData && data.caseData.title) {
-        const newCase: CaseFile = {
-          ...data.caseData,
-          status: 'Open Cold Case',
-          coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-        };
-        setCases((prev) => [newCase, ...prev]);
-        showToast(`✨ Gemini Generated New Training Case: ${newCase.title}`);
-      } else {
-        showToast(`Error generating case: ${data.error || 'Server error'}`);
-      }
-    } catch (e: any) {
-      showToast(`Error: ${e.message}`);
-    } finally {
-      setIsGeneratingAiCase(false);
-    }
+  // AI case generation is intentionally paused until access controls and usage limits are approved.
+  const handleGenerateAiCase = async (_difficulty: string, _track: string) => {
+    showToast('AI case generation is paused. No model request was sent.');
   };
 
   if (isPromoCampaign) {
     return (
       <div className="min-h-screen bg-[#080d14]">
-        <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
+        <Suspense fallback={<div className="p-8 text-cyan-300 font-mono">Loading campaign page…</div>}><PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} /></Suspense>
         <RegistrationModal
           isOpen={isRegistrationOpen}
           onClose={() => setIsRegistrationOpen(false)}
@@ -293,6 +250,7 @@ export default function App() {
 
         {/* Primary Main Content Area */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-cyan-300 font-mono text-xs uppercase tracking-widest">Loading Academy section…</div>}>
           {activeTab === 'home' && (
             <PublicHomepageView
               courses={courses}
@@ -374,6 +332,7 @@ export default function App() {
           {activeTab === 'workshops' && (
             <WorkshopsView workshops={UPCOMING_WORKSHOPS} />
           )}
+          </Suspense>
         </main>
       </div>
 
@@ -415,16 +374,16 @@ export default function App() {
         <div className="flex whitespace-nowrap text-white font-black text-xs uppercase tracking-wider space-x-8 animate-pulse">
           <span className="flex items-center space-x-2">
             <Shield className="w-4 h-4" />
-            <span>CRIMIVEX ACADEMY • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN</span>
+            <span>CRIMIVEX ACADEMY • FOUNDER & CURRICULUM DIRECTOR: FARAH ABDI HASSAN</span>
           </span>
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>APPLICATION INTAKE: PAUSED | COURSE FEES: NOT PUBLISHED | PAYMENT DISABLED | CERTIFICATE SERVICE: NOT AVAILABLE</span>
           <span>•</span>
-          <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
+          <span>FINANCIAL-ASSISTANCE INTAKE PAUSED PENDING PRIVACY APPROVAL</span>
           <span>•</span>
-          <span>VERITAS • SCIENTIA • JUSTITIA</span>
+          <span>LEARN. INVESTIGATE. LEAD.</span>
         </div>
       </footer>
     </div>

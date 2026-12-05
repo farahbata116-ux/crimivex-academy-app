@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -46,7 +46,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   onOpenRegistration,
   setActiveTab
 }) => {
-  const [viewMode, setViewMode] = useState<'all' | 'enrolled' | 'free_aid'>('all');
+  const [viewMode, setViewMode] = useState<'all' | 'enrolled'>('all');
   const [selectedCategory, setSelectedCategory] = useState<CourseTrackCategory>('All Tracks');
   const [sortOption, setSortOption] = useState<SortOption>('rating-desc');
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
@@ -69,7 +69,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const filteredCourses = courses.filter((c) => {
     // View mode filter
     if (viewMode === 'enrolled' && !c.isEnrolled) return false;
-    if (viewMode === 'free_aid' && cadet.financialStatus === 'Standard Cadet' && c.isEnrolled) return false;
 
     // Category filter
     const matchesCategory = selectedCategory === 'All Tracks' || c.category === selectedCategory;
@@ -94,13 +93,19 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
       case 'title-desc':
         return b.title.localeCompare(a.title);
       case 'duration-asc':
-        return (a.durationHours || 0) - (b.durationHours || 0);
+        if (a.durationHours === undefined) return b.durationHours === undefined ? 0 : 1;
+        if (b.durationHours === undefined) return -1;
+        return a.durationHours - b.durationHours;
       case 'duration-desc':
-        return (b.durationHours || 0) - (a.durationHours || 0);
+        if (a.durationHours === undefined) return b.durationHours === undefined ? 0 : 1;
+        if (b.durationHours === undefined) return -1;
+        return b.durationHours - a.durationHours;
       case 'enrolled-desc':
         return b.enrolledCount - a.enrolledCount;
       case 'fee-asc':
-        return (a.courseFee || 0) - (b.courseFee || 0);
+        if (a.courseFee === undefined) return b.courseFee === undefined ? 0 : 1;
+        if (b.courseFee === undefined) return -1;
+        return a.courseFee - b.courseFee;
       case 'rating-desc':
       default:
         return b.rating - a.rating;
@@ -108,6 +113,18 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   });
 
   const enrolledCoursesCount = courses.filter((c) => c.isEnrolled).length;
+
+  // Keep the open reader in sync with parent course progress updates.
+  useEffect(() => {
+    if (!activeCourse) return;
+    const latestCourse = courses.find((course) => course.id === activeCourse.id);
+    if (!latestCourse) return;
+    setActiveCourse(latestCourse);
+    if (activeLesson) {
+      const latestLesson = latestCourse.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === activeLesson.id);
+      if (latestLesson) setActiveLesson(latestLesson);
+    }
+  }, [courses]);
 
   const handleSelectCourse = (course: Course) => {
     setActiveCourse(course);
@@ -131,6 +148,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   return (
     <div className="space-y-6">
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono">Prototype notice: enrolment, lesson progress and XP are held in this browser session only. There is no connected permanent learner database, payment service or certificate registry.</div>
       
       {/* If Course Syllabus & Interactive Reader View is active */}
       {activeCourse ? (
@@ -212,10 +230,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                   <button
                     onClick={() => setShowCertificateModal(true)}
-                    className="w-full py-2 bg-red-600 hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2"
+                    disabled={(activeCourse.progressPercent || 0) < 100}
+                    className="w-full py-2 bg-[#168BCB] hover:bg-[#80BCE5] hover:text-[#222222] text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Printer className="w-4 h-4" />
-                    <span>CLAIM / VIEW CERTIFICATE</span>
+                    <span>{(activeCourse.progressPercent || 0) === 100 ? 'VIEW SESSION PROGRESS SUMMARY' : 'COMPLETE ALL LESSONS TO VIEW SUMMARY'}</span>
                   </button>
                 </div>
               )}
@@ -320,11 +339,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                       {/* PDF Download Handout Button */}
                       <button 
-                        onClick={() => alert(`Downloading PDF Handout: ${activeLesson.title}.pdf`)}
+                        disabled
                         className="bg-zinc-900 border border-white/20 hover:border-red-600 text-zinc-200 hover:text-white text-xs font-mono font-bold uppercase px-4 py-2 flex items-center space-x-2 transition"
                       >
                         <FileText className="w-4 h-4 text-red-500" />
-                        <span>DOWNLOAD PDF MATERIAL</span>
+                        <span>PDF DOWNLOAD NOT AVAILABLE</span>
                         <Download className="w-3.5 h-3.5 text-zinc-400" />
                       </button>
                     </div>
@@ -336,12 +355,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           PDF
                         </div>
                         <div>
-                          <span className="text-white font-bold block">{activeLesson.title} - Official Handout.pdf</span>
-                          <span className="text-zinc-500 text-[10px] uppercase">Format: Vector PDF Notes • 2.4 MB • Text-Only Reading</span>
+                          <span className="text-white font-bold block">{activeLesson.title} - Lesson text</span>
+                          <span className="text-zinc-500 text-[10px] uppercase">Lesson text is displayed below. A downloadable PDF is not currently attached.</span>
                         </div>
                       </div>
                       <span className="text-emerald-400 font-bold text-[10px] uppercase bg-emerald-950/60 border border-emerald-600/30 px-2 py-1">
-                        VERIFIED ACADEMY HANDOUT
+                        LESSON CONTENT PREVIEW
                       </span>
                     </div>
                   </div>
@@ -445,6 +464,18 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   )}
 
+                  {(!activeLesson.quiz || activeLesson.quiz.length === 0) && !activeLesson.isCompleted && (
+                    <button
+                      onClick={() => onCompleteLesson(activeCourse.id, activeLesson.id, 150)}
+                      className="px-6 py-3 bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-widest"
+                    >
+                      MARK LESSON COMPLETE IN THIS SESSION
+                    </button>
+                  )}
+                  {activeLesson.isCompleted && (
+                    <p className="text-xs text-emerald-300 font-mono">Lesson marked complete in this browser session. Progress is not stored in a permanent learner account.</p>
+                  )}
+
                   {/* Ask AI Professor Button */}
                   <div className="bg-black border border-white/10 p-5 flex items-center justify-between">
                     <div className="flex items-center space-x-3">
@@ -453,7 +484,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       </div>
                       <div>
                         <h4 className="text-xs font-black text-white uppercase tracking-wider">HAVE QUESTIONS ABOUT THIS LESSON?</h4>
-                        <p className="text-[11px] text-zinc-400 font-mono uppercase">CONSULT CRIMIVEX AI FOUNDER & INSTRUCTOR FARAH ABDI HASSAN FOR ADVICE.</p>
+                        <p className="text-[11px] text-zinc-400 font-mono uppercase">AI learning support may be inaccurate; verify important information with authoritative sources.</p>
                       </div>
                     </div>
                     <button
@@ -504,26 +535,24 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </span>
               </button>
               <button
-                onClick={() => setViewMode('free_aid')}
-                className={`px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono transition flex items-center space-x-1.5 ${
-                  viewMode === 'free_aid'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-black text-emerald-400 hover:text-white border border-emerald-500/30'
-                }`}
+                type="button"
+                disabled
+                className="px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono border border-amber-500/30 bg-black text-amber-200 opacity-60 cursor-not-allowed flex items-center space-x-1.5"
               >
                 <HeartHandshake className="w-3.5 h-3.5" />
-                <span>FINANCIAL ASSISTANCE REQUESTS</span>
+                <span>ASSISTANCE INTAKE PAUSED</span>
               </button>
             </div>
 
             {/* Registration Status & Call to Action */}
             {!cadet.isRegistered ? (
               <button
-                onClick={onOpenRegistration}
-                className="px-6 py-2.5 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest font-mono transition flex items-center space-x-2"
+                type="button"
+                disabled
+                className="px-6 py-2.5 bg-zinc-800 border border-amber-500/40 text-amber-200 font-black text-xs uppercase tracking-widest font-mono opacity-60 cursor-not-allowed flex items-center space-x-2"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>FREE STUDENT REGISTRATION</span>
+                <span>REGISTRATION INTAKE PAUSED</span>
               </button>
             ) : (
               <div className="text-xs font-mono text-zinc-300 flex items-center space-x-2">
@@ -656,13 +685,13 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="absolute top-4 right-4 text-right">
                           <div className="bg-black/90 border border-white/20 px-3 py-1.5 text-xs font-mono font-black uppercase">
                             {isFree ? (
-                              <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
+                              <span className="text-amber-200">ASSISTANCE INTAKE PAUSED</span>
                             ) : (
-                              <span className="text-white">COURSE: KSh {course.courseFee || 3000}</span>
+                              <span className="text-white">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                             )}
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
-                            CERTIFICATE: KSh {course.certificateFee || 2000} unless a waiver is confirmed in writing
+                            CERTIFICATE: NOT AVAILABLE — REGISTRY NOT CONNECTED
                           </span>
                         </div>
 
@@ -673,7 +702,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           </span>
                           <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10 text-red-500">
                             <Star className="w-3.5 h-3.5 fill-red-500" />
-                            <span>{course.rating}</span>
+                            <span>{course.rating > 0 ? course.rating.toFixed(1) : 'Not yet rated'}</span>
                           </span>
                         </div>
                       </div>
@@ -714,11 +743,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                         {/* Instructor Profile Details */}
                         <div className="flex items-start space-x-3 pt-4 border-t border-white/10">
-                          <img
-                            src={course.instructor.avatar}
-                            alt={course.instructor.name}
-                            className="w-10 h-10 border border-white/20 object-cover shrink-0"
-                          />
+                          {course.instructor.avatar ? (
+                            <img
+                              src={course.instructor.avatar}
+                              alt={course.instructor.name}
+                              className="w-10 h-10 border border-white/20 object-cover shrink-0"
+                            />
+                          ) : (
+                            <div className="w-10 h-10 border border-white/20 bg-zinc-950 text-cyan-400 flex items-center justify-center text-xs font-black shrink-0">FA</div>
+                          )}
                           <div className="space-y-0.5">
                             <p className="text-xs font-black uppercase text-white tracking-wider">
                               INSTRUCTOR: {course.instructor.name}
@@ -752,16 +785,16 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             onClick={() => onEnrollClick(course)}
                             className="w-full py-3.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                           >
-                            <span>ENROLL NOW ({isFree ? 'FREE' : '3,000 sh'})</span>
+                            <span>VIEW COURSE & FEES</span>
                             <ChevronRight className="w-4 h-4" />
                           </button>
 
                           <button
-                            onClick={() => onFinancialAidClick(course)}
-                            className="w-full py-3.5 bg-zinc-900 border border-emerald-500/40 hover:border-emerald-500 text-emerald-400 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 transition"
+                            disabled
+                            className="w-full py-3.5 bg-zinc-900 border border-amber-500/40 text-amber-200 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 opacity-60 cursor-not-allowed"
                           >
                             <HeartHandshake className="w-4 h-4" />
-                            <span>FREE AID SPONSORSHIP</span>
+                            <span>ASSISTANCE INTAKE PAUSED</span>
                           </button>
                         </div>
                       )}
@@ -774,7 +807,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
         </div>
       )}
 
-      {/* Official Certificate Printable Preview Modal */}
+      {/* Session-only learning progress summary (not a credential) */}
       {showCertificateModal && activeCourse && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-zinc-900 border-2 border-red-600 max-w-2xl w-full p-8 space-y-6 text-center shadow-2xl relative">
@@ -788,23 +821,23 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             {/* Certificate Canvas */}
             <div className="border-4 border-double border-red-600 p-8 bg-black space-y-4">
               <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
-                OFFICIAL VERIFIED ACADEMIC CREDENTIAL
+                NON-ACCREDITED LEARNING PREVIEW — NOT VERIFIED
               </span>
               <h2 className="text-2xl font-black font-sans text-white uppercase tracking-tighter">
-                CRIMIVEX ACADEMY OF FORENSIC SCIENCES
+                CRIMIVEX ACADEMY
               </h2>
-              <p className="text-xs text-zinc-400 italic">This official certificate is awarded to</p>
+              <p className="text-xs text-zinc-400 italic">This is a demonstration preview only. It is not a certificate, professional licence or academic qualification.</p>
               <h3 className="text-2xl font-black text-red-500 border-b-2 border-red-600 pb-2 inline-block px-8 uppercase tracking-wider">
                 {cadet.name}
               </h3>
               <p className="text-xs text-zinc-300 font-mono max-w-lg mx-auto leading-relaxed">
-                For successfully completing all requirements, lectures, and examination modules for the mini-course:
+                Current session progress for this learning module is shown below. This is not an issued certificate, verified record, professional licence or academic qualification.
                 <br />
                 <strong className="text-white text-sm block mt-1 uppercase">{activeCourse.title}</strong>
               </p>
 
               <div className="flex justify-between items-center pt-6 text-[10px] font-mono text-zinc-400 border-t border-white/10 uppercase">
-                <span>ISSUED: AUGUST 2026</span>
+                <span>STATUS: SESSION-ONLY PREVIEW</span>
                 <span className="font-black text-red-500">CADET ID #{cadet.badgeNumber}</span>
                 <span>FARAH ABDI HASSAN, FOUNDER & INSTRUCTOR</span>
               </div>
@@ -815,7 +848,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onClick={() => window.print()}
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
               >
-                PRINT / DOWNLOAD CERTIFICATE (PDF)
+                PRINT LEARNING SUMMARY (NOT A CREDENTIAL)
               </button>
             </div>
           </div>

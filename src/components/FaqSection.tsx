@@ -37,19 +37,19 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-gen-1',
     category: 'General Academy Information',
     question: 'What is CRIMIVEX Academy?',
-    answer: 'CRIMIVEX Academy is an independent online professional training platform specializing in criminology, criminal justice, forensic science fundamentals, and cybersecurity education. Founded and led by instructor Farah Abdi Hassan, the platform offers flexible learning for aspiring legal scholars, forensic investigators, and security professionals worldwide.'
+    answer: 'CRIMIVEX Academy is an independent, unregistered educational initiative in development. Its prototype contains self-paced learning materials in criminology, criminal justice, forensic science and cybersecurity. It is not an accredited institution, forensic laboratory or operational training provider.'
   },
   {
     id: 'faq-gen-2',
     category: 'General Academy Information',
     question: 'Is CRIMIVEX Academy a university or government institution?',
-    answer: 'No. CRIMIVEX Academy is an independent online professional education and training platform. It is not a traditional university or government agency. Our certificates confirm short course completion and skill acquisition.'
+    answer: 'No. CRIMIVEX Academy is independent and unregistered. It is not a university, government institution or accredited education provider. It does not award government-accredited qualifications, and no certificate registry or issuance service is connected.'
   },
   {
     id: 'faq-gen-3',
     category: 'General Academy Information',
-    question: 'Who is the Founder and Lead Instructor?',
-    answer: 'CRIMIVEX Academy was founded by Farah Abdi Hassan, who serves as the Lead Instructor and Subject Matter Expert across criminology, criminal justice, forensic investigation, and cybersecurity disciplines.'
+    question: 'Who founded CRIMIVEX Academy?',
+    answer: 'CRIMIVEX Academy was founded by Farah Abdi Hassan, who serves as Founder and Curriculum Director. The learning materials are being developed and reviewed; this description does not claim professional accreditation or subject-matter certification across every discipline.'
   },
 
   // Registration & Enrollment
@@ -57,13 +57,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-reg-1',
     category: 'Registration & Enrollment',
     question: 'How do I create a Learner Account and enroll?',
-    answer: 'Registration is completely free. Simply click the "Create Account / Enroll" button, enter your full name, email address, national ID/passport number, and set your account password. Once created, you can access your Learning Dashboard immediately.'
+    answer: 'New learner registration and application intake are currently paused. This prototype does not create a permanent learner account or provide immediate course access. Do not submit identity documents or sensitive personal information through the site.'
   },
   {
     id: 'faq-reg-2',
     category: 'Registration & Enrollment',
     question: 'Who can request financial assistance?',
-    answer: 'Learners experiencing financial hardship, orphaned learners and persons with disabilities may request consideration for assistance. Every request is subject to eligibility review, available funding and written confirmation. No waiver is guaranteed. Secure document submission is not yet available, so do not send sensitive records through the website.'
+    answer: 'Financial-assistance intake is paused. No applications are currently accepted and no sponsorship or fee waiver is being offered. Do not upload or send sensitive documents through this prototype.'
   },
 
   // Training Programs
@@ -71,13 +71,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-prog-1',
     category: 'Training Programs',
     question: 'What training programs are offered at CRIMIVEX Academy?',
-    answer: 'Our core curriculum includes CRIM101 (Introduction to Criminology and Criminal Justice), CSI101 (Crime Scene Investigation & Evidence Handling), CYBER301 (Cybersecurity & Digital Forensics Fundamentals), FORENSIC-MED (Forensic Pathology & Ballistics), and OSINT-401 (Open Source Intelligence Gathering).'
+    answer: 'The current prototype catalogue contains six course records: CRIM-101 Introduction to Criminology and Criminal Justice; CSI-101 Crime Scene Investigation Fundamentals; CYBER-301 Cybersecurity Bootcamp; CYBER-302 Threat Intelligence & Cyber Reconnaissance; FOR-401 Digital Forensics & Incident Response; and CRIM-202 Victimology & Support Systems. Course content remains subject to academic review.'
   },
   {
     id: 'faq-prog-2',
     category: 'Training Programs',
     question: 'How are lessons delivered?',
-    answer: 'Lessons consist of comprehensive structured reading units, downloadable PDF handbooks, interactive forensic lab simulators, practical crime scene deduction cases, and knowledge assessments.'
+    answer: 'Lessons use structured reading content, knowledge checks and selected interactive educational simulations. Simulation outputs are synthetic and are not real forensic findings. Downloadable handbooks and operational practical training are not offered by this prototype.'
   },
 
   // Payment Information
@@ -85,13 +85,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-pay-1',
     category: 'Payment Information',
     question: 'What are the training program fees?',
-    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Any financial assistance is discretionary and only applies after written approval; no fee waiver is currently guaranteed.'
+    answer: 'Registration and course intake are paused. Course fees are not published, payment is disabled, and no certificate issuance service is connected. Do not send payment through this prototype.'
   },
   {
     id: 'faq-pay-2',
     category: 'Payment Information',
     question: 'What payment methods are supported?',
-    answer: 'We support M-PESA Mobile Money (Paybill / Till Number) and Direct Bank Transfers. Once payment is completed, enter your M-PESA transaction code in the payment portal for instant access confirmation.'
+    answer: 'No payment method is currently connected. Do not send money to a Paybill, Till number, bank account or personal number based on older prototype materials. Payment processing, receipt verification and instant access activation are unavailable.'
   },
 
   // Assessments
@@ -99,13 +99,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-ass-1',
     category: 'Assessments',
     question: 'How are Knowledge Assessments evaluated?',
-    answer: 'Each module concludes with an interactive Knowledge Assessment containing multiple-choice questions, forensic evidence matching, and legal scenario deductions. Passing score is 70% or higher.'
+    answer: 'Some lessons include multiple-choice knowledge checks. Their educational feedback is part of the prototype and does not establish professional competence or a formal qualification. Course-level pass criteria have not been independently validated for release.'
   },
   {
     id: 'faq-ass-2',
     category: 'Assessments',
     question: 'Can I retake an assessment if I do not achieve a passing score?',
-    answer: 'Yes. Course participants can retake knowledge assessments multiple times to master the curriculum materials without incurring additional charges.'
+    answer: 'Some knowledge checks may be attempted again within the prototype. Progress is session-only, and no formal assessment-attempt policy or accredited examination service is provided.'
   },
 
   // Certificates
@@ -113,13 +113,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-cert-1',
     category: 'Certificates',
     question: 'How do I verify a CRIMIVEX Professional Certificate?',
-    answer: 'All certificates feature a unique Certificate Identification Code (e.g., CRIM-CERT-2026-XXXX), cryptographic SHA-256 verification hash, and a QR code. Employers and verification officers can verify authenticity anytime using the "Verify Certificate" tool.'
+    answer: 'No certificates are currently issued and no certificate registry is connected. The verification page cannot authenticate a CRIMIVEX credential or provide an official verification result.'
   },
   {
     id: 'faq-cert-2',
     category: 'Certificates',
     question: 'Are physical hardcopy certificates available?',
-    answer: 'Yes. Upon completing your program, you can download a high-resolution PDF certificate immediately or request an official embossed paper hardcopy dispatched via courier.'
+    answer: 'No digital or physical certificate service is available. The prototype does not issue downloadable certificates or dispatch printed credentials.'
   },
 
   // Technical Support
@@ -127,13 +127,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-tech-1',
     category: 'Technical Support',
     question: 'What should I do if I experience login or loading issues?',
-    answer: 'Check your internet connection, clear your browser cache, or click "Password Reset" on the login screen. You can also contact our Technical Support team directly at farahbata116@gmail.com.'
+    answer: 'Check your internet connection and reload the page. Password reset and a ticket-based technical-support service are not connected. For general project enquiries only, use the published contact email; do not send passwords, identity documents or sensitive evidence.'
   },
   {
     id: 'faq-tech-2',
     category: 'Technical Support',
     question: 'Can I access CRIMIVEX Academy on my smartphone?',
-    answer: 'Yes! CRIMIVEX Academy is fully optimized for mobile devices. You can install our official Android APK package or Apple iOS PWA WebApp directly on your smartphone for mobile learning.'
+    answer: 'You can open the current website in a smartphone browser. Mobile and desktop acceptance testing is still pending; no official Android APK or iOS app is currently published.'
   }
 ];
 
@@ -181,12 +181,12 @@ export const FaqSection: React.FC = () => {
               FREQUENTLY ASKED QUESTIONS (FAQ)
             </h2>
             <p className="text-slate-400 text-[11px] mt-1">
-              Find instant answers regarding admissions, training programs, fees, 100% support, assessments, certificates, and technical support.
+              Find current information about the prototype, course catalogue, paused admissions, assessments, credential status and technical limitations.
             </p>
           </div>
 
           <div className="bg-zinc-950 p-3 border border-slate-800 text-right">
-            <span className="text-slate-500 text-[10px] block uppercase">OFFICIAL EMAIL SUPPORT</span>
+            <span className="text-slate-500 text-[10px] block uppercase">PROJECT ENQUIRIES</span>
             <span className="text-cyan-400 font-bold text-xs block">farahbata116@gmail.com</span>
           </div>
         </div>

@@ -1,0 +1,72 @@
+name: CRIMIVEX Academy quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, quality/forensic-lab-accuracy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate-lockfile:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/quality/forensic-lab-accuracy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out review branch
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Generate and commit lockfile if missing
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "package-lock.json already exists; no change required."
+            exit 0
+          fi
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "No lockfile changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: add reproducible npm lockfile"
+          git push origin HEAD:quality/forensic-lab-accuracy
+
+  typecheck-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=high
+      - name: Automated data and progress tests
+        run: npm test
+      - name: TypeScript check
+        run: npm run lint
+      - name: Production build
+        run: npm run build

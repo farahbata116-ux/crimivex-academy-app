@@ -13,6 +13,8 @@ import {
   Sparkles
 } from 'lucide-react';
 
+const APPLICATION_INTAKE_ENABLED = false;
+
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -29,7 +31,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [nationalId, setNationalId] = useState('');
+  const [consent, setConsent] = useState(false);
   const [financialStatus, setFinancialStatus] = useState<FinancialStatusCategory>(cadet.financialStatus || 'Standard Cadet');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'form' | 'success'>('form');
@@ -41,9 +43,17 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!APPLICATION_INTAKE_ENABLED) {
+      setPromoError('Application intake is temporarily paused while the complete privacy notice and retention policy are finalised. No information has been submitted.');
+      return;
+    }
     const normalizedPromoCode = promoCode.trim().toUpperCase();
     if (normalizedPromoCode && normalizedPromoCode !== 'CRIMIDEC26') {
       setPromoError('That code is not recognised. Check the code and try again.');
+      return;
+    }
+    if (!consent) {
+      setPromoError('Please read the data-use notice and provide consent before submitting.');
       return;
     }
     setPromoError('');
@@ -60,7 +70,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           promoCode: normalizedPromoCode || null,
           supportingDocumentType: null,
           supportingDocumentName: null,
-          applicantConsent: true,
+          applicantConsent: consent,
         }),
       });
       const result = await response.json();
@@ -72,12 +82,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         name,
         email,
         phone,
-        nationalId,
         financialStatus,
         promoCodeUsed: normalizedPromoCode || undefined,
-        isRegistered: true,
-        registrationDate: new Date().toISOString().split('T')[0],
-        badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
       });
       setStep('success');
     } catch (error) {
@@ -107,7 +113,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
                 <div>
                   <span className="text-[10px] text-cyan-400 font-mono font-black uppercase tracking-widest block">
-                    CRIMIVEX ACADEMY • OFFICIAL ENROLLMENT FORM
+                    CRIMIVEX ACADEMY • APPLICATION FORM
                   </span>
                   <span className="text-[9px] text-slate-400 font-mono">
                     Criminology • Criminal Justice • Forensic Science • Cybersecurity
@@ -115,13 +121,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight pt-1">
-                FREE STUDENT CADET REGISTRATION
+                LEARNER APPLICATION — MANUAL REVIEW
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Creating a learner profile is free. Course tuition and optional certificate fees are listed separately. You may submit a financial-assistance request for review; selecting a category does not guarantee a waiver.
+                This form is a prototype for sponsorship/assistance applications. Intake is temporarily paused until the complete privacy notice and retention policy are approved. It does not create a permanent learner account, approve funding, activate course access or issue a certificate.
               </p>
             </div>
 
+            <div className="border border-amber-500/50 bg-amber-950/30 p-3 text-amber-100 text-xs font-mono">APPLICATION INTAKE PAUSED. The form is read-only until the complete privacy notice and retention policy are approved. No details entered here will be submitted.</div>
+            <fieldset disabled={!APPLICATION_INTAKE_ENABLED} className="space-y-5">
             {/* General Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -168,16 +176,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono uppercase text-zinc-400 font-bold">NATIONAL ID / STUDENT NO.</label>
-                <input
-                  type="text"
-                  value={nationalId}
-                  onChange={(e) => setNationalId(e.target.value)}
-                  placeholder="ID or Index Number"
-                  className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
-                />
-              </div>
             </div>
 
             {/* December 2026 promotional code */}
@@ -193,9 +191,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               />
               {promoError && <p role="alert" className="text-xs text-red-400">{promoError}</p>}
               {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
-                <p className="text-[11px] text-cyan-200">Code recognised. Your application will be considered for the first-10 eligible learner training-fee sponsorship campaign. Approval is subject to review and confirmation; this code does not itself grant a waiver.</p>
+                <p className="text-[11px] text-cyan-200">Campaign code recognised for reference only. Application intake is paused; this code does not create an application, confirm funding or grant a fee waiver.</p>
               )}
-              <p className="text-[10px] text-zinc-400">Campaign code: CRIMIDEC26 • December 2026 • limited to 10 eligible learners.</p>
+              <p className="text-[10px] text-zinc-400">Historical campaign reference: CRIMIDEC26 • inactive • no application intake or sponsorship awards.</p>
             </div>
 
             {/* Financial Status & Sponsorship Category */}
@@ -205,14 +203,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <span>TUITION & FINANCIAL ASSISTANCE CATEGORY</span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                Creating a learner profile is free. Listed standard mini-course tuition is KSh 3,000 and an optional certificate fee is KSh 2,000. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition or certificates.
+                Course fees are not published, and application intake is paused. Certificate issuance is not available. The categories below are explanatory only; selecting one does not create an application, qualify a learner for funding or grant a fee waiver.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 {[
-                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course 3,000sh • Cert 2,000sh' },
-                  { id: 'Orphan Student', label: 'Orphan Student', sub: 'Request assistance • review required' },
-                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Assistance request • review required' },
+                  { id: 'Standard Cadet', label: 'Standard Cadet', sub: 'Course fee not published' },
+                  { id: 'Orphan Student', label: 'Orphan Student', sub: 'Intake paused' },
+                  { id: 'Person with Disability (PWD)', label: 'Disability / PWD', sub: 'Intake paused' },
                   { id: 'Financially Disadvantaged', label: 'Financially Disadvantaged', sub: 'Assistance request • review required' },
                 ].map((item) => (
                   <button
@@ -246,6 +244,17 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </div>
             )}
 
+            <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-3">
+              <p className="text-[11px] text-slate-200 leading-relaxed">
+                <strong>Data-use notice:</strong> If intake is re-enabled after privacy approval, your name, email, optional phone number, selected assistance category and optional campaign code would be sent to CRIMIVEX Academy's application service. If the database service is configured, application details and an audit entry would be stored for review and follow-up. This form does not send a National ID number or upload supporting documents. Do not enter sensitive personal, medical or identity information in free-text fields. Application intake is paused; this notice is a draft and is not a complete privacy policy.
+              </p>
+              <label className="flex items-start gap-2 text-xs text-white">
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+                <span>I have read this data-use notice and consent to the processing of the listed application information for review and follow-up.</span>
+              </label>
+            </div>
+
+            </fieldset>
             {/* Buttons */}
             <div className="flex justify-end space-x-3 pt-2">
               <button
@@ -257,15 +266,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !APPLICATION_INTAKE_ENABLED}
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
               >
                 {isSubmitting ? (
-                  <span>REGISTERING CADET...</span>
+                  <span>SUBMITTING APPLICATION...</span>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>SUBMIT REGISTRATION</span>
+                    <span>{APPLICATION_INTAKE_ENABLED ? 'SUBMIT APPLICATION' : 'APPLICATION INTAKE PAUSED'}</span>
                   </>
                 )}
               </button>
@@ -286,9 +295,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 WELCOME TO CRIMIVEX ACADEMY
               </h2>
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
-                Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. 
-                {cadet.promoCodeUsed === 'CRIMIDEC26' && (
-                  <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
+                Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. No permanent learner account or cadet number has been created. 
+                {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
+                  <span className="text-cyan-300 font-bold block mt-2">Historical code noted for reference only. It does not confer campaign eligibility or a fee waiver.</span>
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
                   <span className="text-emerald-400 font-bold block mt-2">
@@ -296,7 +305,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </span>
                 ) : (
                   <span className="block mt-2 text-zinc-300">
-                    You can now browse mini-courses (3,000 sh) and request completion certificates (2,000 sh).
+                    Your application has been recorded for review. Course access, payment and certificate services are not connected through this prototype. No accredited qualification or certificate has been issued.
                   </span>
                 )}
               </p>

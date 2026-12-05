@@ -59,18 +59,18 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'home', label: 'App Home', icon: <Shield className="w-4 h-4" /> },
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
-    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />, badge: '100% Free Support' },
+    { id: 'admission-aid', label: 'Admission Status', icon: <CreditCard className="w-4 h-4" />, badge: 'Intake paused' },
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
-    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />, badge: 'Gemini 3.6' },
+    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />, badge: 'AI gated' },
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
-    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
+    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'No sessions scheduled' },
   ];
 
   const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
@@ -192,13 +192,6 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Sun className="w-3.5 h-3.5" />
               </button>
-            </div>
-
-            {/* Streak */}
-            <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200">
-              <Flame className="w-4 h-4 text-red-600 fill-red-600" />
-              <span className="font-black">{cadet.streakDays}D</span>
-              <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">STREAK</span>
             </div>
 
             {/* Level & XP */}

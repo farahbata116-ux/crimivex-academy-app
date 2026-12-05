@@ -132,25 +132,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   const handleIssueCertificate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newCertStudent) return;
-    const certCode = `CRIM-CERT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    const newCert: CertificateRecord = {
-      certId: certCode,
-      studentName: newCertStudent,
-      studentBadge: newCertBadge || '8000',
-      courseCode: newCertCourse,
-      courseTitle: newCertCourseTitle,
-      issueDate: new Date().toISOString().split('T')[0],
-      grade: 'Distinction (Score: 95%)',
-      modulesCompleted: 10,
-      verificationHash: `hash-${Math.random().toString(36).substring(2)}${Date.now()}`,
-      instructorName: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
-    };
-    setCertificates([newCert, ...certificates]);
-    setNewCertStudent('');
-    setNewCertBadge('');
+    window.alert('Certificate issuance is disabled in this prototype. The authorised certificate registry and issuer controls are not connected.');
   };
 
   const handleCreateAnnouncement = (e: React.FormEvent) => {
@@ -235,7 +217,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-8 animate-fadeIn text-left">
       <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono">
-        <strong className="uppercase">Prototype notice:</strong> This dashboard is not connected to a live student database, payment gateway, certificate registry, admissions queue or support system. No live student, financial or award records are available here. Changes made in this interface are not a substitute for a secured production administration system.
+        <strong className="uppercase">Prototype notice:</strong> This dashboard is not connected to the sponsorship-application review API, learner database, payment gateway, certificate registry or support system. The public sponsorship endpoint may store applications and audit entries when its database is configured, but this interface does not display those records. Changes made here are local prototype state, not production administration actions.
       </div>
       {/* Header Banner */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-6 md:p-8 relative overflow-hidden shadow-2xl">
@@ -252,14 +234,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-xs font-mono">
-              Lead Officer: <strong>Farah Abdi Hassan (Founder & Lead Instructor)</strong> | Official Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
+              Founder: <strong>Farah Abdi Hassan (Founder & Curriculum Director)</strong> | Project contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
             </p>
           </div>
 
           <div className="bg-zinc-950 border border-cyan-500/30 p-4 font-mono text-xs space-y-1 text-right shadow-lg shrink-0">
             <span className="text-slate-400 text-[10px] block uppercase">ADMIN PRIVILEGES</span>
-            <span className="text-emerald-400 font-black block text-sm">FULL CONTROL GRANTED</span>
-            <span className="text-slate-400 text-[10px] block uppercase">SERIAL: CRIM-ADM-2026-8809</span>
+            <span className="text-emerald-400 font-black block text-sm">PROTOTYPE ONLY</span>
+            <span className="text-slate-400 text-[10px] block uppercase">NO PRODUCTION ADMIN ID</span>
           </div>
         </div>
 
@@ -415,37 +397,37 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <Activity className="w-5 h-5 text-cyan-400" />
                   <span>ACADEMY SYSTEM PERFORMANCE SUMMARY</span>
                 </h3>
-                <span className="text-cyan-400 font-bold text-[10px]">REAL-TIME TELEMETRY</span>
+                <span className="text-cyan-400 font-bold text-[10px]">LIVE TELEMETRY NOT CONNECTED</span>
               </div>
 
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>CRIM101 Student Completion Progress</span>
-                    <span className="text-cyan-400">78% Rate</span>
+                    <span className="text-cyan-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-cyan-500 h-full w-[78%]" />
+                    <div className="bg-cyan-500 h-full w-0" />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>CSI101 Crime Scene Investigation Lab Enrollees</span>
-                    <span className="text-emerald-400">65% Rate</span>
+                    <span className="text-emerald-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-emerald-500 h-full w-[65%]" />
+                    <div className="bg-emerald-500 h-full w-0" />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
                     <span>Cybersecurity & OSINT Bootcamp Progress</span>
-                    <span className="text-yellow-400">52% Rate</span>
+                    <span className="text-yellow-400">Not connected</span>
                   </div>
                   <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-yellow-500 h-full w-[52%]" />
+                    <div className="bg-yellow-500 h-full w-0" />
                   </div>
                 </div>
               </div>
@@ -704,7 +686,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <span>ADMISSION APPLICATIONS & SCHOLARSHIP FINANCIAL AID REVIEW</span>
             </h2>
             <p className="text-xs text-slate-300 font-mono">
-              Review applicant documentation (Orphan status letters, PWD cards, Chief verification letters) and issue 100% fee waivers.
+              Review assistance requests. No supporting documents are collected through this prototype; any award requires eligibility review, available funding and written confirmation.
             </p>
           </div>
 
@@ -760,7 +742,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                       className="bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold uppercase px-5 py-2.5 flex items-center space-x-2 transition"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>APPROVE ADMISSION & 100% AID WAIVER</span>
+                      <span>MARK REQUEST APPROVED (LOCAL PREVIEW)</span>
                     </button>
                     <button
                       onClick={() => handleRejectAdmission(app.id)}
@@ -787,7 +769,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <span>COURSE ENROLLMENT & PERFORMANCE ANALYTICS</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Comprehensive data on student completion rates, assessment averages, and course popularity metrics.
+                Live enrolment, completion, assessment and popularity data are not connected. No learner analytics are displayed or exported.
               </p>
             </div>
 
@@ -797,9 +779,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   academy: "CRIMIVEX Academy",
                   exportDate: new Date().toISOString(),
                   metrics: [
-                    { course: "CRIM101", enrolled: 1420, completionRate: "78%", avgScore: "86.4%" },
-                    { course: "CSI101", enrolled: 980, completionRate: "65%", avgScore: "82.1%" },
-                    { course: "CYBER301", enrolled: 650, completionRate: "52%", avgScore: "79.8%" }
+                    { course: "CRIM101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
+                    { course: "CSI101", enrolled: 'Not connected', completionRate: "Not connected", avgScore: "Not connected" },
+                    { course: "CYBER301", enrolled: "Not connected", completionRate: "Not connected", avgScore: "Not connected" }
                   ]
                 };
                 exportDataJSON(report, `CRIMIVEX_Course_Analytics_${new Date().toISOString().split('T')[0]}`);
@@ -815,22 +797,22 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">MOST POPULAR COURSE</span>
               <div className="text-lg font-black text-white">CRIM101 – Intro to Criminology</div>
-              <div className="text-2xl font-black text-cyan-400">1,420 Cadets</div>
-              <p className="text-[10px] text-slate-400">100% Online Self-Paced Format</p>
+              <div className="text-2xl font-black text-cyan-400">Not connected</div>
+              <p className="text-[10px] text-slate-400">Self-paced learning prototype</p>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">AVERAGE ASSESSMENT PASS RATE</span>
               <div className="text-lg font-black text-white">Academy Quiz Average</div>
-              <div className="text-2xl font-black text-emerald-400">84.5% Score</div>
-              <p className="text-[10px] text-slate-400">Passing score benchmark: 70%+</p>
+              <div className="text-2xl font-black text-emerald-400">Not connected</div>
+              <p className="text-[10px] text-slate-400">Assessment threshold is not yet confirmed against the live quiz logic.</p>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-slate-400 text-[10px] uppercase block font-bold">STUDENT RETENTION INDEX</span>
               <div className="text-lg font-black text-white">Weekly Active Cadets</div>
-              <div className="text-2xl font-black text-yellow-400">92.4% Active</div>
-              <p className="text-[10px] text-slate-400">Engaged in reading & quizzes</p>
+              <div className="text-2xl font-black text-yellow-400">Not connected</div>
+              <p className="text-[10px] text-slate-400">No live engagement data connected</p>
             </div>
           </div>
 
@@ -854,24 +836,24 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <tbody className="divide-y divide-slate-800 text-slate-200">
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CRIM101 – Introduction to Criminology</td>
-                    <td className="p-3 font-bold text-cyan-400">1,420 Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">78%</td>
-                    <td className="p-3 text-emerald-400 font-bold">86.4%</td>
-                    <td className="p-3 font-bold text-white">1,050</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CSI101 – Crime Scene Investigation</td>
-                    <td className="p-3 font-bold text-cyan-400">980 Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">65%</td>
-                    <td className="p-3 text-emerald-400 font-bold">82.1%</td>
-                    <td className="p-3 font-bold text-white">637</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                   <tr className="hover:bg-zinc-900/40">
                     <td className="p-3 font-bold text-white">CYBER301 – Cybersecurity & Digital Forensics</td>
-                    <td className="p-3 font-bold text-cyan-400">650 Cadets</td>
-                    <td className="p-3 text-yellow-400 font-bold">52%</td>
-                    <td className="p-3 text-emerald-400 font-bold">79.8%</td>
-                    <td className="p-3 font-bold text-white">338</td>
+                    <td className="p-3 font-bold text-cyan-400">Not connected</td>
+                    <td className="p-3 text-yellow-400 font-bold">Not connected</td>
+                    <td className="p-3 text-emerald-400 font-bold">Not connected</td>
+                    <td className="p-3 font-bold text-white">Not connected</td>
                   </tr>
                 </tbody>
               </table>
@@ -890,7 +872,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <span>TUITION & FINANCIAL MANAGEMENT DASHBOARD</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Monitor student tuition, confirm M-PESA/Bank transaction references, manage financial aid waivers, and export financial audit logs.
+                Payment, transaction verification, financial-aid award and audit systems are not connected. This panel displays no live financial records.
               </p>
             </div>
 
@@ -903,11 +885,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   contact: "farahbata116@gmail.com",
                   reportSerial: `CRIM-FIN-2026-${Math.floor(1000 + Math.random() * 9000)}`,
                   exportDate: new Date().toISOString(),
-                  totalRevenueKSh: 4260000,
-                  totalScholarshipsKSh: 2050000,
-                  certificateFeesKSh: 840000,
-                  unpaidBalancesKSh: 120000,
-                  verifiedTransactionsCount: 1420
+                  totalRevenueKSh: 'Not connected',
+                  totalScholarshipsKSh: 'Not connected',
+                  certificateFeesKSh: 'Not connected',
+                  unpaidBalancesKSh: 'Not connected',
+                  verifiedTransactionsCount: 'Not connected'
                 };
                 exportDataJSON(financialReport, `CRIMIVEX_Financial_Audit_Report_${new Date().toISOString().split('T')[0]}`);
               }}
@@ -987,10 +969,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Award className="w-5 h-5 text-cyan-400" />
-                <span>OFFICIAL CERTIFICATE GENERATION & VERIFICATION LEDGER</span>
+                <span>CERTIFICATE REGISTRY STATUS</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Issue, track, validate, or revoke official CRIMIVEX Academy certificates with unique document identification serials.
+                Certificate issuance is disabled. The authorised registry, verification service and issuer controls are not connected.
               </p>
             </div>
 
@@ -1020,7 +1002,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="bg-zinc-950 border-2 border-cyan-500/40 p-6 space-y-4">
             <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
               <Plus className="w-4 h-4 text-cyan-400" />
-              <span>ISSUE NEW ACADEMY CERTIFICATE OF COMPLETION</span>
+              <span>CERTIFICATE ISSUANCE DISABLED</span>
             </h3>
             <form onSubmit={handleIssueCertificate} className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div>
@@ -1066,10 +1048,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <div className="md:col-span-3 flex justify-end">
                 <button
                   type="submit"
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
+                  disabled
+                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Award className="w-4 h-4" />
-                  <span>GENERATE & ISSUE VERIFIED CERTIFICATE</span>
+                  <span>ISSUANCE DISABLED — REGISTRY NOT CONNECTED</span>
                 </button>
               </div>
             </form>
@@ -1148,7 +1131,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-zinc-950 border border-cyan-500/30 p-6 space-y-4">
               <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Bell className="w-4 h-4 text-cyan-400" />
-                <span>BROADCAST NEW ACADEMY ANNOUNCEMENT</span>
+                <span>CREATE LOCAL ANNOUNCEMENT DRAFT</span>
               </h3>
 
               <form onSubmit={handleCreateAnnouncement} className="space-y-4">
@@ -1196,7 +1179,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-6 py-2.5 flex items-center space-x-2"
                   >
                     <Bell className="w-4 h-4" />
-                    <span>BROADCAST ANNOUNCEMENT</span>
+                    <span>SAVE DRAFT IN THIS SESSION</span>
                   </button>
                 </div>
               </form>
@@ -1209,14 +1192,14 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <span>ACADEMY DATABASE BACKUP SNAPSHOT</span>
                 </h3>
                 <p className="text-slate-300">
-                  Export encrypted snapshot containing all cadet records, admission applications, financial aid approvals, and certificate database entries.
+                  Download the current local prototype state as plain JSON. This file is not encrypted and contains no connected production records.
                 </p>
                 <button
                   onClick={handleBackupExport}
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold uppercase px-5 py-3 flex items-center space-x-2 transition"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT FULL SYSTEM BACKUP (JSON)</span>
+                  <span>EXPORT LOCAL JSON SNAPSHOT (NOT ENCRYPTED)</span>
                 </button>
 
                 {backupSuccess && (
@@ -1234,7 +1217,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 </h3>
                 <ul className="space-y-2 text-slate-300 text-[11px]">
                   <li className="flex justify-between border-b border-slate-900 pb-1">
-                    <span>Founder & Lead Instructor:</span>
+                    <span>Founder & Curriculum Director:</span>
                     <span className="text-white font-bold">Farah Abdi Hassan</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
@@ -1242,12 +1225,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <span className="text-cyan-400 font-bold">farahbata116@gmail.com</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
-                    <span>Data Encryption Standard:</span>
-                    <span className="text-emerald-400 font-bold">AES-256 / SHA-256</span>
+                    <span>Security implementation status:</span>
+                    <span className="text-emerald-400 font-bold">Not independently verified</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
                     <span>Institutional Status:</span>
-                    <span className="text-cyan-400 font-bold">Independent Professional Training</span>
+                    <span className="text-cyan-400 font-bold">Independent, unregistered initiative in development</span>
                   </li>
                 </ul>
               </div>
@@ -1261,7 +1244,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
         <p className="font-bold text-slate-400">CRIMIVEX ACADEMY • SYSTEM ADMINISTRATION & ANALYTICS CONTROL CENTER</p>
         <p>FOUNDER & LEAD INSTRUCTOR: FARAH ABDI HASSAN | EMAIL: FARAHBATA116@GMAIL.COM</p>
         <p className="max-w-3xl mx-auto text-slate-500 text-[9px]">
-          "CRIMIVEX Academy is an independent online professional education platform offering short development courses. Certificates confirm skills development and course completion and do not represent government-accredited degrees or diplomas."
+          "CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not accredited, is not a forensic laboratory and does not award government-accredited degrees or qualifications. This dashboard is a prototype."
         </p>
       </div>
     </div>

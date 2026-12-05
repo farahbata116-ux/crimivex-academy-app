@@ -76,7 +76,6 @@ export type CourseTrackCategory =
 
 export type FinancialStatusCategory = 
   | 'Standard Cadet'
-  | 'Standard Student (KSh 3,000)'
   | 'Orphan Student'
   | 'Person with Disability (PWD)'
   | 'Financially Disadvantaged'
@@ -134,10 +133,10 @@ export interface Course {
     bio?: string;
   };
   duration: string;
-  durationHours: number; // For sorting by duration
+  durationHours?: number; // Omitted until a defensible workload estimate exists
   prerequisites: string[]; // Required field for course prerequisites
-  courseFee: number; // Standard: 3000 KES/sh
-  certificateFee: number; // Standard: 2000 KES/sh
+  courseFee?: number; // Only set when a course fee has been formally approved for publication
+  certificateFee?: number; // Omitted while certificate issuance and pricing are unavailable
   totalModules: number;
   enrolledCount: number;
   rating: number;
@@ -161,7 +160,7 @@ export interface Suspect {
   age: number;
   occupation: string;
   alibi: string;
-  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect';
+  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect' | 'Unverified Lead';
   avatar: string;
   notes: string;
   keyQuote: string;
@@ -186,7 +185,7 @@ export interface CaseFile {
   codename: string;
   track: CourseTrackCategory;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Master Investigator';
-  status: 'Open Cold Case' | 'Active Investigation' | 'Solved';
+  status: 'Open Cold Case' | 'Active Investigation' | 'Solved' | 'Training Simulation' | 'Training Exercise Completed';
   summary: string;
   location: string;
   timestamp: string;
@@ -233,11 +232,8 @@ export interface CadetProfile {
   xp: number;
   nextRankXp: number;
   level: number;
-  streakDays: number;
-  solvedCasesCount: number;
+  completedTrainingScenariosCount: number;
   completedLessonsCount: number;
-  accuracyRate: number;
-  certificatesCount: number;
   isRegistered: boolean;
   registrationDate?: string;
   promoCodeUsed?: string;

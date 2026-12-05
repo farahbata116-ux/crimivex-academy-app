@@ -39,20 +39,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   onSelectCourseEnroll,
   onSelectCourseAid
 }) => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [referralCode] = useState('CRIMIDEC26');
   const [copiedRef, setCopiedRef] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setNewsletterSubscribed(true);
-      setTimeout(() => setNewsletterSubscribed(false), 5000);
-      setNewsletterEmail('');
-    }
-  };
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -76,19 +65,19 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
       <div className="bg-gradient-to-r from-cyan-950 via-zinc-950 to-black border-2 border-cyan-400/60 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono shadow-xl">
         <div className="space-y-2 text-slate-200">
           <span className="inline-block bg-cyan-400 text-black px-3 py-1 font-black uppercase text-[10px] tracking-widest">
-            DECEMBER 2026 • FIRST 10 ELIGIBLE LEARNERS
+            DECEMBER 2026 • SPONSORSHIP INFORMATION
           </span>
           <h2 className="text-xl md:text-2xl text-white font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-300 font-bold max-w-2xl">
-            Apply using promotional code <strong className="text-cyan-300">CRIMIDEC26</strong> to be considered for 100% training-fee sponsorship. Limited to 10 eligible learners; applications are subject to review and confirmation.
+            The <strong className="text-cyan-300">CRIMIDEC26</strong> code is a campaign reference only. Application intake is paused and no sponsorship is currently being awarded.
           </p>
-          <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not guarantee approval, automatically waive fees, or cover certificate charges.</p>
+          <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not confirm funding, waive fees or cover certificate charges.</p>
         </div>
         <button
-          onClick={onOpenRegister}
-          className="bg-cyan-400 hover:bg-cyan-300 text-black font-black uppercase px-5 py-3 text-xs tracking-wider shrink-0 transition flex items-center space-x-2"
+          disabled
+          className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-black uppercase px-5 py-3 text-xs tracking-wider shrink-0 opacity-60 cursor-not-allowed flex items-center space-x-2"
         >
-          <span>APPLY WITH PROMO CODE</span>
+          <span>APPLICATION INTAKE PAUSED</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -100,7 +89,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           
           <div className="inline-flex items-center space-x-2 bg-zinc-950 border border-cyan-500/40 px-3 py-1 font-mono text-xs text-cyan-400 font-bold uppercase tracking-widest">
             <Shield className="w-4 h-4 text-cyan-400 fill-cyan-950/50" />
-            <span>CRIMIVEX ACADEMY • OFFICIAL ONLINE TRAINING PLATFORM</span>
+            <span>CRIMIVEX ACADEMY • INDEPENDENT INITIATIVE IN DEVELOPMENT</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight leading-none">
@@ -112,16 +101,16 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           </p>
 
           <p className="text-slate-300 font-mono text-xs md:text-sm leading-relaxed max-w-3xl">
-            Welcome to <strong>CRIMIVEX Academy</strong>—an independent online professional training platform specializing in criminology, criminal justice, forensic science, and cybersecurity. Designed for aspiring legal scholars, forensic investigators, law enforcement officers, and cyber intelligence practitioners worldwide.
+            Welcome to <strong>CRIMIVEX Academy</strong>, an independent, unregistered educational initiative in development. It is creating self-paced learning materials in criminology, criminal justice, forensic science and cybersecurity. It is not an accredited institution or operational forensic laboratory.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <button
-              onClick={onOpenRegister}
-              className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs md:text-sm uppercase tracking-wider px-8 py-4 shadow-[0_0_20px_rgba(0,229,255,0.4)] transition flex items-center space-x-2"
+              disabled
+              className="bg-zinc-800 border border-amber-500/40 text-amber-200 font-mono font-black text-xs md:text-sm uppercase tracking-wider px-8 py-4 opacity-60 cursor-not-allowed flex items-center space-x-2"
             >
               <Users className="w-5 h-5" />
-              <span>CREATE ACCOUNT / ENROLL</span>
+              <span>REGISTRATION INTAKE PAUSED</span>
             </button>
 
             <button
@@ -129,7 +118,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               className="bg-zinc-900 hover:bg-zinc-800 border-2 border-slate-700 hover:border-cyan-500 text-white font-mono font-bold text-xs md:text-sm uppercase tracking-wider px-6 py-4 transition flex items-center space-x-2"
             >
               <BookOpen className="w-5 h-5 text-cyan-400" />
-              <span>BROWSE TRAINING PROGRAMS</span>
+              <span>BROWSE COURSES</span>
             </button>
 
             <button
@@ -143,8 +132,8 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
           <div className="pt-6 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
             <div>
-              <span className="text-slate-500 text-[10px] block uppercase">ACADEMY MODEL</span>
-              <span className="text-white font-black text-base">Online Learning Platform</span>
+              <span className="text-slate-500 text-[10px] block uppercase">INITIATIVE STATUS</span>
+              <span className="text-white font-black text-base">Independent initiative in development</span>
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">FOUNDER & INSTRUCTOR</span>
@@ -152,11 +141,11 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">CERTIFICATE VERIFICATION</span>
-              <span className="text-emerald-400 font-black text-base">Secure Verification System</span>
+              <span className="text-emerald-400 font-black text-base">Not yet connected</span>
             </div>
             <div>
-              <span className="text-slate-500 text-[10px] block uppercase">LEARNING SUPPORT</span>
-              <span className="text-cyan-400 font-black text-base">100% Support Program</span>
+              <span className="text-slate-500 text-[10px] block uppercase">SUPPORT REQUESTS</span>
+              <span className="text-cyan-400 font-black text-base">Assistance intake paused</span>
             </div>
           </div>
 
@@ -168,7 +157,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div>
             <span className="text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest block">
-              INSTITUTIONAL OVERVIEW
+              PROJECT OVERVIEW
             </span>
             <h2 className="text-2xl font-black text-white uppercase tracking-tight">
               ABOUT CRIMIVEX ACADEMY
@@ -184,7 +173,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         </div>
 
         <p className="text-xs md:text-sm text-slate-300 font-mono leading-relaxed">
-          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced academic modules, interactive crime scene investigation laboratories, cold case analysis tasks, and verifiable completion credentials.
+          CRIMIVEX Academy is an independent, unregistered educational initiative in development, founded by <strong>Farah Abdi Hassan</strong>. The current prototype provides self-paced lesson content and educational simulations. It is not an accredited institution, forensic laboratory or provider of government-accredited qualifications. Its certificate registry is not connected.
         </p>
 
         {/* 4 Pillars */}
@@ -205,27 +194,27 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>FINANCIAL ASSISTANCE</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Eligible learners may request financial assistance. All requests are subject to review, available funding and written confirmation; no waiver is guaranteed.
+              Financial-assistance intake is paused. No new requests are currently accepted.
             </p>
           </div>
 
           <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2 font-mono text-xs">
             <div className="text-cyan-400 font-bold flex items-center space-x-2">
               <FlaskConical className="w-4 h-4" />
-              <span>FORENSIC LAB SIM</span>
+              <span>EDUCATIONAL SIMULATIONS</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Interactive physical trace analysis, latent fingerprint powder development, and OSINT digital forensics tool.
+              Interactive teaching illustrations for selected forensic and digital topics. Outputs are synthetic and must not be used as real forensic findings.
             </p>
           </div>
 
           <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2 font-mono text-xs">
             <div className="text-yellow-400 font-bold flex items-center space-x-2">
               <Award className="w-4 h-4" />
-              <span>VERIFIABLE CREDENTIALS</span>
+              <span>CREDENTIAL STATUS</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Public QR verification ledger preventing transcript fraud with unique document identification codes.
+              The certificate registry is not connected. No certificate or learner record is verified by this prototype.
             </p>
           </div>
         </div>
@@ -279,21 +268,21 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Level: <strong>{course.level}</strong></span>
                   </div>
                   <div className="flex justify-between text-slate-400 text-[11px]">
-                    <span>Assessment: <strong>Quizzes & Capstone Exam</strong></span>
+                    <span>Assessment: <strong>Module knowledge checks</strong></span>
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-cyan-400 font-bold text-[11px]">
-                    Certificate: Official Digital Credential of Completion
+                    Completion record: non-accredited learning document only; no live verification registry is connected.
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
+                  <span className="text-slate-500 text-[10px] block uppercase">COURSE FEE</span>
                   <span className="text-white font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Free with Support)</span>
+                    {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'} 
+                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Assistance intake paused)</span>
                   </span>
                 </div>
 
@@ -302,13 +291,13 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     onClick={() => onSelectCourseEnroll(course)}
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs transition"
                   >
-                    ENROLL NOW
+                    VIEW COURSE INFORMATION
                   </button>
                   <button
-                    onClick={() => onSelectCourseAid(course)}
-                    className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 font-bold uppercase px-3 py-2 text-xs transition"
+                    disabled
+                    className="bg-zinc-900 border border-slate-700 text-slate-500 font-bold uppercase px-3 py-2 text-xs opacity-60 cursor-not-allowed"
                   >
-                    APPLY AID
+                    ASSISTANCE INTAKE PAUSED
                   </button>
                 </div>
               </div>
@@ -347,7 +336,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Financial Assistance Requests</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Applicants may request assistance. Eligibility and any award are subject to review, available funding and written confirmation; no waiver is guaranteed.
+                  Assistance applications are not currently being accepted. Any future programme would require confirmed funding, published eligibility rules and written terms.
                 </p>
               </div>
             </li>
@@ -357,9 +346,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 3
               </div>
               <div>
-                <strong className="text-white block text-sm">Interactive Forensic Science Laboratory</strong>
+                <strong className="text-white block text-sm">Educational Forensic Simulations</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Hands-on digital simulators for physical trace identification, latent fingerprint development, and cyber threat intelligence.
+                  Educational simulations illustrate selected concepts. They are not validated forensic methods, operational laboratory services or real investigative results.
                 </p>
               </div>
             </li>
@@ -379,9 +368,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-white block text-sm">Verifiable Digital Certificates</strong>
+                <strong className="text-white block text-sm">Credential Status (Registry Not Connected)</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Every graduate receives an official CRIMIVEX certificate of completion featuring cryptographic hashes for instant employer verification.
+                  No operational certificate registry is connected. This prototype does not verify credentials or guarantee that a completion document will be issued. Any future document will be non-accredited and will not be a government qualification.
                 </p>
               </div>
             </li>
@@ -393,7 +382,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Gamified XP & Cadet Ranks</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Earn XP, streak badges, and rank advancement from Cadet Level 1 up to Senior Forensic Specialist.
+                  Learner progress indicators are prototype features and do not represent verified competency, professional status or a qualification.
                 </p>
               </div>
             </li>
@@ -405,7 +394,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Direct Instructor Guidance</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Direct contact with Founder & Instructor Farah Abdi Hassan via the online cadet portal.
+                  Contact details are provided for project enquiries; no live learner-support portal is connected.
                 </p>
               </div>
             </li>
@@ -443,10 +432,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-[#111111] p-6 border border-slate-800 space-y-4">
             <h4 className="text-base font-black text-white uppercase flex items-center space-x-2">
               <Gift className="w-5 h-5 text-cyan-400" />
-              <span>DECEMBER 2026 PROMOTIONAL CODE</span>
+              <span>ARCHIVED DECEMBER 2026 CAMPAIGN REFERENCE</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
+              CRIMIDEC26 is an inactive historical reference only. Applications are paused; entering or sharing the code does not submit an application, create eligibility or guarantee support.
             </p>
 
             <div className="bg-zinc-950 p-3 border border-slate-700 flex items-center justify-between">
@@ -456,7 +445,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 className="bg-cyan-500 hover:bg-cyan-400 text-black font-black px-3 py-1 uppercase text-[10px] flex items-center space-x-1"
               >
                 <Copy className="w-3 h-3" />
-                <span>{copiedRef ? 'COPIED' : 'COPY PROMO LINK'}</span>
+                <span>{copiedRef ? 'COPIED' : 'COPY REFERENCE LINK'}</span>
               </button>
             </div>
           </div>
@@ -468,32 +457,25 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>ACADEMY NEWSLETTER SUBSCRIPTION</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Subscribe to receive new course releases, forensic lab updates, and masterclass schedules directly to your inbox.
+              Newsletter signup is not connected in this prototype. No email address is stored or subscribed here.
             </p>
 
-            {newsletterSubscribed ? (
-              <div className="bg-emerald-950 border border-emerald-600/40 p-3 text-emerald-400 font-bold flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Thank you! You are subscribed to CRIMIVEX Academy news.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
+            <div className="flex gap-2">
                 <input
+                  disabled
                   type="email"
                   required
                   placeholder="Enter your email address..."
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
                   className="bg-zinc-950 border border-slate-700 text-white px-3 py-2 outline-none flex-1 text-xs"
                 />
                 <button
-                  type="submit"
+                  disabled
+                  type="button"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs"
                 >
                   SUBSCRIBE
                 </button>
-              </form>
-            )}
+            </div>
           </div>
 
         </div>
@@ -506,7 +488,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <span>MANDATORY LEGAL DISCLAIMER & STATUS CONFIRMATION</span>
         </div>
         <p className="text-[11px] leading-relaxed text-amber-200/90 pl-6">
-          "CRIMIVEX Academy is an independent online professional training academy offering self-paced short development courses in criminology, criminal justice, forensic science, and cybersecurity. It is not currently an accredited university and does not award degree qualifications unless explicitly recognized by local regulatory bodies."
+          "CRIMIVEX Academy is an independent, unregistered educational initiative in development. It is not an accredited institution or forensic laboratory and does not award government-accredited degrees or qualifications. Its learning materials and simulations are educational only."
         </p>
       </div>
 

@@ -1,0 +1,106 @@
+# CRIMIVEX Academy — Release Readiness Checklist
+
+**Review branch:** `quality/forensic-lab-accuracy`  
+**Base branch:** `main`  
+**Status:** Preview candidate; not approved for production release.
+
+## 1. Curriculum and learning content
+
+- [x] Reconcile the source catalogue: six course records, not thirteen.
+- [x] Source-level count: 50 modules, 51 lessons and 44 knowledge checks; no duplicate IDs detected.
+- [x] Populate CSI-101: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Populate CRIM-202: 6 modules / 6 lessons / 6 knowledge checks.
+- [x] Populate CYBER-301: 10 modules / 10 lessons / 10 knowledge checks.
+- [x] Populate CYBER-302: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Populate FOR-401: 8 modules / 8 lessons / 8 knowledge checks.
+- [x] Reconcile course duration metadata to conservative workload estimates.
+- [x] Create an initial authoritative source register for all six courses.
+- [ ] Subject-matter expert review, Kenya-specific legal references and lesson-level citation validation.
+- [ ] Test every lesson, knowledge check, answer index and explanation in the browser.
+
+## 2. Forensic and cyber accuracy
+
+- [x] Remove unsupported fingerprint AFIS and match-probability claims.
+- [x] Clarify DNA lanes are synthetic and do not establish match probability.
+- [x] Clarify ballistics alignment is not firearm identification.
+- [x] Clarify cyber file signatures do not establish malware or intent.
+- [x] Correct bloodstain ellipse handling and remove unsupported velocity/direction claims.
+- [x] Label cold-case content as fictional and training-only.
+- [ ] Independent forensic subject-matter review of all five lab simulations.
+
+## 3. Institutional and public-facing accuracy
+
+- [x] State the Academy is independent, unregistered and in development.
+- [x] State it is not accredited, not a forensic laboratory and does not award government-accredited degrees.
+- [x] Remove fabricated learner testimonials, enrolment counts, satisfaction scores and scholarship totals.
+- [x] Remove unverified workshop announcements and mark the workshop list empty.
+- [x] Disable certificate issuance, printing, download, sharing and verification actions.
+- [x] Remove unapproved course prices and legacy KSh 3,000 fallbacks; course fees display as not published.
+- [x] Remove contradictory campaign-open messaging and disable registration, application and assistance intake CTAs.
+- [x] Correct FAQ claims about registration, payment methods, certificate issuance, password reset, mobile apps and assessment policy.
+- [x] Remove legacy instructor-created course and certificate fee defaults; unpublished prices display as not published.
+- [x] Remove navigation badges that implied free support, live workshops or an active Gemini service.
+- [x] Clarify progress, XP, admin and instructor interface actions are prototype/session-only where applicable.
+- [ ] Approve and publish complete legal terms and privacy notice.
+
+## 4. Privacy, identity and applications
+
+- [x] Remove unnecessary National ID field from the application form.
+- [x] Add explicit consent for the application data submitted to the API.
+- [x] Document actual API fields and database tables in the draft data-handling notice.
+- [x] Clarify the generic AdminDashboardView is not the active review interface; the dedicated SponsorshipAdminView calls the protected application-review API.
+- [ ] Approve data controller details, lawful basis, retention, rights process, processor disclosure and security controls.
+- [ ] Approve privacy requirements and explicitly decide whether public application intake may be re-enabled.
+- [ ] Confirm a real funding source, eligibility rules and written award terms before enabling sponsorship awards.
+- [x] Dedicated SponsorshipAdminView is connected to the protected application-review API.
+- [ ] Test authenticated sign-in, list retrieval, status updates, audit entries and award-slot handling with configured credentials and non-sensitive test data.
+- [x] Remove weak SHA-256 password-hash fallback; require bcrypt or scrypt and a session secret of at least 32 characters.
+- [x] Add no-store response headers to application and admin endpoints.
+- [ ] Security review of public submission endpoint, admin session and database permissions.
+
+## 5. Application behaviour
+
+- [x] Correct lesson progress to derive from completed lessons rather than a fixed 25% increment.
+- [x] Prevent duplicate XP for already completed lessons in the current session.
+- [x] Add a completion action for lessons without a quiz.
+- [x] Clarify progress and profile changes are session-only.
+- [ ] Verify learner progress persistence and account lifecycle before any production learner-data claims.
+- [ ] Test mobile and desktop registration, enrolment, lesson, quiz and admin flows.
+
+## 6. Engineering verification
+
+- [x] Add a GitHub Actions workflow for automated tests, TypeScript and production-build checks.
+- [x] Add Vercel-compatible serverless AI routes for tutor, case analysis, fictional interview role-play and synthetic case generation.
+- [x] Keep the Gemini API key server-side through a shared client helper.
+- [x] Disable AI requests by default unless CRIMIVEX_AI_ENABLED=true is explicitly configured.
+- [x] Remove AI deception scoring, stress scoring, micro-expression claims and human-instructor impersonation.
+- [x] Add automated catalogue, quiz-answer, unique-ID, lesson-progress, AI-route safety, paused sponsorship intake and protected admin-read tests.
+- [x] Vercel production build command completed on the earlier preview commit.
+- [x] Latest GitHub Actions run #431 passed all 14 automated tests, `npm ci`, `npm audit --audit-level=high` (0 vulnerabilities), `tsc --noEmit`, the Vite production client build and the Express server bundle on commit `9be2b580897c49b415af6763fd3d59a37d84ac5c`.
+- [ ] Latest Vercel preview build must complete successfully after the latest UI and privacy changes. Vercel's deployment API currently refuses new builds with HTTP 402 (`api-deployments-free-per-day`, retry after 24 hours).
+- [x] Identified the last READY preview as stale: it was built from commit `1191a7fa73290da16a54158e9cd25354151cb82e`, not the current PR head. Its page still displayed the older KSh 3,000 fee and campaign language; it is not accepted as current-version browser evidence.
+- [ ] Review deployment logs and runtime errors for the current PR head after a fresh preview becomes available.
+- [x] Split major Academy sections into lazy-loaded chunks; latest entry chunk is 426.66 kB (120.26 kB gzip) in the passing CI build.
+- [ ] Review the remaining dependency-level `punycode` deprecation warning (the security audit found 0 vulnerabilities at high severity).
+- [x] Commit `package-lock.json`; CI uses `npm ci` whenever the lockfile is present.
+- [ ] Confirm no secrets or private environment values are exposed.
+- [ ] Perform responsive browser acceptance on a small Android viewport and desktop against the current PR head, not the stale preview.
+- [ ] Approve AI access controls, rate limits and usage budgets before enabling CRIMIVEX_AI_ENABLED.
+- [ ] Test all AI routes with the configured provider key and confirm safe 503/502 handling.
+- [x] Add a best-effort per-instance administrator login throttle and test repeated failed attempts.
+- [ ] Configure platform-level administrator and AI API rate limiting before production release.
+- [x] Add and unit-test a read-only `/api/health` endpoint; its response explicitly does not claim external dependency health.
+- [ ] Verify admin and sponsorship API routes, authentication and database persistence with non-sensitive test data.
+- [ ] Confirm `/api/health` returns HTTP 200 on the latest Vercel preview after the route was added; the previous preview returned 404 before the fix.
+
+## 7. Documentation
+
+- [x] Academic course inventory audit updated.
+- [x] Forensic lab QA review updated.
+- [x] CRIMIVEX Academy Product Guide Book draft created.
+- [x] Draft data-handling notice created.
+- [x] This release checklist records status and evidence.
+
+## Release decision
+
+**Not production-ready yet.** The review branch is a preview candidate only. Production release requires the outstanding legal/privacy, authenticated application-review, TypeScript, latest deployment, runtime, subject-matter and browser acceptance gates to pass. The PR must remain unmerged until these are resolved.
