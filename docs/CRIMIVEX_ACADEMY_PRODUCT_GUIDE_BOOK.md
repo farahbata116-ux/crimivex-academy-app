@@ -48,7 +48,7 @@ Specialist course drafts currently use one structured lesson and one knowledge-c
 
 ## 5. Duration
 
-Course duration metadata has been conservatively aligned to recorded lesson workload for CRIM-101 (approximately 6 hours), CSI-101 (approximately 4 hours) and CRIM-202 (approximately 3.5 hours). CYBER-301, CYBER-302 and FOR-401 use guided-study blocks matching their declared 40-, 32- and 30-hour plans. These are planning estimates, not measured learner completion times; validate them through learner testing.
+Course duration metadata retains approximate self-paced estimates for CRIM-101 (approximately 6 hours), CSI-101 (approximately 4 hours) and CRIM-202 (approximately 3.5 hours), based on lesson-duration metadata. CYBER-301, CYBER-302 and FOR-401 are marked as workload not estimated because no structured practice-hour breakdown is present. Add activities and learner-tested duration estimates before assigning hours.
 
 ## 6. Safe and ethical use
 
