@@ -77,10 +77,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
       },
       duration: newDuration,
-      durationHours: 24,
       prerequisites: ['CRIM101 or Equivalent Fundamentals'],
-      courseFee: 3000,
-      certificateFee: 2000,
       totalModules: 6,
       enrolledCount: 0,
       rating: 0,
@@ -352,7 +349,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 font-mono text-xs">
-                  <span className="text-emerald-400 font-bold">TUITION: KSh {course.courseFee}</span>
+                  <span className="text-slate-300 font-bold">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                   <button 
                     onClick={() => alert(`Editing Course Syllabus: ${course.title}`)}
                     className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white px-3 py-1.5 uppercase font-bold transition"
