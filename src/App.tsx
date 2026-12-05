@@ -379,7 +379,7 @@ export default function App() {
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>APPLICATION INTAKE: PAUSED | COURSE TUITION LISTED: KSH 3,000 | PAYMENT DISABLED | CERTIFICATE SERVICE: NOT AVAILABLE</span>
+          <span>APPLICATION INTAKE: PAUSED | COURSE FEES: NOT PUBLISHED | PAYMENT DISABLED | CERTIFICATE SERVICE: NOT AVAILABLE</span>
           <span>•</span>
           <span>FINANCIAL-ASSISTANCE INTAKE PAUSED PENDING PRIVACY APPROVAL</span>
           <span>•</span>
