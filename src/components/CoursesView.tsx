@@ -46,7 +46,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   onOpenRegistration,
   setActiveTab
 }) => {
-  const [viewMode, setViewMode] = useState<'all' | 'enrolled' | 'free_aid'>('all');
+  const [viewMode, setViewMode] = useState<'all' | 'enrolled'>('all');
   const [selectedCategory, setSelectedCategory] = useState<CourseTrackCategory>('All Tracks');
   const [sortOption, setSortOption] = useState<SortOption>('rating-desc');
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
@@ -69,7 +69,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const filteredCourses = courses.filter((c) => {
     // View mode filter
     if (viewMode === 'enrolled' && !c.isEnrolled) return false;
-    if (viewMode === 'free_aid' && cadet.financialStatus === 'Standard Cadet' && c.isEnrolled) return false;
 
     // Category filter
     const matchesCategory = selectedCategory === 'All Tracks' || c.category === selectedCategory;
@@ -536,26 +535,24 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </span>
               </button>
               <button
-                onClick={() => setViewMode('free_aid')}
-                className={`px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono transition flex items-center space-x-1.5 ${
-                  viewMode === 'free_aid'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-black text-emerald-400 hover:text-white border border-emerald-500/30'
-                }`}
+                type="button"
+                disabled
+                className="px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono border border-amber-500/30 bg-black text-amber-200 opacity-60 cursor-not-allowed flex items-center space-x-1.5"
               >
                 <HeartHandshake className="w-3.5 h-3.5" />
-                <span>FINANCIAL ASSISTANCE REQUESTS</span>
+                <span>ASSISTANCE INTAKE PAUSED</span>
               </button>
             </div>
 
             {/* Registration Status & Call to Action */}
             {!cadet.isRegistered ? (
               <button
-                onClick={onOpenRegistration}
-                className="px-6 py-2.5 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest font-mono transition flex items-center space-x-2"
+                type="button"
+                disabled
+                className="px-6 py-2.5 bg-zinc-800 border border-amber-500/40 text-amber-200 font-black text-xs uppercase tracking-widest font-mono opacity-60 cursor-not-allowed flex items-center space-x-2"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>FREE STUDENT REGISTRATION</span>
+                <span>REGISTRATION INTAKE PAUSED</span>
               </button>
             ) : (
               <div className="text-xs font-mono text-zinc-300 flex items-center space-x-2">
