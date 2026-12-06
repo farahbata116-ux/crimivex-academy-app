@@ -96,6 +96,7 @@ function buildModules(courseId: string, units: Unit[]): Module[] {
   });
 }
 
-export const ADDITIONAL_COURSE_CURRICULA: Record<string, Module[]> = Object.fromEntries(
-  Object.entries(curricula).map(([courseId, units]) => [courseId, buildModules(courseId, units)])
-);
+export const ADDITIONAL_COURSE_CURRICULA: Record<string, Module[]> = {};
+Object.entries(curricula).forEach(([courseId, units]) => {
+  ADDITIONAL_COURSE_CURRICULA[courseId] = buildModules(courseId, units);
+});
