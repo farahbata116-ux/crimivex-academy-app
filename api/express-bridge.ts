@@ -10,6 +10,23 @@ type Handler = (req: any, res: any) => unknown;
 // This avoids separate implementations with different validation or authorization.
 export function registerApiBridge(app: Express) {
   app.post('/api/sponsorship', sponsorshipHandler as Handler);
+
+  // Slow down repeated administrator password guesses in this process.
+  const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+  app.use('/api/admin/login', (req: Request, res: Response, next: NextFunction) => {
+    const now = Date.now();
+    const key = req.ip || req.socket.remoteAddress || 'unknown';
+    const current = loginAttempts.get(key);
+    if (!current || current.resetAt <= now) {
+      loginAttempts.set(key, { count: 1, resetAt: now + 5 * 60_000 });
+    } else if (current.count >= 8) {
+      res.setHeader('Retry-After', String(Math.ceil((current.resetAt - now) / 1000)));
+      return res.status(429).json({ error: 'Too many sign-in attempts. Try again later.' });
+    } else {
+      current.count += 1;
+    }
+    next();
+  });
   app.post('/api/admin/login', adminLoginHandler as Handler);
   app.post('/api/admin/logout', adminLogoutHandler as Handler);
   app.get('/api/admin/applications', adminApplicationsHandler as Handler);
