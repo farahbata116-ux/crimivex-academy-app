@@ -1,8 +1,8 @@
 import type { Express, Request, Response, NextFunction } from 'express';
-import sponsorshipHandler from './sponsorship';
-import adminLoginHandler from './admin/login';
-import adminLogoutHandler from './admin/logout';
-import adminApplicationsHandler from './admin/applications';
+import sponsorshipHandler from '../api/sponsorship';
+import adminLoginHandler from '../api/admin/login';
+import adminLogoutHandler from '../api/admin/logout';
+import adminApplicationsHandler from '../api/admin/applications';
 
 type Handler = (req: any, res: any) => unknown;
 
