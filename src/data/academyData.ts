@@ -1,4 +1,5 @@
 import { Course, CaseFile, CadetProfile, LiveWorkshop, CadetBadge } from '../types';
+import { ADDITIONAL_COURSE_CURRICULA } from './additionalCurricula';
 
 export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
@@ -469,6 +470,12 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     modules: []
   }
 ];
+
+// Populate the previously empty catalogue pathways with authored learning units.
+ACADEMY_COURSES.forEach((course) => {
+  const additionalModules = ADDITIONAL_COURSE_CURRICULA[course.id];
+  if (additionalModules) course.modules = additionalModules;
+});
 
 export const COLD_CASES: CaseFile[] = [
   {
