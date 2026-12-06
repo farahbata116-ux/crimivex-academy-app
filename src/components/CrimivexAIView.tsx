@@ -319,7 +319,6 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                   className="w-full bg-black border border-white/10 p-3 text-xs text-white font-mono uppercase focus:border-red-600"
                 />
               </div>
-            </div>
           </div>
         </div>
       )}
