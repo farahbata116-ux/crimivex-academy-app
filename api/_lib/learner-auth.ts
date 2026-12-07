@@ -2,7 +2,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { neon } from '@neondatabase/serverless';
 
 const baseUrl = process.env.NEON_AUTH_BASE_URL;
-const jwksUrl = process.env.NEON_AUTH_JWKS_URL || (baseUrl ? `${baseUrl.replace(/\\/$/, '')}/.well-known/jwks.json` : undefined);
+const jwksUrl = process.env.NEON_AUTH_JWKS_URL || (baseUrl ? `${baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl}/.well-known/jwks.json` : undefined);
 const issuer = baseUrl ? new URL(baseUrl).origin : undefined;
 const jwks = jwksUrl ? createRemoteJWKSet(new URL(jwksUrl)) : null;
 
