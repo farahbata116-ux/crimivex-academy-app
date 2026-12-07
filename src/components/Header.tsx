@@ -1,5 +1,5 @@
 import React from 'react';
-import { AcademyTab, CadetProfile, UserRole } from '../types';
+import { AcademyTab, CadetProfile } from '../types';
 import { 
   GraduationCap, 
   FlaskConical, 
