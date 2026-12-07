@@ -106,7 +106,7 @@ export default function App() {
       if (!authClient) return;
       try {
         const sessionResult = await authClient.getSession();
-        if (!active || sessionResult.error || !sessionResult.data?.user) return;
+        if (!active || sessionResult.error || !sessionResult.data?.session || !sessionResult.data?.user) return;
         const user = {
           id: sessionResult.data.user.id,
           email: sessionResult.data.user.email,
