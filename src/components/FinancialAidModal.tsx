@@ -6,7 +6,8 @@ import {
   X, 
   ShieldAlert, 
   Sparkles,
-  HelpCircle
+  HelpCircle,
+  FileCheck
 } from 'lucide-react';
 
 interface FinancialAidModalProps {
