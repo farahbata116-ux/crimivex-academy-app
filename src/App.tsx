@@ -212,6 +212,39 @@ export default function App() {
   };
 
   // Handle lesson completion & XP award
+  const handleSubmitAssessment = async (
+    courseId: string,
+    lessonId: string,
+    answers: Record<string, number>
+  ): Promise<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean; error?: string }> => {
+    if (!learnerToken) {
+      const course = courses.find((item) => item.id === courseId);
+      const lesson = course?.modules.flatMap((module) => module.lessons).find((item) => item.id === lessonId);
+      const questions = lesson?.quiz || [];
+      if (!questions.length) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'This lesson has no assessment.' };
+      const correctAnswers = questions.filter((question) => answers[question.id] === question.correctAnswer).length;
+      const scorePercent = Math.round((correctAnswers / questions.length) * 10000) / 100;
+      return { scorePercent, passed: scorePercent >= 80, correctAnswers, totalQuestions: questions.length, isPreview: true };
+    }
+    try {
+      const response = await fetch('/api/learner/assessments/attempts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${learnerToken}` },
+        body: JSON.stringify({ courseId, lessonId, answers }),
+      });
+      const result = await response.json();
+      if (!response.ok) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: result.error || 'Assessment submission failed.' };
+      return {
+        scorePercent: Number(result.attempt?.score_percent) || 0,
+        passed: result.attempt?.passed === true,
+        correctAnswers: Number(result.correctAnswers) || 0,
+        totalQuestions: Number(result.totalQuestions) || 0,
+      };
+    } catch {
+      return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Connection problem: assessment was not recorded.' };
+    }
+  };
+
   const handleCompleteLesson = async (courseId: string, lessonId: string) => {
     let awardXp = true;
     if (learnerToken) {
@@ -422,6 +455,7 @@ export default function App() {
               setSearchQuery={setSearchQuery}
               cadet={cadet}
               onCompleteLesson={handleCompleteLesson}
+              onSubmitAssessment={handleSubmitAssessment}
               onEnrollClick={(course) => setSelectedCourseForEnrollment(course)}
               onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
