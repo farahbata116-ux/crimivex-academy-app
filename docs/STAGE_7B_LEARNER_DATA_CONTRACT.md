@@ -1,6 +1,6 @@
 # Stage 7B — Learner Registration and Persistent Learning Data
 
-Status: **BLOCKED — implementation contract prepared; no learner identity provider or database execution has been verified.**
+Status: **PARTIAL — Neon Managed Auth and the learner-data schema are verified on the isolated preview branch; app-level sign-in, session enforcement and learner APIs remain unimplemented.**
 
 ## Verified current behaviour on the audit branch
 
@@ -8,7 +8,9 @@ Status: **BLOCKED — implementation contract prepared; no learner identity prov
 - `RegistrationModal.tsx` sends the applicant's name, email, phone, financial category and consent to that sponsorship endpoint.
 - The form also collects a national ID/student number, but the inspected request does not send it. Do not start storing national IDs as part of ordinary learner registration.
 - After the sponsorship request succeeds, the modal calls `onRegister` and updates the UI profile. That callback is client-side; it is not proof that a learner account or profile has been durably created.
-- `002_academy_identity_and_progress.sql` expects a UUID identity in `neon_auth."user"`. The provider schema and sign-in/session integration have not been verified.
+- Neon Managed Auth is enabled on the isolated `preview/audit/founder-access-publications` branch. Its `neon_auth."user".id` column was verified as UUID, and the read-only preflight passed on 7 December 2026.
+- The six `academy_*` tables from migration 002 are present on that preview branch. Read-only inspection found zero auth users, profiles, roles, enrolments, lesson-progress records and assessment attempts at the time of inspection.
+- Neon Auth email/password sign-up is enabled and `allow_sign_up` is true on that preview branch; email verification is currently not required. The React app still has no integrated Managed Auth client or verified server-side session middleware.
 - Course and lesson content currently ships from the local TypeScript curriculum. Do not replace it with an empty database or remove existing course content.
 
 ## Required separation of workflows
@@ -59,10 +61,10 @@ No route may accept a caller-supplied `user_id`, `role`, `score_percent`, `passe
 
 ## Immediate next engineering steps
 
-1. Verify the actual authentication provider, its schema and session verification method on an isolated database branch.
-2. Execute the read-only migration preflight; then review and test migration 002 on a disposable branch.
-3. Implement provider-backed sign-up/sign-in and server session middleware.
-4. Implement learner profile/enrolment/progress/assessment APIs using the contract above.
+1. Add the Managed Auth React client (`@neon/auth`) using the verified preview Auth URL and trusted origin; keep the URL configurable per environment.
+2. Implement and test sign-up, sign-in, sign-out and session restoration in the existing Academy shell.
+3. Implement server-side JWT verification against the preview branch JWKS and derive the learner ID from the verified token only.
+4. Implement learner profile/enrolment/progress/assessment APIs using the existing preview schema and the contract above.
 5. Connect the UI only after server endpoints and access-control tests pass.
 
 ## Release decision
