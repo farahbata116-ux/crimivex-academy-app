@@ -19,7 +19,7 @@ export async function requireLearner(req: any, res: any): Promise<LearnerIdentit
     if (!baseUrl) throw new Error('NEON_AUTH_BASE_URL is not configured');
     const normalizedBaseUrl = new URL(baseUrl).toString().replace(/\/$/, '');
     const jwksUrl = configuredJwks || `${normalizedBaseUrl}/.well-known/jwks.json`;
-    issuer = normalizedBaseUrl;
+    issuer = new URL(normalizedBaseUrl).origin;
     jwks = createRemoteJWKSet(new URL(jwksUrl));
   } catch {
     res.status(503).json({ error: 'Learner sign-in is not configured for this environment.' });
@@ -30,6 +30,7 @@ export async function requireLearner(req: any, res: any): Promise<LearnerIdentit
     const { payload } = await jwtVerify(token, jwks, {
       algorithms: ['EdDSA'],
       issuer,
+      audience: issuer,
     });
     if (payload.banned === true) {
       res.status(403).json({ error: 'This account is currently restricted. Contact Academy support.' });
