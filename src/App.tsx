@@ -64,6 +64,42 @@ export default function App() {
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
   const [selectedCourseForFinancialAid, setSelectedCourseForFinancialAid] = useState<Course | null>(null);
 
+  const loadLearnerRecords = async (token: string) => {
+    const [enrolmentsResponse, progressResponse] = await Promise.all([
+      fetch('/api/learner/enrolments', { headers: { Authorization: `Bearer ${token}` } }),
+      fetch('/api/learner/progress', { headers: { Authorization: `Bearer ${token}` } }),
+    ]);
+    const enrolmentsResult = enrolmentsResponse.ok ? await enrolmentsResponse.json() : { enrolments: [] };
+    const progressResult = progressResponse.ok ? await progressResponse.json() : { progress: [] };
+    const savedEnrolments = Array.isArray(enrolmentsResult.enrolments) ? enrolmentsResult.enrolments : [];
+    const savedProgress = Array.isArray(progressResult.progress) ? progressResult.progress : [];
+    const savedXp = savedProgress.reduce((total: number, item: { xp_awarded?: number }) => total + (Number(item.xp_awarded) || 0), 0);
+
+    setCourses((previous) => previous.map((course) => {
+      const enrolment = savedEnrolments.find((item: { course_id: string; status: string }) =>
+        item.course_id === course.id && ['enrolled', 'completed'].includes(item.status)
+      );
+      const courseProgress = savedProgress.filter((item: { course_id: string }) => item.course_id === course.id);
+      const completedIds = new Set(courseProgress.map((item: { lesson_id: string }) => item.lesson_id));
+      const totalLessons = course.modules.reduce((total, module) => total + module.lessons.length, 0);
+      return {
+        ...course,
+        isEnrolled: Boolean(enrolment),
+        enrollmentType: enrolment?.enrolment_type === 'financial_aid' ? 'financial_aid' : enrolment?.enrolment_type === 'paid' ? 'paid' : undefined,
+        modules: course.modules.map((module) => ({
+          ...module,
+          lessons: module.lessons.map((lesson) => ({ ...lesson, isCompleted: completedIds.has(lesson.id) })),
+        })),
+        progressPercent: totalLessons ? Math.round((courseProgress.length / totalLessons) * 100) : 0,
+      };
+    }));
+    setCadet((previous) => ({
+      ...previous,
+      xp: savedXp,
+      completedLessonsCount: savedProgress.length,
+    }));
+  };
+
   useEffect(() => {
     let active = true;
     const restoreLearnerSession = async () => {
@@ -86,35 +122,7 @@ export default function App() {
           const result = await response.json();
           setLearnerSessionUser(user);
           setLearnerProfile(result.profile);
-          const progressResponse = await fetch('/api/learner/progress', {
-            headers: { Authorization: `Bearer ${tokenResult.data.token}` },
-          });
-          const progressResult = progressResponse.ok ? await progressResponse.json() : { progress: [] };
-          const savedProgress = Array.isArray(progressResult.progress) ? progressResult.progress : [];
-          const savedXp = savedProgress.reduce((total: number, item: { xp_awarded?: number }) => total + (Number(item.xp_awarded) || 0), 0);
-          setCourses((previous) => previous.map((course) => {
-            const courseProgress = savedProgress.filter((item: { course_id: string }) => item.course_id === course.id);
-            const completedIds = new Set(courseProgress.map((item: { lesson_id: string }) => item.lesson_id));
-            const totalLessons = course.modules.reduce((total, module) => total + module.lessons.length, 0);
-            return {
-              ...course,
-              modules: course.modules.map((module) => ({
-                ...module,
-                lessons: module.lessons.map((lesson) => ({ ...lesson, isCompleted: completedIds.has(lesson.id) })),
-              })),
-              progressPercent: totalLessons ? Math.round((courseProgress.length / totalLessons) * 100) : 0,
-            };
-          }));
-          setCadet((previous) => ({
-            ...previous,
-            name: result.profile.display_name,
-            email: user.email,
-            badgeNumber: result.profile.badge_number,
-            financialStatus: result.profile.financial_status,
-            isRegistered: true,
-            xp: savedXp,
-            completedLessonsCount: savedProgress.length,
-          }));
+          await loadLearnerRecords(tokenResult.data.token);
         }
       } catch (error) {
         console.warn('Learner session restoration unavailable:', error);
@@ -131,6 +139,7 @@ export default function App() {
   ) => {
     setLearnerSessionUser(user);
     setLearnerProfile(profile);
+    void loadLearnerRecords(_token);
     setCadet((previous) => ({
       ...previous,
       name: profile.display_name,
@@ -146,6 +155,7 @@ export default function App() {
   const handleLearnerSignedOut = () => {
     setLearnerSessionUser(null);
     setLearnerProfile(null);
+    setCourses(ACADEMY_COURSES);
     setCadet((previous) => ({ ...INITIAL_CADET_PROFILE, uploadedVerificationDocs: previous.uploadedVerificationDocs }));
   };
 
