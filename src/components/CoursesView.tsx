@@ -438,7 +438,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             })}
                           </div>
 
-                          {quizSubmitted ? (
+                          {quizSubmitted && (
                             <div className={`p-4 text-xs space-y-1 ${
                               selectedAnswers[q.id] === q.correctAnswer
                                 ? 'bg-emerald-950 border border-emerald-500 text-emerald-200'
