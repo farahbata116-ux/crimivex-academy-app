@@ -31,6 +31,7 @@ export default async function handler(req: any, res: any) {
       `WITH role_insert AS (
          INSERT INTO public.academy_user_roles (user_id, role)
          VALUES ($1, 'student') ON CONFLICT (user_id) DO NOTHING
+         RETURNING user_id
        )
        INSERT INTO public.academy_profiles (user_id, display_name, badge_number, financial_status)
        VALUES ($1, $2, $3, $4)
