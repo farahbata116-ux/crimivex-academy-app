@@ -14,11 +14,21 @@ This stage connects the existing Vercel/Express application paths without replac
 
 Set these values in the hosting provider's secret manager, never in source control:
 
-- `DATABASE_URL`: pooled Postgres connection string.
+- `DATABASE_URL`: already configured through the Vercel/Neon integration; keep it encrypted and do not copy it into source control.
 - `CRIMIVEX_ADMIN_EMAIL`: authorized founder/admin email.
-- `CRIMIVEX_ADMIN_PASSWORD_HASH`: bcrypt or supported scrypt hash (do not store a plaintext password).
-- `CRIMIVEX_SESSION_SECRET`: long random secret used to sign administrator sessions.
+- `CRIMIVEX_ADMIN_PASSWORD_HASH`: currently needs a supported password hash (never store a plaintext password).
+- `CRIMIVEX_SESSION_SECRET`: currently needs a securely generated value before the legacy HMAC administrator login can be used.
 - `GEMINI_API_KEY`: required only for Gemini-powered educational AI features.
+
+## Connected Neon resources
+
+The Vercel project already has a Neon Marketplace database integration. The connected Neon project has a production `main` branch and an isolated `preview/audit/founder-access-publications` branch. Neon Managed Auth is enabled on both branches with email/password sign-up configured. The Vercel project already has an encrypted `DATABASE_URL`; do not replace it with a new database URL.
+
+The preview/audit branch already contained the sponsorship tables and ten numbered award slots. A read-only inspection confirmed those tables were empty and the award slot constraint was present. The new learner schema in `database/migrations/002_academy_identity_and_progress.sql` has now been applied to the preview/audit branch only.
+
+The production `main` database has not received migration 002. Keep that separation until the application code and migrations are reviewed and the pull request is approved.
+
+Neon Auth is provisioned, but the Academy React application has not yet been wired to the `@neon/auth` client. Do not treat the existence of the `neon_auth` schema as proof that student sign-in, session restoration, or role authorization is complete.
 
 ## Database procedure
 
