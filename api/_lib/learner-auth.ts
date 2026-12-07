@@ -21,6 +21,10 @@ export async function requireLearner(req: any, res: any): Promise<LearnerIdentit
       issuer,
       audience: issuer,
     });
+    if (payload.banned === true) {
+      res.status(403).json({ error: 'This account is currently restricted. Contact Academy support.' });
+      return null;
+    }
     const id = typeof payload.sub === 'string' ? payload.sub : '';
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
       res.status(401).json({ error: 'The sign-in token has no valid learner identity.' });
