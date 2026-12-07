@@ -3,6 +3,9 @@ import sponsorshipHandler from '../api/sponsorship';
 import adminLoginHandler from '../api/admin/login';
 import adminLogoutHandler from '../api/admin/logout';
 import adminApplicationsHandler from '../api/admin/applications';
+import learnerMeHandler from '../api/learner/me';
+import learnerEnrolmentsHandler from '../api/learner/enrolments';
+import learnerProgressHandler from '../api/learner/progress';
 
 type Handler = (req: any, res: any) => unknown;
 
@@ -31,6 +34,13 @@ export function registerApiBridge(app: Express) {
   app.post('/api/admin/logout', adminLogoutHandler as Handler);
   app.get('/api/admin/applications', adminApplicationsHandler as Handler);
   app.patch('/api/admin/applications', adminApplicationsHandler as Handler);
+
+  // Learner APIs authenticate every request using a short-lived Neon Managed Auth JWT.
+  app.get('/api/learner/me', learnerMeHandler as Handler);
+  app.post('/api/learner/me', learnerMeHandler as Handler);
+  app.get('/api/learner/enrolments', learnerEnrolmentsHandler as Handler);
+  app.get('/api/learner/progress', learnerProgressHandler as Handler);
+  app.put('/api/learner/progress', learnerProgressHandler as Handler);
 
   // Best-effort process-local protection for the AI endpoints. Production deployments
   // should additionally use an edge/WAF or shared rate limiter across instances.
