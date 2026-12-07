@@ -45,7 +45,6 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
   const [isLearnerAccessOpen, setIsLearnerAccessOpen] = useState(false);
-  const [learnerToken, setLearnerToken] = useState<string | null>(null);
   const [learnerSessionUser, setLearnerSessionUser] = useState<{ id: string; email: string; name: string } | null>(null);
   const [learnerProfile, setLearnerProfile] = useState<{ user_id: string; display_name: string; badge_number: string; financial_status: string; role: string } | null>(null);
   const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
@@ -85,7 +84,6 @@ export default function App() {
         if (!active) return;
         if (response.ok) {
           const result = await response.json();
-          setLearnerToken(tokenResult.data.token);
           setLearnerSessionUser(user);
           setLearnerProfile(result.profile);
           const progressResponse = await fetch('/api/learner/progress', {
@@ -127,11 +125,10 @@ export default function App() {
   }, []);
 
   const handleLearnerAuthenticated = (
-    token: string,
+    _token: string,
     user: { id: string; email: string; name: string },
     profile: { user_id: string; display_name: string; badge_number: string; financial_status: string; role: string }
   ) => {
-    setLearnerToken(token);
     setLearnerSessionUser(user);
     setLearnerProfile(profile);
     setCadet((previous) => ({
@@ -147,7 +144,6 @@ export default function App() {
   };
 
   const handleLearnerSignedOut = () => {
-    setLearnerToken(null);
     setLearnerSessionUser(null);
     setLearnerProfile(null);
     setCadet((previous) => ({ ...INITIAL_CADET_PROFILE, uploadedVerificationDocs: previous.uploadedVerificationDocs }));
@@ -158,6 +154,16 @@ export default function App() {
     setTimeout(() => {
       setToastMessage(null);
     }, 4500);
+  };
+
+  const getFreshLearnerToken = async (): Promise<string | null> => {
+    if (!authClient) return null;
+    try {
+      const result = await authClient.token();
+      return result.error || !result.data?.token ? null : result.data.token;
+    } catch {
+      return null;
+    }
   };
 
   // Handle Course Enrollment Confirmation
@@ -217,7 +223,7 @@ export default function App() {
     lessonId: string,
     answers: Record<string, number>
   ): Promise<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean; error?: string }> => {
-    if (!learnerToken) {
+    if (!learnerSessionUser) {
       const course = courses.find((item) => item.id === courseId);
       const lesson = course?.modules.flatMap((module) => module.lessons).find((item) => item.id === lessonId);
       const questions = lesson?.quiz || [];
@@ -226,10 +232,12 @@ export default function App() {
       const scorePercent = Math.round((correctAnswers / questions.length) * 10000) / 100;
       return { scorePercent, passed: scorePercent >= 80, correctAnswers, totalQuestions: questions.length, isPreview: true };
     }
+    const activeToken = await getFreshLearnerToken();
+    if (!activeToken) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Your sign-in has expired. Please sign in again.' };
     try {
       const response = await fetch('/api/learner/assessments/attempts', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${learnerToken}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${activeToken}` },
         body: JSON.stringify({ courseId, lessonId, answers }),
       });
       const result = await response.json();
@@ -247,11 +255,16 @@ export default function App() {
 
   const handleCompleteLesson = async (courseId: string, lessonId: string) => {
     let awardXp = true;
-    if (learnerToken) {
+    if (learnerSessionUser) {
+      const activeToken = await getFreshLearnerToken();
+      if (!activeToken) {
+        showToast('Your sign-in has expired. Please sign in again; progress was not saved.');
+        return;
+      }
       try {
         const response = await fetch('/api/learner/progress', {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${learnerToken}` },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${activeToken}` },
           body: JSON.stringify({ courseId, lessonId }),
         });
         const result = await response.json();
