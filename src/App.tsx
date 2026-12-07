@@ -21,7 +21,6 @@ import { ColdCasesView } from './components/ColdCasesView';
 import { CrimivexAIView } from './components/CrimivexAIView';
 import { CadetDossierView } from './components/CadetDossierView';
 import { WorkshopsView } from './components/WorkshopsView';
-import { UserRole } from './types';
 import { InstructorDashboardView } from './components/InstructorDashboardView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { AboutView } from './components/AboutView';
@@ -45,7 +44,6 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
-  const [userRole] = useState<UserRole>('student');
   const [isLearnerAccessOpen, setIsLearnerAccessOpen] = useState(false);
   const [learnerToken, setLearnerToken] = useState<string | null>(null);
   const [learnerSessionUser, setLearnerSessionUser] = useState<{ id: string; email: string; name: string } | null>(null);
@@ -90,6 +88,25 @@ export default function App() {
           setLearnerToken(tokenResult.data.token);
           setLearnerSessionUser(user);
           setLearnerProfile(result.profile);
+          const progressResponse = await fetch('/api/learner/progress', {
+            headers: { Authorization: `Bearer ${tokenResult.data.token}` },
+          });
+          const progressResult = progressResponse.ok ? await progressResponse.json() : { progress: [] };
+          const savedProgress = Array.isArray(progressResult.progress) ? progressResult.progress : [];
+          const savedXp = savedProgress.reduce((total: number, item: { xp_awarded?: number }) => total + (Number(item.xp_awarded) || 0), 0);
+          setCourses((previous) => previous.map((course) => {
+            const courseProgress = savedProgress.filter((item: { course_id: string }) => item.course_id === course.id);
+            const completedIds = new Set(courseProgress.map((item: { lesson_id: string }) => item.lesson_id));
+            const totalLessons = course.modules.reduce((total, module) => total + module.lessons.length, 0);
+            return {
+              ...course,
+              modules: course.modules.map((module) => ({
+                ...module,
+                lessons: module.lessons.map((lesson) => ({ ...lesson, isCompleted: completedIds.has(lesson.id) })),
+              })),
+              progressPercent: totalLessons ? Math.round((courseProgress.length / totalLessons) * 100) : 0,
+            };
+          }));
           setCadet((previous) => ({
             ...previous,
             name: result.profile.display_name,
@@ -97,6 +114,8 @@ export default function App() {
             badgeNumber: result.profile.badge_number,
             financialStatus: result.profile.financial_status,
             isRegistered: true,
+            xp: savedXp,
+            completedLessonsCount: savedProgress.length,
           }));
         }
       } catch (error) {
@@ -203,8 +222,29 @@ export default function App() {
   };
 
   // Handle lesson completion & XP award
-  const handleCompleteLesson = (courseId: string, lessonId: string) => {
-    const xpEarned = 150;
+  const handleCompleteLesson = async (courseId: string, lessonId: string) => {
+    let awardXp = true;
+    if (learnerToken) {
+      try {
+        const response = await fetch('/api/learner/progress', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${learnerToken}` },
+          body: JSON.stringify({ courseId, lessonId }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          showToast(result.error || 'Your progress could not be saved.');
+          return;
+        }
+        awardXp = !result.alreadyCompleted;
+      } catch {
+        showToast('Connection problem: lesson progress was not saved.');
+        return;
+      }
+    } else {
+      showToast('Guest preview: sign in and enrol to save lesson progress.');
+    }
+
     setCourses((prev) =>
       prev.map((c) => {
         if (c.id === courseId) {
@@ -212,19 +252,24 @@ export default function App() {
             ...m,
             lessons: m.lessons.map((l) => (l.id === lessonId ? { ...l, isCompleted: true } : l)),
           }));
-          return { ...c, modules: updatedModules, progressPercent: Math.min(100, (c.progressPercent || 0) + 25) };
+          const total = updatedModules.reduce((count, module) => count + module.lessons.length, 0);
+          const completed = updatedModules.reduce((count, module) => count + module.lessons.filter((lesson) => lesson.isCompleted).length, 0);
+          return { ...c, modules: updatedModules, progressPercent: total ? Math.round((completed / total) * 100) : 0 };
         }
         return c;
       })
     );
 
+    if (!awardXp) {
+      showToast('This lesson was already saved to your learner record.');
+      return;
+    }
+    const xpEarned = 150;
     setCadet((prev) => {
       const newXp = prev.xp + xpEarned;
       const newLevel = newXp >= prev.nextRankXp ? prev.level + 1 : prev.level;
       const newNextRankXp = newXp >= prev.nextRankXp ? prev.nextRankXp + 2500 : prev.nextRankXp;
-      
       showToast(`🎉 Lesson Completed! +${xpEarned} XP Earned.`);
-
       return {
         ...prev,
         xp: newXp,
@@ -232,12 +277,7 @@ export default function App() {
         nextRankXp: newNextRankXp,
         completedLessonsCount: prev.completedLessonsCount + 1,
         recentActivity: [
-          {
-            id: `act-${Date.now()}`,
-            action: `Completed lesson in course`,
-            timestamp: 'Just now',
-            xpGained: xpEarned,
-          },
+          { id: `act-${Date.now()}`, action: 'Completed lesson in course', timestamp: 'Just now', xpGained: xpEarned },
           ...prev.recentActivity,
         ],
       };
