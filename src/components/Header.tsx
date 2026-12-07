@@ -35,8 +35,8 @@ interface HeaderProps {
   cadet: CadetProfile;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  userRole?: UserRole;
-  setUserRole?: (role: UserRole) => void;
+  onOpenLearnerAccess?: () => void;
+  learnerEmail?: string | null;
   themeMode?: ThemeMode;
   setThemeMode?: (theme: ThemeMode) => void;
   onOpenMobileApp?: () => void;
@@ -49,8 +49,8 @@ export const Header: React.FC<HeaderProps> = ({
   cadet,
   searchQuery,
   setSearchQuery,
-  userRole = 'student',
-  setUserRole,
+  onOpenLearnerAccess,
+  learnerEmail,
   themeMode = 'dark',
   setThemeMode,
   onOpenMobileApp,
@@ -90,36 +90,12 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
         <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
-          {/* Quick Role Switcher */}
-          <div className="flex items-center bg-zinc-950 border border-cyan-500/30 p-0.5 text-[10px]">
-            <button
-              onClick={() => {
-                setUserRole?.('student');
-                setActiveTab('cadet-dossier');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              LEARNER
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('instructor');
-                setActiveTab('instructor-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              INSTRUCTOR
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('admin');
-                setActiveTab('admin-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              ADMIN
-            </button>
-          </div>
+          <button
+            onClick={onOpenLearnerAccess}
+            className="px-3 py-1.5 bg-zinc-950 border border-[#009EDB]/50 text-[#009EDB] hover:bg-[#009EDB] hover:text-black transition text-[10px] font-black uppercase tracking-wider"
+          >
+            {learnerEmail ? 'LEARNER ACCOUNT' : 'SIGN IN / REGISTER'}
+          </button>
           <span className="opacity-40">|</span>
           <span className="text-slate-200">CADET #{cadet.badgeNumber}</span>
         </div>
