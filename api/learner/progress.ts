@@ -27,6 +27,18 @@ export default async function handler(req: any, res: any) {
       [identity.id, courseId]
     );
     if (!enrolment.length) return res.status(403).json({ error: 'An approved enrolment is required before progress can be saved.' });
+    const lesson = course.modules.flatMap((module) => module.lessons).find((item) => item.id === lessonId);
+    if (Array.isArray(lesson?.quiz) && lesson.quiz.length > 0) {
+      const passedAttempt = await sql.query(
+        `SELECT id FROM public.academy_assessment_attempts
+         WHERE user_id = $1 AND course_id = $2 AND assessment_id = $3 AND passed = true
+         ORDER BY submitted_at DESC LIMIT 1`,
+        [identity.id, courseId, lessonId]
+      );
+      if (!passedAttempt.length) {
+        return res.status(403).json({ error: 'Pass this lesson assessment (80% or higher) before recording lesson completion.' });
+      }
+    }
     const inserted = await sql.query(
       `INSERT INTO public.academy_lesson_progress (user_id, course_id, lesson_id, xp_awarded)
        VALUES ($1, $2, $3, 150)
