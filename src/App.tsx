@@ -156,6 +156,7 @@ export default function App() {
     setLearnerSessionUser(null);
     setLearnerProfile(null);
     setCourses(ACADEMY_COURSES);
+    setActiveTab('home');
     setCadet((previous) => ({ ...INITIAL_CADET_PROFILE, uploadedVerificationDocs: previous.uploadedVerificationDocs }));
   };
 
@@ -473,6 +474,7 @@ export default function App() {
 
           {activeTab === 'courses' && (
             <CoursesView
+              key={learnerSessionUser?.id || 'guest'}
               courses={courses}
               searchQuery={searchQuery}
               setSearchQuery={setSearchQuery}
