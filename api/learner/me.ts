@@ -26,7 +26,7 @@ export default async function handler(req: any, res: any) {
     if (name.length < 2 || name.length > 120 || !allowed.includes(financialStatus)) {
       return res.status(400).json({ error: 'Enter a valid learner name and financial category.' });
     }
-    const badge = `CRV-2026-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const badge = `CRIM-2026-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const rows = await sql.query(
       `WITH role_insert AS (
          INSERT INTO public.academy_user_roles (user_id, role)
