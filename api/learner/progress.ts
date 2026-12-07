@@ -27,15 +27,20 @@ export default async function handler(req: any, res: any) {
       [identity.id, courseId]
     );
     if (!enrolment.length) return res.status(403).json({ error: 'An approved enrolment is required before progress can be saved.' });
-    const rows = await sql.query(
+    const inserted = await sql.query(
       `INSERT INTO public.academy_lesson_progress (user_id, course_id, lesson_id, xp_awarded)
        VALUES ($1, $2, $3, 150)
-       ON CONFLICT (user_id, course_id, lesson_id) DO UPDATE
-         SET completed_at = public.academy_lesson_progress.completed_at
+       ON CONFLICT (user_id, course_id, lesson_id) DO NOTHING
        RETURNING course_id, lesson_id, completed_at, xp_awarded`,
       [identity.id, courseId, lessonId]
     );
-    return res.status(200).json({ progress: rows[0], alreadyCompleted: rows[0]?.completed_at !== undefined });
+    if (inserted.length) return res.status(200).json({ progress: inserted[0], alreadyCompleted: false });
+    const existing = await sql.query(
+      `SELECT course_id, lesson_id, completed_at, xp_awarded FROM public.academy_lesson_progress
+       WHERE user_id = $1 AND course_id = $2 AND lesson_id = $3 LIMIT 1`,
+      [identity.id, courseId, lessonId]
+    );
+    return res.status(200).json({ progress: existing[0], alreadyCompleted: true });
   } catch (error) {
     console.error('Learner progress error:', error);
     return res.status(500).json({ error: 'Unable to save learning progress.' });
