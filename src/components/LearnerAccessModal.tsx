@@ -55,7 +55,7 @@ export const LearnerAccessModal: React.FC<LearnerAccessModalProps> = ({
         if (signedIn.error) throw new Error(signedIn.error.message || 'Sign-in failed.');
       }
       const sessionResult = await authClient.getSession();
-      if (sessionResult.error || !sessionResult.data?.user) {
+      if (sessionResult.error || !sessionResult.data?.session || !sessionResult.data?.user) {
         throw new Error(sessionResult.error?.message || 'Your account was created, but a session could not be confirmed. Sign in to continue.');
       }
       const user = {
