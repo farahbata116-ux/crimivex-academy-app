@@ -7,7 +7,7 @@ const publications = [
     subtitle: 'Sheekooyin, maansooyin, oraahyo iyo milicsi nololeed',
     author: 'Farah Abdi Hassan',
     language: 'Somali',
-    imprint: 'Lulu eBook listing; FAH Publishing branding planned',
+    imprint: 'Lulu eBook listing; CRIMIVEX Publisher imprint not yet assigned',
     status: 'Published eBook',
     description: 'A Somali-language collection of stories, poetry, reflections and life observations.',
     link: null,
