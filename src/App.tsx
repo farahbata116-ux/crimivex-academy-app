@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
@@ -39,11 +39,17 @@ import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
+import { LearnerAccessModal } from './components/LearnerAccessModal';
+import { authClient } from './auth-client';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
-  const [userRole, setUserRole] = useState<UserRole>('student');
+  const [userRole] = useState<UserRole>('student');
+  const [isLearnerAccessOpen, setIsLearnerAccessOpen] = useState(false);
+  const [learnerToken, setLearnerToken] = useState<string | null>(null);
+  const [learnerSessionUser, setLearnerSessionUser] = useState<{ id: string; email: string; name: string } | null>(null);
+  const [learnerProfile, setLearnerProfile] = useState<{ user_id: string; display_name: string; badge_number: string; financial_status: string; role: string } | null>(null);
   const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
@@ -60,6 +66,73 @@ export default function App() {
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
   const [selectedCourseForFinancialAid, setSelectedCourseForFinancialAid] = useState<Course | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const restoreLearnerSession = async () => {
+      if (!authClient) return;
+      try {
+        const sessionResult = await authClient.getSession();
+        if (!active || sessionResult.error || !sessionResult.data?.user) return;
+        const user = {
+          id: sessionResult.data.user.id,
+          email: sessionResult.data.user.email,
+          name: sessionResult.data.user.name || sessionResult.data.user.email.split('@')[0],
+        };
+        const tokenResult = await authClient.token();
+        if (!active || tokenResult.error || !tokenResult.data?.token) return;
+        const response = await fetch('/api/learner/me', {
+          headers: { Authorization: `Bearer ${tokenResult.data.token}` },
+        });
+        if (!active) return;
+        if (response.ok) {
+          const result = await response.json();
+          setLearnerToken(tokenResult.data.token);
+          setLearnerSessionUser(user);
+          setLearnerProfile(result.profile);
+          setCadet((previous) => ({
+            ...previous,
+            name: result.profile.display_name,
+            email: user.email,
+            badgeNumber: result.profile.badge_number,
+            financialStatus: result.profile.financial_status,
+            isRegistered: true,
+          }));
+        }
+      } catch (error) {
+        console.warn('Learner session restoration unavailable:', error);
+      }
+    };
+    void restoreLearnerSession();
+    return () => { active = false; };
+  }, []);
+
+  const handleLearnerAuthenticated = (
+    token: string,
+    user: { id: string; email: string; name: string },
+    profile: { user_id: string; display_name: string; badge_number: string; financial_status: string; role: string }
+  ) => {
+    setLearnerToken(token);
+    setLearnerSessionUser(user);
+    setLearnerProfile(profile);
+    setCadet((previous) => ({
+      ...previous,
+      name: profile.display_name,
+      email: user.email,
+      badgeNumber: profile.badge_number,
+      financialStatus: profile.financial_status,
+      isRegistered: true,
+      registrationDate: previous.registrationDate || new Date().toISOString().slice(0, 10),
+    }));
+    showToast('CRIMIVEX learner account connected.');
+  };
+
+  const handleLearnerSignedOut = () => {
+    setLearnerToken(null);
+    setLearnerSessionUser(null);
+    setLearnerProfile(null);
+    setCadet((previous) => ({ ...INITIAL_CADET_PROFILE, uploadedVerificationDocs: previous.uploadedVerificationDocs }));
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -248,7 +321,16 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#080d14]">
         <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
-        <RegistrationModal
+        <LearnerAccessModal
+        isOpen={isLearnerAccessOpen}
+        onClose={() => setIsLearnerAccessOpen(false)}
+        sessionUser={learnerSessionUser}
+        profile={learnerProfile}
+        onAuthenticated={handleLearnerAuthenticated}
+        onSignedOut={handleLearnerSignedOut}
+      />
+
+      <RegistrationModal
           isOpen={isRegistrationOpen}
           onClose={() => setIsRegistrationOpen(false)}
           cadet={cadet}
@@ -281,8 +363,8 @@ export default function App() {
           cadet={cadet}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-          userRole={userRole}
-          setUserRole={setUserRole}
+          onOpenLearnerAccess={() => setIsLearnerAccessOpen(true)}
+          learnerEmail={learnerSessionUser?.email || null}
           themeMode={themeMode}
           setThemeMode={setThemeMode}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
