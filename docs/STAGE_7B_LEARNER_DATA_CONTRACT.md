@@ -1,6 +1,6 @@
 # Stage 7B — Learner Registration and Persistent Learning Data
 
-Status: **PARTIAL — Neon Managed Auth and the learner-data schema are verified on the isolated preview branch; app-level sign-in, session enforcement and learner APIs remain unimplemented.**
+Status: **PARTIAL — learner sign-up/sign-in UI, JWT verification, profile APIs, enrolment reads and idempotent progress writes are implemented on the audit branch. Runtime/build verification is pending.**
 
 ## Verified current behaviour on the audit branch
 
@@ -47,6 +47,18 @@ No route may accept a caller-supplied `user_id`, `role`, `score_percent`, `passe
 - Provide a data export and account-deletion/retention policy before public launch.
 - Do not store national ID numbers unless a documented legal/operational need and secure handling policy are approved.
 
+## Implemented API routes
+
+| Method | Route | Current behaviour |
+|---|---|---|
+| POST | `/api/learner/me` | Creates/updates the signed-in learner's profile; role is server-assigned as student only if no role exists |
+| GET | `/api/learner/me` | Reads only the signed-in learner's profile and role |
+| GET | `/api/learner/enrolments` | Lists only the signed-in learner's enrolments |
+| GET | `/api/learner/progress` | Lists only the signed-in learner's saved lesson progress |
+| PUT | `/api/learner/progress` | Validates course/lesson, requires an existing approved enrolment and inserts completion idempotently |
+
+There is deliberately no public paid-enrolment creation route yet: checkout is disabled and payment confirmation is not integrated. Learners cannot self-create a paid enrolment or unlock paid course access through these endpoints.
+
 ## Acceptance tests before marking complete
 
 - Unauthenticated requests to all learner endpoints return 401.
@@ -69,4 +81,4 @@ No route may accept a caller-supplied `user_id`, `role`, `score_percent`, `passe
 
 ## Release decision
 
-**Do not claim persistent learner registration, secure learner accounts, or saved progress yet.** Current client-side profile updates and sponsorship application storage are separate capabilities. Keep PR #6 in draft and production unchanged until the acceptance tests pass.
+**Do not claim production-ready learner registration or fully operational saved progress yet. The code is committed to the audit branch, but the current Vercel daily deployment quota prevented a new preview build, and GitHub Actions has not reported a run for the new workflow. Paid enrolment creation and assessment-attempt APIs are still outstanding.** Current client-side profile updates and sponsorship application storage are separate capabilities. Keep PR #6 in draft and production unchanged until the acceptance tests pass.
