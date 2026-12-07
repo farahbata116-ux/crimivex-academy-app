@@ -17,19 +17,16 @@ interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
   cadet: CadetProfile;
-  onRegister: (updatedProfile: Partial<CadetProfile>) => void;
 }
 
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   isOpen,
   onClose,
   cadet,
-  onRegister,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [nationalId, setNationalId] = useState('');
   const [financialStatus, setFinancialStatus] = useState<FinancialStatusCategory>(cadet.financialStatus || 'Standard Cadet');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'form' | 'success'>('form');
@@ -68,17 +65,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         throw new Error(result.error || 'Unable to submit your application. Please try again.');
       }
       setSubmissionReference(result.application?.submission_reference || '');
-      onRegister({
-        name,
-        email,
-        phone,
-        nationalId,
-        financialStatus,
-        promoCodeUsed: normalizedPromoCode || undefined,
-        isRegistered: true,
-        registrationDate: new Date().toISOString().split('T')[0],
-        badgeNumber: cadet.badgeNumber || `CRIM-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-      });
       setStep('success');
     } catch (error) {
       setPromoError(error instanceof Error ? error.message : 'Submission failed. Please try again.');
@@ -107,7 +93,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
                 <div>
                   <span className="text-[10px] text-cyan-400 font-mono font-black uppercase tracking-widest block">
-                    CRIMIVEX ACADEMY • OFFICIAL ENROLLMENT FORM
+                    CRIMIVEX ACADEMY • FINANCIAL ASSISTANCE APPLICATION
                   </span>
                   <span className="text-[9px] text-slate-400 font-mono">
                     Criminology • Criminal Justice • Forensic Science • Cybersecurity
@@ -115,10 +101,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tight pt-1">
-                FREE STUDENT CADET REGISTRATION
+                FINANCIAL ASSISTANCE / CAMPAIGN APPLICATION
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                Creating a learner profile is free. Course tuition and optional certificate fees are listed separately. You may submit a financial-assistance request for review; selecting a category does not guarantee a waiver.
+                This form submits a financial-assistance or campaign application only. It does not create a learner account or enrol you in a course. Use the Sign In / Register control to create your separate learner account.
               </p>
             </div>
 
@@ -168,16 +154,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono uppercase text-zinc-400 font-bold">NATIONAL ID / STUDENT NO.</label>
-                <input
-                  type="text"
-                  value={nationalId}
-                  onChange={(e) => setNationalId(e.target.value)}
-                  placeholder="ID or Index Number"
-                  className="w-full bg-black border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-600"
-                />
-              </div>
+
             </div>
 
             {/* December 2026 promotional code */}
@@ -261,11 +238,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-2"
               >
                 {isSubmitting ? (
-                  <span>REGISTERING CADET...</span>
+                  <span>SUBMITTING APPLICATION...</span>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>SUBMIT REGISTRATION</span>
+                    <span>SUBMIT APPLICATION</span>
                   </>
                 )}
               </button>
@@ -283,11 +260,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 APPLICATION RECEIVED — PENDING REVIEW
               </span>
               <h2 className="text-3xl font-black text-white uppercase tracking-tight">
-                WELCOME TO CRIMIVEX ACADEMY
+                APPLICATION RECEIVED
               </h2>
               <p className="text-xs text-zinc-400 max-w-md mx-auto font-mono">
                 Your application reference: <strong className="text-white">{submissionReference}</strong>. Keep this reference for follow-up. 
-                {cadet.promoCodeUsed === 'CRIMIDEC26' && (
+                {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
                   <span className="text-cyan-300 font-bold block mt-2">Promotional code recorded: CRIMIDEC26. Campaign eligibility is pending review; no sponsorship has been automatically approved.</span>
                 )}
                 {financialStatus !== 'Standard Cadet' ? (
@@ -296,7 +273,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </span>
                 ) : (
                   <span className="block mt-2 text-zinc-300">
-                    You can now browse mini-courses (3,000 sh) and request completion certificates (2,000 sh).
+                    Your application has been received. This does not create a learner account, grant course access, or issue a certificate.
                   </span>
                 )}
               </p>
@@ -306,7 +283,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               onClick={onClose}
               className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
             >
-              BROWSE MINI-COURSES CATALOG NOW
+              CLOSE APPLICATION
             </button>
           </div>
         )}
