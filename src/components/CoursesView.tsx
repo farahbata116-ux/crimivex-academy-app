@@ -265,7 +265,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                                 setQuizSubmitted(false);
                                 setAssessmentResult(null);
                                 setAssessmentError('');
-                                setSelectedAnswer(null);
                                 setQuizSubmitted(false);
                               }}
                               className={`w-full p-3 text-left flex items-start space-x-3 text-xs transition ${
