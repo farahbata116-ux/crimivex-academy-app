@@ -56,8 +56,10 @@ No route may accept a caller-supplied `user_id`, `role`, `score_percent`, `passe
 | GET | `/api/learner/enrolments` | Lists only the signed-in learner's enrolments |
 | GET | `/api/learner/progress` | Lists only the signed-in learner's saved lesson progress |
 | PUT | `/api/learner/progress` | Validates course/lesson, requires an existing approved enrolment and inserts completion idempotently |
+| GET | `/api/learner/assessments/attempts` | Lists only the signed-in learner's attempts |
+| POST | `/api/learner/assessments/attempts` | Validates quiz question IDs and answer indexes, calculates score server-side, applies the 80% pass mark and stores the attempt |
 
-There is deliberately no public paid-enrolment creation route yet: checkout is disabled and payment confirmation is not integrated. Learners cannot self-create a paid enrolment or unlock paid course access through these endpoints.
+There is deliberately no public paid-enrolment creation route yet: checkout is disabled and payment confirmation is not integrated. Learners cannot self-create a paid enrolment or unlock paid course access through these endpoints. The current quiz answer keys are still present in the public curriculum bundle; server-side scoring rejects client-supplied scores but does not yet make the assessments suitable for high-stakes or proctored examination. Move answer keys to a server-only source before making assessment integrity claims.
 
 ## Acceptance tests before marking complete
 
