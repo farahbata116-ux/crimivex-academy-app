@@ -15,6 +15,7 @@ import {
   UPCOMING_WORKSHOPS 
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
+import { AcademyAuth } from './components/AcademyAuth';
 import { CoursesView } from './components/CoursesView';
 import { ForensicLabView } from './components/ForensicLabView';
 import { ColdCasesView } from './components/ColdCasesView';
@@ -286,6 +287,7 @@ export default function App() {
 
         {/* Lawful Notice Banner */}
         <LawfulNoticeBanner />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><AcademyAuth /></div>
 
         {/* Primary Main Content Area */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
