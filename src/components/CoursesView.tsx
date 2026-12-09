@@ -33,7 +33,7 @@ interface CoursesViewProps {
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
   setActiveTab: (tab: any) => void;
-  onSaveAssessmentResult: (courseId: string, assessmentId: string, score: number, maxScore: number, feedback: string) => Promise<void>;
+  onSaveAssessmentResult: (courseId: string, assessmentId: string, questionId: string, selectedAnswer: number) => Promise<void>;
 }
 
 export const CoursesView: React.FC<CoursesViewProps> = ({
@@ -128,7 +128,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
     const quiz = activeLesson.quiz[0];
     if (activeCourse) {
       const correct = selectedAnswer === quiz.correctAnswer;
-      await onSaveAssessmentResult(activeCourse.id, activeLesson.id, correct ? 1 : 0, 1, quiz.explanation);
+      await onSaveAssessmentResult(activeCourse.id, activeLesson.id, quiz.id, selectedAnswer);
       if (correct) onCompleteLesson(activeCourse.id, activeLesson.id, 150);
     }
   };
