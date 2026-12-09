@@ -85,7 +85,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-pay-1',
     category: 'Payment Information',
     question: 'What are the training program fees?',
-    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Any financial assistance is discretionary and only applies after written approval; no fee waiver is currently guaranteed.'
+    answer: 'Account registration, login, and results viewing are free for students and authorized staff. Course tuition or optional certificate charges, if applicable to a particular course, are separate from account access and must be clearly disclosed before enrollment. No one should be charged to sign in or view results.'
   },
   {
     id: 'faq-pay-2',
