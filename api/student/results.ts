@@ -1,4 +1,4 @@
-import { ACADEMY_COURSES } from "../../src/data/academyData";
+import { ACADEMY_COURSES } from "../../src/data/academyData.js";
 import { neon } from "@neondatabase/serverless";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
