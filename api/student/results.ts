@@ -22,7 +22,7 @@ export default async function handler(req: any, res: any) {
   if (!id) return res.status(401).json({error:"Sign in to access your assessment results."});
   try {
     const db = sql();
-    await db`INSERT INTO public.academy_student_profiles (user_id, display_name) SELECT id, name FROM neon_auth."user" WHERE id = ${id}::uuid ON CONFLICT (user_id) DO UPDATE SET display_name = EXCLUDED.display_name, updated_at = now()`;
+    await db`INSERT INTO public.academy_student_profiles (user_id, display_name) VALUES (${id}::uuid, ${"Learner"}) ON CONFLICT (user_id) DO UPDATE SET updated_at = now()`;
     if (req.method === "GET") {
       const rows = await db`SELECT id, course_id, assessment_id, score, max_score, passed, feedback, submitted_at FROM public.academy_assessment_results WHERE student_user_id = ${id}::uuid ORDER BY submitted_at DESC LIMIT 200`;
       return res.status(200).json({results:rows});
