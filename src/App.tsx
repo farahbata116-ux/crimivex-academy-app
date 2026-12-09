@@ -16,6 +16,7 @@ import {
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
 import { AcademyAuth } from './components/AcademyAuth';
+import { authClient } from './lib/authClient';
 import { CoursesView } from './components/CoursesView';
 import { ForensicLabView } from './components/ForensicLabView';
 import { ColdCasesView } from './components/ColdCasesView';
@@ -74,6 +75,17 @@ export default function App() {
       uploadedVerificationDocs: prev.uploadedVerificationDocs,
     }));
     showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
+  };
+
+  const handleSaveAssessmentResult = async (courseId: string, assessmentId: string, score: number, maxScore: number, feedback: string) => {
+    try {
+      const tokenResult: any = await authClient.token();
+      if (tokenResult.error || !tokenResult.data?.token) throw new Error('Sign in to save your results. Account access is free.');
+      const response = await fetch('/api/student/results', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenResult.data.token}` }, body: JSON.stringify({ courseId, assessmentId, score, maxScore, feedback }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to save result.');
+      showToast('Assessment result saved securely to your student account.');
+    } catch (error) { showToast(error instanceof Error ? error.message : 'Sign in to save your results.'); }
   };
 
   // Handle Course Enrollment Confirmation
@@ -308,6 +320,7 @@ export default function App() {
               setSearchQuery={setSearchQuery}
               cadet={cadet}
               onCompleteLesson={handleCompleteLesson}
+              onSaveAssessmentResult={handleSaveAssessmentResult}
               onEnrollClick={(course) => setSelectedCourseForEnrollment(course)}
               onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
