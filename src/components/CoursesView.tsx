@@ -33,6 +33,7 @@ interface CoursesViewProps {
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
   setActiveTab: (tab: any) => void;
+  onSaveAssessmentResult: (courseId: string, assessmentId: string, score: number, maxScore: number, feedback: string) => Promise<void>;
 }
 
 export const CoursesView: React.FC<CoursesViewProps> = ({
@@ -44,7 +45,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   onEnrollClick,
   onFinancialAidClick,
   onOpenRegistration,
-  setActiveTab
+  setActiveTab,
+  onSaveAssessmentResult
 }) => {
   const [viewMode, setViewMode] = useState<'all' | 'enrolled' | 'free_aid'>('all');
   const [selectedCategory, setSelectedCategory] = useState<CourseTrackCategory>('All Tracks');
@@ -120,12 +122,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
     setQuizSubmitted(false);
   };
 
-  const handleQuizSubmit = () => {
+  const handleQuizSubmit = async () => {
     if (selectedAnswer === null || !activeLesson || !activeLesson.quiz || activeLesson.quiz.length === 0) return;
     setQuizSubmitted(true);
     const quiz = activeLesson.quiz[0];
-    if (selectedAnswer === quiz.correctAnswer && activeCourse) {
-      onCompleteLesson(activeCourse.id, activeLesson.id, 150);
+    if (activeCourse) {
+      const correct = selectedAnswer === quiz.correctAnswer;
+      await onSaveAssessmentResult(activeCourse.id, activeLesson.id, correct ? 1 : 0, 1, quiz.explanation);
+      if (correct) onCompleteLesson(activeCourse.id, activeLesson.id, 150);
     }
   };
 
