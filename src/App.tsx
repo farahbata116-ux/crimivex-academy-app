@@ -21,7 +21,6 @@ import { ColdCasesView } from './components/ColdCasesView';
 import { CrimivexAIView } from './components/CrimivexAIView';
 import { CadetDossierView } from './components/CadetDossierView';
 import { WorkshopsView } from './components/WorkshopsView';
-import { UserRole } from './types';
 import { InstructorDashboardView } from './components/InstructorDashboardView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { AboutView } from './components/AboutView';
@@ -42,7 +41,6 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
-  const [userRole, setUserRole] = useState<UserRole>('student');
   const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
@@ -280,8 +278,6 @@ export default function App() {
           cadet={cadet}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-          userRole={userRole}
-          setUserRole={setUserRole}
           themeMode={themeMode}
           setThemeMode={setThemeMode}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
