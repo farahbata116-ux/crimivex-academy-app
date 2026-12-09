@@ -77,11 +77,11 @@ export default function App() {
     showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
   };
 
-  const handleSaveAssessmentResult = async (courseId: string, assessmentId: string, score: number, maxScore: number, feedback: string) => {
+  const handleSaveAssessmentResult = async (courseId: string, assessmentId: string, questionId: string, selectedAnswer: number) => {
     try {
       const tokenResult: any = await authClient.token();
       if (tokenResult.error || !tokenResult.data?.token) throw new Error('Sign in to save your results. Account access is free.');
-      const response = await fetch('/api/student/results', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenResult.data.token}` }, body: JSON.stringify({ courseId, assessmentId, score, maxScore, feedback }) });
+      const response = await fetch('/api/student/results', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenResult.data.token}` }, body: JSON.stringify({ courseId, assessmentId, questionId, selectedAnswer }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to save result.');
       showToast('Assessment result saved securely to your student account.');
