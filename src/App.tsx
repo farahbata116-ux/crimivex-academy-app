@@ -77,7 +77,7 @@ export default function App() {
     showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
   };
 
-  const handleSaveAssessmentResult = async (courseId: string, assessmentId: string, questionId: string, selectedAnswer: number) => {
+  const handleSaveAssessmentResult = async (courseId: string, assessmentId: string, questionId: string, selectedAnswer: number): Promise<boolean> => {
     try {
       const tokenResult: any = await authClient.token();
       if (tokenResult.error || !tokenResult.data?.token) throw new Error('Sign in to save your results. Account access is free.');
@@ -85,7 +85,8 @@ export default function App() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to save result.');
       showToast('Assessment result saved securely to your student account.');
-    } catch (error) { showToast(error instanceof Error ? error.message : 'Sign in to save your results.'); }
+      return true;
+    } catch (error) { showToast(error instanceof Error ? error.message : 'Sign in to save your results.'); return false; }
   };
 
   // Handle Course Enrollment Confirmation
