@@ -1,3 +1,4 @@
+import { ACADEMY_COURSES } from "../../src/data/academyData";
 import { neon } from "@neondatabase/serverless";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
@@ -30,10 +31,18 @@ export default async function handler(req: any, res: any) {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const courseId = String(body.courseId || "").trim();
     const assessmentId = String(body.assessmentId || "").trim();
-    const score = Number(body.score), maxScore = Number(body.maxScore);
-    if (!courseId || !assessmentId || courseId.length>120 || assessmentId.length>120 || !Number.isFinite(score) || !Number.isFinite(maxScore) || maxScore<=0 || score<0 || score>maxScore) return res.status(400).json({error:"Invalid assessment result."});
-    const passed = score / maxScore >= 0.8;
-    const feedback = typeof body.feedback === "string" ? body.feedback.slice(0,2000) : null;
+    const questionId = String(body.questionId || "").trim();
+    const selectedAnswer = Number(body.selectedAnswer);
+    if (!courseId || !assessmentId || !questionId || courseId.length>120 || assessmentId.length>120 || questionId.length>120 || !Number.isInteger(selectedAnswer) || selectedAnswer<0 || selectedAnswer>20) return res.status(400).json({error:"Invalid assessment answer."});
+    const course = ACADEMY_COURSES.find((item: any) => item.id === courseId);
+    const lesson = course?.modules.flatMap((module: any) => module.lessons).find((item: any) => item.id === assessmentId);
+    const question = lesson?.quiz?.find((item: any) => item.id === questionId);
+    if (!question) return res.status(404).json({error:"Assessment question was not found."});
+    if (selectedAnswer >= question.options.length) return res.status(400).json({error:"Selected answer is not valid for this question."});
+    const score = selectedAnswer === question.correctAnswer ? 1 : 0;
+    const maxScore = 1;
+    const passed = score >= 0.8;
+    const feedback = question.explanation;
     const rows = await db`INSERT INTO public.academy_assessment_results (student_user_id, course_id, assessment_id, score, max_score, passed, feedback) VALUES (${id}::uuid, ${courseId}, ${assessmentId}, ${score}, ${maxScore}, ${passed}, ${feedback}) ON CONFLICT (student_user_id, course_id, assessment_id) DO UPDATE SET score=EXCLUDED.score, max_score=EXCLUDED.max_score, passed=EXCLUDED.passed, feedback=EXCLUDED.feedback, submitted_at=now() RETURNING id, course_id, assessment_id, score, max_score, passed, feedback, submitted_at`;
     return res.status(200).json({result:rows[0]});
   } catch (error) {
