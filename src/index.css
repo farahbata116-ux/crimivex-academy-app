@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* CRIMIVEX Academy official palette: blue, gold, grey, yellow and white. */
+@theme {
+  --color-cyan-300: #FFD700;
+  --color-cyan-400: #D4AF37;
+  --color-cyan-500: #009EDB;
+  --color-cyan-600: #007FAF;
+  --color-cyan-700: #006B91;
+  --color-cyan-800: #00516F;
+  --color-cyan-900: #003B52;
+  --color-cyan-950: #002B3B;
+}
+
+
 .video-library { min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .video-library * { box-sizing: border-box; }
 .vl-header { height: 76px; padding: 0 clamp(16px,4vw,64px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(34,211,238,.22); background:rgba(11,12,14,.96); position:sticky; top:0; z-index:20; }
