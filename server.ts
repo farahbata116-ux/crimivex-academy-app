@@ -37,7 +37,7 @@ app.get("/api/health", (req, res) => {
 // AI Case File Analysis Endpoint
 app.post("/api/ai/analyze-case", async (req, res) => {
   try {
-    const { caseTitle, evidenceList, suspectStatement, question } = req.body;
+    const { caseTitle, evidenceList, suspectStatement, question, responseLanguage = "English" } = req.body;
     const ai = getGenAI();
 
     if (!ai) {
@@ -47,7 +47,8 @@ app.post("/api/ai/analyze-case", async (req, res) => {
     }
 
     const prompt = `You are Farah Abdi Hassan, Founder & Instructor at CRIMIVEX Academy.
-Provide an expert educational forensic analysis of the following case:
+Provide an expert educational forensic analysis of the following case.
+Write the complete learner-facing response in ${responseLanguage}. Preserve technical forensic terms where appropriate and briefly explain them in ${responseLanguage}.
 Case Title: ${caseTitle || "Unspecified Case"}
 Evidence Collected: ${JSON.stringify(evidenceList || [])}
 Suspect Statement: ${suspectStatement || "None provided"}
@@ -143,7 +144,7 @@ Respond strictly in valid JSON format matching this schema:
 // AI Interrogation Simulation Endpoint
 app.post("/api/ai/interrogate-suspect", async (req, res) => {
   try {
-    const { suspectName, suspectRole, caseContext, chatHistory, cadetQuestion } = req.body;
+    const { suspectName, suspectRole, caseContext, chatHistory, cadetQuestion, responseLanguage = "English" } = req.body;
     const ai = getGenAI();
 
     if (!ai) {
@@ -159,7 +160,7 @@ Previous Chat History: ${JSON.stringify(chatHistory || [])}
 The cadet asking you a question is an investigator at Crimivex Academy.
 Cadet's Question: "${cadetQuestion}"
 
-Respond in character. Be realistic: if you are guilty or hiding something, show subtle defensive cues, hesitation, or calculated misdirection. If defensive, react accordingly. Keep responses concise (2-4 sentences max).
+Respond in character in ${responseLanguage}. Keep the [EVALUATION: {...}] metadata header in English and preserve its exact JSON keys and structure so the application can parse it. Be realistic: if you are guilty or hiding something, show subtle defensive cues, hesitation, or calculated misdirection. If defensive, react accordingly. Keep responses concise (2-4 sentences max).
 
 Also include a secret JSON metadata header at the end formatted as [EVALUATION: {"deceptionScore": 0-100, "stressLevel": "Low/Medium/High", "microExpression": "brief psychological cue"}].`;
 
@@ -193,7 +194,7 @@ Also include a secret JSON metadata header at the end formatted as [EVALUATION: 
 // AI Academy Tutor Endpoint
 app.post("/api/ai/tutor", async (req, res) => {
   try {
-    const { question, topic } = req.body;
+    const { question, topic, responseLanguage = "English" } = req.body;
     const ai = getGenAI();
 
     if (!ai) {
@@ -206,7 +207,7 @@ app.post("/api/ai/tutor", async (req, res) => {
 The cadet is asking about: Topic: ${topic || "General Forensics & Criminology"}
 Question: "${question}"
 
-Provide an authoritative, detailed educational answer with:
+Provide an authoritative, detailed educational answer in ${responseLanguage}, with:
 - Clear criminological principles and legal standards.
 - Practical application in criminal investigation or court testimony.
 - Key terminology definitions.
