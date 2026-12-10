@@ -244,7 +244,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-5 py-3 flex items-center space-x-2 transition shadow-lg shrink-0"
             >
               <Plus className="w-4 h-4" />
-              <span>CREATE NEW COURSE MODULE</span>
+              <span>CREATE COURSE DRAFT</span>
             </button>
           </div>
 
@@ -465,13 +465,13 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-bold text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
             >
               <Send className="w-4 h-4" />
-              <span>BROADCAST TO ENROLLED CADETS</span>
+              <span>SAVE ANNOUNCEMENT DRAFT</span>
             </button>
 
             {broadcastSent && (
               <div className="p-3 bg-emerald-950 border border-emerald-500 text-emerald-400 font-mono text-xs font-bold uppercase flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>OFFICIAL ACADEMY BROADCAST SENT SUCCESSFULLY TO ALL STUDENTS</span>
+                <span>Draft saved in this browser session. No message was sent.</span>
               </div>
             )}
           </div>
@@ -491,11 +491,11 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               </p>
             </div>
             <button
-              onClick={() => alert("Downloading Official Faculty Summary Report (PDF)...")}
+              disabled
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-100 font-mono text-xs font-bold uppercase px-4 py-2 flex items-center space-x-2 transition"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>EXPORT FACULTY REPORT</span>
+              <span>REPORT EXPORT NOT CONNECTED</span>
             </button>
           </div>
 
@@ -671,7 +671,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                   type="submit"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-5 py-2 uppercase"
                 >
-                  PUBLISH COURSE
+                  SAVE DRAFT — SESSION ONLY
                 </button>
               </div>
             </form>
