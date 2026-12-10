@@ -61,18 +61,18 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
     { id: 'publications', label: 'Books & Publications', icon: <Library className="w-4 h-4" /> },
-    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />,  },
+    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" /> },
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
-    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />,  },
+    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" /> },
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
-    { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />,  },
+    { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" /> },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
-    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />,  },
+    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" /> },
   ];
 
   const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
             CRIMIVEX ACADEMY BRAND IDENTITY
           </span>
           <span className="truncate text-slate-300">
-            Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN
+            Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & CURRICULUM DIRECTOR: FARAH ABDI HASSAN
           </span>
         </div>
         <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
@@ -147,11 +147,10 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'bg-cyan-500 text-black border-cyan-400'
                   : 'bg-zinc-900 text-cyan-400 border-cyan-500/40 hover:bg-cyan-950'
               }`}
-              title="Download Smartphone App (Android APK / iOS PWA)"
+              title="Open the mobile-friendly Academy experience"
             >
               <Smartphone className="w-4 h-4" />
-              <span className="hidden sm:inline">MOBILE APP</span>
-              <span className="bg-cyan-950 text-cyan-400 border border-cyan-500/50 px-1 py-0.2 text-[9px]">APK</span>
+              <span className="hidden sm:inline">MOBILE VIEW</span>
             </button>
 
             {/* Dark / Light Theme Toggle */}
