@@ -61,18 +61,18 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
     { id: 'publications', label: 'Books & Publications', icon: <Library className="w-4 h-4" /> },
-    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />, badge: '100% Free Support' },
+    { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />,  },
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
-    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />, badge: 'Gemini 3.6' },
+    { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />,  },
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
-    { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
+    { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />,  },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
-    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
+    { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />,  },
   ];
 
   const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
