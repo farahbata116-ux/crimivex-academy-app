@@ -69,7 +69,7 @@ export default async function handler(req: any, res: any) {
        award AS (
          INSERT INTO public.sponsorship_awards
            (slot_number, application_id, campaign_code, awarded_by)
-         SELECT available.slot_number, target.id, 'CRIMIDEC26', $7
+         SELECT available.slot_number, target.id, 'CRIMIDEC26', $5
          FROM target
          CROSS JOIN available
          WHERE $4::boolean
@@ -98,7 +98,7 @@ export default async function handler(req: any, res: any) {
        audit AS (
          INSERT INTO public.application_audit_log
            (application_id, actor_email, action, previous_status, new_status, note)
-         SELECT updated.id, $7,
+         SELECT updated.id, $5,
                 CASE WHEN $4::boolean THEN 'sponsorship_awarded' ELSE 'status_changed' END,
                 target.status, updated.status, NULLIF($3, '')
          FROM updated
@@ -110,7 +110,7 @@ export default async function handler(req: any, res: any) {
        FROM updated
        LEFT JOIN award ON true
        WHERE EXISTS (SELECT 1 FROM audit)`,
-      [id, status, note, awardSponsorship, null, null, admin.email]
+      [id, status, note, awardSponsorship, admin.email]
     );
 
     if (!result.length) {
