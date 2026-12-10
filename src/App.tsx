@@ -534,10 +534,24 @@ export default function App() {
           )}
 
           {activeTab === 'instructor-dashboard' && (
-            <InstructorDashboardView
-              courses={courses}
-              onAddCourse={(newC) => setCourses([newC, ...courses])}
-            />
+            learnerProfile?.role === 'instructor' || learnerProfile?.role === 'administrator' ? (
+              <InstructorDashboardView
+                courses={courses}
+                onAddCourse={(newC) => setCourses([newC, ...courses])}
+              />
+            ) : (
+              <section className="mx-auto max-w-3xl border border-amber-500/40 bg-amber-950/20 p-6 text-amber-100">
+                <h2 className="text-lg font-black uppercase tracking-wide">Instructor access restricted</h2>
+                <p className="mt-3 text-sm leading-6">
+                  This portal is reserved for accounts with an authorised instructor or administrator role.
+                  Signing in as a learner does not grant teaching or administrative permissions.
+                </p>
+                <p className="mt-2 text-xs text-amber-200/80">
+                  Role assignment and the remaining privileged dashboard controls are not yet enabled.
+                  Contact the Academy administrator for an authorised review.
+                </p>
+              </section>
+            )
           )}
 
           {activeTab === 'admin-dashboard' && (
