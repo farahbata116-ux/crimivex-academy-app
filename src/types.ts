@@ -96,8 +96,7 @@ export interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
-  correctAnswer: number;
-  explanation: string;
+  // Answer keys and grading explanations are server-only.
 }
 
 export interface Lesson {
