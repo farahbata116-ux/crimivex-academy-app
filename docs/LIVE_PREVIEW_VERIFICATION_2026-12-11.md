@@ -63,3 +63,28 @@ No complete evidence was collected for data retention/export/deletion, legal rev
 8. Keep PR #6 draft and production unchanged until all release gates are evidenced and approved.
 
 **Status:** Selected preview and public security checks passed. Overall Academy completion: **NOT YET VERIFIED**.
+
+
+## Remediation follow-up — 11 December 2026
+
+**Remediation branch:** `fix/public-campaign-visibility-2026-12-11`
+
+### Corrected in source
+- Removed the CRIMIDEC26 campaign banner from the standard public homepage.
+- Removed the standard-homepage promotional-code/referral panel.
+- Kept the dedicated campaign landing route in `src/App.tsx`, which is selected only when the URL contains `?promo=CRIMIDEC26`.
+- Preserved course fee display behavior: configured course fees remain visible; missing fee values display “Pricing not published”. No payment or sponsorship entitlement was changed.
+
+### Endpoint discrepancy
+- The checked preview returned 404 for `/api/credentials/status`.
+- Inspection of the current PR #6 branch found no `api/credentials/status.ts`, no `api/credentials/verify.ts`, and no `CredentialSetupView.tsx`.
+- Therefore this endpoint is not implemented in the current branch, rather than a verified failure inside an existing route. Do not add a public credential-status endpoint or expose secret configuration. A founder-only credentials page and verification contract require a separate reviewed implementation with authenticated access and non-secret status results.
+
+### Retest required
+- Vercel preview build for the remediation branch.
+- Standard homepage must not show the CRIMIDEC26 campaign banner or referral panel.
+- `/?promo=CRIMIDEC26` must continue to show the dedicated campaign landing page.
+- Course cards must continue to show configured fees and “Pricing not published” when a fee is unset.
+- Re-run TypeScript/build checks. No production branch, production database, payment configuration or certificate settings were changed.
+
+**Status:** Source correction committed; deployment and browser retest pending.
