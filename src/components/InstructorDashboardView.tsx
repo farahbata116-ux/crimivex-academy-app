@@ -77,6 +77,9 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
       },
       duration: newDuration,
+      durationHours: 0, // Unknown workload; do not invent an estimate.
+      courseFee: 0, // Zero means unpublished, not free.
+      certificateFee: 0, // Zero means unpublished, not free.
       prerequisites: [],
       totalModules: 0,
       enrolledCount: 0,
