@@ -88,7 +88,6 @@ function buildModules(courseId: string, units: Unit[]): Module[] {
             'Alter the original record to make the conclusion easier.',
             'Treat an AI-generated statement as independently verified evidence.'
           ],
-          correctAnswer: 0,
           explanation: unit.practice
         }]
       }]
