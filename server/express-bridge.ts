@@ -4,6 +4,7 @@ import adminLoginHandler from '../api/admin/login';
 import adminLogoutHandler from '../api/admin/logout';
 import adminApplicationsHandler from '../api/admin/applications';
 import adminRolesHandler from '../api/admin/roles';
+import healthHandler from '../api/health';
 import learnerMeHandler from '../api/learner/me';
 import learnerEnrolmentsHandler from '../api/learner/enrolments';
 import learnerProgressHandler from '../api/learner/progress';
@@ -14,6 +15,8 @@ type Handler = (req: any, res: any) => unknown;
 // Share the same handlers between Vercel Functions and the Express/AI Studio runtime.
 // This avoids separate implementations with different validation or authorization.
 export function registerApiBridge(app: Express) {
+  app.get('/api/health', healthHandler as Handler);
+  app.head('/api/health', healthHandler as Handler);
   app.post('/api/sponsorship', sponsorshipHandler as Handler);
 
   // Slow down repeated administrator password guesses in this process.
