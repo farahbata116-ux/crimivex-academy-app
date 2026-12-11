@@ -27,6 +27,9 @@ CRIMIVEX Academy is an independent educational initiative founded by Farah Abdi 
 - Production: https://crimivex-academy-app-hsdq.vercel.app
 - Source: https://github.com/farahbata116-ux/crimivex-academy-app
 
+## CRIMIVEX Technology integration
+See `docs/CRIMIVEX_TECHNOLOGY_INTEGRATION.md` for the Academy's CRIMIBASE, CRIMIFLARE and CRIMIMAIL integration map and current verification boundaries.
+
 ## Development status
 The Academy is an evolving platform. A successful website response or deployment status does not prove that every backend feature is operational. See `docs/STAGE_1_REPOSITORY_AUDIT_2026-12-05.md` and `docs/STAGE_2_BACKEND_SETUP.md` for verified findings and setup requirements.
 
