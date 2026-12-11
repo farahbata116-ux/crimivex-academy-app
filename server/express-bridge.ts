@@ -3,6 +3,7 @@ import sponsorshipHandler from '../api/sponsorship';
 import adminLoginHandler from '../api/admin/login';
 import adminLogoutHandler from '../api/admin/logout';
 import adminApplicationsHandler from '../api/admin/applications';
+import adminRolesHandler from '../api/admin/roles';
 import learnerMeHandler from '../api/learner/me';
 import learnerEnrolmentsHandler from '../api/learner/enrolments';
 import learnerProgressHandler from '../api/learner/progress';
@@ -35,6 +36,8 @@ export function registerApiBridge(app: Express) {
   app.post('/api/admin/logout', adminLogoutHandler as Handler);
   app.get('/api/admin/applications', adminApplicationsHandler as Handler);
   app.patch('/api/admin/applications', adminApplicationsHandler as Handler);
+  app.get('/api/admin/roles', adminRolesHandler as Handler);
+  app.patch('/api/admin/roles', adminRolesHandler as Handler);
 
   // Learner APIs authenticate every request using a short-lived Neon Managed Auth JWT.
   app.get('/api/learner/me', learnerMeHandler as Handler);
