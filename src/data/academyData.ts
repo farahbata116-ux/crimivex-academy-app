@@ -1,5 +1,5 @@
 import { Course, CaseFile, CadetProfile, LiveWorkshop, CadetBadge } from '../types';
-import { ADDITIONAL_COURSE_CURRICULA } from './additionalCurricula';
+import { ADDITIONAL_COURSE_CURRICULA } from './additionalCurricula.js';
 
 export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
