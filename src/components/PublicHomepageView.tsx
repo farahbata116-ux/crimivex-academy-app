@@ -461,7 +461,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
             <div className="border border-amber-500/40 bg-amber-950/20 p-3 text-amber-200 text-[11px] leading-relaxed">
               Newsletter signup is not connected. This page does not collect or save email addresses.
-            </div>}
+            </div>
           </div>
 
         </div>
