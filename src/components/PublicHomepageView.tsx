@@ -39,20 +39,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   onSelectCourseEnroll,
   onSelectCourseAid
 }) => {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [referralCode] = useState('CRIMIDEC26');
   const [copiedRef, setCopiedRef] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setNewsletterSubscribed(true);
-      setTimeout(() => setNewsletterSubscribed(false), 5000);
-      setNewsletterEmail('');
-    }
-  };
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -147,7 +136,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span className="text-white font-black text-base">Online Learning Platform</span>
             </div>
             <div>
-              <span className="text-slate-500 text-[10px] block uppercase">FOUNDER & INSTRUCTOR</span>
+              <span className="text-slate-500 text-[10px] block uppercase">FOUNDER & CURRICULUM DIRECTOR</span>
               <span className="text-cyan-400 font-bold text-base">Farah Abdi Hassan</span>
             </div>
             <div>
@@ -464,35 +453,15 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-[#111111] p-6 border border-slate-800 space-y-4">
             <h4 className="text-base font-black text-white uppercase flex items-center space-x-2">
               <Mail className="w-5 h-5 text-cyan-400" />
-              <span>ACADEMY NEWSLETTER SUBSCRIPTION</span>
+              <span>NEWSLETTER SERVICE STATUS</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
               Newsletter signup is not connected yet. No email address is currently stored by this form.
             </p>
 
-            {newsletterSubscribed ? (
-              <div className="bg-emerald-950 border border-emerald-600/40 p-3 text-emerald-400 font-bold flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Newsletter signup is not connected. Your email was not saved or subscribed.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your email address..."
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="bg-zinc-950 border border-slate-700 text-white px-3 py-2 outline-none flex-1 text-xs"
-                />
-                <button
-                  type="submit"
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-4 py-2 text-xs"
-                >
-                  SUBSCRIBE
-                </button>
-              </form>
-            )}
+            <div className="border border-amber-500/40 bg-amber-950/20 p-3 text-amber-200 text-[11px] leading-relaxed">
+              Newsletter signup is not connected. This page does not collect or save email addresses.
+            </div>}
           </div>
 
         </div>
