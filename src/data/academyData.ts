@@ -516,6 +516,7 @@ export const COLD_CASES: CaseFile[] = [
         'The file was created on a Linux server'
       ],
       correctIndex: 1,
+      explanation: 'The header offset 0x00 displays "4D 5A" which corresponds to DOS/Windows Executable (MZ) format header. Renaming an executable payload to .png is a common evasion technique.',
     }
   }
 ];
