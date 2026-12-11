@@ -23,11 +23,6 @@ const getGenAI = () => {
   });
 };
 
-// Health Check
-app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", academy: "CRIMIVEX Academy", version: "2.5.0" });
-});
-
 // AI Case File Analysis Endpoint
 app.post("/api/ai/analyze-case", async (req, res) => {
   try {
