@@ -95,9 +95,9 @@ export const AboutView: React.FC = () => {
           </div>
 
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
-            <span className="text-slate-500 text-[10px] uppercase font-bold block">CERTIFICATE VERIFICATION</span>
+            <span className="text-slate-500 text-[10px] uppercase font-bold block">CERTIFICATE REGISTRY</span>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              Secure certificate validation system to support authenticity and verification of issued certificates.
+              The public certificate registry is not yet connected. No certificate is represented as independently verified by this website.
             </p>
           </div>
         </div>
@@ -270,7 +270,7 @@ export const AboutView: React.FC = () => {
             </li>
             <li className="flex items-center space-x-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
-              <span><strong>Accessibility:</strong> 100% Free aid for orphans & disadvantaged students.</span>
+              <span><strong>Accessibility:</strong> Financial assistance requests are considered subject to eligibility review and available funding.</span>
             </li>
             <li className="flex items-center space-x-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
@@ -299,7 +299,7 @@ export const AboutView: React.FC = () => {
           <div className="space-y-4">
             <div className="relative border border-white/20 overflow-hidden bg-zinc-900 group">
               <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
+                src="/director-farah.webp" 
                 alt="Farah Abdi Hassan - Founder & Instructor"
                 className="w-full h-80 object-cover object-top grayscale hover:grayscale-0 transition duration-500"
               />
@@ -319,8 +319,8 @@ export const AboutView: React.FC = () => {
                 <span className="text-red-400 font-bold">farahbata116@gmail.com</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-zinc-500 uppercase">STUDENTS MENTORED</span>
-                <span className="text-white font-bold">1,400+ Global Cadets</span>
+                <span className="text-zinc-500 uppercase">PUBLIC LEARNER COUNT</span>
+                <span className="text-white font-bold">Not published</span>
               </div>
             </div>
           </div>
@@ -355,7 +355,7 @@ export const AboutView: React.FC = () => {
                 <span>INSTRUCTOR BIOGRAPHY</span>
               </h4>
               <p className="text-xs text-zinc-300 font-mono leading-relaxed bg-zinc-900/60 p-4 border border-white/5">
-                Farah Abdi Hassan is the visionary Founder & Lead Instructor of CRIMIVEX Academy. Driven by a passion for accessible legal literacy, forensic truth, and cyber threat awareness, Farah established CRIMIVEX Academy as an independent, text-focused professional learning platform. With extensive background in criminology theories, criminal law frameworks, and digital footprint analysis, Farah designs comprehensive reading curricula, interactive case simulations, and evidence documentation standards.
+                Farah Abdi Hassan is the Founder and Curriculum Director of CRIMIVEX Academy. He develops an independent educational initiative focused on criminology, criminal investigation, forensic science, digital forensics, and cybercrime awareness. His work includes curriculum planning, research, learning resources, and fictional educational case simulations. This profile does not claim a completed degree, professional licence, law-enforcement appointment, or accredited forensic qualification.
               </p>
             </div>
 
@@ -369,12 +369,12 @@ export const AboutView: React.FC = () => {
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Advanced Studies in Criminology</strong>
-                    Focus on crime causation theories, criminal profiling, and societal deterrence models.
+                    <strong className="text-zinc-200 block">Criminology and Criminal Justice Learning</strong>
+                    Academic study and independent learning are ongoing; no completed degree is claimed here.
                   </li>
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Criminal Law & Due Process</strong>
-                    Specializing in rules of evidence, chain of custody protocols, and legal ethics.
+                    <strong className="text-zinc-200 block">Independent Research</strong>
+                    Research interests include investigative methods, evidence documentation, digital forensics, and legal and ethical safeguards.
                   </li>
                 </ul>
               </div>
@@ -383,16 +383,16 @@ export const AboutView: React.FC = () => {
               <div className="bg-zinc-900 border border-white/10 p-4 space-y-3">
                 <div className="flex items-center space-x-2 text-white font-black text-xs uppercase tracking-wider">
                   <FileCheck className="w-4 h-4 text-red-500" />
-                  <span>PROFESSIONAL CERTIFICATIONS</span>
+                  <span>TRAINING AND PROFESSIONAL DEVELOPMENT</span>
                 </div>
                 <ul className="text-[11px] font-mono text-zinc-400 space-y-2">
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Certified Forensic Evidence Specialist</strong>
-                    Expertise in physical trace analysis, latent prints, and scene cordoning.
+                    <strong className="text-zinc-200 block">Documented Learning and Training</strong>
+                    Only credentials supported by their original certificates or provider records should be presented as completed.
                   </li>
                   <li className="border-l-2 border-red-600 pl-2">
-                    <strong className="text-zinc-200 block">Cyber Intelligence & OSINT Analyst</strong>
-                    Specializing in digital forensics headers, OSINT investigations, and threat intelligence.
+                    <strong className="text-zinc-200 block">No Professional Licence Claimed</strong>
+                    CRIMIVEX Academy does not represent its founder as a licensed forensic practitioner or law-enforcement officer.
                   </li>
                 </ul>
               </div>
