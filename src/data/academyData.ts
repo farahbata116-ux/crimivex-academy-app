@@ -92,8 +92,6 @@ Criminology is the scientific study of the nature, extent, management, causes, c
                   'Habeas Corpus',
                   'Stare Decisis'
                 ],
-                correctAnswer: 1,
-                explanation: 'Actus Reus is the physical unlawful act or omission required by law for a crime.'
               }
             ]
           },
@@ -146,8 +144,6 @@ Every transfer of physical evidence must be meticulously documented from the mom
                   'The suspect is automatically acquitted of all charges',
                   'The evidence is transferred to federal jurisdiction'
                 ],
-                correctAnswer: 1,
-                explanation: 'A broken chain of custody creates reasonable doubt regarding tampering, rendering evidence inadmissible.'
               }
             ]
           }
@@ -178,8 +174,6 @@ Robert Agnew expanded Merton's classic Anomie theory to explain how individual e
                 id: 'q101-3',
                 question: 'According to Robert Agnew’s Strain Theory, which adaptation involves accepting cultural goals while using illegal means to achieve them?',
                 options: ['Conformity', 'Innovation', 'Ritualism', 'Retreatism'],
-                correctAnswer: 1,
-                explanation: 'Innovators accept societal goals (e.g. wealth) but adopt illegal means when legitimate avenues are blocked.'
               }
             ]
           }
@@ -350,8 +344,6 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
                   'Agnew\'s Strain Principle',
                   'Merton\'s Anomie Rule'
                 ],
-                correctAnswer: 0,
-                explanation: 'Locard\'s Exchange Principle forms the fundamental basis of physical trace forensic science.'
               }
             ]
           }
@@ -524,7 +516,6 @@ export const COLD_CASES: CaseFile[] = [
         'The file was created on a Linux server'
       ],
       correctIndex: 1,
-      explanation: 'The header offset 0x00 displays "4D 5A" which corresponds to DOS/Windows Executable (MZ) format header. Renaming an executable payload to .png is a common evasion technique.'
     }
   }
 ];
