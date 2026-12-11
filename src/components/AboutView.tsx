@@ -24,7 +24,7 @@ export const AboutView: React.FC = () => {
           <div>
             <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-2">
               <Shield className="w-4 h-4 text-cyan-400" />
-              <span>OFFICIAL ACADEMY OVERVIEW & PROFILE</span>
+              <span>ACADEMY OVERVIEW & PROFILE</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
               CRIMIVEX ACADEMY PROFILE
@@ -54,7 +54,7 @@ export const AboutView: React.FC = () => {
             </h2>
           </div>
           <span className="bg-cyan-500 text-black px-3 py-1 font-black text-xs uppercase tracking-widest">
-            OFFICIAL PROFILE
+            FOUNDER PROFILE
           </span>
         </div>
 
@@ -124,7 +124,7 @@ export const AboutView: React.FC = () => {
             </div>
           </div>
           <span className="bg-cyan-500 text-black px-3 py-1 font-black text-xs uppercase tracking-widest">
-            OFFICIAL TERMS & POLICIES
+            TERMS & POLICIES
           </span>
         </div>
 
@@ -151,7 +151,7 @@ export const AboutView: React.FC = () => {
               CRIMIVEX Academy is not currently an accredited university and does not award bachelor's, master's, doctoral, or other academic degree qualifications.
             </p>
             <p className="text-slate-400 leading-relaxed text-[10px] pt-1">
-              Certificates issued by CRIMIVEX Academy are Certificates of Completion or Professional Training Certificates for the specific course completed. They are not government-recognized academic degrees unless expressly authorized by the relevant regulatory authority.
+              Any future CRIMIVEX Academy certificate will be a course-specific Certificate of Completion, not a government-recognized academic degree or diploma. Issuance remains subject to eligibility controls and an operational registry.
             </p>
           </div>
 
@@ -210,7 +210,7 @@ export const AboutView: React.FC = () => {
               <span>Privacy</span>
             </div>
             <p className="text-slate-300 leading-relaxed text-[11px]">
-              The Academy collects only the information necessary to provide educational services and protect user accounts. Personal information is handled in accordance with the Academy's Privacy Policy.
+              The Academy's forms and account features may process personal information. Users should review the published privacy notice before submitting information; data collection, retention and deletion controls must be verified against the live service.
             </p>
           </div>
 
@@ -226,7 +226,7 @@ export const AboutView: React.FC = () => {
       <div className="bg-amber-950/40 border-2 border-amber-600/50 p-6 text-amber-100 space-y-3">
         <div className="flex items-center space-x-3 text-amber-500 font-black text-sm uppercase tracking-wider">
           <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-          <span>OFFICIAL LEGAL DISCLAIMER & ACADEMIC NOTICE</span>
+          <span>LEGAL DISCLAIMER & ACADEMIC NOTICE</span>
         </div>
         <p className="text-xs md:text-sm font-mono leading-relaxed text-amber-200/90 pl-8">
           "CRIMIVEX Academy is an independent online education and professional training platform. Courses provide skills development and professional learning. Certificates issued by CRIMIVEX Academy are certificates of completion and are not equivalent to government-accredited diplomas or degrees unless formally recognized by relevant authorities."
