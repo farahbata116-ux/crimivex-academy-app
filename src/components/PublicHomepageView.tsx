@@ -19,6 +19,7 @@ import {
   AlertTriangle,
   Star,
   ExternalLink,
+  Gift,
 } from 'lucide-react';
 import { Course } from '../types';
 
