@@ -35,3 +35,15 @@ Status: **BACKEND ENDPOINT IMPLEMENTED — runtime/database authorization tests 
 ## Release status
 
 The endpoint has been committed on `audit/founder-access-publications`. TypeScript/build and database integration tests for this new endpoint must pass before merge. No production deployment or production database change is authorized by this implementation.
+
+
+## Verification evidence — 11 December 2026
+
+- GitHub Actions run `48680696806` passed dependency installation, TypeScript and production build on commit `2008fcaa5b65200f9612959ace2ac5079c67c0e8`.
+- The Vercel preview reached READY.
+- `GET /api/admin/roles` without an administrator cookie returned HTTP 401.
+- The preview Neon branch contains both required role tables and the five-role CHECK constraints.
+- The preview branch has zero role rows and zero role-audit rows.
+- The preview database health endpoint returned connected using read-only `SELECT 1`.
+
+The authenticated positive-path role assignment, audit transaction, invalid-cookie tests and concurrent assignment tests remain outstanding. The endpoint must not be considered fully security-verified until those tests pass.
