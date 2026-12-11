@@ -57,12 +57,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   };
 
   const handleShare = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(verifyUrl);
-      alert('The CRIMIVEX Academy certificate registry is not connected. This preview cannot be shared as an issued or independently verified credential.');
-    } else {
-      alert('The CRIMIVEX Academy certificate registry is not connected. This preview is not an issued credential.');
-    }
+    alert('The CRIMIVEX Academy certificate registry is not connected. This preview cannot be shared as an issued or independently verified credential.');
   };
 
   return (
