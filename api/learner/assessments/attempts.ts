@@ -53,10 +53,16 @@ export default async function handler(req: any, res: any) {
     );
     if (!enrolment.length) return res.status(403).json({ error: 'An approved enrolment is required before submitting an assessment.' });
 
-    const correct = questions.reduce((count, question) => {
-      const answerKey = QUIZ_ANSWER_KEYS[question.id];
-      return count + (Number.isInteger(answerKey) && normalized[question.id] === answerKey ? 1 : 0);
-    }, 0);
+    const hasCompleteAnswerKey = questions.every((question) =>
+      Object.prototype.hasOwnProperty.call(QUIZ_ANSWER_KEYS, question.id)
+    );
+    if (!hasCompleteAnswerKey) {
+      console.error('Assessment answer key missing for configured lesson:', lessonId);
+      return res.status(503).json({ error: 'This assessment is temporarily unavailable. No attempt was recorded.' });
+    }
+    const correct = questions.reduce((count, question) =>
+      count + (normalized[question.id] === QUIZ_ANSWER_KEYS[question.id] ? 1 : 0), 0
+    );
     const score = Math.round((correct / questions.length) * 10000) / 100;
     const passed = score >= 80;
     const rows = await sql.query(
