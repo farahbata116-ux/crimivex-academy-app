@@ -50,7 +50,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(certJson, null, 2));
     const anchor = document.createElement('a');
     anchor.setAttribute("href", dataStr);
-    anchor.setAttribute("download", `CRIMIVEX_Certificate_${certificate.certId}.json`);
+    anchor.setAttribute("download", `CRIMIVEX_Certificate_Preview_${certificate.certId}.json`);
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
