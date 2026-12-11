@@ -1,5 +1,6 @@
 import { requireLearner, learnerDb } from '../../_lib/learner-auth.js';
 import { ACADEMY_COURSES } from '../../../src/data/academyData.js';
+import { QUIZ_ANSWER_KEYS } from '../../_lib/quiz-answer-keys.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -52,7 +53,10 @@ export default async function handler(req: any, res: any) {
     );
     if (!enrolment.length) return res.status(403).json({ error: 'An approved enrolment is required before submitting an assessment.' });
 
-    const correct = questions.reduce((count, question) => count + (normalized[question.id] === question.correctAnswer ? 1 : 0), 0);
+    const correct = questions.reduce((count, question) => {
+      const answerKey = QUIZ_ANSWER_KEYS[question.id];
+      return count + (Number.isInteger(answerKey) && normalized[question.id] === answerKey ? 1 : 0);
+    }, 0);
     const score = Math.round((correct / questions.length) * 10000) / 100;
     const passed = score >= 80;
     const rows = await sql.query(
