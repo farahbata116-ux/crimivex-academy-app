@@ -9,7 +9,6 @@ import {
   Sparkles, 
   CreditCard, 
   Share2, 
-  Copy, 
   Mail, 
   FileText, 
   FlaskConical, 
@@ -20,7 +19,6 @@ import {
   AlertTriangle,
   Star,
   ExternalLink,
-  Gift
 } from 'lucide-react';
 import { Course } from '../types';
 
