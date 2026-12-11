@@ -268,7 +268,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Level: <strong>{course.level}</strong></span>
                   </div>
                   <div className="flex justify-between text-slate-400 text-[11px]">
-                    <span>Assessment: <strong>Quizzes & Capstone Exam</strong></span>
+                    <span>Assessment: <strong>Course-specific learning checks</strong></span>
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-cyan-400 font-bold text-[11px]">
@@ -347,7 +347,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-white block text-sm">Interactive Forensic Science Laboratory</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Hands-on digital simulators for physical trace identification, latent fingerprint development, and cyber threat intelligence.
+                  Interactive educational simulations introducing forensic concepts and digital investigation awareness; no real evidence is examined.
                 </p>
               </div>
             </li>
@@ -379,9 +379,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-white block text-sm">Gamified XP & Cadet Ranks</strong>
+                <strong className="text-white block text-sm">Learning progress indicators</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Earn XP, streak badges, and rank advancement from Cadet Level 1 up to Senior Forensic Specialist.
+                  Progress indicators may be demonstration-only until learner progress persistence is fully verified.
                 </p>
               </div>
             </li>
