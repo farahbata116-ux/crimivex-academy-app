@@ -100,7 +100,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           
           <div className="inline-flex items-center space-x-2 bg-zinc-950 border border-cyan-500/40 px-3 py-1 font-mono text-xs text-cyan-400 font-bold uppercase tracking-widest">
             <Shield className="w-4 h-4 text-cyan-400 fill-cyan-950/50" />
-            <span>CRIMIVEX ACADEMY • OFFICIAL ONLINE TRAINING PLATFORM</span>
+            <span>CRIMIVEX ACADEMY • INDEPENDENT EDUCATIONAL INITIATIVE</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight leading-none">
@@ -112,7 +112,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           </p>
 
           <p className="text-slate-300 font-mono text-xs md:text-sm leading-relaxed max-w-3xl">
-            Welcome to <strong>CRIMIVEX Academy</strong>—an independent online professional training platform specializing in criminology, criminal justice, forensic science, and cybersecurity. Designed for aspiring legal scholars, forensic investigators, law enforcement officers, and cyber intelligence practitioners worldwide.
+            Welcome to <strong>CRIMIVEX Academy</strong>—an independent educational initiative developing structured learning resources and interactive simulations in criminology, criminal justice, forensic science, and digital forensics. All materials are educational and do not confer professional authority or accreditation.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -152,11 +152,11 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">CERTIFICATE VERIFICATION</span>
-              <span className="text-emerald-400 font-black text-base">Secure Verification System</span>
+              <span className="text-amber-400 font-black text-base">Not yet connected</span>
             </div>
             <div>
               <span className="text-slate-500 text-[10px] block uppercase">LEARNING SUPPORT</span>
-              <span className="text-cyan-400 font-black text-base">100% Support Program</span>
+              <span className="text-cyan-400 font-black text-base">Assistance by review</span>
             </div>
           </div>
 
@@ -184,7 +184,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         </div>
 
         <p className="text-xs md:text-sm text-slate-300 font-mono leading-relaxed">
-          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced academic modules, interactive crime scene investigation laboratories, cold case analysis tasks, and verifiable completion credentials.
+          CRIMIVEX Academy is an independent educational initiative founded by <strong>Farah Abdi Hassan</strong>. It provides structured learning materials, fictional case exercises, and educational forensic simulations. It is not an operational forensic laboratory, and its online certificate registry is not yet connected.
         </p>
 
         {/* 4 Pillars */}
@@ -215,17 +215,17 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>FORENSIC LAB SIM</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Interactive physical trace analysis, latent fingerprint powder development, and OSINT digital forensics tool.
+              Educational simulations covering forensic concepts, evidence documentation, and digital investigation awareness; these are not real laboratory examinations.
             </p>
           </div>
 
           <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2 font-mono text-xs">
             <div className="text-yellow-400 font-bold flex items-center space-x-2">
               <Award className="w-4 h-4" />
-              <span>VERIFIABLE CREDENTIALS</span>
+              <span>CERTIFICATE STATUS</span>
             </div>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Public QR verification ledger preventing transcript fraud with unique document identification codes.
+              The certificate registry is not yet connected. Certificate references cannot currently be independently verified online.
             </p>
           </div>
         </div>
@@ -275,7 +275,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
                 <div className="bg-zinc-950 p-3 border border-slate-800 font-mono text-xs space-y-1">
                   <div className="flex justify-between text-slate-400 text-[11px]">
-                    <span>Modules: <strong>{course.totalModules || 10} Modules</strong></span>
+                    <span>Modules: <strong>{course.totalModules} Modules</strong></span>
                     <span>Level: <strong>{course.level}</strong></span>
                   </div>
                   <div className="flex justify-between text-slate-400 text-[11px]">
@@ -283,7 +283,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-cyan-400 font-bold text-[11px]">
-                    Certificate: Official Digital Credential of Completion
+                    Certificate registry: Not yet connected
                   </div>
                 </div>
               </div>
@@ -292,8 +292,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 <div>
                   <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-white font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-cyan-400 font-normal ml-1">(Free with Support)</span>
+                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'Pricing not published'}
                   </span>
                 </div>
 
@@ -379,9 +378,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-white block text-sm">Verifiable Digital Certificates</strong>
+                <strong className="text-white block text-sm">Certificate status</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Every graduate receives an official CRIMIVEX certificate of completion featuring cryptographic hashes for instant employer verification.
+                  Certificate issuance and public verification remain disabled until learner eligibility checks and an authorized registry are implemented and tested.
                 </p>
               </div>
             </li>
@@ -403,9 +402,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-white block text-sm">Direct Instructor Guidance</strong>
+                <strong className="text-white block text-sm">Founder-led curriculum</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Direct contact with Founder & Instructor Farah Abdi Hassan via the online cadet portal.
+                  Curriculum development is led by Farah Abdi Hassan. A live tutoring or mentoring service is not currently advertised.
                 </p>
               </div>
             </li>
@@ -468,13 +467,13 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>ACADEMY NEWSLETTER SUBSCRIPTION</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
-              Subscribe to receive new course releases, forensic lab updates, and masterclass schedules directly to your inbox.
+              Newsletter signup is not connected yet. No email address is currently stored by this form.
             </p>
 
             {newsletterSubscribed ? (
               <div className="bg-emerald-950 border border-emerald-600/40 p-3 text-emerald-400 font-bold flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Thank you! You are subscribed to CRIMIVEX Academy news.</span>
+                <span>Newsletter signup is not connected. Your email was not saved or subscribed.</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="flex gap-2">
