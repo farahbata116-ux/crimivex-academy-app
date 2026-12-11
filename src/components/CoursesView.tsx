@@ -411,13 +411,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             {q.options.map((option, oIdx) => {
                               const isSelected = selectedAnswers[q.id] === oIdx;
                               let btnClass = 'bg-black border-white/10 text-zinc-300 hover:border-red-600';
-                              if (quizSubmitted) {
-                                if (oIdx === q.correctAnswer) {
-                                  btnClass = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-bold';
-                                } else if (isSelected && oIdx !== q.correctAnswer) {
-                                  btnClass = 'bg-rose-950 border-rose-500 text-rose-200';
-                                }
-                              } else if (isSelected) {
+                              if (isSelected) {
                                 btnClass = 'bg-red-600 border-red-600 text-white font-black';
                               }
 
@@ -438,16 +432,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           </div>
 
                           {quizSubmitted && (
-                            <div className={`p-4 text-xs space-y-1 ${
-                              selectedAnswers[q.id] === q.correctAnswer
-                                ? 'bg-emerald-950 border border-emerald-500 text-emerald-200'
-                                : 'bg-rose-950 border border-rose-500 text-rose-200'
-                            }`}>
-                              <p className="font-black uppercase tracking-widest">
-                                {selectedAnswers[q.id] === q.correctAnswer ? '✓ CORRECT ANSWER' : '✗ INCORRECT ANSWER'}
-                              </p>
-                              <p className="text-zinc-300 text-[11px] font-mono">{q.explanation}</p>
-                            </div>
+                            <p className="text-[10px] text-zinc-400 uppercase tracking-wide">Response submitted for server-side grading.</p>
                           )}
                         </div>
                       ))}
