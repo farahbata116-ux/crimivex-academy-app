@@ -235,13 +235,7 @@ export default function App() {
     answers: Record<string, number>
   ): Promise<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean; error?: string }> => {
     if (!learnerSessionUser) {
-      const course = courses.find((item) => item.id === courseId);
-      const lesson = course?.modules.flatMap((module) => module.lessons).find((item) => item.id === lessonId);
-      const questions = lesson?.quiz || [];
-      if (!questions.length) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'This lesson has no assessment.' };
-      const correctAnswers = questions.filter((question) => answers[question.id] === question.correctAnswer).length;
-      const scorePercent = Math.round((correctAnswers / questions.length) * 10000) / 100;
-      return { scorePercent, passed: scorePercent >= 80, correctAnswers, totalQuestions: questions.length, isPreview: true };
+      return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Sign in and enrol in this course to submit an assessed attempt. Preview mode does not grade quizzes.' };
     }
     const activeToken = await getFreshLearnerToken();
     if (!activeToken) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Your sign-in has expired. Please sign in again.' };
