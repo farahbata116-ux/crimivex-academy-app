@@ -43,7 +43,7 @@ export interface CertificateRecord {
   verificationHash: string;
   instructorName: string;
   instructorTitle: string;
-  status: 'Valid' | 'Revoked';
+  status: 'Preview' | 'Valid' | 'Revoked';
 }
 
 export type AcademyTab = 
