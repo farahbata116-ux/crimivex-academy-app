@@ -6,6 +6,7 @@ on:
       - audit/founder-access-publications
   pull_request:
     branches:
+      - main
       - audit/founder-access-publications
   workflow_dispatch:
 
