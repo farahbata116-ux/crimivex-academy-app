@@ -40,8 +40,6 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   onSelectCourseAid
 }) => {
   const [copiedLink, setCopiedLink] = useState(false);
-  const [referralCode] = useState('CRIMIDEC26');
-  const [copiedRef, setCopiedRef] = useState(false);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -49,11 +47,6 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
     setTimeout(() => setCopiedLink(false), 3000);
   };
 
-  const handleCopyReferral = () => {
-    navigator.clipboard.writeText(`${window.location.origin}/?promo=${referralCode}`);
-    setCopiedRef(true);
-    setTimeout(() => setCopiedRef(false), 3000);
-  };
 
   // Core 4 Featured Courses requested
   const featuredCourses = courses.slice(0, 4);
@@ -61,28 +54,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   return (
     <div className="space-y-12 animate-fadeIn text-left font-sans">
       
-      {/* 1. December 2026 Campaign */}
-      <div className="bg-gradient-to-r from-cyan-950 via-zinc-950 to-black border-2 border-cyan-400/60 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono shadow-xl">
-        <div className="space-y-2 text-slate-200">
-          <span className="inline-block bg-cyan-400 text-black px-3 py-1 font-black uppercase text-[10px] tracking-widest">
-            DECEMBER 2026 • FIRST 10 ELIGIBLE LEARNERS
-          </span>
-          <h2 className="text-xl md:text-2xl text-white font-black uppercase">Training-fee sponsorship campaign</h2>
-          <p className="text-slate-300 font-bold max-w-2xl">
-            Apply using promotional code <strong className="text-cyan-300">CRIMIDEC26</strong> to be considered for 100% training-fee sponsorship. Limited to 10 eligible learners; applications are subject to review and confirmation.
-          </p>
-          <p className="text-[10px] text-slate-400">The code records campaign interest only. It does not guarantee approval, automatically waive fees, or cover certificate charges.</p>
-        </div>
-        <button
-          onClick={onOpenRegister}
-          className="bg-cyan-400 hover:bg-cyan-300 text-black font-black uppercase px-5 py-3 text-xs tracking-wider shrink-0 transition flex items-center space-x-2"
-        >
-          <span>APPLY WITH PROMO CODE</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* 2. Hero Section */}
+      {/* 1. Hero Section */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-8 md:p-12 relative overflow-hidden shadow-2xl">
         <div className="absolute -right-20 -top-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-4xl space-y-6">
@@ -427,28 +399,6 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
-          {/* Referral Link Generator */}
-          <div className="bg-[#111111] p-6 border border-slate-800 space-y-4">
-            <h4 className="text-base font-black text-white uppercase flex items-center space-x-2">
-              <Gift className="w-5 h-5 text-cyan-400" />
-              <span>DECEMBER 2026 PROMOTIONAL CODE</span>
-            </h4>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
-            </p>
-
-            <div className="bg-zinc-950 p-3 border border-slate-700 flex items-center justify-between">
-              <span className="text-cyan-400 font-bold font-mono">CODE: {referralCode}</span>
-              <button
-                onClick={handleCopyReferral}
-                className="bg-cyan-500 hover:bg-cyan-400 text-black font-black px-3 py-1 uppercase text-[10px] flex items-center space-x-1"
-              >
-                <Copy className="w-3 h-3" />
-                <span>{copiedRef ? 'COPIED' : 'COPY PROMO LINK'}</span>
-              </button>
-            </div>
-          </div>
-
           {/* Newsletter Subscription */}
           <div className="bg-[#111111] p-6 border border-slate-800 space-y-4">
             <h4 className="text-base font-black text-white uppercase flex items-center space-x-2">
