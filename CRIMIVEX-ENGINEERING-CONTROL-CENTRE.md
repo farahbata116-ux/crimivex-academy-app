@@ -138,3 +138,26 @@ Migration 002 preflight passed against the Neon branch `preview/crimivex-audit-b
 - The first Vercel deployment attempt was against the earlier 14-function commit and failed the Hobby plan function-count limit. The retry after consolidation was rejected by Vercel's 100-deployments-per-day API quota (HTTP 402; retry after 24 hours). The plan was not upgraded.
 - The production alias still points at the older `main` deployment, commit `c167918f8596fd3276daa28adc8f5e8fe35d2b42`. It serves the starter HTML title and has no `/api/health` function. This is not the integration release candidate.
 - No merge to main, production migration or production deployment has occurred.
+
+
+## 13. CRIMIVEX Technology environment ownership
+
+The environment architecture is now recorded in [docs/CRIMIVEX_TECHNOLOGY_ENVIRONMENT_ARCHITECTURE.md](docs/CRIMIVEX_TECHNOLOGY_ENVIRONMENT_ARCHITECTURE.md). CRIMIVEX Technology is the owner of the environment model and operating controls; GitHub, Vercel and Neon remain the connected infrastructure providers.
+
+The five logical environments are Development, QA, Preview/Staging, Production and Recovery. This is an approved architecture definition, not a claim that all five environments have been provisioned.
+
+### Live configuration findings to resolve
+
+- The Vercel project `crimivex-academy-app-hsdq` reports `live: false`.
+- The latest observed READY deployment points to commit `66ee4fc525f2172fc71688ab6adb6cf5a6f37523`; the health-check correction commit `9b1a823f97b708f0084fd70d850f725209251dfa` is newer and is not yet evidenced as deployed.
+- Preview database variables were found associated with `crimivex-audit-branding-dec-2026`, not the active `integration/quality-review-on-backend` branch. The branch-filtered environment query for the integration branch returned no variables.
+- The isolated Neon preview branch has migration 002 applied. The inspected `crimivex_app` role has 11 DELETE grants across Academy and sponsorship tables; do not revoke permissions blindly. Map application SQL operations first, then create/test a least-privilege role on the isolated preview branch.
+- The last observed Vercel deployment API quota rejection prevents relying on manual deployment creation until quota availability is rechecked.
+
+### Next execution order
+
+1. Reconcile the Vercel Preview variable-to-branch mapping without decrypting or exposing any secret.
+2. Confirm the intended Neon branch and database role for integration/QA; test a least-privilege role on isolated preview only.
+3. Deploy the current integration head through the connected GitHub-to-Vercel workflow when quota permits; verify the exact commit and both `/api/health` and `/api/health?deep=1`.
+4. Provision and accept Development, QA and Staging separately; preserve Production and Recovery as protected until their controls and restore tests are evidenced.
+5. Update this register only with commit-linked and provider-backed evidence. No production release is authorized by this documentation change.
