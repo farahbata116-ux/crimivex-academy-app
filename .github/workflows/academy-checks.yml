@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - audit/founder-access-publications
+      - integration/quality-review-on-backend
   pull_request:
     branches:
       - main
