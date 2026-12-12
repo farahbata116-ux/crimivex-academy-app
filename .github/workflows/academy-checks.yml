@@ -29,13 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Emit generated lockfile for controlled commit
-        run: |
-          echo CRIMIVEX_LOCKFILE_BASE64_BEGIN
-          base64 -w 76 package-lock.json
-          echo
-          echo CRIMIVEX_LOCKFILE_BASE64_END
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: TypeScript check
         run: npm run lint
       - name: Automated regression tests
