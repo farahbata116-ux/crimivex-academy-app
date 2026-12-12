@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, User, Mail, Lock, LogOut, Loader2 } from 'lucide-react';
+import { X, ShieldCheck, Mail, Lock, LogOut, Loader2 } from 'lucide-react';
 import { authClient } from '../auth-client';
 
 type SessionUser = { id: string; email: string; name: string };
@@ -17,24 +17,24 @@ interface LearnerAccessModalProps {
 export const LearnerAccessModal: React.FC<LearnerAccessModalProps> = ({
   isOpen, onClose, sessionUser, profile, onAuthenticated, onSignedOut,
 }) => {
-  const [mode, setMode] = useState<'signin' | 'signup'>('signup');
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [financialStatus, setFinancialStatus] = useState('Standard Cadet');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
   if (!isOpen) return null;
 
-  const completeProfile = async (token: string, user: SessionUser, displayName: string) => {
+  const completeProfile = async (token: string, user: SessionUser) => {
     const response = await fetch('/api/learner/me', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ displayName: displayName || user.name || user.email.split('@')[0], financialStatus }),
+      body: JSON.stringify({
+        displayName: user.name || user.email.split('@')[0],
+        financialStatus: 'Standard Cadet',
+      }),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Unable to save your learner profile.');
+    if (!response.ok) throw new Error(result.error || 'Unable to load your learner profile.');
     onAuthenticated(token, user, result.profile);
   };
 
@@ -47,29 +47,24 @@ export const LearnerAccessModal: React.FC<LearnerAccessModalProps> = ({
     setBusy(true);
     setMessage('');
     try {
-      if (mode === 'signup') {
-        const created = await authClient.signUp.email({ name: name.trim(), email: email.trim().toLowerCase(), password });
-        if (created.error) throw new Error(created.error.message || 'Account creation failed.');
-      } else {
-        const signedIn = await authClient.signIn.email({ email: email.trim().toLowerCase(), password });
-        if (signedIn.error) throw new Error(signedIn.error.message || 'Sign-in failed.');
-      }
+      const signedIn = await authClient.signIn.email({ email: email.trim().toLowerCase(), password });
+      if (signedIn.error) throw new Error(signedIn.error.message || 'Sign-in failed.');
       const sessionResult = await authClient.getSession();
       if (sessionResult.error || !sessionResult.data?.session || !sessionResult.data?.user) {
-        throw new Error(sessionResult.error?.message || 'Your account was created, but a session could not be confirmed. Sign in to continue.');
+        throw new Error(sessionResult.error?.message || 'Your session could not be confirmed. Please sign in again.');
       }
-      const user = {
+      const user: SessionUser = {
         id: sessionResult.data.user.id,
         email: sessionResult.data.user.email,
-        name: sessionResult.data.user.name || name.trim() || sessionResult.data.user.email.split('@')[0],
+        name: sessionResult.data.user.name || sessionResult.data.user.email.split('@')[0],
       };
       const tokenResult = await authClient.token();
       if (tokenResult.error || !tokenResult.data?.token) {
         throw new Error(tokenResult.error?.message || 'Could not obtain a secure learner access token.');
       }
-      await completeProfile(tokenResult.data.token, user, name.trim() || user.name);
+      await completeProfile(tokenResult.data.token, user);
       setPassword('');
-      setMessage('Your CRIMIVEX learner profile is ready.');
+      setMessage('You are signed in to CRIMIVEX Academy.');
       onClose();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Unable to complete sign-in.');
@@ -115,22 +110,15 @@ export const LearnerAccessModal: React.FC<LearnerAccessModalProps> = ({
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-4">
-            <p className="text-xs text-zinc-400 leading-relaxed">Create a learner account or sign in. Your account is separate from financial-assistance applications and does not automatically enrol you in paid courses.</p>
-            {mode === 'signup' && (
-              <label className="block space-y-1"><span className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Full name</span><span className="relative block"><User className="absolute left-3 top-3 w-4 h-4 text-zinc-500" /><input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)} className="w-full bg-black border border-white/15 py-3 pl-10 pr-3 text-sm outline-none focus:border-[#009EDB]" placeholder="Your full name" /></span></label>
-            )}
+            <p className="text-xs text-zinc-400 leading-relaxed">New learner registration is temporarily paused while the privacy and account procedures are finalized. Existing account holders may sign in. Signing in does not automatically enrol you in a course or approve financial assistance.</p>
             <label className="block space-y-1"><span className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Email</span><span className="relative block"><Mail className="absolute left-3 top-3 w-4 h-4 text-zinc-500" /><input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full bg-black border border-white/15 py-3 pl-10 pr-3 text-sm outline-none focus:border-[#009EDB]" placeholder="you@example.com" /></span></label>
-            <label className="block space-y-1"><span className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Password</span><span className="relative block"><Lock className="absolute left-3 top-3 w-4 h-4 text-zinc-500" /><input required type="password" minLength={8} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} className="w-full bg-black border border-white/15 py-3 pl-10 pr-3 text-sm outline-none focus:border-[#009EDB]" placeholder="At least 8 characters" /></span></label>
-            {mode === 'signup' && (
-              <label className="block space-y-1"><span className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Financial category (optional)</span><select value={financialStatus} onChange={e=>setFinancialStatus(e.target.value)} className="w-full bg-black border border-white/15 px-3 py-3 text-sm"><option>Standard Cadet</option><option>Orphan Student</option><option>Person with Disability (PWD)</option><option>Financially Disadvantaged</option></select></label>
-            )}
+            <label className="block space-y-1"><span className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Password</span><span className="relative block"><Lock className="absolute left-3 top-3 w-4 h-4 text-zinc-500" /><input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full bg-black border border-white/15 py-3 pl-10 pr-3 text-sm outline-none focus:border-[#009EDB]" placeholder="Your password" /></span></label>
             {message && <p role="alert" className="text-xs text-amber-300 bg-amber-950/30 border border-amber-700/40 p-3">{message}</p>}
-            <button disabled={busy} type="submit" className="w-full bg-[#009EDB] text-black px-4 py-3 font-black uppercase tracking-wider text-sm disabled:opacity-50 flex items-center justify-center gap-2">{busy && <Loader2 className="w-4 h-4 animate-spin" />}{busy ? 'Please wait…' : mode==='signup'?'Create learner account':'Sign in'}</button>
-            <button type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setMessage('');}} className="w-full text-xs text-[#009EDB] underline underline-offset-4">{mode==='signup'?'Already have an account? Sign in':'New to CRIMIVEX? Create an account'}</button>
+            <button disabled={busy} type="submit" className="w-full bg-[#009EDB] text-black px-4 py-3 font-black uppercase tracking-wider text-sm disabled:opacity-50 flex items-center justify-center gap-2">{busy && <Loader2 className="w-4 h-4 animate-spin" />}{busy ? 'Please wait…' : 'Sign in'}</button>
           </form>
         )}
         {message && sessionUser && <p role="status" className="text-xs text-amber-300 mt-4">{message}</p>}
-        <p className="text-[10px] text-zinc-500 mt-6 leading-relaxed">CRIMIVEX Academy is an independent educational initiative. Account creation does not represent accreditation or paid-course access.</p>
+        <p className="text-[10px] text-zinc-500 mt-6 leading-relaxed">CRIMIVEX Academy is an independent educational initiative. Account access does not represent accreditation, paid-course access or a certificate award.</p>
       </section>
     </div>
   );
