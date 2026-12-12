@@ -69,3 +69,12 @@ test('consolidated admin and AI dispatchers preserve endpoint method guards', as
   await aiRouter({ method: 'POST', query: { route: 'unknown' } }, unknownRes);
   assert.equal(unknownRes.statusCode, 404);
 });
+
+
+test('learner access UI does not collect new-registration or financial-category data while sign-up is paused', async () => {
+  const source = await readFile(new URL('../src/components/LearnerAccessModal.tsx', import.meta.url), 'utf8');
+  assert.match(source, /New learner registration is temporarily paused/i);
+  assert.match(source, /authClient\.signIn\.email/);
+  assert.doesNotMatch(source, /authClient\.signUp/);
+  assert.doesNotMatch(source, /financialStatus|Financial category|Create learner account/);
+});
