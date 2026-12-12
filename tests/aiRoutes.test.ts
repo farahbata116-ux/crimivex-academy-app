@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import analyzeCase from '../api/ai/analyze-case';
-import generateCase from '../api/ai/generate-case';
-import interrogate from '../api/ai/interrogate-suspect';
-import tutor from '../api/ai/tutor';
+import analyzeCase from '../server/handlers/ai/analyze-case';
+import generateCase from '../server/handlers/ai/generate-case';
+import interrogate from '../server/handlers/ai/interrogate-suspect';
+import tutor from '../server/handlers/ai/tutor';
 import sponsorship from '../api/sponsorship';
-import adminApplications from '../api/admin/applications';
-import adminLogin from '../api/admin/login';
+import adminApplications from '../server/handlers/admin/applications';
+import adminLogin from '../server/handlers/admin/login';
 
 function mockResponse() {
   const response: any = {
