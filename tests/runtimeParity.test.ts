@@ -4,6 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { registerApiBridge } from '../server/express-bridge';
 import adminRouter from '../api/admin-router';
 import aiRouter from '../api/ai-router';
+import learnerMe from '../api/learner/me';
+import learnerEnrolments from '../api/learner/enrolments';
+import learnerProgress from '../api/learner/progress';
+import learnerAttempts from '../api/learner/assessments/attempts';
 
 test('Express runtime routes all AI requests through the shared gated handlers', () => {
   const routes = new Set<string>();
@@ -77,4 +81,23 @@ test('learner access UI does not collect new-registration or financial-category 
   assert.match(source, /authClient\.signIn\.email/);
   assert.doesNotMatch(source, /authClient\.signUp/);
   assert.doesNotMatch(source, /financialStatus|Financial category|Create learner account/);
+});
+
+
+test('authenticated learner endpoints reject anonymous requests without caching responses', async () => {
+  const handlers = [learnerMe, learnerEnrolments, learnerProgress, learnerAttempts];
+  for (const handler of handlers) {
+    const response: any = {
+      statusCode: 200,
+      headers: {} as Record<string, string>,
+      body: undefined,
+      setHeader(name: string, value: string) { this.headers[name] = value; return this; },
+      status(code: number) { this.statusCode = code; return this; },
+      json(value: unknown) { this.body = value; return this; },
+    };
+    await handler({ method: 'GET', headers: {} }, response);
+    assert.equal(response.statusCode, 401);
+    assert.equal(response.headers['Cache-Control'], 'no-store');
+    assert.equal(response.headers['X-Content-Type-Options'], 'nosniff');
+  }
 });
