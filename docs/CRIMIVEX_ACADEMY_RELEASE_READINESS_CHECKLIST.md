@@ -125,3 +125,13 @@ This addendum supersedes stale branch/run references above where they conflict. 
 - [ ] Verify live deployment, health endpoint, runtime logs, environment configuration and rollback on the latest release candidate.
 
 **Current release decision remains: NOT PRODUCTION-READY.** Passing CI verifies the configured automated checks only. It does not establish operational hosting, configured credentials, privacy-law compliance, external provider delivery, production backups or end-to-end live user journeys.
+
+
+### Additional cross-runtime security fixes
+
+- [x] Enforce `CRIMIVEX_APPLICATION_INTAKE_ENABLED=true` in the sponsorship API itself, before database access; a configured database can no longer accidentally enable public intake.
+- [x] Ignore client-supplied supporting-document metadata in the application insert; the current application flow does not accept supporting files.
+- [x] Remove duplicate direct-Gemini endpoints from the Express/AI Studio server entry point.
+- [x] Route Express AI requests through the same shared handlers as Vercel, preserving the explicit AI feature gate and input validation.
+- [x] Add regression tests for intake kill-switch behavior and Express/serverless route parity.
+- [ ] Verify the full application against a configured staging database and auth provider; code-level tests do not prove remote service configuration.
