@@ -1,0 +1,109 @@
+# CRIMIVEX Technology — Engineering Control Centre
+
+**Document status:** Initial control register  
+**Repository:** `farahbata116-ux/crimivex-academy-app`  
+**Working branch:** `integration/quality-review-on-backend`  
+**Control principle:** Identify → Assign → Solve → Test → Verify → Close
+
+## 1. Purpose and authority
+
+This register assigns every currently identified engineering workstream to a CRIMIVEX Technology component. It is the working control document for resolving defects, missing configuration, integration work and release gates.
+
+This document does not claim that CRIMIBASE, CRIMIFLARE or CRIMIMAIL are already deployed as independent production services. They are the designated engineering components and ownership boundaries. Implementation evidence must be attached before any item is marked resolved.
+
+## 2. Non-negotiable engineering safeguards
+
+- Preserve the existing CRIMIVEX Academy; do not rebuild or duplicate it.
+- Preserve existing courses, learner records, dashboards, assessments, certificates and integrations.
+- Work on the isolated integration branch until reconciliation and release gates pass.
+- Do not merge to `main`, run production migrations, activate payments or deploy production without explicit release approval.
+- Never invent credentials, environment configuration, test results, users, certificates, partnerships or deployments.
+- Do not close a task because code was written. Close it only when its acceptance criteria pass and evidence is recorded.
+- Keep secrets out of source control, logs and this register.
+
+## 3. Status definitions
+
+| Status | Meaning | Required next action |
+|---|---|---|
+| PROBLEM | A reproducible defect or unsafe implementation exists | Record reproduction, root cause, fix and regression test |
+| PENDING | A specific dependency, decision, credential or external configuration is missing | Name the exact dependency, owner and safe workaround |
+| QUEUED | Work is understood but awaits a named prerequisite or priority slot | Record prerequisite and execution order |
+| IN PROGRESS | A change is actively being implemented | Record branch, commit and test plan |
+| VERIFY | Implementation exists; acceptance evidence is incomplete | Run the specified test and attach its result |
+| RESOLVED | Acceptance criteria passed with evidence | Record evidence link and closure date |
+| BLOCKED EXTERNAL | Only an external account owner/provider can perform the next step | State exact action required; do not disguise as an engineering defect |
+
+No task may remain in PROBLEM, PENDING or QUEUED without a root cause/dependency, responsible component, solution and next action.
+
+## 4. Current evidence baseline
+
+Last recorded GitHub state checked for this register:
+
+- Integration branch: `integration/quality-review-on-backend`
+- Branch head: `61766e9915cf2058a690fd214f12f4cf166e1561`
+- Pull request: #8, open and draft, targeting `audit/founder-access-publications`
+- Recorded Actions run: [48913233592](https://github.com/farahbata116-ux/crimivex-academy-app/actions/runs/48913233592), conclusion `success`
+- Reported checks in that run: `npm ci`, TypeScript check, 14 automated tests and Vite production build.
+- `main` was not changed by the documented integration work.
+- The CI result proves the configured automated checks passed; it does not prove complete live user journeys, external database configuration or production readiness.
+
+## 5. Engineering resolution register
+
+| ID | Work item / observed gap | Owner component | Status | Engineering solution | Acceptance evidence required |
+|---|---|---|---|---|---|
+| CVX-ENG-001 | PR #4/#6/#8 overlapping changes are not fully reconciled | Technology Engineering | VERIFY | Compare each overlapping file against both source branches; select a single intended implementation; preserve unique functionality; document every hold/rejection | File-by-file reconciliation matrix, reviewed diff, CI green |
+| CVX-DATA-001 | Live database connection, schema and environment configuration not verified | CRIMIBASE | PENDING | Inventory required schema and variables; create isolated staging branch/database; validate connection without exposing secrets; run additive migrations only after preflight and backup | Successful staging connection, migration/preflight output, backup and restore evidence |
+| CVX-IAM-001 | Five-role permissions and learner data isolation not proven end-to-end | CRIMIBASE + CRIMIFLARE | VERIFY | Define server-side permission matrix for Student, Instructor, Examiner, Lab Technician and Administrator; enforce ownership checks on every protected API | Positive and negative API tests for every role; cross-student access denied |
+| CVX-LEARN-001 | Full student journey not proven | CRIMIVEX Academy | VERIFY | Test registration, authentication, enrolment, lesson completion, quiz attempt, 80% pass rule and progress persistence | Browser/API journey tests with test accounts and persisted staging records |
+| CVX-CERT-001 | Certificate issue, verification and revocation lifecycle not proven | CRIMIVEX Academy + CRIMIBASE | VERIFY | Implement/verify unique certificate identifiers, authorized issuance, public verification with minimal disclosure, revocation and immutable audit history | Issue → verify → revoke → verify-revoked tests; historical record preserved |
+| CVX-SPON-001 | Sponsorship and payment/approval transactions not proven | CRIMIVEX Academy + CRIMIBASE | VERIFY | Validate application states, role permissions, idempotency, transaction consistency and rollback; keep payment activation disabled until provider configuration and tests pass | Duplicate-submit, unauthorized approval, failure and rollback tests |
+| CVX-SEC-001 | Admin login protections require deeper review; in-memory rate limit is not distributed | CRIMIFLARE | PROBLEM | Verify signing/verification helper and cookie lifecycle; replace instance-local throttling with a shared store or trusted platform rate limiter; do not trust arbitrary forwarded-IP headers | Auth/session tests, multi-instance rate-limit test, cookie/security-header checks |
+| CVX-MAIL-001 | End-to-end email delivery is not evidenced | CRIMIMAIL | PENDING | Select/configure a provider only when account access and credentials are available; implement verified sender, templates, retries and delivery/error logging without logging secrets | Staging verification, password reset and notification delivery evidence |
+| CVX-PUB-001 | Publisher operational workflows not proven | CRIMIVEX Publisher | QUEUED | Specify content model, roles, draft/review/approve/publish lifecycle, versioning, storage and multilingual metadata; integrate without replacing Academy content | Author/reviewer/admin workflow tests; document version and access checks |
+| CVX-AI-001 | VERITAS AI live backend and authorization require verification | VERITAS AI | VERIFY | Verify server-side provider configuration, bounded educational routes, input/output handling, authorization, rate limits and unavailable-provider behavior | Staging API tests; unauthorized request denied; no secret exposed to browser |
+| CVX-EVD-001 | Evidence Ledger integrity and access workflows require verification | Evidence Ledger + CRIMIBASE | VERIFY | Define record schema, cryptographic hash generation/verification, append-only audit events, access controls and retention; clearly distinguish integrity checks from proof of authenticity | Tamper-detection tests, audit trail tests, role-based access tests |
+| CVX-OPS-001 | Staging deployment, secrets, monitoring and rollback not verified | Technology Operations + CRIMIFLARE | PENDING | Identify actual hosting project and owner access; configure staging-only environment variables; deploy preview; exercise health checks, logs, backup and rollback | Preview URL, successful health check, redacted configuration checklist, rollback test |
+| CVX-QA-001 | Current automated CI is green, but broader coverage is limited | Technology Engineering | IN PROGRESS | Expand tests to authorization, learner journeys, certificates, sponsorship, AI and evidence workflows; add accessibility/mobile checks | CI report with named test suites and results; no unresolved critical/high defects |
+
+## 6. Execution order and dependencies
+
+1. **CVX-ENG-001:** Complete branch and file reconciliation first. Do not merge.
+2. **CVX-SEC-001 and CVX-DATA-001:** Review authentication and establish isolated staging database/configuration.
+3. **CVX-IAM-001:** Prove the five-role permission matrix and student data separation.
+4. **CVX-LEARN-001, CVX-CERT-001 and CVX-SPON-001:** Verify core Academy journeys.
+5. **CVX-AI-001 and CVX-EVD-001:** Verify AI and evidence services against the secured identity/data foundation.
+6. **CVX-MAIL-001 and CVX-PUB-001:** Complete external communications and publishing workflows.
+7. **CVX-QA-001 and CVX-OPS-001:** Complete regression, mobile/accessibility, staging and rollback evidence.
+8. Submit a release report for founder approval. Production release is a separate approval gate.
+
+## 7. Required task update format
+
+Every implementation update must use this structure:
+
+- **ID:**
+- **Component owner:**
+- **Previous status:**
+- **Root cause / dependency:**
+- **Change made:**
+- **Files / infrastructure affected:**
+- **Commit / PR:**
+- **Tests executed:**
+- **Evidence link:**
+- **Acceptance result:**
+- **New status:**
+- **Next action (if not resolved):**
+
+## 8. Release gate
+
+Release is not approved until:
+- PR overlaps are reconciled and reviewed.
+- All critical/high security defects are resolved.
+- Five-role authorization and student data isolation pass.
+- Student, certificate and sponsorship journeys pass in staging.
+- Database migrations are reviewed, additive and backed up.
+- AI and Evidence Ledger controls pass.
+- Mobile/accessibility and operational checks pass.
+- Monitoring, backup and rollback are demonstrated.
+- Founder explicitly approves production release.
+
+**Operating principle: CRIMIVEX Technology owns the resolution process; evidence owns the completion claim.**
