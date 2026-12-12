@@ -160,3 +160,11 @@ The prior Vercel preview failed with `exceeded_serverless_functions_per_deployme
 - [ ] A new Vercel preview build is still required to verify the consolidated functions. The first attempt used the pre-consolidation 14-function commit and failed at the Hobby 12-function cap. A retry was blocked by Vercel API deployment quota (HTTP 402; retry after 24 hours). No billing or plan change was made.
 - [ ] The currently assigned production alias still serves the protected `main` deployment at commit `c167918f8596fd3276daa28adc8f5e8fe35d2b42`, whose HTML title is still the starter title and whose `/api/health` route returns 404 because those newer API routes are not on main. The integration branch has the CRIMIVEX title and health route, but is not yet released to production.
 - [ ] After the Vercel quota resets, deploy the latest integration head, test `/api/health?deep=1`, sign-in and learner endpoints, then complete review/merge approval before any production promotion.
+
+
+### Learner registration privacy gate
+
+- [x] The preview Neon Auth branch rejects new sign-ups while keeping existing sign-in enabled.
+- [x] The learner access UI now offers sign-in only, explains that new registration is paused, and no longer collects financial-assistance categories during account setup.
+- [x] Add a regression test preventing the learner modal from calling sign-up or collecting financial-status categories while intake is paused.
+- [ ] Re-enable account creation only after the full privacy notice, email verification/delivery, data retention, and user-rights workflow are approved and tested.
