@@ -75,6 +75,25 @@ test('AI serverless routes validate required learner input', async () => {
   }
 });
 
+test('public sponsorship intake remains paused even when a database URL is present', async () => {
+  const previousFlag = process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+  const previousDatabase = process.env.DATABASE_URL;
+  delete process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+  process.env.DATABASE_URL = 'postgresql://test-only.invalid/test';
+  try {
+    const res = mockResponse();
+    await sponsorship({ method: 'POST', body: {} }, res);
+    assert.equal(res.statusCode, 503);
+    assert.match(String(res.body?.error || ''), /intake is paused/i);
+    assert.equal(res.headers['Cache-Control'], 'no-store');
+  } finally {
+    if (previousFlag === undefined) delete process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
+    else process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED = previousFlag;
+    if (previousDatabase === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousDatabase;
+  }
+});
+
 test('public sponsorship intake remains paused by default', async () => {
   const previous = process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
   delete process.env.CRIMIVEX_APPLICATION_INTAKE_ENABLED;
