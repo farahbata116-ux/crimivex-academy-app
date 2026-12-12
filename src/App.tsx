@@ -600,9 +600,9 @@ export default function App() {
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>REGISTRATION INTAKE PAUSED | COURSE FEES NOT PUBLISHED | CERTIFICATE FEES NOT PUBLISHED</span>
           <span>•</span>
-          <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
+          <span>APPLICATION INTAKE PAUSED</span>
           <span>•</span>
           <span>VERITAS • SCIENTIA • JUSTITIA</span>
         </div>
