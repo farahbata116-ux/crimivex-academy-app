@@ -252,7 +252,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 <div>
                   <span className="text-slate-500 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-white font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'Pricing not published'}
+                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}
                   </span>
                 </div>
 
