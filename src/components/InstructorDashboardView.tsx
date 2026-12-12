@@ -31,47 +31,8 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<'overview' | 'manage-courses' | 'submissions' | 'communications' | 'reports'>('overview');
 
-  // Dummy Initial Submissions to review
-  const [submissions, setSubmissions] = useState<StudentSubmission[]>([
-    {
-      id: 'sub-001',
-      studentName: 'Cadet James Omondi',
-      badgeNumber: '8492',
-      courseId: 'CRIM-101',
-      courseTitle: 'CRIM101: Introduction to Criminology and Criminal Justice',
-      lessonTitle: '1.2 Classical vs. Positivist Theories Case Response',
-      submittedDate: '2026-08-04',
-      submissionText: 'Comparing Beccaria and Lombroso: Biological determinism falls short in explaining modern cyber financial crimes, whereas rational choice theory accurately predicts calculated fraud risks.',
-      score: 95,
-      maxScore: 100,
-      status: 'Graded',
-      feedback: 'Exceptional synthesis of classical criminological framework applied to cyber scenarios.'
-    },
-    {
-      id: 'sub-002',
-      studentName: 'Cadet Amina Said',
-      badgeNumber: '9103',
-      courseId: 'CSI-101',
-      courseTitle: 'Crime Scene Investigation Fundamentals',
-      lessonTitle: '2.1 Chain of Custody Preservation Plan',
-      submittedDate: '2026-08-03',
-      submissionText: 'Detailed inventory of bloodstain pattern evidence collection using sterile swabs, tamper-evident evidence bags, and tamper-proof security seals.',
-      maxScore: 100,
-      status: 'Pending Review'
-    },
-    {
-      id: 'sub-003',
-      studentName: 'Cadet David Kiprop',
-      badgeNumber: '7320',
-      courseId: 'CYBER-301',
-      courseTitle: 'Cybersecurity Bootcamp',
-      lessonTitle: '3.1 Threat Vector Mitigation Strategy',
-      submittedDate: '2026-08-02',
-      submissionText: 'Implemented multi-layer defense-in-depth model combining network segmentation, intrusion detection systems (IDS), and strict identity access management (IAM).',
-      maxScore: 100,
-      status: 'Pending Review'
-    }
-  ]);
+  // No sample learner submissions are shown; this prototype has no connected learner-submission store.
+  const [submissions, setSubmissions] = useState<StudentSubmission[]>([]);
 
   // Grading Modal state
   const [selectedSub, setSelectedSub] = useState<StudentSubmission | null>(null);
@@ -82,7 +43,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
   const [isCreatingCourse, setIsCreatingCourse] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState('Criminology & Criminal Justice');
-  const [newDuration, setNewDuration] = useState('6 Weeks (8 Modules)');
+  const [newDuration, setNewDuration] = useState('Workload not estimated');
   const [newDesc, setNewDesc] = useState('');
 
   // Communications state
@@ -107,25 +68,25 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
     const created: Course = {
       id: `CRIM-${Math.floor(100 + Math.random() * 900)}`,
       title: newTitle,
-      subtitle: newDesc.slice(0, 100) || 'Official CRIMIVEX Academy Course',
+      subtitle: newDesc.slice(0, 100) || 'Independent course draft (not accredited)',
       category: newCategory as any,
       level: 'Intermediate Field',
       instructor: {
         name: 'Farah Abdi Hassan',
-        title: 'Founder & Lead Instructor',
+        title: 'Founder & Curriculum Director',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
       },
       duration: newDuration,
-      durationHours: 24,
-      prerequisites: ['CRIM101 or Equivalent Fundamentals'],
-      courseFee: 3000,
-      certificateFee: 2000,
-      totalModules: 6,
-      enrolledCount: 1,
-      rating: 5.0,
-      badgeEarned: 'Certified Field Specialist',
+      durationHours: 0, // Unknown workload; do not invent an estimate.
+      courseFee: 0, // Zero means unpublished, not free.
+      certificateFee: 0, // Zero means unpublished, not free.
+      prerequisites: [],
+      totalModules: 0,
+      enrolledCount: 0,
+      rating: 0,
+      badgeEarned: 'No completion record configured',
       coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-      description: newDesc || 'Comprehensive academy course covering theoretical foundations, text-based case studies, assignments, and practical field methodologies.',
+      description: newDesc || 'Draft course description pending curriculum development. Modules and assessments are not configured.',
       modules: []
     };
     if (onAddCourse) onAddCourse(created);
@@ -136,6 +97,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
 
   return (
     <div className="space-y-8 animate-fadeIn">
+      <div className="border border-amber-500/40 bg-amber-950/20 p-4 text-amber-100 text-xs font-mono"><strong>Prototype notice:</strong> No live learner database, submissions, grading records, certificate registry or broadcast service is connected. Do not treat local interface changes as official learner records.</div>
       {/* Official Header Block */}
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-6 md:p-8 relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -152,14 +114,14 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
             </p>
             <p className="text-slate-300 text-xs font-mono max-w-2xl">
-              Lead Instructor: <strong>Farah Abdi Hassan</strong> | Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
+              Curriculum Director: <strong>Farah Abdi Hassan</strong> | Contact: <span className="text-cyan-400">farahbata116@gmail.com</span>
             </p>
           </div>
 
           <div className="bg-zinc-950 border border-cyan-500/30 p-4 font-mono text-xs space-y-1.5 text-right shadow-lg shrink-0">
             <span className="text-slate-400 text-[10px] block uppercase">ACADEMY STATUS</span>
-            <span className="text-emerald-400 font-black block text-sm">ACTIVE FACULTY PORTAL</span>
-            <span className="text-slate-400 text-[10px] block uppercase">SERIES ID: CRIM-FAC-2026-001</span>
+            <span className="text-emerald-400 font-black block text-sm">DEVELOPMENT PROTOTYPE</span>
+            <span className="text-slate-400 text-[10px] block uppercase">NO PRODUCTION RECORD ID</span>
           </div>
         </div>
 
@@ -236,8 +198,8 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 <span>TOTAL ENROLLED CADETS</span>
                 <Users className="w-4 h-4 text-cyan-400" />
               </div>
-              <div className="text-3xl font-black text-white">4,270</div>
-              <span className="text-[10px] font-mono text-emerald-400 block">+14% Growth this month</span>
+              <div className="text-3xl font-black text-white">Not connected</div>
+              <span className="text-[10px] font-mono text-emerald-400 block">Live learner analytics are not connected</span>
             </div>
 
             <div className="bg-[#111111] border border-cyan-500/30 p-5 space-y-1">
@@ -265,8 +227,8 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 <span>ISSUED CERTIFICATES</span>
                 <Award className="w-4 h-4 text-emerald-400" />
               </div>
-              <div className="text-3xl font-black text-emerald-400">1,890</div>
-              <span className="text-[10px] font-mono text-emerald-400 block">Verified Serial Codes</span>
+              <div className="text-3xl font-black text-emerald-400">Not connected</div>
+              <span className="text-[10px] font-mono text-emerald-400 block">Certificate registry not connected</span>
             </div>
           </div>
 
@@ -277,7 +239,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 FACULTY ACTION CENTER
               </h3>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Create new course modules, upload digital reading materials, or grade cadet submissions.
+                Manage draft curriculum in this browser session. No live submissions, grading records or learner database are connected.
               </p>
             </div>
             <button
@@ -285,7 +247,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-5 py-3 flex items-center space-x-2 transition shadow-lg shrink-0"
             >
               <Plus className="w-4 h-4" />
-              <span>CREATE NEW COURSE MODULE</span>
+              <span>CREATE COURSE DRAFT</span>
             </button>
           </div>
 
@@ -294,12 +256,12 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
             <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center justify-between">
               <span>RECENT CADET SUBMISSIONS</span>
               <span className="text-xs text-cyan-400 font-mono font-normal uppercase">
-                Showing {submissions.length} Submissions
+                {submissions.length} connected submissions
               </span>
             </h3>
 
             <div className="space-y-3">
-              {submissions.map(sub => (
+              {submissions.length === 0 ? <p className="text-xs text-slate-400 font-mono">No live learner submissions are connected. Sample submissions are intentionally not displayed.</p> : submissions.map(sub => (
                 <div key={sub.id} className="bg-zinc-950 border border-slate-800 p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
@@ -390,12 +352,13 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 font-mono text-xs">
-                  <span className="text-emerald-400 font-bold">TUITION: KSh {course.courseFee}</span>
+                  <span className="text-slate-300 font-bold">COURSE FEE: {typeof course.courseFee === 'number' && course.courseFee > 0 ? `KSh ${course.courseFee.toLocaleString()}` : 'Not published'}</span>
                   <button 
-                    onClick={() => alert(`Editing Course Syllabus: ${course.title}`)}
-                    className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white px-3 py-1.5 uppercase font-bold transition"
+                    type="button"
+                    disabled
+                    className="bg-zinc-900 border border-slate-700 text-slate-500 px-3 py-1.5 uppercase font-bold opacity-60 cursor-not-allowed"
                   >
-                    EDIT SYLLABUS
+                    SYLLABUS EDITOR NOT CONNECTED
                   </button>
                 </div>
               </div>
@@ -476,7 +439,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               <span>DIRECT STUDENT ANNOUNCEMENTS & QUERY BROADCAST</span>
             </h2>
             <p className="text-xs text-slate-300 font-mono mt-1">
-              Broadcast official academic notices, assignment updates, or lecture materials to all enrolled cadets.
+              Create a local announcement draft in this browser session. No broadcast or learner-notification service is connected.
             </p>
           </div>
 
@@ -505,13 +468,13 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-bold text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
             >
               <Send className="w-4 h-4" />
-              <span>BROADCAST TO ENROLLED CADETS</span>
+              <span>SAVE ANNOUNCEMENT DRAFT</span>
             </button>
 
             {broadcastSent && (
               <div className="p-3 bg-emerald-950 border border-emerald-500 text-emerald-400 font-mono text-xs font-bold uppercase flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>OFFICIAL ACADEMY BROADCAST SENT SUCCESSFULLY TO ALL STUDENTS</span>
+                <span>Draft saved in this browser session. No message was sent.</span>
               </div>
             )}
           </div>
@@ -531,31 +494,31 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               </p>
             </div>
             <button
-              onClick={() => alert("Downloading Official Faculty Summary Report (PDF)...")}
+              disabled
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-100 font-mono text-xs font-bold uppercase px-4 py-2 flex items-center space-x-2 transition"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>EXPORT FACULTY REPORT</span>
+              <span>REPORT EXPORT NOT CONNECTED</span>
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
               <span className="text-cyan-400 font-bold uppercase block border-b border-slate-800 pb-2">
-                TOP ENROLLED COURSES
+                COURSE ENROLMENT DATA
               </span>
               <ul className="space-y-2 text-slate-300">
                 <li className="flex justify-between">
                   <span>CRIM101: Introduction to Criminology</span>
-                  <span className="font-bold text-white">1,420 Cadets</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
                   <span>CSI-101: Crime Scene Investigation</span>
-                  <span className="font-bold text-white">890 Cadets</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
                   <span>CYBER-301: Cybersecurity Bootcamp</span>
-                  <span className="font-bold text-white">650 Cadets</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
               </ul>
             </div>
@@ -567,15 +530,15 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
               <ul className="space-y-2 text-slate-300">
                 <li className="flex justify-between">
                   <span>Average Pass Rate</span>
-                  <span className="font-bold text-emerald-400">94.2%</span>
+                  <span className="font-bold text-emerald-400">Not connected</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Certificates Issued</span>
-                  <span className="font-bold text-white">1,890 Validated</span>
+                  <span>Certificate registry</span>
+                  <span className="font-bold text-white">Not connected</span>
                 </li>
                 <li className="flex justify-between">
-                  <span>Financial Aid Recipients</span>
-                  <span className="font-bold text-cyan-400">410 Students (100% Waiver)</span>
+                  <span>Financial-aid award records</span>
+                  <span className="font-bold text-cyan-400">Not connected</span>
                 </li>
               </ul>
             </div>
@@ -711,7 +674,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
                   type="submit"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-5 py-2 uppercase"
                 >
-                  PUBLISH COURSE
+                  SAVE DRAFT — SESSION ONLY
                 </button>
               </div>
             </form>

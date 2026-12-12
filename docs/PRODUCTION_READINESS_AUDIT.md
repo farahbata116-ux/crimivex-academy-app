@@ -70,3 +70,35 @@ The findings must be retested after implementation.
 CRIMIVEX Academy is an independent educational initiative. Its simulations are educational exercises and do not constitute actual forensic examinations, official investigations, professional licensing or institutional accreditation.
 
 Founder and Curriculum Lead: Farah Abdi Hassan
+
+
+## Verification update — 11 December 2026
+
+The following evidence was collected against the isolated `audit/founder-access-publications` preview branch. It is not a production release sign-off.
+
+### Verified in this session
+
+- GitHub repository and existing Vercel project are connected to the same source repository.
+- GitHub Actions run `48680696806` on commit `2008fcaa5b65200f9612959ace2ac5079c67c0e8` completed successfully: dependency installation, TypeScript check and production build all passed.
+- Vercel preview deployment `dpl_J2NPUgg54o3ZvTZYfiZ7LNoADhm2` reached READY for that commit.
+- `GET /api/health?deep=1` returned `status: ok` and `database: connected` after a read-only `SELECT 1`.
+- Unauthenticated `GET /api/admin/roles` returned HTTP 401.
+- The Neon preview branch `preview/audit/founder-access-publications` contains the expected Neon Auth, enrolment, lesson progress, assessment attempt, role, role-audit and sponsorship tables.
+- Read-only row counts on that preview branch were zero for Academy roles, role audit, enrolments, lesson progress, assessment attempts, sponsorship applications and awards. No learner or sponsorship data was seeded by this work.
+- Public-facing demo claims were corrected: fabricated learner testimonials and metrics were removed, unverified news items were removed, the inactive newsletter form no longer collects email addresses, and certificate generation is labelled as a local preview only.
+- Founder profile wording was corrected to avoid unverified degrees, professional licences, student counts or credentials; the founder portrait reference now uses the repository's `/director-farah.webp` asset.
+- CRIMIVEX Technology integration boundaries for CRIMIBASE, CRIMIFLARE and CRIMIMAIL are documented.
+
+### Still not verified / release blockers
+
+- Positive-path administrator role assignment and its audit transaction have not been tested with an authenticated administrator session.
+- Full enforcement of all five roles across every protected API and UI route is not complete.
+- Learner registration, login, session restoration, enrolment, progress and assessment persistence have not been exercised end-to-end.
+- Certificate issuance, eligibility checks, revocation and public verification remain gated; the current certificate UI creates previews only.
+- CRIMIDEC26 concurrency, duplicate-award and full 10-slot cap tests remain outstanding.
+- Payment provider, webhook, email provider, Moodle and publisher integrations are not yet proven live.
+- Full mobile/desktop accessibility and device acceptance tests remain outstanding.
+- Brand palette application across every page and component is not yet complete.
+- Production deployment, production database migrations and merge to `main` have not been performed.
+
+**Release decision: NOT READY FOR PRODUCTION.** Keep the current changes on the audit branch until all blockers are addressed and the founder explicitly approves the merge and deployment.

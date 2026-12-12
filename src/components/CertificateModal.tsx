@@ -7,7 +7,6 @@ import {
   Share2, 
   CheckCircle2, 
   X, 
-  QrCode,
   ExternalLink
 } from 'lucide-react';
 import { CertificateRecord } from '../types';
@@ -43,28 +42,22 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
       issueDate: certificate.issueDate,
       grade: certificate.grade,
       modulesCompleted: certificate.modulesCompleted,
-      verificationHash: certificate.verificationHash,
-      status: certificate.status,
-      legalDisclaimer: "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+      recordType: "local_preview_only",
+      status: "preview_only",
+      legalDisclaimer: "Preview only. This is not an issued credential, proof of course completion, or independently verifiable certificate. The CRIMIVEX Academy certificate registry is not connected."
     };
     
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(certJson, null, 2));
     const anchor = document.createElement('a');
     anchor.setAttribute("href", dataStr);
-    anchor.setAttribute("download", `CRIMIVEX_Certificate_${certificate.certId}.json`);
+    anchor.setAttribute("download", `CRIMIVEX_Certificate_Preview_${certificate.certId}.json`);
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
   };
 
   const handleShare = () => {
-    const verifyUrl = `${window.location.origin}?tab=verify-cert&id=${certificate.certId}`;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(verifyUrl);
-      alert(`Official Certificate Verification Link copied to clipboard:\n${verifyUrl}`);
-    } else {
-      alert(`Certificate Verification ID: ${certificate.certId}`);
-    }
+    alert('The CRIMIVEX Academy certificate registry is not connected. This preview cannot be shared as an issued or independently verified credential.');
   };
 
   return (
@@ -75,7 +68,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
         <div className="flex items-center justify-between border-b border-cyan-500/30 pb-4">
           <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest">
             <ShieldCheck className="w-4 h-4" />
-            <span>OFFICIAL CRIMIVEX ACADEMY CREDENTIAL DOCUMENT</span>
+            <span>CERTIFICATE PREVIEW • NOT AN ISSUED CREDENTIAL</span>
           </div>
 
           <button
@@ -125,7 +118,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           {/* Student & Course Details Body */}
           <div className="text-center space-y-4 py-4 bg-zinc-950/70 border border-slate-800 p-6">
             <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">
-              THIS CERTIFICATE IS OFFICIALLY PRESENTED TO
+              PREVIEW RECORD FOR
             </span>
 
             <h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tight border-b-2 border-cyan-400 inline-block pb-1 px-4">
@@ -133,7 +126,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </h3>
 
             <p className="text-xs font-mono text-slate-300 uppercase tracking-widest max-w-lg mx-auto pt-2">
-              FOR SUCCESSFUL COMPLETION OF ALL ACADEMIC LECTURE READINGS, QUIZZES, AND ASSIGNMENT ASSESSMENTS FOR
+              DRAFT COURSE DETAILS ONLY — NOT PROOF OF COMPLETION OR ELIGIBILITY FOR
             </p>
 
             <h4 className="text-lg md:text-2xl font-black text-cyan-300 uppercase tracking-wide max-w-2xl mx-auto leading-tight">
@@ -148,7 +141,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               <span className="text-white font-bold">{certificate.courseCode}</span>
             </div>
             <div>
-              <span className="text-slate-400 text-[9px] block uppercase">DATE ISSUED</span>
+              <span className="text-slate-400 text-[9px] block uppercase">PREVIEW DATE</span>
               <span className="text-white font-bold">{certificate.issueDate}</span>
             </div>
             <div>
@@ -157,25 +150,19 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </div>
             <div>
               <span className="text-slate-400 text-[9px] block uppercase">STATUS</span>
-              <span className="text-emerald-400 font-bold uppercase">{certificate.status}</span>
+              <span className="text-amber-400 font-bold uppercase">PREVIEW ONLY</span>
             </div>
           </div>
 
           {/* Signatures & QR Code Block */}
           <div className="pt-4 border-t border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-xs">
             
-            {/* Left: Cryptographic Hash & QR Link */}
-            <div className="space-y-2 max-w-xs text-left">
-              <span className="text-slate-400 text-[9px] uppercase block font-bold">VERIFICATION QR & HASH</span>
-              <div className="flex items-center space-x-3 bg-black p-2 border border-slate-800">
-                <div className="w-12 h-12 bg-white p-1 shrink-0 flex items-center justify-center">
-                  <QrCode className="w-10 h-10 text-black" />
-                </div>
-                <div className="text-[9px] text-slate-300 font-mono break-all leading-tight">
-                  <span className="text-cyan-400 font-bold block mb-0.5">SHA-256 HASH:</span>
-                  {certificate.verificationHash.slice(0, 32)}...
-                </div>
-              </div>
+            {/* Registry status — no cryptographic signature or public registry is claimed. */}
+            <div className="space-y-2 max-w-xs text-left border border-amber-500/40 bg-amber-950/20 p-4">
+              <span className="text-amber-300 text-[9px] uppercase block font-bold">REGISTRY STATUS</span>
+              <p className="text-[10px] text-slate-300 leading-relaxed">
+                Not connected. This local preview has no issuer-backed registry record, digital signature, or public verification result.
+              </p>
             </div>
 
             {/* Right: Signature Block */}
@@ -188,7 +175,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                   {certificate.instructorName || 'Farah Abdi Hassan'}
                 </p>
                 <p className="text-[9px] text-slate-400 uppercase">
-                  {certificate.instructorTitle || 'Founder & Lead Instructor, CRIMIVEX Academy'}
+                  {certificate.instructorTitle || 'Founder & Curriculum Director, CRIMIVEX Academy'}
                 </p>
                 <p className="text-[9px] text-slate-400 font-mono">farahbata116@gmail.com</p>
               </div>
@@ -199,7 +186,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           <div className="pt-4 border-t border-slate-800 text-[9px] font-mono text-slate-400 text-center uppercase tracking-wider space-y-1 leading-normal">
             <p className="font-bold text-slate-300">LEGAL NOTICE & CERTIFICATION MANDATE:</p>
             <p className="max-w-2xl mx-auto text-slate-400">
-              "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+              "Preview only — not an issued certificate, not proof of completion, and not independently verifiable. CRIMIVEX Academy's authorized certificate registry is not yet connected."
             </p>
           </div>
         </div>
@@ -215,7 +202,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <ExternalLink className="w-4 h-4" />
-              <span>TEST IN PUBLIC REGISTRY</span>
+              <span>VIEW REGISTRY STATUS</span>
             </button>
           )}
 
@@ -225,7 +212,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <Share2 className="w-4 h-4 text-cyan-400" />
-              <span>SHARE LINK</span>
+              <span>REGISTRY UNAVAILABLE</span>
             </button>
 
             <button
@@ -233,7 +220,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>DOWNLOAD JSON RECEIPT</span>
+              <span>DOWNLOAD PREVIEW DATA</span>
             </button>
 
             <button

@@ -34,11 +34,10 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
     initialInterrogationTarget?.caseFile.summary || 'Ransomware outbreak at Apex Logistics server room.'
   );
 
-  const [chatMessages, setChatMessages] = useState<{ sender: 'cadet' | 'suspect'; text: string; eval?: any }[]>([
+  const [chatMessages, setChatMessages] = useState<{ sender: 'cadet' | 'suspect'; text: string }[]>([
     {
       sender: 'suspect',
-      text: "I told the officers already. I was at home sleeping. I don't know anything about any ransomware script.",
-      eval: { deceptionScore: 42, stressLevel: 'Medium', microExpression: 'Glanced downward away from camera' }
+      text: "I told the officers already. I was at home sleeping. I don't know anything about any ransomware script."
     }
   ]);
   const [cadetQuestion, setCadetQuestion] = useState<string>('');
@@ -84,7 +83,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
       if (res.ok && data.reply) {
         setChatMessages((prev) => [
           ...prev,
-          { sender: 'suspect', text: data.reply, eval: data.evaluation }
+          { sender: 'suspect', text: data.reply }
         ]);
       } else {
         setChatMessages((prev) => [
@@ -162,7 +161,6 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
     }
   };
 
-  const lastEval = chatMessages[chatMessages.length - 1]?.eval || { deceptionScore: 40, stressLevel: 'Medium', microExpression: 'None' };
 
   return (
     <div className="space-y-6">
@@ -293,38 +291,23 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             </div>
           </div>
 
-          {/* Right: Realtime Psychological & Deception Meter Panel */}
+          {/* Educational limitations and suspect target settings */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-zinc-900 border border-white/10 p-6 space-y-4 shadow-xl">
-              <h4 className="text-xs font-black text-red-500 font-mono uppercase tracking-widest flex items-center space-x-2">
-                <Activity className="w-4 h-4" />
-                <span>AI DECEPTION & TELEMETRY</span>
+            <div className="bg-zinc-900 border border-amber-500/30 p-6 space-y-3 shadow-xl">
+              <h4 className="text-xs font-black text-amber-300 font-mono uppercase tracking-widest">
+                FICTIONAL ROLEPLAY — NO DECEPTION DETECTION
               </h4>
-
-              <div className="space-y-3 bg-black p-4 border border-white/10 font-mono">
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-mono">
-                    <span className="text-zinc-400 uppercase">Deception Prob:</span>
-                    <span className="font-black text-red-500">{lastEval.deceptionScore || 45}%</span>
-                  </div>
-                  <div className="w-full bg-zinc-800 h-2 overflow-hidden">
-                    <div
-                      className="bg-red-600 h-full transition-all duration-500"
-                      style={{ width: `${lastEval.deceptionScore || 45}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex justify-between text-xs font-mono pt-2 border-t border-white/10">
-                  <span className="text-zinc-400 uppercase">Voice Stress:</span>
-                  <span className="font-black text-white uppercase">{lastEval.stressLevel || 'Medium'}</span>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 text-xs font-mono">
-                  <span className="text-zinc-400 block mb-1 uppercase">Micro-expression:</span>
-                  <span className="text-zinc-200 italic">"{lastEval.microExpression || 'Rapid eye flutter'}"</span>
-                </div>
-              </div>
+              <p className="text-xs text-zinc-300 leading-relaxed">
+                This panel is a classroom roleplay simulation. Generated dialogue,
+                facial expressions, eye movements, stress labels or speech patterns
+                cannot reliably establish whether a person is truthful or deceptive.
+              </p>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Assess statements through independently corroborated evidence,
+                documented interview methods, context and lawful procedure.
+                Do not treat this simulation as a real psychological or forensic assessment.
+              </p>
+            </div>
 
               {/* Suspect Target Settings */}
               <div className="space-y-2 pt-2">
@@ -336,7 +319,6 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                   className="w-full bg-black border border-white/10 p-3 text-xs text-white font-mono uppercase focus:border-red-600"
                 />
               </div>
-            </div>
           </div>
         </div>
       )}

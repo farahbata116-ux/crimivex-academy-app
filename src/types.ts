@@ -43,13 +43,14 @@ export interface CertificateRecord {
   verificationHash: string;
   instructorName: string;
   instructorTitle: string;
-  status: 'Valid' | 'Revoked';
+  status: 'Preview' | 'Valid' | 'Revoked';
 }
 
 export type AcademyTab = 
   | 'home'
   | 'courses' 
   | 'about'
+  | 'publications'
   | 'admission-aid'
   | 'success-news'
   | 'verify-cert'
@@ -95,8 +96,7 @@ export interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
-  correctAnswer: number;
-  explanation: string;
+  // Answer keys and grading explanations are server-only.
 }
 
 export interface Lesson {

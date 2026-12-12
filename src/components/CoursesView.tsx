@@ -29,6 +29,7 @@ interface CoursesViewProps {
   setSearchQuery: (query: string) => void;
   cadet: CadetProfile;
   onCompleteLesson: (courseId: string, lessonId: string, xpEarned: number) => void;
+  onSubmitAssessment: (courseId: string, lessonId: string, answers: Record<string, number>) => Promise<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean; error?: string }>;
   onEnrollClick: (course: Course) => void;
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
@@ -41,6 +42,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   setSearchQuery,
   cadet,
   onCompleteLesson,
+  onSubmitAssessment,
   onEnrollClick,
   onFinancialAidClick,
   onOpenRegistration,
@@ -51,8 +53,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [sortOption, setSortOption] = useState<SortOption>('rating-desc');
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
+  const [assessmentResult, setAssessmentResult] = useState<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean } | null>(null);
+  const [assessmentError, setAssessmentError] = useState('');
   const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
 
   const categories: CourseTrackCategory[] = [
@@ -116,17 +120,27 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
     } else {
       setActiveLesson(null);
     }
-    setSelectedAnswer(null);
+    setSelectedAnswers({});
     setQuizSubmitted(false);
+    setAssessmentResult(null);
+    setAssessmentError('');
   };
 
-  const handleQuizSubmit = () => {
-    if (selectedAnswer === null || !activeLesson || !activeLesson.quiz || activeLesson.quiz.length === 0) return;
-    setQuizSubmitted(true);
-    const quiz = activeLesson.quiz[0];
-    if (selectedAnswer === quiz.correctAnswer && activeCourse) {
-      onCompleteLesson(activeCourse.id, activeLesson.id, 150);
+  const handleQuizSubmit = async () => {
+    if (!activeCourse || !activeLesson?.quiz?.length) return;
+    if (activeLesson.quiz.some((question) => !Number.isInteger(selectedAnswers[question.id]))) {
+      setAssessmentError('Please answer every question before submitting.');
+      return;
     }
+    setAssessmentError('');
+    const result = await onSubmitAssessment(activeCourse.id, activeLesson.id, selectedAnswers);
+    if (result.error) {
+      setAssessmentError(result.error);
+      return;
+    }
+    setAssessmentResult(result);
+    setQuizSubmitted(true);
+    if (result.passed) onCompleteLesson(activeCourse.id, activeLesson.id, 150);
   };
 
   return (
@@ -247,7 +261,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                               key={les.id}
                               onClick={() => {
                                 setActiveLesson(les);
-                                setSelectedAnswer(null);
+                                setSelectedAnswers({});
+                                setQuizSubmitted(false);
+                                setAssessmentResult(null);
+                                setAssessmentError('');
                                 setQuizSubmitted(false);
                               }}
                               className={`w-full p-3 text-left flex items-start space-x-3 text-xs transition ${
@@ -392,15 +409,9 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           <p className="text-xs font-bold text-zinc-200 uppercase tracking-wide">{q.question}</p>
                           <div className="space-y-2">
                             {q.options.map((option, oIdx) => {
-                              const isSelected = selectedAnswer === oIdx;
+                              const isSelected = selectedAnswers[q.id] === oIdx;
                               let btnClass = 'bg-black border-white/10 text-zinc-300 hover:border-red-600';
-                              if (quizSubmitted) {
-                                if (oIdx === q.correctAnswer) {
-                                  btnClass = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-bold';
-                                } else if (isSelected && oIdx !== q.correctAnswer) {
-                                  btnClass = 'bg-rose-950 border-rose-500 text-rose-200';
-                                }
-                              } else if (isSelected) {
+                              if (isSelected) {
                                 btnClass = 'bg-red-600 border-red-600 text-white font-black';
                               }
 
@@ -408,7 +419,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                                 <button
                                   key={oIdx}
                                   disabled={quizSubmitted}
-                                  onClick={() => setSelectedAnswer(oIdx)}
+                                  onClick={() => setSelectedAnswers((previous) => ({ ...previous, [q.id]: oIdx }))}
                                   className={`w-full p-3 text-left border text-xs flex items-center justify-between transition ${btnClass}`}
                                 >
                                   <span className="uppercase tracking-wider font-semibold">{option}</span>
@@ -420,28 +431,28 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             })}
                           </div>
 
-                          {!quizSubmitted ? (
-                            <button
-                              onClick={handleQuizSubmit}
-                              disabled={selectedAnswer === null}
-                              className="mt-3 px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50"
-                            >
-                              SUBMIT ANSWER & VERIFY
-                            </button>
-                          ) : (
-                            <div className={`p-4 text-xs space-y-1 ${
-                              selectedAnswer === q.correctAnswer
-                                ? 'bg-emerald-950 border border-emerald-500 text-emerald-200'
-                                : 'bg-rose-950 border border-rose-500 text-rose-200'
-                            }`}>
-                              <p className="font-black uppercase tracking-widest">
-                                {selectedAnswer === q.correctAnswer ? '✓ CORRECT ANSWER (+150 XP)' : '✗ INCORRECT ANSWER'}
-                              </p>
-                              <p className="text-zinc-300 text-[11px] font-mono">{q.explanation}</p>
-                            </div>
+                          {quizSubmitted && (
+                            <p className="text-[10px] text-zinc-400 uppercase tracking-wide">Response submitted for server-side grading.</p>
                           )}
                         </div>
                       ))}
+                      {!quizSubmitted && (
+                        <button
+                          onClick={handleQuizSubmit}
+                          disabled={activeLesson.quiz.some((question) => !Number.isInteger(selectedAnswers[question.id]))}
+                          className="mt-3 px-8 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-black font-black text-xs uppercase tracking-widest transition disabled:opacity-50"
+                        >
+                          SUBMIT ASSESSMENT
+                        </button>
+                      )}
+                      {assessmentError && <p role="alert" className="text-xs text-amber-300 bg-amber-950/30 border border-amber-700/40 p-3">{assessmentError}</p>}
+                      {assessmentResult && (
+                        <div className={assessmentResult.passed ? 'p-4 border border-emerald-500 bg-emerald-950/30 text-emerald-200' : 'p-4 border border-amber-500 bg-amber-950/30 text-amber-200'}>
+                          <p className="font-black text-sm uppercase">{assessmentResult.passed ? 'Assessment passed' : 'Assessment not passed'}</p>
+                          <p className="text-xs mt-1">Score: {assessmentResult.scorePercent}% · Correct: {assessmentResult.correctAnswers}/{assessmentResult.totalQuestions} · Pass mark: 80%</p>
+                          {assessmentResult.isPreview && <p className="text-[10px] mt-2">Preview result only — sign in and enrol to save an official learner attempt.</p>}
+                        </div>
+                      )}
                     </div>
                   )}
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
@@ -21,7 +21,6 @@ import { ColdCasesView } from './components/ColdCasesView';
 import { CrimivexAIView } from './components/CrimivexAIView';
 import { CadetDossierView } from './components/CadetDossierView';
 import { WorkshopsView } from './components/WorkshopsView';
-import { UserRole } from './types';
 import { InstructorDashboardView } from './components/InstructorDashboardView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { AboutView } from './components/AboutView';
@@ -31,6 +30,7 @@ import { ContactView } from './components/ContactView';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
+import { PublicationsView } from './components/PublicationsView';
 import { RegistrationModal } from './components/RegistrationModal';
 import { PromoCampaignLanding } from './components/PromoCampaignLanding';
 import { SponsorshipAdminView } from './components/SponsorshipAdminView';
@@ -38,11 +38,15 @@ import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
+import { LearnerAccessModal } from './components/LearnerAccessModal';
+import { authClient } from './auth-client';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
-  const [userRole, setUserRole] = useState<UserRole>('student');
+  const [isLearnerAccessOpen, setIsLearnerAccessOpen] = useState(false);
+  const [learnerSessionUser, setLearnerSessionUser] = useState<{ id: string; email: string; name: string } | null>(null);
+  const [learnerProfile, setLearnerProfile] = useState<{ user_id: string; display_name: string; badge_number: string; financial_status: string; role: string } | null>(null);
   const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
@@ -60,6 +64,102 @@ export default function App() {
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
   const [selectedCourseForFinancialAid, setSelectedCourseForFinancialAid] = useState<Course | null>(null);
 
+  const loadLearnerRecords = async (token: string) => {
+    const [enrolmentsResponse, progressResponse] = await Promise.all([
+      fetch('/api/learner/enrolments', { headers: { Authorization: `Bearer ${token}` } }),
+      fetch('/api/learner/progress', { headers: { Authorization: `Bearer ${token}` } }),
+    ]);
+    const enrolmentsResult = enrolmentsResponse.ok ? await enrolmentsResponse.json() : { enrolments: [] };
+    const progressResult = progressResponse.ok ? await progressResponse.json() : { progress: [] };
+    const savedEnrolments = Array.isArray(enrolmentsResult.enrolments) ? enrolmentsResult.enrolments : [];
+    const savedProgress = Array.isArray(progressResult.progress) ? progressResult.progress : [];
+    const savedXp = savedProgress.reduce((total: number, item: { xp_awarded?: number }) => total + (Number(item.xp_awarded) || 0), 0);
+
+    setCourses((previous) => previous.map((course) => {
+      const enrolment = savedEnrolments.find((item: { course_id: string; status: string }) =>
+        item.course_id === course.id && ['enrolled', 'completed'].includes(item.status)
+      );
+      const courseProgress = savedProgress.filter((item: { course_id: string }) => item.course_id === course.id);
+      const completedIds = new Set(courseProgress.map((item: { lesson_id: string }) => item.lesson_id));
+      const totalLessons = course.modules.reduce((total, module) => total + module.lessons.length, 0);
+      return {
+        ...course,
+        isEnrolled: Boolean(enrolment),
+        enrollmentType: enrolment?.enrolment_type === 'financial_aid' ? 'financial_aid' : enrolment?.enrolment_type === 'paid' ? 'paid' : undefined,
+        modules: course.modules.map((module) => ({
+          ...module,
+          lessons: module.lessons.map((lesson) => ({ ...lesson, isCompleted: completedIds.has(lesson.id) })),
+        })),
+        progressPercent: totalLessons ? Math.round((courseProgress.length / totalLessons) * 100) : 0,
+      };
+    }));
+    setCadet((previous) => ({
+      ...previous,
+      xp: savedXp,
+      completedLessonsCount: savedProgress.length,
+    }));
+  };
+
+  useEffect(() => {
+    let active = true;
+    const restoreLearnerSession = async () => {
+      if (!authClient) return;
+      try {
+        const sessionResult = await authClient.getSession();
+        if (!active || sessionResult.error || !sessionResult.data?.session || !sessionResult.data?.user) return;
+        const user = {
+          id: sessionResult.data.user.id,
+          email: sessionResult.data.user.email,
+          name: sessionResult.data.user.name || sessionResult.data.user.email.split('@')[0],
+        };
+        const tokenResult = await authClient.token();
+        if (!active || tokenResult.error || !tokenResult.data?.token) return;
+        const response = await fetch('/api/learner/me', {
+          headers: { Authorization: `Bearer ${tokenResult.data.token}` },
+        });
+        if (!active) return;
+        if (response.ok) {
+          const result = await response.json();
+          setLearnerSessionUser(user);
+          setLearnerProfile(result.profile);
+          await loadLearnerRecords(tokenResult.data.token);
+        }
+      } catch (error) {
+        console.warn('Learner session restoration unavailable:', error);
+      }
+    };
+    void restoreLearnerSession();
+    return () => { active = false; };
+  }, []);
+
+  const handleLearnerAuthenticated = (
+    _token: string,
+    user: { id: string; email: string; name: string },
+    profile: { user_id: string; display_name: string; badge_number: string; financial_status: string; role: string }
+  ) => {
+    setLearnerSessionUser(user);
+    setLearnerProfile(profile);
+    void loadLearnerRecords(_token);
+    setCadet((previous) => ({
+      ...previous,
+      name: profile.display_name,
+      email: user.email,
+      badgeNumber: profile.badge_number,
+      financialStatus: profile.financial_status,
+      isRegistered: true,
+      registrationDate: previous.registrationDate || new Date().toISOString().slice(0, 10),
+    }));
+    showToast('CRIMIVEX learner account connected.');
+  };
+
+  const handleLearnerSignedOut = () => {
+    setLearnerSessionUser(null);
+    setLearnerProfile(null);
+    setCourses(ACADEMY_COURSES);
+    setActiveTab('home');
+    setCadet((previous) => ({ ...INITIAL_CADET_PROFILE, uploadedVerificationDocs: previous.uploadedVerificationDocs }));
+  };
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -67,14 +167,14 @@ export default function App() {
     }, 4500);
   };
 
-  // Handle Cadet Registration
-  const handleRegister = (updatedProfile: Partial<CadetProfile>) => {
-    setCadet((prev) => ({
-      ...prev,
-      ...updatedProfile,
-      uploadedVerificationDocs: prev.uploadedVerificationDocs,
-    }));
-    showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
+  const getFreshLearnerToken = async (): Promise<string | null> => {
+    if (!authClient) return null;
+    try {
+      const result = await authClient.token();
+      return result.error || !result.data?.token ? null : result.data.token;
+    } catch {
+      return null;
+    }
   };
 
   // Handle Course Enrollment Confirmation
@@ -129,8 +229,63 @@ export default function App() {
   };
 
   // Handle lesson completion & XP award
-  const handleCompleteLesson = (courseId: string, lessonId: string) => {
-    const xpEarned = 150;
+  const handleSubmitAssessment = async (
+    courseId: string,
+    lessonId: string,
+    answers: Record<string, number>
+  ): Promise<{ scorePercent: number; passed: boolean; correctAnswers: number; totalQuestions: number; isPreview?: boolean; error?: string }> => {
+    if (!learnerSessionUser) {
+      return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Sign in and enrol in this course to submit an assessed attempt. Preview mode does not grade quizzes.' };
+    }
+    const activeToken = await getFreshLearnerToken();
+    if (!activeToken) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Your sign-in has expired. Please sign in again.' };
+    try {
+      const response = await fetch('/api/learner/assessments/attempts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${activeToken}` },
+        body: JSON.stringify({ courseId, lessonId, answers }),
+      });
+      const result = await response.json();
+      if (!response.ok) return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: result.error || 'Assessment submission failed.' };
+      return {
+        scorePercent: Number(result.attempt?.score_percent) || 0,
+        passed: result.attempt?.passed === true,
+        correctAnswers: Number(result.correctAnswers) || 0,
+        totalQuestions: Number(result.totalQuestions) || 0,
+      };
+    } catch {
+      return { scorePercent: 0, passed: false, correctAnswers: 0, totalQuestions: 0, error: 'Connection problem: assessment was not recorded.' };
+    }
+  };
+
+  const handleCompleteLesson = async (courseId: string, lessonId: string) => {
+    let awardXp = true;
+    if (learnerSessionUser) {
+      const activeToken = await getFreshLearnerToken();
+      if (!activeToken) {
+        showToast('Your sign-in has expired. Please sign in again; progress was not saved.');
+        return;
+      }
+      try {
+        const response = await fetch('/api/learner/progress', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${activeToken}` },
+          body: JSON.stringify({ courseId, lessonId }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          showToast(result.error || 'Your progress could not be saved.');
+          return;
+        }
+        awardXp = !result.alreadyCompleted;
+      } catch {
+        showToast('Connection problem: lesson progress was not saved.');
+        return;
+      }
+    } else {
+      showToast('Guest preview: sign in and enrol to save lesson progress.');
+    }
+
     setCourses((prev) =>
       prev.map((c) => {
         if (c.id === courseId) {
@@ -138,19 +293,24 @@ export default function App() {
             ...m,
             lessons: m.lessons.map((l) => (l.id === lessonId ? { ...l, isCompleted: true } : l)),
           }));
-          return { ...c, modules: updatedModules, progressPercent: Math.min(100, (c.progressPercent || 0) + 25) };
+          const total = updatedModules.reduce((count, module) => count + module.lessons.length, 0);
+          const completed = updatedModules.reduce((count, module) => count + module.lessons.filter((lesson) => lesson.isCompleted).length, 0);
+          return { ...c, modules: updatedModules, progressPercent: total ? Math.round((completed / total) * 100) : 0 };
         }
         return c;
       })
     );
 
+    if (!awardXp) {
+      showToast('This lesson was already saved to your learner record.');
+      return;
+    }
+    const xpEarned = 150;
     setCadet((prev) => {
       const newXp = prev.xp + xpEarned;
       const newLevel = newXp >= prev.nextRankXp ? prev.level + 1 : prev.level;
       const newNextRankXp = newXp >= prev.nextRankXp ? prev.nextRankXp + 2500 : prev.nextRankXp;
-      
       showToast(`🎉 Lesson Completed! +${xpEarned} XP Earned.`);
-
       return {
         ...prev,
         xp: newXp,
@@ -158,12 +318,7 @@ export default function App() {
         nextRankXp: newNextRankXp,
         completedLessonsCount: prev.completedLessonsCount + 1,
         recentActivity: [
-          {
-            id: `act-${Date.now()}`,
-            action: `Completed lesson in course`,
-            timestamp: 'Just now',
-            xpGained: xpEarned,
-          },
+          { id: `act-${Date.now()}`, action: 'Completed lesson in course', timestamp: 'Just now', xpGained: xpEarned },
           ...prev.recentActivity,
         ],
       };
@@ -247,11 +402,19 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#080d14]">
         <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
-        <RegistrationModal
+        <LearnerAccessModal
+        isOpen={isLearnerAccessOpen}
+        onClose={() => setIsLearnerAccessOpen(false)}
+        sessionUser={learnerSessionUser}
+        profile={learnerProfile}
+        onAuthenticated={handleLearnerAuthenticated}
+        onSignedOut={handleLearnerSignedOut}
+      />
+
+      <RegistrationModal
           isOpen={isRegistrationOpen}
           onClose={() => setIsRegistrationOpen(false)}
           cadet={cadet}
-          onRegister={handleRegister}
         />
       </div>
     );
@@ -280,8 +443,8 @@ export default function App() {
           cadet={cadet}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-          userRole={userRole}
-          setUserRole={setUserRole}
+          onOpenLearnerAccess={() => setIsLearnerAccessOpen(true)}
+          learnerEmail={learnerSessionUser?.email || null}
           themeMode={themeMode}
           setThemeMode={setThemeMode}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
@@ -305,11 +468,13 @@ export default function App() {
 
           {activeTab === 'courses' && (
             <CoursesView
+              key={learnerSessionUser?.id || 'guest'}
               courses={courses}
               searchQuery={searchQuery}
               setSearchQuery={setSearchQuery}
               cadet={cadet}
               onCompleteLesson={handleCompleteLesson}
+              onSubmitAssessment={handleSubmitAssessment}
               onEnrollClick={(course) => setSelectedCourseForEnrollment(course)}
               onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
@@ -318,6 +483,8 @@ export default function App() {
           )}
 
           {activeTab === 'about' && <AboutView />}
+
+          {activeTab === 'publications' && <PublicationsView />}
 
           {activeTab === 'admission-aid' && (
             <AdmissionAidView
@@ -361,10 +528,24 @@ export default function App() {
           )}
 
           {activeTab === 'instructor-dashboard' && (
-            <InstructorDashboardView
-              courses={courses}
-              onAddCourse={(newC) => setCourses([newC, ...courses])}
-            />
+            learnerProfile?.role === 'instructor' || learnerProfile?.role === 'administrator' ? (
+              <InstructorDashboardView
+                courses={courses}
+                onAddCourse={(newC) => setCourses([newC, ...courses])}
+              />
+            ) : (
+              <section className="mx-auto max-w-3xl border border-amber-500/40 bg-amber-950/20 p-6 text-amber-100">
+                <h2 className="text-lg font-black uppercase tracking-wide">Instructor access restricted</h2>
+                <p className="mt-3 text-sm leading-6">
+                  This portal is reserved for accounts with an authorised instructor or administrator role.
+                  Signing in as a learner does not grant teaching or administrative permissions.
+                </p>
+                <p className="mt-2 text-xs text-amber-200/80">
+                  Role assignment and the remaining privileged dashboard controls are not yet enabled.
+                  Contact the Academy administrator for an authorised review.
+                </p>
+              </section>
+            )
           )}
 
           {activeTab === 'admin-dashboard' && (
@@ -382,7 +563,6 @@ export default function App() {
         isOpen={isRegistrationOpen}
         onClose={() => setIsRegistrationOpen(false)}
         cadet={cadet}
-        onRegister={handleRegister}
       />
 
       <EnrollmentCheckoutModal
