@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { registerApiBridge } from '../server/express-bridge';
+import adminRouter from '../api/admin-router';
+import aiRouter from '../api/ai-router';
 
 test('Express runtime routes all AI requests through the shared gated handlers', () => {
   const routes = new Set<string>();
@@ -41,4 +43,29 @@ test('Vercel consolidates admin and AI endpoints to stay within Hobby function l
   const rewrites = Array.isArray(config.rewrites) ? config.rewrites : [];
   assert.ok(rewrites.some((item: any) => item.source === '/api/admin/:route*' && item.destination === '/api/admin-router?route=:route*'));
   assert.ok(rewrites.some((item: any) => item.source === '/api/ai/:route*' && item.destination === '/api/ai-router?route=:route*'));
+});
+
+
+test('consolidated admin and AI dispatchers preserve endpoint method guards', async () => {
+  const makeResponse = () => ({
+    statusCode: 200,
+    headers: {} as Record<string, string>,
+    body: undefined as unknown,
+    setHeader(name: string, value: string) { this.headers[name] = value; return this; },
+    status(code: number) { this.statusCode = code; return this; },
+    json(value: unknown) { this.body = value; return this; },
+  });
+  const adminRes = makeResponse();
+  await adminRouter({ method: 'GET', query: { route: 'login' }, headers: {} }, adminRes);
+  assert.equal(adminRes.statusCode, 405);
+  assert.equal(adminRes.headers.Allow, 'POST');
+
+  const aiRes = makeResponse();
+  await aiRouter({ method: 'GET', query: { route: 'tutor' }, headers: {} }, aiRes);
+  assert.equal(aiRes.statusCode, 405);
+  assert.equal(aiRes.headers.Allow, 'POST');
+
+  const unknownRes = makeResponse();
+  await aiRouter({ method: 'POST', query: { route: 'unknown' } }, unknownRes);
+  assert.equal(unknownRes.statusCode, 404);
 });
