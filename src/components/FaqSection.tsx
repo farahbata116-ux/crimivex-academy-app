@@ -57,7 +57,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-reg-1',
     category: 'Registration & Enrollment',
     question: 'How do I create a Learner Account and enroll?',
-    answer: 'Registration is completely free. Simply click the "Create Account / Enroll" button, enter your full name, email address, national ID/passport number, and set your account password. Once created, you can access your Learning Dashboard immediately.'
+    answer: 'New learner registration and application intake are currently paused. Do not submit identity documents or payment information through this page.'
   },
   {
     id: 'faq-reg-2',
@@ -71,7 +71,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-prog-1',
     category: 'Training Programs',
     question: 'What training programs are offered at CRIMIVEX Academy?',
-    answer: 'Our core curriculum includes CRIM101 (Introduction to Criminology and Criminal Justice), CSI101 (Crime Scene Investigation & Evidence Handling), CYBER301 (Cybersecurity & Digital Forensics Fundamentals), FORENSIC-MED (Forensic Pathology & Ballistics), and OSINT-401 (Open Source Intelligence Gathering).'
+    answer: 'The current source catalogue contains CRIM-101 (Criminology), CSI-101 (Crime Scene Investigation), CYBER-301 (Cybersecurity), CYBER-302 (Threat Intelligence), FOR-401 (Digital Forensics), and CRIM-202 (Victimology). Availability and enrolment are subject to confirmation.'
   },
   {
     id: 'faq-prog-2',
@@ -119,7 +119,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-cert-2',
     category: 'Certificates',
     question: 'Are physical hardcopy certificates available?',
-    answer: 'Yes. Upon completing your program, you can download a high-resolution PDF certificate immediately or request an official embossed paper hardcopy dispatched via courier.'
+    answer: 'Certificate issuance and physical delivery are not currently enabled. Do not treat preview certificates as awarded credentials.'
   },
 
   // Technical Support
@@ -181,7 +181,7 @@ export const FaqSection: React.FC = () => {
               FREQUENTLY ASKED QUESTIONS (FAQ)
             </h2>
             <p className="text-slate-400 text-[11px] mt-1">
-              Find instant answers regarding admissions, training programs, fees, 100% support, assessments, certificates, and technical support.
+              Find information about admissions, training programs, assessments, certificates, and technical support.
             </p>
           </div>
 
