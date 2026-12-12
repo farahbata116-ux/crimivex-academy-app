@@ -150,3 +150,13 @@ This addendum supersedes stale branch/run references above where they conflict. 
 - [ ] Complete live sign-in and learner API tests using the configured preview environment.
 
 The prior Vercel preview failed with `exceeded_serverless_functions_per_deployment`: the Hobby plan permits at most 12 functions, while the pre-consolidation code exposed 14. The source consolidation addresses this exact limit; the next deployment must confirm it.
+
+
+### Latest CI, Neon Auth and deployment gate update
+
+- [x] Latest integration head `3724f36ee17c8d1933c4cba2fc530c226c0794b9` passed both GitHub Actions workflow runs (TypeScript, automated regression tests and production build).
+- [x] Vercel function consolidation leaves 8 API entrypoints, below the Hobby limit of 12; this is verified from the current source tree.
+- [x] On the isolated Neon preview branch only, disabled new email/password sign-ups pending privacy approval and set the Auth application name to CRIMIVEX Academy. Existing sign-in remains enabled.
+- [ ] A new Vercel preview build is still required to verify the consolidated functions. The first attempt used the pre-consolidation 14-function commit and failed at the Hobby 12-function cap. A retry was blocked by Vercel API deployment quota (HTTP 402; retry after 24 hours). No billing or plan change was made.
+- [ ] The currently assigned production alias still serves the protected `main` deployment at commit `c167918f8596fd3276daa28adc8f5e8fe35d2b42`, whose HTML title is still the starter title and whose `/api/health` route returns 404 because those newer API routes are not on main. The integration branch has the CRIMIVEX title and health route, but is not yet released to production.
+- [ ] After the Vercel quota resets, deploy the latest integration head, test `/api/health?deep=1`, sign-in and learner endpoints, then complete review/merge approval before any production promotion.
