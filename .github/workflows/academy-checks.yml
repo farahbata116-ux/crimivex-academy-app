@@ -33,7 +33,7 @@ jobs:
       - name: Emit generated lockfile for controlled commit
         run: |
           echo CRIMIVEX_LOCKFILE_BASE64_BEGIN
-          base64 -w 0 package-lock.json
+          base64 -w 76 package-lock.json
           echo
           echo CRIMIVEX_LOCKFILE_BASE64_END
       - name: TypeScript check
