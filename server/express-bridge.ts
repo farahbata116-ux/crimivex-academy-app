@@ -1,14 +1,18 @@
 import type { Express, Request, Response, NextFunction } from 'express';
 import sponsorshipHandler from '../api/sponsorship';
-import adminLoginHandler from '../api/admin/login';
-import adminLogoutHandler from '../api/admin/logout';
-import adminApplicationsHandler from '../api/admin/applications';
-import adminRolesHandler from '../api/admin/roles';
+import adminLoginHandler from './handlers/admin/login';
+import adminLogoutHandler from './handlers/admin/logout';
+import adminApplicationsHandler from './handlers/admin/applications';
+import adminRolesHandler from './handlers/admin/roles';
 import healthHandler from '../api/health';
 import learnerMeHandler from '../api/learner/me';
 import learnerEnrolmentsHandler from '../api/learner/enrolments';
 import learnerProgressHandler from '../api/learner/progress';
 import learnerAssessmentsHandler from '../api/learner/assessments/attempts';
+import aiAnalyzeCaseHandler from './handlers/ai/analyze-case';
+import aiGenerateCaseHandler from './handlers/ai/generate-case';
+import aiInterrogateHandler from './handlers/ai/interrogate-suspect';
+import aiTutorHandler from './handlers/ai/tutor';
 
 type Handler = (req: any, res: any) => unknown;
 
@@ -41,6 +45,12 @@ export function registerApiBridge(app: Express) {
   app.patch('/api/admin/applications', adminApplicationsHandler as Handler);
   app.get('/api/admin/roles', adminRolesHandler as Handler);
   app.patch('/api/admin/roles', adminRolesHandler as Handler);
+
+  // Route AI Studio and Express traffic through the same gated, validated handlers as Vercel.
+  app.post('/api/ai/analyze-case', aiAnalyzeCaseHandler as Handler);
+  app.post('/api/ai/generate-case', aiGenerateCaseHandler as Handler);
+  app.post('/api/ai/interrogate-suspect', aiInterrogateHandler as Handler);
+  app.post('/api/ai/tutor', aiTutorHandler as Handler);
 
   // Learner APIs authenticate every request using a short-lived Neon Managed Auth JWT.
   app.get('/api/learner/me', learnerMeHandler as Handler);

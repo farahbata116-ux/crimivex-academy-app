@@ -30,6 +30,7 @@ import { ContactView } from './components/ContactView';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
+import { DeveloperPortalView } from './components/DeveloperPortalView';
 import { PublicationsView } from './components/PublicationsView';
 import { RegistrationModal } from './components/RegistrationModal';
 import { PromoCampaignLanding } from './components/PromoCampaignLanding';
@@ -506,6 +507,8 @@ export default function App() {
             <SecurityPrivacyView cadet={cadet} courses={courses} />
           )}
 
+          {activeTab === 'developer' && <DeveloperPortalView />}
+
           {activeTab === 'forensic-lab' && <ForensicLabView />}
 
           {activeTab === 'cold-cases' && (
@@ -600,9 +603,9 @@ export default function App() {
           <span>•</span>
           <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>REGISTRATION INTAKE PAUSED | COURSE FEES NOT PUBLISHED | CERTIFICATE FEES NOT PUBLISHED</span>
           <span>•</span>
-          <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
+          <span>APPLICATION INTAKE PAUSED</span>
           <span>•</span>
           <span>VERITAS • SCIENTIA • JUSTITIA</span>
         </div>

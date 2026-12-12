@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
-import { session } from '../_lib/admin.js';
+import { session } from '../../../api/_lib/admin.js';
+import { setPrivateJsonHeaders } from '../../../lib/gemini';
 
 const ALLOWED_ROLES = new Set([
   'student',
@@ -12,6 +13,7 @@ const ALLOWED_ROLES = new Set([
 type AdminSession = { email: string };
 
 export default async function handler(req: any, res: any) {
+  setPrivateJsonHeaders(res);
   const admin = session(req.headers.cookie || '') as AdminSession | null;
   if (!admin) return res.status(401).json({ error: 'Administrator sign-in required.' });
   if (req.method !== 'GET' && req.method !== 'PATCH') {

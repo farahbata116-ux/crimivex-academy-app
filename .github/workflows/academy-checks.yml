@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - audit/founder-access-publications
+      - integration/quality-review-on-backend
   pull_request:
     branches:
       - main
@@ -29,8 +30,10 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: TypeScript check
         run: npm run lint
+      - name: Automated regression tests
+        run: npm test
       - name: Production build
         run: npm run build
