@@ -161,3 +161,20 @@ The five logical environments are Development, QA, Preview/Staging, Production a
 3. Deploy the current integration head through the connected GitHub-to-Vercel workflow when quota permits; verify the exact commit and both `/api/health` and `/api/health?deep=1`.
 4. Provision and accept Development, QA and Staging separately; preserve Production and Recovery as protected until their controls and restore tests are evidenced.
 5. Update this register only with commit-linked and provider-backed evidence. No production release is authorized by this documentation change.
+
+
+## 14. Staging environment provisioning — 12 December 2026
+
+- **Component owner:** CRIMIBASE + CRIMIFLARE
+- **Previous status:** CVX-DATA-001 PENDING; CVX-OPS-001 PENDING
+- **Root cause / dependency:** Vercel Preview environment variables were attached to a different Git branch; the integration branch had no matching DB/Auth variables.
+- **Change made:** Added branch-scoped Preview `DATABASE_URL` (encrypted), `NEON_AUTH_BASE_URL` and `VITE_NEON_AUTH_URL` for `integration/quality-review-on-backend`. The DB points to the isolated Neon preview branch `preview/crimivex-audit-branding-dec-2026`. Created `crimivex_stage_app` with read/write access limited to `public`; verified a read-only SQL connection and access to learner identity/progress tables, with no `neon_auth` schema access.
+- **Files / infrastructure affected:** Vercel Preview env configuration; Neon preview branch role; environment architecture document.
+- **Commit / PR:** Documentation updates follow this entry; PR #8 remains unmerged.
+- **Tests executed:** Neon connection identity/schema visibility check; Vercel branch-scoped variable inventory; GitHub Actions on `cab2053e142d664bb415de6eacedbcaa47488df4` passed.
+- **Evidence link:** [Environment architecture](docs/CRIMIVEX_TECHNOLOGY_ENVIRONMENT_ARCHITECTURE.md); [GitHub commit](https://github.com/farahbata116-ux/crimivex-academy-app/commit/cab2053e142d664bb415de6eacedbcaa47488df4).
+- **Acceptance result:** Configuration and database connectivity passed. Live application health did not pass: the available READY deployment is from older commit `66ee4fc525f2172fc71688ab6adb6cf5a6f37523` and returns HTTP 500 `FUNCTION_INVOCATION_FAILED` on both health routes.
+- **New status:** CVX-DATA-001 — VERIFY (staging connection configured; runtime/migration acceptance incomplete). CVX-OPS-001 — IN PROGRESS (branch config connected; deployment and health check blocked).
+- **Next action:** Deploy the current integration commit after Vercel deployment quota permits; verify health routes against that exact commit. Create Development and QA only from a sanitised synthetic-data baseline.
+
+Production variables, production database and `main` were not changed.
