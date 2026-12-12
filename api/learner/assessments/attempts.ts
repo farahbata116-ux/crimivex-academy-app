@@ -5,8 +5,10 @@ import { QUIZ_ANSWER_KEYS } from '../../_lib/quiz-answer-keys.js';
 
 export default async function handler(req: any, res: any) {
   setPrivateJsonHeaders(res);
-  if (req.method !== 'GET' && req.method !== 'POST') res.setHeader('Allow', 'GET, POST');
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
   const identity = await requireLearner(req, res);
   if (!identity) return;
   const sql = learnerDb(res);
