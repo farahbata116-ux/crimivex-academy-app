@@ -1,9 +1,9 @@
 import { neon } from '@neondatabase/serverless';
-import { setPrivateJsonHeaders } from '../lib/gemini';
 
 export default async function handler(req: any, res: any) {
-  setPrivateJsonHeaders(res);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).json({ error: 'Method not allowed' });
