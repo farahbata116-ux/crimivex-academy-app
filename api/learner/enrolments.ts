@@ -3,8 +3,10 @@ import { setPrivateJsonHeaders } from '../../lib/gemini';
 
 export default async function handler(req: any, res: any) {
   setPrivateJsonHeaders(res);
-  if (req.method !== 'GET') res.setHeader('Allow', 'GET');
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
   const identity = await requireLearner(req, res);
   if (!identity) return;
   const sql = learnerDb(res);
