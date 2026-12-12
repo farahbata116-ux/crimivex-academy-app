@@ -104,7 +104,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 FINANCIAL ASSISTANCE / CAMPAIGN APPLICATION
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-light">
-                This form submits a financial-assistance or campaign application only. It does not create a learner account or enrol you in a course. Use the Sign In / Register control to create your separate learner account.
+                Application intake is paused. This form is not currently accepting financial-assistance or campaign applications.
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               />
               {promoError && <p role="alert" className="text-xs text-red-400">{promoError}</p>}
               {promoCode.trim().toUpperCase() === 'CRIMIDEC26' && (
-                <p className="text-[11px] text-cyan-200">Code recognised. Your application will be considered for the first-10 eligible learner training-fee sponsorship campaign. Approval is subject to review and confirmation; this code does not itself grant a waiver.</p>
+                <p className="text-[11px] text-cyan-200">Campaign intake is paused. The code is inactive and does not grant enrolment, sponsorship or a fee waiver.</p>
               )}
               <p className="text-[10px] text-zinc-400">Campaign code: CRIMIDEC26 • December 2026 • limited to 10 eligible learners.</p>
             </div>
@@ -182,7 +182,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <span>TUITION & FINANCIAL ASSISTANCE CATEGORY</span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                Creating a learner profile is free. Listed standard mini-course tuition is KSh 3,000 and an optional certificate fee is KSh 2,000. Applicants in the categories below may request assistance. Any waiver is discretionary, subject to eligibility review, available funding and written confirmation; no category automatically qualifies for free tuition or certificates.
+                Learner registration, fees and financial-assistance applications are not currently available. No tuition amount, certificate fee or waiver is being offered.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
