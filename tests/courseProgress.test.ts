@@ -45,8 +45,8 @@ test('the source catalogue contains exactly the six approved course records', ()
     assert.ok(lessons.every((lesson) => lesson.isCompleted !== true), `${course.id} contains pre-completed learner data`);
     for (const quiz of quizzes) {
       assert.ok(quiz.options.length >= 2, `${course.id} has a quiz without answer options`);
-      assert.ok(Number.isInteger(quiz.correctAnswer), `${course.id} has a non-integer answer index`);
-      assert.ok(quiz.correctAnswer >= 0 && quiz.correctAnswer < quiz.options.length, `${course.id} has an invalid answer index`);
+      assert.equal('correctAnswer' in quiz, false, `${course.id} exposes a client-side answer key`);
+      assert.equal('explanation' in quiz, false, `${course.id} exposes a grading explanation to learners`);
     }
   }
 });
