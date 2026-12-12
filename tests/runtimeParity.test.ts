@@ -34,3 +34,11 @@ test('shared Express bridge applies AI request validation and rate limiting befo
   assert.match(source, /AI request limit reached/);
   assert.match(source, /An input field exceeds the 12,000-character limit/);
 });
+
+
+test('Vercel consolidates admin and AI endpoints to stay within Hobby function limits', async () => {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const rewrites = Array.isArray(config.rewrites) ? config.rewrites : [];
+  assert.ok(rewrites.some((item: any) => item.source === '/api/admin/:route*' && item.destination === '/api/admin-router?route=:route*'));
+  assert.ok(rewrites.some((item: any) => item.source === '/api/ai/:route*' && item.destination === '/api/ai-router?route=:route*'));
+});
