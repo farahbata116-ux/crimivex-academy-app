@@ -47,6 +47,13 @@ test('Vercel consolidates admin and AI endpoints to stay within Hobby function l
   const rewrites = Array.isArray(config.rewrites) ? config.rewrites : [];
   assert.ok(rewrites.some((item: any) => item.source === '/api/admin/:route*' && item.destination === '/api/admin-router?route=:route*'));
   assert.ok(rewrites.some((item: any) => item.source === '/api/ai/:route*' && item.destination === '/api/ai-router?route=:route*'));
+  const headerRules = Array.isArray(config.headers) ? config.headers : [];
+  const globalHeaders = headerRules.find((item: any) => item.source === '/(.*)')?.headers || [];
+  const apiHeaders = headerRules.find((item: any) => item.source === '/api/(.*)')?.headers || [];
+  assert.ok(globalHeaders.some((item: any) => item.key === 'X-Content-Type-Options' && item.value === 'nosniff'));
+  assert.ok(globalHeaders.some((item: any) => item.key === 'X-Frame-Options' && item.value === 'DENY'));
+  assert.ok(globalHeaders.some((item: any) => item.key === 'Referrer-Policy'));
+  assert.ok(apiHeaders.some((item: any) => item.key === 'Cache-Control' && item.value.includes('no-store')));
 });
 
 
