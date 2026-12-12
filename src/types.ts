@@ -62,7 +62,8 @@ export type AcademyTab =
   | 'workshops'
   | 'instructor-dashboard'
   | 'admin-dashboard'
-  | 'security-privacy';
+  | 'security-privacy'
+  | 'developer';
 
 export type CourseTrackCategory = 
   | 'All Tracks'
