@@ -85,13 +85,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-pay-1',
     category: 'Payment Information',
     question: 'What are the training program fees?',
-    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Any financial assistance is discretionary and only applies after written approval; no fee waiver is currently guaranteed.'
+    answer: 'Course and certificate fees are not currently published. Learner registration and application intake are paused. No payment or fee waiver is currently available through this site.'
   },
   {
     id: 'faq-pay-2',
     category: 'Payment Information',
     question: 'What payment methods are supported?',
-    answer: 'We support M-PESA Mobile Money (Paybill / Till Number) and Direct Bank Transfers. Once payment is completed, enter your M-PESA transaction code in the payment portal for instant access confirmation.'
+    answer: 'No payment method or payment-processing workflow is currently enabled. Do not send money or submit transaction details.'
   },
 
   // Assessments
@@ -99,7 +99,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-ass-1',
     category: 'Assessments',
     question: 'How are Knowledge Assessments evaluated?',
-    answer: 'Each module concludes with an interactive Knowledge Assessment containing multiple-choice questions, forensic evidence matching, and legal scenario deductions. Passing score is 70% or higher.'
+    answer: 'Knowledge assessments use course-specific questions. The passing threshold is 80%; answer keys and grading explanations are not exposed in learner-facing course data.'
   },
   {
     id: 'faq-ass-2',
@@ -133,7 +133,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-tech-2',
     category: 'Technical Support',
     question: 'Can I access CRIMIVEX Academy on my smartphone?',
-    answer: 'Yes! CRIMIVEX Academy is fully optimized for mobile devices. You can install our official Android APK package or Apple iOS PWA WebApp directly on your smartphone for mobile learning.'
+    answer: 'Yes! CRIMIVEX Academy is fully optimized for mobile devices. No official Android APK or iOS app is currently published. The web experience can be accessed through a supported mobile browser.'
   }
 ];
 
