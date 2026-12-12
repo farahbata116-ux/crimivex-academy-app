@@ -24,7 +24,8 @@ import {
   Sun,
   Moon,
   Smartphone,
-  Monitor
+  Monitor,
+  Code2
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -65,7 +66,8 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
-    { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
+    { id: 'security-privacy', label: 'Security & Privacy', icon: <Lock className="w-4 h-4" /> },
+    { id: 'developer', label: 'Developer', icon: <Code2 className="w-4 h-4" />, badge: 'Technology' },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
     { id: 'crimivex-ai', label: 'Crimivex AI', icon: <Bot className="w-4 h-4" />, badge: 'AI gated' },
