@@ -120,3 +120,12 @@ The revised policy direction includes the user's requested defensive capabilitie
 Privacy requirements include purpose limitation, data minimisation, sensitive-document restrictions, separate optional consent, access/correction/export/deletion request handling, retention rules, processor/recipient transparency and incident handling. The public notice must not claim encryption, external sharing, payment validation or legal approval until verified. Final legal notice requires review against applicable Kenyan data-protection requirements.
 
 The Developer and Security & Privacy UI changes passed the recorded CI run for commit `d6e62ce8172b48484db244bd375d6fc2821984f1` (TypeScript, tests and production build). The subsequent workflow-trigger edit is commit-specific and still requires its own CI evidence. No production security certification, live backup, live audit service, antivirus installation or privacy-rights backend is claimed by this UI work.
+
+
+## 10. Vercel Hobby function-count remediation
+
+The prior preview failed because 14 serverless API entrypoints exceeded the Hobby limit of 12. The code now consolidates administrator and AI endpoints into two dispatcher functions, leaving 8 deployable API functions. Individual handler logic is retained in `server/handlers` and shared with the Express runtime. Vercel rewrites preserve the existing public API paths. Regression tests cover dispatch and method guards.
+
+## 11. Isolated Neon preview migration evidence
+
+Migration 002 preflight passed against the Neon branch `preview/crimivex-audit-branding-dec-2026`. The additive learner identity/progress schema was applied only to that isolated preview branch. Verified tables: `academy_user_roles`, `academy_profiles`, `academy_enrolments`, `academy_lesson_progress`, `academy_assessment_attempts`, and `academy_role_audit`. The protected/default production branch was not migrated.
