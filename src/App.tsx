@@ -30,6 +30,7 @@ import { ContactView } from './components/ContactView';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
+import { DeveloperPortalView } from './components/DeveloperPortalView';
 import { PublicationsView } from './components/PublicationsView';
 import { RegistrationModal } from './components/RegistrationModal';
 import { PromoCampaignLanding } from './components/PromoCampaignLanding';
@@ -505,6 +506,8 @@ export default function App() {
           {activeTab === 'security-privacy' && (
             <SecurityPrivacyView cadet={cadet} courses={courses} />
           )}
+
+          {activeTab === 'developer' && <DeveloperPortalView />}
 
           {activeTab === 'forensic-lab' && <ForensicLabView />}
 
