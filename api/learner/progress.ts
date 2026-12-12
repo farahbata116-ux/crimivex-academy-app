@@ -4,8 +4,10 @@ import { ACADEMY_COURSES } from '../../src/data/academyData.js';
 
 export default async function handler(req: any, res: any) {
   setPrivateJsonHeaders(res);
-  if (req.method !== 'GET' && req.method !== 'PUT') res.setHeader('Allow', 'GET, PUT');
+  if (req.method !== 'GET' && req.method !== 'PUT') {
+    res.setHeader('Allow', 'GET, PUT');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
   const identity = await requireLearner(req, res);
   if (!identity) return;
   const sql = learnerDb(res);
