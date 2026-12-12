@@ -87,7 +87,7 @@ test('learner access UI does not collect new-registration or financial-category 
   assert.match(source, /New learner registration is temporarily paused/i);
   assert.match(source, /authClient\.signIn\.email/);
   assert.doesNotMatch(source, /authClient\.signUp/);
-  assert.doesNotMatch(source, /authClient\\.signUp|Financial category|Create learner account|<select/i);
+  assert.doesNotMatch(source, /Financial category|Create learner account|<select/i);
 });
 
 
