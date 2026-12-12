@@ -104,3 +104,24 @@
 ## Release decision
 
 **Not production-ready yet.** The review branch is a preview candidate only. Production release requires the outstanding legal/privacy, authenticated application-review, TypeScript, latest deployment, runtime, subject-matter and browser acceptance gates to pass. The PR must remain unmerged until these are resolved.
+
+
+## 8. Current integration-branch release status (12 December 2026)
+
+This addendum supersedes stale branch/run references above where they conflict. The current working branch is `integration/quality-review-on-backend`, and PR #8 targets `audit/founder-access-publications`. The protected `main` branch remains unchanged. The PR remains a draft and is not approved for merge or production release.
+
+- [x] Add a navigable Developer & Engineering Centre page documenting CRIMIVEX Technology component boundaries, engineering lifecycle and developer security rules.
+- [x] Replace simulated Security & Backup controls with a transparent Security, Privacy & Data Protection page that distinguishes policy requirements from deployed controls.
+- [x] Remove the insecure fast SHA-256 administrator password verification fallback; administrator password verification now accepts bcrypt or the supported scrypt formats only.
+- [x] Add regression tests for SHA-256 rejection, bcrypt verification and administrator session signature validation.
+- [ ] Run and inspect a fresh CI result on the latest integration branch head after these authentication changes.
+- [ ] Replace the per-instance administrator login throttle with trusted platform-level or shared-store rate limiting before production.
+- [ ] Verify admin sign-in, logout, application review and database persistence against an isolated staging database with configured secrets.
+- [ ] Complete the privacy notice: confirm controller details, lawful basis, retention, rights process, processor/subprocessor and transfer disclosures, contact route and incident procedure; obtain appropriate Kenyan privacy/legal review.
+- [ ] Implement and test real privacy request handling (access, correction, export and deletion) and persistent optional-consent records before claiming those capabilities.
+- [ ] Verify actual backup encryption, backup retention, restore drills, monitoring and incident response; the UI does not implement these services.
+- [ ] Complete independent forensic subject-matter review and lesson-level source validation.
+- [ ] Complete authenticated browser acceptance on mobile and desktop using the latest staging build.
+- [ ] Verify live deployment, health endpoint, runtime logs, environment configuration and rollback on the latest release candidate.
+
+**Current release decision remains: NOT PRODUCTION-READY.** Passing CI verifies the configured automated checks only. It does not establish operational hosting, configured credentials, privacy-law compliance, external provider delivery, production backups or end-to-end live user journeys.
