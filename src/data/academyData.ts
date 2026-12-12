@@ -416,7 +416,6 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     category: 'Cyber Forensics & OSINT',
     level: 'Senior Specialist',
     instructor: FARAH_INSTRUCTOR,
-    duration: '8 Weeks (8 Modules)',
     duration: 'Workload not estimated',
     durationHours: undefined,
     prerequisites: ['Cybersecurity Bootcamp & CRIM101'],
