@@ -141,7 +141,7 @@ An environment is **Operational** only when all applicable checks pass:
 |---|---|---|
 | Development | No independently verified provider mapping recorded | Not provisioned/verified |
 | QA | No dedicated QA deployment and database mapping verified | Not provisioned/verified |
-| Preview / Staging | Vercel Preview and isolated Neon branch exist, but branch/variable mapping is inconsistent | Partially provisioned; not accepted |
+| Preview / Staging | Vercel Preview variables are mapped to the integration branch and isolated Neon staging branch; deployment health still fails on the older deployed commit | Configuration provisioned; runtime not accepted |
 | Production | Protected release path not approved; Vercel project reports live=false | Not released |
 | Recovery | No tested restore target or restore evidence recorded | Not provisioned/verified |
 
@@ -150,3 +150,16 @@ An environment is **Operational** only when all applicable checks pass:
 This architecture document does not authorize production changes. Do not merge to `main`, run production migrations, rotate production credentials, activate real email/payment workflows or promote a production deployment without explicit founder approval.
 
 **Operating rule:** CRIMIVEX Technology owns environment design and controls. Provider evidence and passing acceptance tests determine whether an environment is operational.
+
+
+## 11. Provisioning update — 12 December 2026
+
+- Configured branch-scoped Vercel Preview variables for `integration/quality-review-on-backend`: encrypted `DATABASE_URL`, `NEON_AUTH_BASE_URL` and public `VITE_NEON_AUTH_URL`.
+- The database endpoint uses the isolated Neon branch `preview/crimivex-audit-branding-dec-2026`, not the Neon default branch.
+- Created the dedicated database role `crimivex_stage_app`, limited to the `public` schema with read/write access. A read-only connection check confirmed it can see the learner identity/progress tables and cannot use the `neon_auth` schema directly.
+- Neon Auth email/password sign-in is enabled; public sign-up remains disabled. No test user was created.
+- GitHub Actions for documentation commit `cab2053e142d664bb415de6eacedbcaa47488df4` completed successfully.
+- The existing Vercel READY deployment still returns HTTP 500 `FUNCTION_INVOCATION_FAILED` on `/api/health` and `/api/health?deep=1`. It is not the current integration commit, so this is not evidence that the new branch configuration has been deployed or tested.
+- Development and QA remain unprovisioned. Separate Neon branches must not be cloned from a database containing personal or learner data until a synthetic-data baseline or sanitisation procedure is in place.
+
+**Status:** Staging configuration connected; application runtime and deployment acceptance not yet passed. Production remains untouched.
