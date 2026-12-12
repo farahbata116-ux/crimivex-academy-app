@@ -118,9 +118,9 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono">
               <div className="bg-zinc-950 border border-slate-800 p-4 space-y-2">
                 <span className="text-2xl font-black text-cyan-400 block">01</span>
-                <h3 className="text-xs font-bold text-white uppercase">FREE ACCOUNT REGISTRATION</h3>
+                <h3 className="text-xs font-bold text-white uppercase">REGISTRATION INTAKE PAUSED</h3>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Create a learner account at no charge using your own details.
+                  REGISTRATION INTAKE PAUSED. New learner account creation is not currently available.
                 </p>
               </div>
 
@@ -165,7 +165,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white uppercase">Student Cadet Registration</span>
-                    <span className="text-emerald-400 font-bold">100% FREE</span>
+                    <span className="text-emerald-400 font-bold">NOT AVAILABLE</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
                     Create cadet account, view sample modules, and access cadet community.
@@ -175,7 +175,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white uppercase">Course Tuition (CRIM101)</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 3,000</span>
+                    <span className="text-cyan-400 font-bold text-sm">Not published</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
                     Full access to 10 course modules, lecture notes, case studies, assignments, and exam access.
@@ -185,7 +185,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white uppercase">Verified Certificate Processing</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 2,000</span>
+                    <span className="text-cyan-400 font-bold text-sm">Not published</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
                     Official certificate generation with serial validation ID, signed by Founder & Instructor Farah Abdi Hassan.
@@ -195,7 +195,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-cyan-950/40 border border-cyan-500/40 p-3.5 space-y-1">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-cyan-400 uppercase">Financial Assistance</span>
-                    <span className="text-emerald-400 font-bold">KSh 0.00</span>
+                    <span className="text-emerald-400 font-bold">Not published</span>
                   </div>
                   <p className="text-slate-300 text-[11px]">
                     Assistance may be requested. Any waiver is discretionary and only active after eligibility and funding are confirmed in writing.
