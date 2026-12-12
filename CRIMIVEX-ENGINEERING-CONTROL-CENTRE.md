@@ -129,3 +129,12 @@ The prior preview failed because 14 serverless API entrypoints exceeded the Hobb
 ## 11. Isolated Neon preview migration evidence
 
 Migration 002 preflight passed against the Neon branch `preview/crimivex-audit-branding-dec-2026`. The additive learner identity/progress schema was applied only to that isolated preview branch. Verified tables: `academy_user_roles`, `academy_profiles`, `academy_enrolments`, `academy_lesson_progress`, `academy_assessment_attempts`, and `academy_role_audit`. The protected/default production branch was not migrated.
+
+## 12. Latest verification and deployment findings
+
+- Integration head `3724f36ee17c8d1933c4cba2fc530c226c0794b9` passed GitHub Actions TypeScript, automated regression tests and production build checks.
+- Current API function entrypoints: 8; Vercel Hobby limit: 12. Admin and AI route consolidation is committed and tested.
+- Neon preview branch `preview/crimivex-audit-branding-dec-2026`: migration 002 is applied and six new learner tables are verified. Neon Auth new sign-ups are disabled pending privacy approval; sign-in remains enabled.
+- The first Vercel deployment attempt was against the earlier 14-function commit and failed the Hobby plan function-count limit. The retry after consolidation was rejected by Vercel's 100-deployments-per-day API quota (HTTP 402; retry after 24 hours). The plan was not upgraded.
+- The production alias still points at the older `main` deployment, commit `c167918f8596fd3276daa28adc8f5e8fe35d2b42`. It serves the starter HTML title and has no `/api/health` function. This is not the integration release candidate.
+- No merge to main, production migration or production deployment has occurred.
