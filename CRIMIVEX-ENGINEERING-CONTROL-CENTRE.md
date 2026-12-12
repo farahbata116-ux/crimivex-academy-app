@@ -64,6 +64,8 @@ Last recorded GitHub state checked for this register:
 | CVX-EVD-001 | Evidence Ledger integrity and access workflows require verification | Evidence Ledger + CRIMIBASE | VERIFY | Define record schema, cryptographic hash generation/verification, append-only audit events, access controls and retention; clearly distinguish integrity checks from proof of authenticity | Tamper-detection tests, audit trail tests, role-based access tests |
 | CVX-OPS-001 | Staging deployment, secrets, monitoring and rollback not verified | Technology Operations + CRIMIFLARE | PENDING | Identify actual hosting project and owner access; configure staging-only environment variables; deploy preview; exercise health checks, logs, backup and rollback | Preview URL, successful health check, redacted configuration checklist, rollback test |
 | CVX-QA-001 | Current automated CI is green, but broader coverage is limited | Technology Engineering | IN PROGRESS | Expand tests to authorization, learner journeys, certificates, sponsorship, AI and evidence workflows; add accessibility/mobile checks | CI report with named test suites and results; no unresolved critical/high defects |
+| CVX-DEV-001 | Developer portal was not present as a navigable Academy page | Technology Engineering + CRIMIVEX Technology | VERIFY | Add a Developer navigation route documenting the component architecture, engineering lifecycle, safe developer rules and repository documentation without exposing secrets or private records | TypeScript, regression and production build pass; page route visible and links reviewed |
+| CVX-PRIV-001 | Previous Security & Backup screen contained local simulations and unsupported claims about hashing, encryption, backups, uptime, consent persistence and live monitoring | CRIMIFLARE + CRIMIBASE + Academy | VERIFY | Replace simulated controls and unverified claims with transparent security/privacy disclosures; define role enforcement, defensive cyber scope, lawful investigation rules, data minimisation, consent, user rights, retention and backup evidence requirements | Review UI and content; test build; separately verify actual backend controls before claiming operational compliance |
 
 ## 6. Execution order and dependencies
 
@@ -107,3 +109,14 @@ Release is not approved until:
 - Founder explicitly approves production release.
 
 **Operating principle: CRIMIVEX Technology owns the resolution process; evidence owns the completion claim.**
+
+
+## 9. Developer portal and security/privacy correction
+
+The integration branch now includes a navigable Developer page and a rewritten Security & Privacy page. The Developer page documents the CRIMIVEX component boundaries, developer security rules and release lifecycle. The Security & Privacy page explicitly distinguishes required controls from verified live capabilities and removes local-demo actions and unsupported operational claims (including claims of SHA-256 password storage, automatic backups, AES-256 backup encryption, a 15-minute recovery target, real-time audit collection, measured uptime and concurrent-user capacity).
+
+The revised policy direction includes the user's requested defensive capabilities (malware prevention/quarantine, anti-tracking awareness, endpoint and network defence, monitoring and incident response) and authorised digital investigation only. No covert access to another person's device, account, communications or network is permitted. Evidence records must document authority, scope, investigator, timestamps, hashes, methods, findings and review. A cryptographic hash is an integrity check, not proof of authenticity.
+
+Privacy requirements include purpose limitation, data minimisation, sensitive-document restrictions, separate optional consent, access/correction/export/deletion request handling, retention rules, processor/recipient transparency and incident handling. The public notice must not claim encryption, external sharing, payment validation or legal approval until verified. Final legal notice requires review against applicable Kenyan data-protection requirements.
+
+The Developer and Security & Privacy UI changes passed the recorded CI run for commit `d6e62ce8172b48484db244bd375d6fc2821984f1` (TypeScript, tests and production build). The subsequent workflow-trigger edit is commit-specific and still requires its own CI evidence. No production security certification, live backup, live audit service, antivirus installation or privacy-rights backend is claimed by this UI work.
