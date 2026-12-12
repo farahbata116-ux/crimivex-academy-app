@@ -1,6 +1,8 @@
 import { neon } from '@neondatabase/serverless';
+import { setPrivateJsonHeaders } from '../lib/gemini';
 
 export default async function handler(req: any, res: any) {
+  setPrivateJsonHeaders(res);
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -17,6 +19,8 @@ export default async function handler(req: any, res: any) {
       runtime: process.env.VERCEL ? 'vercel-functions' : 'express',
       databaseConfigured,
       database: 'not_checked',
+      dependencies: 'not_checked',
+      note: 'This endpoint does not test database, AI-provider, payment or external-service dependencies unless a separate explicit check is requested.',
       hint: 'Use ?deep=1 to run a read-only database connectivity check.',
     });
   }
