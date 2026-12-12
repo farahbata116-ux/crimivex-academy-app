@@ -135,3 +135,18 @@ This addendum supersedes stale branch/run references above where they conflict. 
 - [x] Route Express AI requests through the same shared handlers as Vercel, preserving the explicit AI feature gate and input validation.
 - [x] Add regression tests for intake kill-switch behavior and Express/serverless route parity.
 - [ ] Verify the full application against a configured staging database and auth provider; code-level tests do not prove remote service configuration.
+
+
+### Vercel Hobby function-cap remediation and isolated schema verification
+
+- [x] Consolidate four administrator endpoints behind `api/admin-router.ts` and four AI endpoints behind `api/ai-router.ts`; shared handlers now live under `server/handlers` and remain reused by the Express/AI Studio bridge.
+- [x] Add Vercel rewrites for `/api/admin/:route*` and `/api/ai/:route*` to their consolidated functions.
+- [x] Reduce deployable API function entrypoints from 14 to 8, within the Vercel Hobby limit of 12.
+- [x] Add regression tests for rewrite configuration, dispatcher method guards and Express shared-handler routing.
+- [x] Run migration 002 preflight on the isolated Neon preview branch; Neon Auth user table and UUID identity passed.
+- [x] Apply additive migration 002 only to the isolated Neon preview branch and verify all six new Academy identity/progress tables and key constraints. No production/default branch migration was run.
+- [ ] Re-run CI on the latest consolidation commit and obtain a new READY Vercel preview.
+- [ ] Configure branch-scoped preview database/auth environment values through the approved secret-management workflow; do not copy privileged secrets into chat or source control.
+- [ ] Complete live sign-in and learner API tests using the configured preview environment.
+
+The prior Vercel preview failed with `exceeded_serverless_functions_per_deployment`: the Hobby plan permits at most 12 functions, while the pre-consolidation code exposed 14. The source consolidation addresses this exact limit; the next deployment must confirm it.
