@@ -1,6 +1,8 @@
 import {neon} from '@neondatabase/serverless';
 import crypto from 'node:crypto';
+import { setPrivateJsonHeaders } from '../lib/gemini';
 export default async function handler(req:any,res:any){
+ setPrivateJsonHeaders(res);
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
  if(!process.env.DATABASE_URL)return res.status(503).json({error:'Application service not configured'});
  const b=req.body||{},name=typeof b.fullName==='string'?b.fullName.trim():'',email=typeof b.email==='string'?b.email.trim().toLowerCase():'',phone=typeof b.phone==='string'?b.phone.trim():'',status=b.financialStatus,code=typeof b.promoCode==='string'?b.promoCode.trim().toUpperCase():'';
