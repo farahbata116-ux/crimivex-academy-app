@@ -9,6 +9,10 @@ import learnerMeHandler from '../api/learner/me';
 import learnerEnrolmentsHandler from '../api/learner/enrolments';
 import learnerProgressHandler from '../api/learner/progress';
 import learnerAssessmentsHandler from '../api/learner/assessments/attempts';
+import aiAnalyzeCaseHandler from '../api/ai/analyze-case';
+import aiGenerateCaseHandler from '../api/ai/generate-case';
+import aiInterrogateHandler from '../api/ai/interrogate-suspect';
+import aiTutorHandler from '../api/ai/tutor';
 
 type Handler = (req: any, res: any) => unknown;
 
@@ -41,6 +45,12 @@ export function registerApiBridge(app: Express) {
   app.patch('/api/admin/applications', adminApplicationsHandler as Handler);
   app.get('/api/admin/roles', adminRolesHandler as Handler);
   app.patch('/api/admin/roles', adminRolesHandler as Handler);
+
+  // Route AI Studio and Express traffic through the same gated, validated handlers as Vercel.
+  app.post('/api/ai/analyze-case', aiAnalyzeCaseHandler as Handler);
+  app.post('/api/ai/generate-case', aiGenerateCaseHandler as Handler);
+  app.post('/api/ai/interrogate-suspect', aiInterrogateHandler as Handler);
+  app.post('/api/ai/tutor', aiTutorHandler as Handler);
 
   // Learner APIs authenticate every request using a short-lived Neon Managed Auth JWT.
   app.get('/api/learner/me', learnerMeHandler as Handler);
