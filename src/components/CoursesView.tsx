@@ -523,7 +523,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 }`}
               >
                 <HeartHandshake className="w-3.5 h-3.5" />
-                <span>FINANCIAL ASSISTANCE REQUESTS</span>
+                <span>APPLICATION INTAKE PAUSED</span>
               </button>
             </div>
 
@@ -534,7 +534,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 className="px-6 py-2.5 bg-emerald-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest font-mono transition flex items-center space-x-2"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>FREE STUDENT REGISTRATION</span>
+                <span>REGISTRATION INTAKE PAUSED</span>
               </button>
             ) : (
               <div className="text-xs font-mono text-zinc-300 flex items-center space-x-2">
@@ -669,11 +669,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             {isFree ? (
                               <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
                             ) : (
-                              <span className="text-white">COURSE: KSh {course.courseFee || 3000}</span>
+                              <span className="text-white">COURSE FEE: Not published</span>
                             )}
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
-                            CERTIFICATE: KSh {course.certificateFee || 2000} unless a waiver is confirmed in writing
+                            CERTIFICATE FEE: Not published
                           </span>
                         </div>
 
@@ -763,7 +763,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             onClick={() => onEnrollClick(course)}
                             className="w-full py-3.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                           >
-                            <span>ENROLL NOW ({isFree ? 'FREE' : '3,000 sh'})</span>
+                            <span>ENROLLMENT INTAKE PAUSED</span>
                             <ChevronRight className="w-4 h-4" />
                           </button>
 
@@ -772,7 +772,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             className="w-full py-3.5 bg-zinc-900 border border-emerald-500/40 hover:border-emerald-500 text-emerald-400 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 transition"
                           >
                             <HeartHandshake className="w-4 h-4" />
-                            <span>FREE AID SPONSORSHIP</span>
+                            <span>FINANCIAL ASSISTANCE INTAKE PAUSED</span>
                           </button>
                         </div>
                       )}
