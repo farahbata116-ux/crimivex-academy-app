@@ -1,4 +1,4 @@
-name: CRIMIVEX Build Verification
+name: CRIMIVEX Build and Preview Gate
 
 on:
   push:
@@ -9,10 +9,12 @@ on:
 
 permissions:
   contents: read
+  checks: read
+  statuses: read
 
 jobs:
   verify:
-    name: TypeScript and production build
+    name: CRIMIVEX Build Verification
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +22,69 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: Install locked dependencies
+        run: npm ci
       - name: TypeScript validation
         run: npm run lint
       - name: Production build
         run: npm run build
+
+  vercel-preview:
+    name: Vercel Preview Deployment Gate
+    if: github.event_name == 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Vercel preview deployment result
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = context.payload.pull_request.head.sha;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const maxAttempts = 40;
+            const delayMs = 30000;
+            const isVercel = value => /vercel/i.test(value || '');
+
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              const [checks, statuses] = await Promise.all([
+                github.rest.checks.listForRef({ owner, repo, ref: sha, per_page: 100 }),
+                github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: sha })
+              ]);
+
+              const vercelChecks = checks.data.check_runs.filter(run =>
+                isVercel(run.name) || isVercel(run.app?.name)
+              );
+              const vercelStatuses = statuses.data.statuses.filter(status =>
+                isVercel(status.context)
+              );
+
+              const failures = [
+                ...vercelChecks.filter(run => run.status === 'completed' && run.conclusion !== 'success')
+                  .map(run => `${run.name}: ${run.conclusion}`),
+                ...vercelStatuses.filter(status => ['failure', 'error'].includes(status.state))
+                  .map(status => `${status.context}: ${status.state}`)
+              ];
+
+              if (failures.length) {
+                core.setFailed(`Vercel preview failed: ${failures.join('; ')}`);
+                return;
+              }
+
+              const successfulCheck = vercelChecks.some(run =>
+                run.status === 'completed' && run.conclusion === 'success'
+              );
+              const successfulStatus = vercelStatuses.some(status => status.state === 'success');
+
+              if (successfulCheck || successfulStatus) {
+                core.info(`Vercel preview succeeded for ${sha}`);
+                return;
+              }
+
+              core.info(`Waiting for Vercel preview check (${attempt}/${maxAttempts})`);
+              if (attempt < maxAttempts) {
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+              }
+            }
+
+            core.setFailed('No successful Vercel preview result was reported within 20 minutes. Confirm the Vercel Git integration is enabled for this repository and that Preview deployments are enabled.');
