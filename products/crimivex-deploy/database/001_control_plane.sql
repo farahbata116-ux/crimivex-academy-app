@@ -129,7 +129,7 @@ CREATE OR REPLACE FUNCTION crimivex_deploy.is_workspace_member(target_workspace_
 RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, crimivex_deploy
-AS $$
+AS $
   SELECT EXISTS (
     SELECT 1
     FROM crimivex_deploy.workspace_members m
@@ -142,7 +142,27 @@ AS $$
     WHERE w.id = target_workspace_id
       AND w.owner_user_id = crimivex_deploy.current_user_id()
   )
-$$;
+$;
+
+CREATE OR REPLACE FUNCTION crimivex_deploy.is_workspace_admin(target_workspace_id uuid)
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, crimivex_deploy
+AS $
+  SELECT EXISTS (
+    SELECT 1
+    FROM crimivex_deploy.workspace_members m
+    WHERE m.workspace_id = target_workspace_id
+      AND m.user_id = crimivex_deploy.current_user_id()
+      AND m.role IN ('owner', 'admin')
+  )
+  OR EXISTS (
+    SELECT 1
+    FROM crimivex_deploy.workspaces w
+    WHERE w.id = target_workspace_id
+      AND w.owner_user_id = crimivex_deploy.current_user_id()
+  )
+$;
 
 ALTER TABLE crimivex_deploy.workspaces ENABLE ROW LEVEL SECURITY;
 ALTER TABLE crimivex_deploy.workspace_members ENABLE ROW LEVEL SECURITY;
@@ -164,18 +184,8 @@ CREATE POLICY members_read ON crimivex_deploy.workspace_members
   FOR SELECT USING (user_id = crimivex_deploy.current_user_id()
     OR crimivex_deploy.is_workspace_member(workspace_id));
 CREATE POLICY members_admin_manage ON crimivex_deploy.workspace_members
-  FOR ALL USING (EXISTS (
-    SELECT 1 FROM crimivex_deploy.workspace_members admin_member
-    WHERE admin_member.workspace_id = workspace_id
-      AND admin_member.user_id = crimivex_deploy.current_user_id()
-      AND admin_member.role IN ('owner', 'admin')
-  ))
-  WITH CHECK (EXISTS (
-    SELECT 1 FROM crimivex_deploy.workspace_members admin_member
-    WHERE admin_member.workspace_id = workspace_id
-      AND admin_member.user_id = crimivex_deploy.current_user_id()
-      AND admin_member.role IN ('owner', 'admin')
-  ));
+  FOR ALL USING (crimivex_deploy.is_workspace_admin(workspace_id))
+  WITH CHECK (crimivex_deploy.is_workspace_admin(workspace_id));
 
 CREATE POLICY projects_workspace_access ON crimivex_deploy.projects
   FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
