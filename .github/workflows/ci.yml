@@ -1,4 +1,4 @@
-name: CRIMIVEX Build Verification
+name: CRIMIVEX Build and Preview Gate
 
 on:
   push:
@@ -9,10 +9,12 @@ on:
 
 permissions:
   contents: read
+  checks: read
+  statuses: read
 
 jobs:
   verify:
-    name: TypeScript and production build
+    name: CRIMIVEX Build Verification
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +22,60 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: Install locked dependencies
+        run: npm ci
       - name: TypeScript validation
         run: npm run lint
       - name: Production build
         run: npm run build
+
+  vercel-preview:
+    name: Vercel Preview Deployment Gate
+    if: github.event_name == 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require this project's Vercel Preview result
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = context.payload.pull_request.head.sha;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const requiredContext = 'Vercel – crimivex-academy-app-hsdq';
+            const maxAttempts = 40;
+            const delayMs = 30000;
+
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              const response = await github.rest.repos.getCombinedStatusForRef({
+                owner, repo, ref: sha
+              });
+              const matching = response.data.statuses
+                .filter(status => status.context === requiredContext)
+                .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+              const latest = matching[0];
+
+              if (latest?.state === 'success') {
+                core.info('Vercel reported a successful Preview result for the exact PR commit.');
+                core.info(latest.target_url || 'Vercel did not provide a target URL.');
+                return;
+              }
+
+              if (latest && ['failure', 'error'].includes(latest.state)) {
+                const target = latest.target_url || 'No Vercel diagnostic URL supplied.';
+                if (/build-rate-limit/i.test(target)) {
+                  core.setFailed('Vercel blocked the Preview build because the team reached its deployment/build rate limit. Resolve the Vercel quota/plan restriction, then push a new commit or rerun this workflow. Production was not deployed. Details: ' + target);
+                } else {
+                  core.setFailed('Vercel Preview reported ' + latest.state + '. Details: ' + target);
+                }
+                return;
+              }
+
+              core.info('Waiting for the required Vercel Preview status (' + attempt + '/' + maxAttempts + '). Current state: ' + (latest?.state || 'not reported'));
+              if (attempt < maxAttempts) {
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+              }
+            }
+
+            core.setFailed('No Vercel Preview result for this exact commit within 20 minutes. Verify the Vercel Git integration and Preview deployment settings. Missing status is not treated as success.');
