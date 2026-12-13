@@ -60,3 +60,34 @@ test('database draft defines tenant boundaries and encrypted secret storage', as
   assert.match(sql, /Never run this against the CRIMIVEX Academy production database/);
   assert.doesNotMatch(sql, /CREATE ROLE|ALTER ROLE|DROP DATABASE|TRUNCATE /i);
 });
+
+test('backend API fails closed without trusted identity configuration', async () => {
+  const auth = await read('api/auth.mjs');
+  const server = await read('api/server.mjs');
+  assert.match(auth, /CRIMIVEX_AUTH_ISSUER/);
+  assert.match(auth, /CRIMIVEX_AUTH_AUDIENCE/);
+  assert.match(auth, /CRIMIVEX_AUTH_JWKS_URL/);
+  assert.match(auth, /jwtVerify/);
+  assert.match(auth, /algorithms: \['RS256', 'ES256', 'EdDSA'\]/);
+  assert.match(server, /app\.use\('\/v1', requirePrincipal\)/);
+  assert.match(server, /Authentication provider is not configured/);
+  assert.doesNotMatch(auth, /x-user-id|x-user-role|x-forwarded-user/i);
+});
+
+test('backend uses parameterised SQL and tenant-scoped membership checks', async () => {
+  const store = await read('api/store.mjs');
+  assert.match(store, /@neondatabase\/serverless/);
+  assert.match(store, /workspace_members/);
+  assert.match(store, /role IN \('owner', 'admin', 'developer'\)/);
+  assert.match(store, /\$\{workspaceId\}/);
+  assert.match(store, /\$\{userId\}/);
+  assert.doesNotMatch(store, /\$\{input\.name\}.*\+|SELECT .*\+ input/i);
+});
+
+test('API runtime dependencies are isolated inside the product', async () => {
+  const manifest = JSON.parse(await read('api/package.json'));
+  assert.equal(manifest.private, true);
+  assert.ok(manifest.dependencies.jose);
+  assert.ok(manifest.dependencies.express);
+  assert.ok(manifest.dependencies['@neondatabase/serverless']);
+});
