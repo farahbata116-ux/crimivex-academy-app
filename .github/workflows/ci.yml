@@ -35,56 +35,47 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     steps:
-      - name: Wait for Vercel preview deployment result
+      - name: Require this project's Vercel Preview result
         uses: actions/github-script@v7
         with:
           script: |
             const sha = context.payload.pull_request.head.sha;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const requiredContext = 'Vercel – crimivex-academy-app-hsdq';
             const maxAttempts = 40;
             const delayMs = 30000;
-            const isVercel = value => /vercel/i.test(value || '');
 
             for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-              const [checks, statuses] = await Promise.all([
-                github.rest.checks.listForRef({ owner, repo, ref: sha, per_page: 100 }),
-                github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: sha })
-              ]);
+              const response = await github.rest.repos.getCombinedStatusForRef({
+                owner, repo, ref: sha
+              });
+              const matching = response.data.statuses
+                .filter(status => status.context === requiredContext)
+                .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
 
-              const vercelChecks = checks.data.check_runs.filter(run =>
-                isVercel(run.name) || isVercel(run.app?.name)
-              );
-              const vercelStatuses = statuses.data.statuses.filter(status =>
-                isVercel(status.context)
-              );
+              const latest = matching[0];
 
-              const failures = [
-                ...vercelChecks.filter(run => run.status === 'completed' && run.conclusion !== 'success')
-                  .map(run => `${run.name}: ${run.conclusion}`),
-                ...vercelStatuses.filter(status => ['failure', 'error'].includes(status.state))
-                  .map(status => `${status.context}: ${status.state}`)
-              ];
-
-              if (failures.length) {
-                core.setFailed(`Vercel preview failed: ${failures.join('; ')}`);
+              if (latest?.state === 'success') {
+                core.info('Vercel reported a successful Preview result for the exact PR commit.');
+                core.info(latest.target_url || 'Vercel did not provide a target URL.');
                 return;
               }
 
-              const successfulCheck = vercelChecks.some(run =>
-                run.status === 'completed' && run.conclusion === 'success'
-              );
-              const successfulStatus = vercelStatuses.some(status => status.state === 'success');
-
-              if (successfulCheck || successfulStatus) {
-                core.info(`Vercel preview succeeded for ${sha}`);
+              if (latest && ['failure', 'error'].includes(latest.state)) {
+                const target = latest.target_url || 'No Vercel diagnostic URL supplied.';
+                if (/build-rate-limit/i.test(target)) {
+                  core.setFailed('Vercel blocked the Preview build because the team reached its deployment/build rate limit. Resolve the Vercel quota/plan restriction, then push a new commit or rerun this workflow. Production was not deployed. Details: ' + target);
+                } else {
+                  core.setFailed('Vercel Preview reported ' + latest.state + '. Details: ' + target);
+                }
                 return;
               }
 
-              core.info(`Waiting for Vercel preview check (${attempt}/${maxAttempts})`);
+              core.info('Waiting for the required Vercel Preview status (' + attempt + '/' + maxAttempts + '). Current state: ' + (latest?.state || 'not reported'));
               if (attempt < maxAttempts) {
                 await new Promise(resolve => setTimeout(resolve, delayMs));
               }
             }
 
-            core.setFailed('No successful Vercel preview result was reported within 20 minutes. Confirm the Vercel Git integration is enabled for this repository and that Preview deployments are enabled.');
+            core.setFailed('No Vercel Preview result for this exact commit within 20 minutes. Verify the Vercel Git integration and Preview deployment settings. Missing status is not treated as success.');
