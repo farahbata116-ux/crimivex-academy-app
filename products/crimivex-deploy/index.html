@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a2b">
+  <title>CRIMIVEX Deploy — Technology Platform</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span><b>CRIMIVEX</b><small>TECHNOLOGY</small></span></a>
+      <div class="workspace"><span class="dot"></span><span><b>Technology Workspace</b><small>Owner workspace</small></span><span>⌄</span></div>
+      <p class="nav-label">PLATFORM</p>
+      <nav>
+        <a class="active" href="#overview">▦ <span>Overview</span></a>
+        <a href="#projects">▣ <span>Projects</span></a>
+        <a href="#deployments">⇧ <span>Deployments</span></a>
+        <a href="#domains">◎ <span>Domains</span></a>
+        <a href="#environment">⌘ <span>Environment</span></a>
+        <a href="#logs">≋ <span>Logs</span></a>
+      </nav>
+      <p class="nav-label">TECHNOLOGY SERVICES</p>
+      <div class="service"><i></i><span>CRIMIBASE</span><small>Data</small></div>
+      <div class="service"><i></i><span>CRIMIFLARE</span><small>Network</small></div>
+      <div class="service"><i></i><span>CRIMIMAIL</span><small>Messaging</small></div>
+      <div class="sidebar-bottom"><span class="avatar">FA</span><span><b>Workspace owner</b><small>CRIMIVEX Technology</small></span><span>⋯</span></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb">CRIMIVEX Technology <span>/</span> Deploy</div><div class="top-actions"><span class="status"><i></i> Control plane preview</span><button class="outline" id="githubBtn">Connect GitHub</button></div></header>
+      <section class="content" id="overview">
+        <div class="welcome"><div><p class="eyebrow">YOUR DEPLOYMENT PLATFORM</p><h1>Ship with confidence.</h1><p class="muted">Build, preview and manage your applications from CRIMIVEX Technology.</p></div><button class="primary" id="newProjectBtn">＋ New Project</button></div>
+        <div class="notice"><span>ⓘ</span><div><b>Control panel foundation</b><p>This first build manages project records in this browser. GitHub OAuth, remote builds, hosting workers, domains and live deployments require connected services and server-side credentials. No deployment is represented as live until verified.</p></div></div>
+        <div class="metrics">
+          <article><span>PROJECTS</span><strong id="projectCount">0</strong><small>Registered in this browser</small></article>
+          <article><span>LIVE DEPLOYMENTS</span><strong>—</strong><small>Deployment engine not connected</small></article>
+          <article><span>DOMAINS</span><strong>—</strong><small>Domain service not connected</small></article>
+          <article><span>BUILD MINUTES</span><strong>—</strong><small>Usage metering not connected</small></article>
+        </div>
+        <div class="section-heading" id="projects"><div><h2>Projects</h2><p class="muted">Applications registered with your workspace</p></div><button class="outline" id="addProjectBtn">＋ Add project</button></div>
+        <div class="project-list" id="projectList"><div class="empty"><div class="empty-icon">▣</div><h3>No projects yet</h3><p>Add your first application to start organising deployments.</p><button class="primary" id="emptyAddBtn">Create your first project</button></div></div>
+        <div class="lower-grid">
+          <section class="panel" id="deployments"><div class="panel-head"><h2>Deployment activity</h2><span class="pill">Not connected</span></div><div class="empty compact"><div class="empty-icon">⇧</div><b>Deployment engine not connected</b><p>Build workers and hosting providers will appear here after integration and verification.</p></div></section>
+          <section class="panel" id="domains"><div class="panel-head"><h2>Domains & SSL</h2><span class="pill">Not connected</span></div><div class="empty compact"><div class="empty-icon">◎</div><b>Domain management is not active</b><p>Connect a DNS provider before adding custom domains or issuing certificates.</p></div></section>
+        </div>
+        <footer>CRIMIVEX Deploy · Part of CRIMIVEX Technology · Independent platform in development</footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="projectDialog"><form method="dialog" id="projectForm"><div class="dialog-head"><div><p class="eyebrow">PROJECT SETUP</p><h2>Register a project</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>Project name<input name="name" required maxlength="60" placeholder="e.g. CRIMIVEX Academy"></label><label>Git repository URL<input name="repo" type="url" placeholder="https://github.com/owner/repository"></label><label>Framework<select name="framework"><option>Auto-detect</option><option>Vite</option><option>Next.js</option><option>React</option><option>Node.js</option><option>Static site</option><option>Other</option></select></label><label>Production branch<input name="branch" value="main" maxlength="80"></label><p class="form-note">This saves a project record in this browser only. It does not connect a repository or deploy code.</p><div class="dialog-actions"><button class="outline" value="cancel">Cancel</button><button class="primary" id="saveProject" value="default">Save project</button></div></form></dialog>
+  <dialog id="githubDialog"><form method="dialog"><div class="dialog-head"><div><p class="eyebrow">SOURCE CONTROL</p><h2>GitHub connection</h2></div><button class="close" value="cancel">×</button></div><p class="muted">GitHub connection is not yet authorised. The next integration requires an owner-approved GitHub App or OAuth installation with narrowly scoped repository permissions.</p><ul class="checklist"><li>Repository read access</li><li>Build status and deployment commit reporting</li><li>Webhook signature verification</li><li>No production repository write access by default</li></ul><button class="primary full" value="cancel">Close</button></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
