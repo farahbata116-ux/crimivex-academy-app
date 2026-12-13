@@ -164,6 +164,26 @@ AS $function$
   )
 $function$;
 
+CREATE OR REPLACE FUNCTION crimivex_deploy.is_workspace_editor(target_workspace_id uuid)
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, crimivex_deploy
+AS $function$
+  SELECT EXISTS (
+    SELECT 1
+    FROM crimivex_deploy.workspace_members m
+    WHERE m.workspace_id = target_workspace_id
+      AND m.user_id = crimivex_deploy.current_user_id()
+      AND m.role IN ('owner', 'admin', 'developer')
+  )
+  OR EXISTS (
+    SELECT 1
+    FROM crimivex_deploy.workspaces w
+    WHERE w.id = target_workspace_id
+      AND w.owner_user_id = crimivex_deploy.current_user_id()
+  )
+$function$;
+
 ALTER TABLE crimivex_deploy.workspaces ENABLE ROW LEVEL SECURITY;
 ALTER TABLE crimivex_deploy.workspace_members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE crimivex_deploy.projects ENABLE ROW LEVEL SECURITY;
@@ -187,25 +207,54 @@ CREATE POLICY members_admin_manage ON crimivex_deploy.workspace_members
   FOR ALL USING (crimivex_deploy.is_workspace_admin(workspace_id))
   WITH CHECK (crimivex_deploy.is_workspace_admin(workspace_id));
 
-CREATE POLICY projects_workspace_access ON crimivex_deploy.projects
-  FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
-  WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
-CREATE POLICY deployments_workspace_access ON crimivex_deploy.deployments
-  FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
-  WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
-CREATE POLICY build_logs_workspace_access ON crimivex_deploy.build_logs
-  FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
-  WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
-CREATE POLICY domains_workspace_access ON crimivex_deploy.domains
-  FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
-  WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
-CREATE POLICY secrets_workspace_access ON crimivex_deploy.environment_secrets
-  FOR ALL USING (crimivex_deploy.is_workspace_member(workspace_id))
-  WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
+CREATE POLICY projects_workspace_read ON crimivex_deploy.projects
+  FOR SELECT USING (crimivex_deploy.is_workspace_member(workspace_id));
+CREATE POLICY projects_workspace_insert ON crimivex_deploy.projects
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY projects_workspace_update ON crimivex_deploy.projects
+  FOR UPDATE USING (crimivex_deploy.is_workspace_editor(workspace_id))
+  WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY projects_workspace_delete ON crimivex_deploy.projects
+  FOR DELETE USING (crimivex_deploy.is_workspace_editor(workspace_id));
+
+CREATE POLICY deployments_workspace_read ON crimivex_deploy.deployments
+  FOR SELECT USING (crimivex_deploy.is_workspace_member(workspace_id));
+CREATE POLICY deployments_workspace_insert ON crimivex_deploy.deployments
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY deployments_workspace_update ON crimivex_deploy.deployments
+  FOR UPDATE USING (crimivex_deploy.is_workspace_editor(workspace_id))
+  WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY deployments_workspace_delete ON crimivex_deploy.deployments
+  FOR DELETE USING (crimivex_deploy.is_workspace_admin(workspace_id));
+
+CREATE POLICY build_logs_workspace_read ON crimivex_deploy.build_logs
+  FOR SELECT USING (crimivex_deploy.is_workspace_member(workspace_id));
+CREATE POLICY build_logs_workspace_insert ON crimivex_deploy.build_logs
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY domains_workspace_read ON crimivex_deploy.domains
+  FOR SELECT USING (crimivex_deploy.is_workspace_member(workspace_id));
+CREATE POLICY domains_workspace_insert ON crimivex_deploy.domains
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY domains_workspace_update ON crimivex_deploy.domains
+  FOR UPDATE USING (crimivex_deploy.is_workspace_editor(workspace_id))
+  WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY domains_workspace_delete ON crimivex_deploy.domains
+  FOR DELETE USING (crimivex_deploy.is_workspace_admin(workspace_id));
+
+CREATE POLICY secrets_workspace_read ON crimivex_deploy.environment_secrets
+  FOR SELECT USING (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY secrets_workspace_insert ON crimivex_deploy.environment_secrets
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY secrets_workspace_update ON crimivex_deploy.environment_secrets
+  FOR UPDATE USING (crimivex_deploy.is_workspace_editor(workspace_id))
+  WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
+CREATE POLICY secrets_workspace_delete ON crimivex_deploy.environment_secrets
+  FOR DELETE USING (crimivex_deploy.is_workspace_admin(workspace_id));
+
 CREATE POLICY audit_events_workspace_read ON crimivex_deploy.audit_events
   FOR SELECT USING (crimivex_deploy.is_workspace_member(workspace_id));
 CREATE POLICY audit_events_workspace_insert ON crimivex_deploy.audit_events
-  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_member(workspace_id));
+  FOR INSERT WITH CHECK (crimivex_deploy.is_workspace_editor(workspace_id));
 
 COMMENT ON TABLE crimivex_deploy.environment_secrets IS
   'Encrypted values only; encryption keys remain in external KMS. API must never expose ciphertext.';
