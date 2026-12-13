@@ -70,7 +70,7 @@ test('backend API fails closed without trusted identity configuration', async ()
   assert.match(auth, /jwtVerify/);
   assert.match(auth, /algorithms: \['RS256', 'ES256', 'EdDSA'\]/);
   assert.match(server, /app\.use\('\/v1', requirePrincipal\)/);
-  assert.match(server, /Authentication provider is not configured/);
+  assert.match(auth, /Authentication provider is not configured/);
   assert.doesNotMatch(auth, /x-user-id|x-user-role|x-forwarded-user/i);
 });
 
