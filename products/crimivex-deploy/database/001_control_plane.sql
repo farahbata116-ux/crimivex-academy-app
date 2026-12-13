@@ -129,7 +129,7 @@ CREATE OR REPLACE FUNCTION crimivex_deploy.is_workspace_member(target_workspace_
 RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, crimivex_deploy
-AS $
+AS $function$
   SELECT EXISTS (
     SELECT 1
     FROM crimivex_deploy.workspace_members m
@@ -142,13 +142,13 @@ AS $
     WHERE w.id = target_workspace_id
       AND w.owner_user_id = crimivex_deploy.current_user_id()
   )
-$;
+$function$;
 
 CREATE OR REPLACE FUNCTION crimivex_deploy.is_workspace_admin(target_workspace_id uuid)
 RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, crimivex_deploy
-AS $
+AS $function$
   SELECT EXISTS (
     SELECT 1
     FROM crimivex_deploy.workspace_members m
@@ -162,7 +162,7 @@ AS $
     WHERE w.id = target_workspace_id
       AND w.owner_user_id = crimivex_deploy.current_user_id()
   )
-$;
+$function$;
 
 ALTER TABLE crimivex_deploy.workspaces ENABLE ROW LEVEL SECURITY;
 ALTER TABLE crimivex_deploy.workspace_members ENABLE ROW LEVEL SECURITY;
