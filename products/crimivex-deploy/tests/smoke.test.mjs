@@ -15,7 +15,7 @@ test('dashboard exposes the core deployment areas', async () => {
 test('project registration has bounded required inputs', async () => {
   const html = await read('index.html');
   assert.match(html, /name="name" required maxlength="60"/);
-  assert.match(html, /name="branch" maxlength="80"/);
+  assert.match(html, /name="branch"[^>]*maxlength="80"/);
   assert.match(html, /name="repo" type="url"/);
 });
 
@@ -35,7 +35,7 @@ test('prototype labels local persistence and does not claim live deployment', as
   assert.match(js, /localStorage/);
   assert.match(html, /Deployment engine not connected/);
   assert.match(html, /does not connect a repository or deploy code/);
-  assert.match(docs, /not suitable for production/);
+  assert.match(docs, /not shared, backed up or suitable for production/);
 });
 
 test('frontend contains no embedded credentials or provider tokens', async () => {
