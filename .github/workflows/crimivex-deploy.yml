@@ -31,6 +31,11 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check products/crimivex-deploy/app.js
+      - name: Check backend JavaScript syntax
+        run: |
+          node --check products/crimivex-deploy/api/server.mjs
+          node --check products/crimivex-deploy/api/auth.mjs
+          node --check products/crimivex-deploy/api/store.mjs
       - name: Run product smoke tests
         run: node --test products/crimivex-deploy/tests/*.test.mjs
       - name: Verify required static assets
@@ -39,3 +44,4 @@ jobs:
           test -s products/crimivex-deploy/styles.css
           test -s products/crimivex-deploy/app.js
           test -s products/crimivex-deploy/README.md
+          test -s products/crimivex-deploy/api/package.json
