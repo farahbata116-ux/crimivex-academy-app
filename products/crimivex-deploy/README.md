@@ -23,6 +23,27 @@ Not implemented yet:
 
 The browser-local registry is a prototype only: data is local to one browser and is not shared, backed up or suitable for production. Never put credentials or secrets in this frontend.
 
+## Backend API foundation
+
+An isolated Node.js API starter is available in `api/`. It includes:
+- JWT verification against a configured remote JWKS, with issuer and audience validation.
+- Fail-closed behavior: protected routes return setup-required until all trusted identity settings exist.
+- Authenticated project list/create endpoints with workspace membership and role checks.
+- Parameterized Postgres queries through the Neon serverless driver.
+- Product-local dependencies, so the Academy root package manifest is not coupled to this API.
+
+Run it from this directory after installing the product-local dependencies:
+
+```sh
+cd api
+npm install
+npm start
+```
+
+Required server-side settings: `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_ISSUER`, `CRIMIVEX_AUTH_AUDIENCE`, and `CRIMIVEX_AUTH_JWKS_URL`. Never expose these values to browser code or commit them. The configured identity provider must issue UUID subjects compatible with the current schema's `uuid` user columns. Authentication provider integration, database provisioning, live endpoint tests and deployment are still outstanding; without the settings, the API intentionally remains unavailable.
+
+The API is a project-metadata control plane only. It does not execute user build commands, host websites, connect GitHub repositories or issue domains/TLS. Build execution must be implemented separately in isolated, disposable workers with resource and network restrictions.
+
 ## Control-plane database draft
 
 A PostgreSQL schema draft is available at `database/001_control_plane.sql`. It defines workspaces, membership roles, projects, deployments, build logs, domains, encrypted environment-secret envelopes and audit events, with workspace-level row security policies. Viewer members are read-only; developer, admin and owner roles receive controlled write access, while secret records are restricted to editor roles.
