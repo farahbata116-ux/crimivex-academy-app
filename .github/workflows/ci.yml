@@ -28,6 +28,8 @@ jobs:
         run: npm run lint
       - name: Production build
         run: npm run build
+      - name: Validate Netlify Server entrypoint bundle
+        run: npx esbuild netlify/server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=/tmp/crimivex-netlify-server-check.mjs
 
   vercel-preview:
     name: Vercel Preview Deployment Gate
