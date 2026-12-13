@@ -1,35 +1,30 @@
-# CRIMIVEX Academy — Secure Student Admissions
+# CRIMIVEX Academy — Secure Community Applications
 
 ## Public application
-- Public form: `/apply.html`
-- API: `POST /api/admissions`
-- Required fields: full name, ID number, gender, age, education level and email; course interest is optional.
-- Education options: O Level, Certificate, Undergraduate, Pre-graduate, Graduate, Postgraduate and Other.
-- Applicants must be 16 or older. A guardian-assisted process for younger applicants is not implemented.
-- Submission creates a receipt record with a unique `CRV-APP-XXXXXXXXXX` reference. It does not itself grant course admission, course access, payment confirmation or a certificate.
-- On successful configuration, two transactional emails are sent: student receipt and administrator alert to `farahbata116@gmail.com`.
-- ID number is encrypted using AES-256-GCM before database storage and is never included in email.
+- Public form: `/apply.html`; API: `POST /api/admissions`.
+- Categories: Student, Administration, Volunteer, Guest/Speaker, and Well-wisher/Supporter.
+- Every category must supply full name, email, country, international-format phone, identity document type, issuing country and ID/passport number. Identity numbers are encrypted with AES-256-GCM before database storage.
+- Student applicants additionally provide gender, age (16–100), education level and optional course interest. Applicants under 16 require a separately designed guardian-assisted route; it is not currently available.
+- Applications receive a unique category-coded reference. Receipt is not a job offer, staff appointment, formal admission, partnership, grant approval, course access, payment confirmation or certificate.
+- Administrator email notifications include name, email, country, phone and document type/issuing country, but never the identity document number. The number remains encrypted in the database and there is no public read endpoint.
+- The admin email destination is `farahbata116@gmail.com`.
 
 ## Database
-Migration: `database/migrations/004_academy_admissions.sql`.
-Apply to the isolated preview branch first. It creates admissions and notification tables only; it does not alter existing Academy tables.
-The ID number is stored as ciphertext, IV and authentication tag. Keep the encryption key in the Vercel encrypted secret store. Loss of this key makes existing ID numbers unrecoverable; rotate only with a planned re-encryption procedure.
+- Migrations: `004_academy_admissions.sql`, `005_community_applications.sql`, and `006_common_identity_contact.sql`.
+- Migration 006 adds country, phone, document type and issuing country. A NOT VALID database check preserves legacy rows while enforcing complete identity/contact fields for new or updated records.
+- Notification type constraint permits applicant confirmation and administrator alert events.
 
 ## Required server-side environment
-- `CRIMIVEX_APPLICATION_INTAKE_ENABLED=true` — public admissions feature gate.
+- `CRIMIVEX_APPLICATION_INTAKE_ENABLED=true` — keep false until the preview workflow is fully tested.
 - `CRIMIVEX_PII_ENCRYPTION_KEY` — exactly 64 hexadecimal characters (32 random bytes).
-- `RESEND_API_KEY` — Resend transactional email API key.
-- `CRIMIVEX_FROM_EMAIL` — verified sender address on a domain configured with Resend.
-- `DATABASE_URL` — Neon branch database URL.
+- `RESEND_API_KEY` and `CRIMIVEX_FROM_EMAIL` — verified transactional email provider settings.
+- `DATABASE_URL` — Neon preview branch connection string.
 
-The handler fails closed if the feature flag, database, encryption key or email configuration is absent. Email provider failures are recorded as failed notification rows; a saved application is not falsely reported as emailed.
+Do not commit secrets or send them in chat. Passwords must be handled only by Neon Auth; administrators must never view or receive plaintext passwords.
 
-## Outstanding before public launch
-1. Supply and verify the Resend API key and sender address. Do not put either in source control or browser variables.
-2. Add the Vercel secrets for the intended preview branch and keep the feature flag false until the sender is verified.
-3. Deploy the branch and test one synthetic application; confirm both emails arrive and the ID number is not present in notification content or application logs.
-4. Add an authenticated administrator admissions view with role-based access and an audit trail before exposing ID-number decryption to staff. No public read endpoint exists.
-5. Complete privacy notice, lawful basis, retention/deletion policy, access controls and applicable Kenyan data-protection review before collecting real ID numbers.
-6. Add verified student account activation through Neon Auth as a separate step. This intake endpoint records an application; it does not create a password or authenticate a student.
-
-Do not send real student identity information during testing.
+## Before collecting real identity data
+1. Complete the Neon Auth signup/sign-in integration, verified email and server-side route authorization.
+2. Build applicant self-service status and a protected admin application register; mask identity numbers and audit any authorised reveal.
+3. Configure email delivery and verify applicant/admin messages with synthetic data.
+4. Complete anti-spam controls, retention/deletion handling, data-subject rights process and Kenyan data-protection review.
+5. Keep intake disabled until all checks pass. Never use real identity documents for preview testing.
