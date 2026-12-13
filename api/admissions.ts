@@ -33,7 +33,7 @@ export default async function handler(req: any, res: any) {
   if (!process.env.DATABASE_URL) return res.status(503).json({error:'Application service is not configured.'});
   const b=req.body || {}, type=clean(b.applicantType,30), name=clean(b.fullName,160).replace(/\s+/g,' ');
   const email=clean(b.email,254).toLowerCase(), message=clean(b.message,2000);
-  if (!types.has(type) || name.length<2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || b.consent!==true)
+  if (!types.has(type) || name.length<2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || b.consent!==true || b.policyVersion!=='2026-12-13-v1')
     return res.status(400).json({error:'Check your application type, full name, email and consent.'});
 
   let id=null, gender=null, age=null, level=null, other='', course='', interest='', skills='', availability='', support='';
@@ -56,10 +56,10 @@ export default async function handler(req: any, res: any) {
   let app;
   try {
     const rows=await sql.query(`INSERT INTO public.academy_admissions_applications
-      (reference_code,applicant_type,full_name,id_number_ciphertext,id_number_iv,id_number_tag,gender,age,education_level,education_other,email,course_interest,interest_area,skills_experience,availability,message,support_type)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,NULLIF($10,''),$11,NULLIF($12,''),NULLIF($13,''),NULLIF($14,''),NULLIF($15,''),NULLIF($16,''),NULLIF($17,''))
+      (reference_code,applicant_type,full_name,policy_version,policy_accepted_at,id_number_ciphertext,id_number_iv,id_number_tag,gender,age,education_level,education_other,email,course_interest,interest_area,skills_experience,availability,message,support_type)
+      VALUES ($1,$2,$3,$4,now(),$5,$6,$7,$8,$9,NULLIF($10,''),$11,NULLIF($12,''),NULLIF($13,''),NULLIF($14,''),NULLIF($15,''),NULLIF($16,''),NULLIF($17,''))
       RETURNING id,reference_code,applicant_type,status,created_at`,
-      [reference,type,name,id?.ciphertext||null,id?.iv||null,id?.tag||null,gender,age,level,other,email,course,interest,skills,availability,message,support]);
+      [reference,type,name,'2026-12-13-v1',id?.ciphertext||null,id?.iv||null,id?.tag||null,gender,age,level,other,email,course,interest,skills,availability,message,support]);
     app=rows[0];
   } catch(e) { console.error('CRIMIVEX application database write failed:',e instanceof Error?e.message:'unknown'); return res.status(500).json({error:'Your application could not be saved. Please try again.'}); }
 
