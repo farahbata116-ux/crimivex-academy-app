@@ -62,7 +62,8 @@ export type AcademyTab =
   | 'workshops'
   | 'instructor-dashboard'
   | 'admin-dashboard'
-  | 'security-privacy';
+  | 'security-privacy'
+  | 'developer';
 
 export type CourseTrackCategory = 
   | 'All Tracks'
@@ -134,10 +135,10 @@ export interface Course {
     bio?: string;
   };
   duration: string;
-  durationHours: number; // For sorting by duration
+  durationHours?: number; // Workload is shown only when verified
   prerequisites: string[]; // Required field for course prerequisites
-  courseFee: number; // Standard: 3000 KES/sh
-  certificateFee: number; // Standard: 2000 KES/sh
+  courseFee?: number; // Published only after approval
+  certificateFee?: number; // Published only after approval
   totalModules: number;
   enrolledCount: number;
   rating: number;
@@ -161,7 +162,7 @@ export interface Suspect {
   age: number;
   occupation: string;
   alibi: string;
-  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect';
+  suspicionLevel: 'Low' | 'Medium' | 'High' | 'Prime Suspect' | 'Unverified Lead';
   avatar: string;
   notes: string;
   keyQuote: string;
@@ -186,7 +187,7 @@ export interface CaseFile {
   codename: string;
   track: CourseTrackCategory;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Master Investigator';
-  status: 'Open Cold Case' | 'Active Investigation' | 'Solved';
+  status: 'Open Cold Case' | 'Active Investigation' | 'Solved' | 'Training Simulation';
   summary: string;
   location: string;
   timestamp: string;

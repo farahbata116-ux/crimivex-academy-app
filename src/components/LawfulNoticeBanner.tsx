@@ -32,18 +32,18 @@ export const LawfulNoticeBanner: React.FC = () => {
         {/* Right Fee Quick Badge */}
         <div className="flex flex-wrap md:flex-nowrap items-center gap-3 shrink-0">
           <div className="bg-zinc-950 border border-cyan-500/30 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">STUDENT REGISTRATION</span>
-            <span className="text-xs font-black text-cyan-400 uppercase">100% FREE (KSh 0)</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">REGISTRATION INTAKE</span>
+            <span className="text-xs font-black text-cyan-400 uppercase">PAUSED</span>
           </div>
 
           <div className="bg-zinc-950 border border-slate-700/60 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">MINI-COURSE TUITION</span>
-            <span className="text-xs font-black text-slate-100 uppercase">KSh 3,000 / course</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">COURSE FEES</span>
+            <span className="text-xs font-black text-slate-100 uppercase">FEES NOT PUBLISHED</span>
           </div>
 
           <div className="bg-zinc-950 border border-emerald-500/40 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL AID SCHOLARSHIP</span>
-            <span className="text-xs font-black text-emerald-400 uppercase">100% FREE WAIVER</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">FINANCIAL ASSISTANCE</span>
+            <span className="text-xs font-black text-emerald-400 uppercase">NOT CURRENTLY AVAILABLE</span>
           </div>
         </div>
 

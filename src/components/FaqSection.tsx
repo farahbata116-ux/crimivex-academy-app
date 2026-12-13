@@ -57,7 +57,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-reg-1',
     category: 'Registration & Enrollment',
     question: 'How do I create a Learner Account and enroll?',
-    answer: 'Registration is completely free. Simply click the "Create Account / Enroll" button, enter your full name, email address, national ID/passport number, and set your account password. Once created, you can access your Learning Dashboard immediately.'
+    answer: 'New learner registration and application intake are currently paused. Do not submit identity documents or payment information through this page.'
   },
   {
     id: 'faq-reg-2',
@@ -71,7 +71,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-prog-1',
     category: 'Training Programs',
     question: 'What training programs are offered at CRIMIVEX Academy?',
-    answer: 'Our core curriculum includes CRIM101 (Introduction to Criminology and Criminal Justice), CSI101 (Crime Scene Investigation & Evidence Handling), CYBER301 (Cybersecurity & Digital Forensics Fundamentals), FORENSIC-MED (Forensic Pathology & Ballistics), and OSINT-401 (Open Source Intelligence Gathering).'
+    answer: 'The current source catalogue contains CRIM-101 (Criminology), CSI-101 (Crime Scene Investigation), CYBER-301 (Cybersecurity), CYBER-302 (Threat Intelligence), FOR-401 (Digital Forensics), and CRIM-202 (Victimology). Availability and enrolment are subject to confirmation.'
   },
   {
     id: 'faq-prog-2',
@@ -85,13 +85,13 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-pay-1',
     category: 'Payment Information',
     question: 'What are the training program fees?',
-    answer: 'Registration is free. Standard course training fees start at KSh 3,000, with optional verified paper/digital certificate processing fees at KSh 2,000. Any financial assistance is discretionary and only applies after written approval; no fee waiver is currently guaranteed.'
+    answer: 'Course and certificate fees are not currently published. Learner registration and application intake are paused. No payment or fee waiver is currently available through this site.'
   },
   {
     id: 'faq-pay-2',
     category: 'Payment Information',
     question: 'What payment methods are supported?',
-    answer: 'We support M-PESA Mobile Money (Paybill / Till Number) and Direct Bank Transfers. Once payment is completed, enter your M-PESA transaction code in the payment portal for instant access confirmation.'
+    answer: 'No payment method or payment-processing workflow is currently enabled. Do not send money or submit transaction details.'
   },
 
   // Assessments
@@ -99,7 +99,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-ass-1',
     category: 'Assessments',
     question: 'How are Knowledge Assessments evaluated?',
-    answer: 'Each module concludes with an interactive Knowledge Assessment containing multiple-choice questions, forensic evidence matching, and legal scenario deductions. Passing score is 70% or higher.'
+    answer: 'Knowledge assessments use course-specific questions. The passing threshold is 80%; answer keys and grading explanations are not exposed in learner-facing course data.'
   },
   {
     id: 'faq-ass-2',
@@ -119,7 +119,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-cert-2',
     category: 'Certificates',
     question: 'Are physical hardcopy certificates available?',
-    answer: 'Yes. Upon completing your program, you can download a high-resolution PDF certificate immediately or request an official embossed paper hardcopy dispatched via courier.'
+    answer: 'Certificate issuance and physical delivery are not currently enabled. Do not treat preview certificates as awarded credentials.'
   },
 
   // Technical Support
@@ -133,7 +133,7 @@ const FAQ_DATA: FaqItem[] = [
     id: 'faq-tech-2',
     category: 'Technical Support',
     question: 'Can I access CRIMIVEX Academy on my smartphone?',
-    answer: 'Yes! CRIMIVEX Academy is fully optimized for mobile devices. You can install our official Android APK package or Apple iOS PWA WebApp directly on your smartphone for mobile learning.'
+    answer: 'Yes! CRIMIVEX Academy is fully optimized for mobile devices. No official Android APK or iOS app is currently published. The web experience can be accessed through a supported mobile browser.'
   }
 ];
 
@@ -181,7 +181,7 @@ export const FaqSection: React.FC = () => {
               FREQUENTLY ASKED QUESTIONS (FAQ)
             </h2>
             <p className="text-slate-400 text-[11px] mt-1">
-              Find instant answers regarding admissions, training programs, fees, 100% support, assessments, certificates, and technical support.
+              Find information about admissions, training programs, assessments, certificates, and technical support.
             </p>
           </div>
 

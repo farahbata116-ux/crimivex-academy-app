@@ -38,8 +38,8 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
       <span className="shrink-0 bg-[#7F1D1D] px-4 text-xs font-black uppercase tracking-[0.16em] text-white">Breaking News</span>
       <div className="min-w-0 overflow-hidden">
         <div className="crimivex-headline-track whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.12em] text-white">
-          <span className="px-6">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
-          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+          <span className="px-6">CRIMIVEX ACADEMY • CAMPAIGN INTAKE IS PAUSED • PROMO CODE CRIMIDEC26 IS INACTIVE • NO SPONSORSHIP APPLICATIONS ARE CURRENTLY ACCEPTED •</span>
+          <span className="px-6" aria-hidden="true">CRIMIVEX ACADEMY • CAMPAIGN INTAKE IS PAUSED • PROMO CODE CRIMIDEC26 IS INACTIVE • NO SPONSORSHIP APPLICATIONS ARE CURRENTLY ACCEPTED •</span>
         </div>
       </div>
     </div>
@@ -69,7 +69,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
           <div className="mt-8 border border-[#D4AF37]/60 bg-gradient-to-br from-[#0C2A40] to-[#091B2A] p-5 md:p-7">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#E7D28A]">Training-fee sponsorship consideration</p>
             <p className="mt-3 text-3xl font-black tracking-[0.16em] text-white md:text-4xl">CRIMIDEC26</p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">Use this campaign code during registration to be considered among the first 10 eligible learners for training-fee sponsorship. Applications are subject to eligibility review and written confirmation. The code does not automatically guarantee sponsorship or waive fees.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">CAMPAIGN INTAKE IS PAUSED. The CRIMIDEC26 code is inactive and does not create eligibility, enrolment, sponsorship or a fee waiver.</p>
             <button onClick={onApply} className="mt-6 flex w-full items-center justify-center gap-3 bg-[#009EDB] px-6 py-4 text-sm font-black uppercase tracking-[0.12em] text-[#061521] transition hover:bg-[#35B9E8] md:w-auto">Apply with CRIMIDEC26 <ArrowRight size={18}/></button>
           </div>
           <p className="mt-6 border-l-2 border-[#D4AF37] pl-3 text-xs leading-5 text-slate-400">CRIMIVEX Academy is an independent unregistered educational initiative in development. It is not an accredited university or forensic laboratory and does not award government-accredited degrees. No affiliation with UNODC or SPARK is claimed.</p>

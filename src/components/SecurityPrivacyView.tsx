@@ -1,27 +1,5 @@
-import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Lock, 
-  Database, 
-  Download, 
-  Server, 
-  FileCode, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Key,
-  HardDrive,
-  RefreshCw,
-  Cpu,
-  Eye,
-  UserCheck,
-  Shield,
-  Activity,
-  History,
-  FileCheck,
-  Check,
-  Sliders,
-  Mail
-} from 'lucide-react';
+import React from 'react';
+import { ShieldCheck, Lock, Database, Eye, UserCheck, AlertTriangle, FileText, KeyRound, HardDrive, Activity } from 'lucide-react';
 import { CadetProfile, Course } from '../types';
 
 interface SecurityPrivacyViewProps {
@@ -29,548 +7,69 @@ interface SecurityPrivacyViewProps {
   courses: Course[];
 }
 
-export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet, courses }) => {
-  const [backupStatus, setBackupStatus] = useState<string | null>(null);
-  const [isExporting, setIsExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'security' | 'privacy' | 'backup' | 'monitoring' | 'performance' | 'legal'>('security');
-  
-  // Consent toggles
-  const [consentAnalytics, setConsentAnalytics] = useState(true);
-  const [consentCommunications, setConsentCommunications] = useState(true);
-  const [consentThirdParty, setConsentThirdParty] = useState(false);
-  const [savedConsent, setSavedConsent] = useState(false);
+const Section: React.FC<{ title: string; icon: React.ReactNode; children: React.ReactNode }> = ({ title, icon, children }) => (
+  <section className="border border-slate-800 bg-[#111111] p-5 space-y-3">
+    <h2 className="flex items-center gap-2 font-black uppercase text-white">{icon}{title}</h2>
+    <div className="text-xs leading-5 text-slate-300 space-y-2">{children}</div>
+  </section>
+);
 
-  // Password Reset Simulator
-  const [resetEmail, setResetEmail] = useState('');
-  const [resetSent, setResetSent] = useState(false);
+export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet, courses }) => (
+  <div className="space-y-6 text-left">
+    <header className="border border-[#009EDB]/40 bg-[#0B0C0E] p-6">
+      <div className="flex items-center gap-2 text-[#009EDB] text-xs font-bold uppercase tracking-widest"><ShieldCheck className="w-5 h-5"/> CRIMIVEX Technology · CRIMIVEX Academy</div>
+      <h1 className="mt-3 text-3xl font-black uppercase text-white">Security, Privacy & Data Protection</h1>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300">This page explains the protection requirements and the current evidence boundary. It does not claim that unverified controls, encryption, backups, monitoring or certifications are operational.</p>
+      <div className="mt-4 border border-amber-500/40 bg-amber-950/20 p-3 text-xs leading-5 text-amber-100"><AlertTriangle className="mr-2 inline h-4 w-4"/> Status transparency: a displayed design or policy is not proof of a working security service. Live controls must be verified in the deployed environment.</div>
+    </header>
 
-  // Restore Snapshot Simulator
-  const [isRestoring, setIsRestoring] = useState(false);
-
-  const handleExportData = () => {
-    setIsExporting(true);
-    setTimeout(() => {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(
-        JSON.stringify({
-          system: "CRIMIVEX Academy local preview export — not a server database backup",
-          exportTimestamp: new Date().toISOString(),
-          cadetProfile: cadet,
-          courseRegistryCount: courses.length,
-          securityStandard: "Local preview export only; encryption and independent security certification have not been verified",
-          founder: "Farah Abdi Hassan",
-          contact: "farahbata116@gmail.com"
-        }, null, 2)
-      );
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `CRIMIVEX-BACKUP-${Date.now()}.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-
-      setIsExporting(false);
-      setBackupStatus("Local preview data export downloaded. This is not a verified or encrypted server backup.");
-      setTimeout(() => setBackupStatus(null), 6000);
-    }, 1200);
-  };
-
-  const handleRestoreSystem = () => {
-    setIsRestoring(true);
-    setTimeout(() => {
-      setIsRestoring(false);
-      setBackupStatus("Restore is a demonstration only. No live server database or verified backup is connected to this control.");
-      setTimeout(() => setBackupStatus(null), 6000);
-    }, 1500);
-  };
-
-  const handleSavePrivacyConsent = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSavedConsent(true);
-    setTimeout(() => setSavedConsent(false), 4000);
-  };
-
-  const handlePasswordReset = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (resetEmail) {
-      setResetSent(true);
-      setTimeout(() => {
-        setResetSent(false);
-        setResetEmail('');
-      }, 5000);
-    }
-  };
-
-  // Activity Log Audit Trail — live event collection is not connected
-  const [auditFilter, setAuditFilter] = useState<string>('all');
-  const [auditLogs] = useState<{ id: string; timestamp: string; category: string; event: string; user: string; ip: string; status: string }[]>([]);
-
-  const filteredLogs = auditLogs.filter(log => 
-    auditFilter === 'all' || log.category === auditFilter
-  );
-
-  return (
-    <div className="space-y-8 animate-fadeIn text-left font-sans">
-      
-      {/* 1. Header Banner */}
-      <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 p-8 relative overflow-hidden shadow-2xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>TECHNICAL INFRASTRUCTURE & SECURITY GOVERNANCE</span>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-              SECURITY, PRIVACY & BACKUP SYSTEM
-            </h1>
-            <p className="text-cyan-400 font-mono text-xs uppercase tracking-wider font-bold mt-1">
-              Criminology • Criminal Justice • Forensic Science • Cybersecurity
-            </p>
-          </div>
-
-          <div className="bg-zinc-950 p-4 border border-cyan-500/30 font-mono text-xs text-right">
-            <span className="text-slate-400 text-[10px] uppercase block">SECURITY PROTOCOL</span>
-            <span className="text-cyan-400 font-bold block">CRYPTOGRAPHIC SHA-256</span>
-            <span className="text-emerald-400 text-[10px] block">BACKUP ENGINE: ACTIVE</span>
-          </div>
-        </div>
-
-        {/* Tab Selection Navigation */}
-        <div className="flex flex-wrap gap-2 pt-6 border-t border-slate-800 font-mono text-xs">
-          <button
-            onClick={() => setActiveTab('security')}
-            className={`px-4 py-2 uppercase font-bold transition flex items-center space-x-2 ${
-              activeTab === 'security'
-                ? 'bg-cyan-500 text-black'
-                : 'bg-zinc-900 border border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>1. USER & ROLE SECURITY</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('privacy')}
-            className={`px-4 py-2 uppercase font-bold transition flex items-center space-x-2 ${
-              activeTab === 'privacy'
-                ? 'bg-cyan-500 text-black'
-                : 'bg-zinc-900 border border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Key className="w-3.5 h-3.5" />
-            <span>2. DATA PRIVACY & POLICY</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('backup')}
-            className={`px-4 py-2 uppercase font-bold transition flex items-center space-x-2 ${
-              activeTab === 'backup'
-                ? 'bg-cyan-500 text-black'
-                : 'bg-zinc-900 border border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Database className="w-3.5 h-3.5" />
-            <span>3. SYSTEM BACKUP & RECOVERY</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('monitoring')}
-            className={`px-4 py-2 uppercase font-bold transition flex items-center space-x-2 ${
-              activeTab === 'monitoring'
-                ? 'bg-cyan-500 text-black'
-                : 'bg-zinc-900 border border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            <span>4. AUDIT LOGS & MONITORING</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('performance')}
-            className={`px-4 py-2 uppercase font-bold transition flex items-center space-x-2 ${
-              activeTab === 'performance'
-                ? 'bg-cyan-500 text-black'
-                : 'bg-zinc-900 border border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Cpu className="w-3.5 h-3.5" />
-            <span>5. TECHNICAL PERFORMANCE</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Backup Notification */}
-      {backupStatus && (
-        <div className="bg-emerald-950 border-2 border-emerald-500/50 p-4 text-emerald-300 font-mono text-xs flex items-center space-x-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>{backupStatus}</span>
-        </div>
-      )}
-
-      {/* TAB 1: USER & ROLE SECURITY */}
-      {activeTab === 'security' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/* User Roles Breakdown */}
-            <div className="bg-[#111111] border border-slate-800 p-6 space-y-4 font-mono text-xs md:col-span-2">
-              <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
-                <Shield className="w-5 h-5 text-cyan-400" />
-                <span>ROLE-BASED ACCESS CONTROL (RBAC) ARCHITECTURE</span>
-              </h2>
-
-              <div className="space-y-4">
-                <div className="bg-zinc-950 p-4 border border-cyan-500/40 space-y-2">
-                  <div className="flex justify-between items-center text-cyan-400 font-bold">
-                    <span>ROLE 1: ADMINISTRATOR</span>
-                    <span className="bg-cyan-950 px-2 py-0.5 text-[10px] uppercase border border-cyan-500/40">FULL CONTROL</span>
-                  </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
-                    System configuration, user management, financial aid approvals, database snapshots, and platform security policies.
-                  </p>
-                </div>
-
-                <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
-                  <div className="flex justify-between items-center text-white font-bold">
-                    <span>ROLE 2: INSTRUCTOR (FARAH ABDI HASSAN)</span>
-                    <span className="bg-slate-900 px-2 py-0.5 text-[10px] uppercase border border-slate-700">ACADEMIC AUTHOR</span>
-                  </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
-                    Curriculum publishing, knowledge assessment creation, capstone grade evaluation, and live masterclass hosting.
-                  </p>
-                </div>
-
-                <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
-                  <div className="flex justify-between items-center text-emerald-400 font-bold">
-                    <span>ROLE 3: LEARNER</span>
-                    <span className="bg-emerald-950 px-2 py-0.5 text-[10px] uppercase border border-emerald-500/40">STUDENT ACQUISITION</span>
-                  </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
-                    Access to enrolled training programs, forensic lab simulators, knowledge assessments, and verifiable completion certificates.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Password Security & Reset System */}
-            <div className="bg-[#111111] border border-slate-800 p-6 space-y-4 font-mono text-xs">
-              <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
-                <Lock className="w-5 h-5 text-cyan-400" />
-                <span>PASSWORD RESET & PROTECTION</span>
-              </h2>
-
-              <p className="text-slate-300 text-[11px] leading-relaxed">
-                All accounts enforce strong password policy (Min 8 characters, 1 uppercase, 1 symbol, 1 numeric digit) with hashed SHA-256 storage.
-              </p>
-
-              {resetSent ? (
-                <div className="bg-emerald-950 border border-emerald-500 p-3 text-emerald-400 text-[11px] font-bold">
-                  ✓ Secure password reset link dispatched to learner email address.
-                </div>
-              ) : (
-                <form onSubmit={handlePasswordReset} className="space-y-3 pt-2">
-                  <label className="text-slate-400 text-[10px] uppercase block">TRIGGER PASSWORD RESET</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter learner account email..."
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    className="w-full bg-zinc-950 border border-slate-700 text-white p-2 text-xs outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase py-2 text-xs"
-                  >
-                    SEND RESET LINK
-                  </button>
-                </form>
-              )}
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: DATA PRIVACY & POLICY */}
-      {activeTab === 'privacy' && (
-        <div className="space-y-6 font-mono text-xs">
-          
-          <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
-            <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
-              <FileCheck className="w-5 h-5 text-cyan-400" />
-              <span>OFFICIAL DATA PRIVACY POLICY</span>
-            </h2>
-
-            <p className="text-slate-300 leading-relaxed text-[11px]">
-              CRIMIVEX Academy is committed to protecting the privacy of all course participants and sponsored learners. Personal information gathered during registration or financial support requests is processed strictly for academic administration.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
-                <strong className="text-white block">1. Personal Information Security</strong>
-                <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Learner names, national identification uploads, disability verification documents, and contact details are stored in encrypted databases.
-                </p>
-              </div>
-
-              <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
-                <strong className="text-white block">2. Training Fee & Payment Protection</strong>
-                <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Transaction numbers (M-Pesa / Bank transfers) are validated securely without exposing full account credentials to third parties.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* User Consent Management */}
-          <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
-            <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
-              <Sliders className="w-5 h-5 text-cyan-400" />
-              <span>LEARNER CONSENT MANAGEMENT DASHBOARD</span>
-            </h2>
-
-            <form onSubmit={handleSavePrivacyConsent} className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-zinc-950 border border-slate-800">
-                <div>
-                  <strong className="text-white block">Academic Progress Analytics</strong>
-                  <span className="text-slate-400 text-[10px]">Allow system to track quiz scores and lab simulation completion speed.</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={consentAnalytics}
-                  onChange={(e) => setConsentAnalytics(e.target.checked)}
-                  className="w-4 h-4 accent-cyan-500 cursor-pointer"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-zinc-950 border border-slate-800">
-                <div>
-                  <strong className="text-white block">Official Academy Communications</strong>
-                  <span className="text-slate-400 text-[10px]">Receive course updates, live masterclass invites, and certificate release alerts.</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={consentCommunications}
-                  onChange={(e) => setConsentCommunications(e.target.checked)}
-                  className="w-4 h-4 accent-cyan-500 cursor-pointer"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-zinc-950 border border-slate-800">
-                <div>
-                  <strong className="text-white block">Employer Verification Directory Listing</strong>
-                  <span className="text-slate-400 text-[10px]">Allow verified law enforcement & cyber security employers to confirm certificate authenticity.</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={consentThirdParty}
-                  onChange={(e) => setConsentThirdParty(e.target.checked)}
-                  className="w-4 h-4 accent-cyan-500 cursor-pointer"
-                />
-              </div>
-
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  type="submit"
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-6 py-2 text-xs"
-                >
-                  SAVE PRIVACY PREFERENCES
-                </button>
-                {savedConsent && (
-                  <span className="text-emerald-400 text-xs font-bold">✓ Preferences Updated</span>
-                )}
-              </div>
-            </form>
-          </div>
-
-        </div>
-      )}
-
-      {/* TAB 3: SYSTEM BACKUP & RECOVERY */}
-      {activeTab === 'backup' && (
-        <div className="space-y-6 font-mono text-xs">
-          <div className="bg-zinc-950 border-2 border-cyan-500/40 p-8 space-y-6">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-              <div>
-                <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest block">
-                  SYSTEM BACKUP & RECOVERY ENGINE
-                </span>
-                <h2 className="text-xl font-black text-white uppercase">
-                  DATABASE SNAPSHOT & DISASTER RECOVERY
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={handleExportData}
-                  disabled={isExporting}
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-5 py-3 text-xs flex items-center space-x-2 transition disabled:opacity-50"
-                >
-                  {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                  <span>{isExporting ? 'EXPORTING...' : 'DOWNLOAD BACKUP SNAPSHOT (JSON)'}</span>
-                </button>
-
-                <button
-                  onClick={handleRestoreSystem}
-                  disabled={isRestoring}
-                  className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 font-bold uppercase px-5 py-3 text-xs flex items-center space-x-2 transition disabled:opacity-50"
-                >
-                  {isRestoring ? <RefreshCw className="w-4 h-4 animate-spin" /> : <HardDrive className="w-4 h-4" />}
-                  <span>{isRestoring ? 'RESTORING...' : 'RESTORE FROM SNAPSHOT'}</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">AUTOMATIC BACKUP CYCLE</span>
-                <span className="text-white font-bold">Every 24 Hours (00:00 UTC)</span>
-              </div>
-              <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">ENCRYPTION STANDARD</span>
-                <span className="text-cyan-400 font-bold">AES-256 Storage Hash</span>
-              </div>
-              <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">DISASTER RECOVERY SLA</span>
-                <span className="text-emerald-400 font-bold">&lt; 15 Minute RTO</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: AUDIT LOGS & MONITORING */}
-      {activeTab === 'monitoring' && (
-        <div className="space-y-6 font-mono text-xs">
-          <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-3">
-              <div>
-                <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2">
-                  <Activity className="w-5 h-5 text-cyan-400" />
-                  <span>AUDIT LOGGING & SECURITY EVENT MONITORING</span>
-                </h2>
-                <p className="text-slate-400 text-[11px] mt-0.5">
-                  Real-time security audit trail tracking login activity, account creation, enrollments, assessment submissions, cert generation, payments, and admin operations.
-                </p>
-              </div>
-
-              <div className="flex items-center space-x-2 shrink-0">
-                <button
-                  onClick={() => {
-                    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(auditLogs, null, 2));
-                    const anchor = document.createElement('a');
-                    anchor.setAttribute("href", dataStr);
-                    anchor.setAttribute("download", `CRIMIVEX_Activity_Logs_${new Date().toISOString().split('T')[0]}.json`);
-                    document.body.appendChild(anchor);
-                    anchor.click();
-                    anchor.remove();
-                  }}
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-3 py-1.5 text-xs flex items-center space-x-1"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>EXPORT LOGS (JSON)</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {['all', 'User Login', 'Account Creation', 'Course Enrollment', 'Assessment Submission', 'Certificate Generation', 'Payment Confirmation', 'Admin Action', 'System Backup'].map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setAuditFilter(cat)}
-                  className={`px-3 py-1 text-[10px] font-bold uppercase transition ${
-                    auditFilter === cat
-                      ? 'bg-cyan-500 text-black'
-                      : 'bg-zinc-950 text-slate-400 border border-slate-800 hover:text-white'
-                  }`}
-                >
-                  {cat === 'all' ? 'All Activity Events' : cat}
-                </button>
-              ))}
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-zinc-950 text-slate-400 border-b border-slate-800 text-[10px] uppercase">
-                    <th className="p-3">LOG ID</th>
-                    <th className="p-3">TIMESTAMP</th>
-                    <th className="p-3">CATEGORY</th>
-                    <th className="p-3">EVENT ACTION</th>
-                    <th className="p-3">USER / ACTOR</th>
-                    <th className="p-3">IP ADDRESS</th>
-                    <th className="p-3">STATUS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800 text-[11px]">
-                  {filteredLogs.length === 0 ? (
-                    <tr>
-                      <td className="p-4 text-center text-slate-400" colSpan={7}>
-                        No live audit records are available. This preview is not connected to a production security-event logging service.
-                      </td>
-                    </tr>
-                  ) : filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-zinc-950">
-                      <td className="p-3 text-cyan-400 font-bold">{log.id}</td>
-                      <td className="p-3 text-slate-400">{log.timestamp}</td>
-                      <td className="p-3">
-                        <span className="bg-cyan-950 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 text-[9px] font-bold uppercase">
-                          {log.category}
-                        </span>
-                      </td>
-                      <td className="p-3 text-white font-bold">{log.event}</td>
-                      <td className="p-3 text-slate-300">{log.user}</td>
-                      <td className="p-3 text-slate-400">{log.ip}</td>
-                      <td className="p-3 text-emerald-400 font-bold">{log.status}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 5: TECHNICAL PERFORMANCE */}
-      {activeTab === 'performance' && (
-        <div className="space-y-6 font-mono text-xs">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
-              <span className="text-slate-500 text-[10px] uppercase block">SYSTEM LATENCY</span>
-              <span className="text-cyan-400 font-black text-3xl">48 ms</span>
-              <p className="text-slate-400 text-[11px]">Optimized for low-bandwidth mobile networks</p>
-            </div>
-
-            <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
-              <span className="text-slate-500 text-[10px] uppercase block">PLATFORM UPTIME SLA</span>
-              <span className="text-emerald-400 font-black text-3xl">99.98%</span>
-              <p className="text-slate-400 text-[11px]">High-availability Cloud Edge deployment</p>
-            </div>
-
-            <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
-              <span className="text-slate-500 text-[10px] uppercase block">CONCURRENT LEARNERS</span>
-              <span className="text-cyan-400 font-black text-3xl">10,000+</span>
-              <p className="text-slate-400 text-[11px]">Scalable architecture built for expansion</p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Official Legal Footer Disclaimer */}
-      <div className="bg-[#111111] border border-slate-800 p-6 text-slate-400 font-mono text-xs space-y-2">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
-          <div>
-            <span className="text-cyan-400 font-bold uppercase text-sm block">CRIMIVEX ACADEMY TECHNICAL GOVERNANCE</span>
-            <span className="text-slate-500 text-[10px]">Document ID: CRIM-SEC-2026-8804</span>
-          </div>
-          <span className="text-slate-400 text-[11px]">Official Contact: <strong>farahbata116@gmail.com</strong></span>
-        </div>
-        <p className="text-[11px] leading-relaxed text-slate-400 pt-1">
-          CRIMIVEX Academy is an independent online professional training platform. All technical security protocols, user authorization layers, and certificate verification ledgers are managed under the direction of Founder & Lead Facilitator <strong>Farah Abdi Hassan</strong>.
-        </p>
-      </div>
-
+    <div className="grid gap-4 md:grid-cols-2">
+      <Section title="Identity & role-based access" icon={<UserCheck className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Required roles: Student, Instructor, Examiner, Lab Technician and Administrator. Permissions must be checked by server-side APIs on every protected action. Students may access only their own profile, enrolments, assessments and progress.</p>
+        <p><strong>Verification required:</strong> positive and negative tests for all five roles, cross-student access denial, session expiry and account recovery. A role label in the browser is never sufficient authorization.</p>
+      </Section>
+      <Section title="Account and application security" icon={<KeyRound className="h-5 w-5 text-[#009EDB]"/>}>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Use the established authentication provider and secure password hashing; never store passwords as plain text or raw SHA-256 hashes.</li>
+          <li>Protect sessions with secure, HttpOnly and appropriate SameSite cookies or securely handled provider tokens.</li>
+          <li>Apply server-side rate limits, input validation, CSRF protection where applicable, security headers and least privilege.</li>
+          <li>Keep secrets in hosting environment settings, never in source code or client bundles.</li>
+        </ul>
+        <p><strong>Current boundary:</strong> administrator login changes exist in the integration branch; full session and distributed rate-limit verification remains outstanding.</p>
+      </Section>
+      <Section title="Defensive cyber protection" icon={<ShieldCheck className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>CRIMIVEX Technology's security direction includes malware prevention and quarantine, anti-tracking and permission awareness, endpoint protection, firewall and intrusion monitoring, threat intelligence, secure backups and incident response.</p>
+        <p>These are planned defensive capabilities, not a claim that CRIMIVEX currently installs antivirus on a visitor's device or operates a managed firewall/endpoint service.</p>
+      </Section>
+      <Section title="Authorized digital investigation" icon={<Eye className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Digital investigations must have documented authority, a defined scope and lawful purpose. No covert access to another person's device, account, private communications or network is permitted.</p>
+        <p>Case records should include case reference, authorisation, investigator, evidence register, acquisition timestamps, cryptographic hashes, methods, findings, reviewer sign-off and final report. A hash supports integrity checking; it does not prove evidence authenticity by itself.</p>
+      </Section>
+      <Section title="Privacy and personal information" icon={<Lock className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Information may be processed for account administration, course delivery, learner progress, assessments, support, sponsorship review and certificate verification. Collect only information necessary for the stated purpose.</p>
+        <p>National identification, disability and hardship documents are sensitive. Do not request them unless genuinely necessary for a specific process; restrict access, define a retention period and avoid exposing them in public profiles, logs or certificate verification pages.</p>
+        <p>Do not claim encryption at rest, third-party payment validation or external sharing unless the relevant provider and controls are configured and verified.</p>
+      </Section>
+      <Section title="Consent, transparency and user rights" icon={<FileText className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Essential account and learning processing must be distinguished from optional analytics, promotional communications and optional public directory listings. Optional consent must be specific, freely given, off by default and withdrawable. Do not bundle consent or treat use of the site as blanket consent to unrelated processing.</p>
+        <p>Provide a clear contact route for access, correction, export, deletion and privacy questions. Requests must be authenticated, assessed against legitimate retention duties and recorded. Deletion must not be promised until implemented and verified.</p>
+        <p>Publish the controller identity, contact details, purposes, categories, lawful basis, recipients/processors, international transfers, retention periods, rights and complaint route only after these details are confirmed. Have the final notice reviewed for applicable Kenyan data-protection requirements before publication as a legally approved policy.</p>
+      </Section>
+      <Section title="Backups, recovery and audit records" icon={<HardDrive className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Required controls: encrypted backups, restricted backup access, documented retention, restore drills, recovery objectives, audit trails and incident procedures.</p>
+        <p><strong>Current boundary:</strong> the former page's download/restore controls were local demonstrations; no live backup or restore service is evidenced here. Do not display invented backup schedules, encryption standards, recovery times or uptime statistics.</p>
+      </Section>
+      <Section title="Monitoring and incident response" icon={<Activity className="h-5 w-5 text-[#009EDB]"/>}>
+        <p>Security events should be recorded server-side with timestamp, event type, actor identifier where appropriate, outcome and correlation reference. Minimise or mask IP addresses and never log passwords, tokens, full identity documents or unnecessary personal data.</p>
+        <p>Define triage, containment, preservation, notification assessment, recovery and post-incident review. Do not label an empty local array as live monitoring.</p>
+      </Section>
     </div>
-  );
-};
+
+    <section className="border border-[#D4AF37]/40 bg-[#111111] p-5">
+      <h2 className="font-black uppercase text-white">Current page data context</h2>
+      <p className="mt-2 text-xs leading-5 text-slate-300">This view currently receives the local learner profile and course list ({courses.length} course records in the current application state). It does not provide a server-side personal-data export, delete account function, live audit feed or database backup. Do not use this display as evidence that those operations have occurred.</p>
+      <p className="mt-2 text-[10px] text-slate-500">Signed-in profile display is limited to the current application session. User: {cadet.isRegistered ? 'registered learner session/profile' : 'guest or preview profile'}.</p>
+    </section>
+    <footer className="border-t border-slate-800 pt-4 text-[10px] leading-4 text-slate-500">CRIMIVEX Academy is an independent educational initiative under development, not an accredited university, operational forensic laboratory or law-enforcement agency. Security and privacy commitments must match controls actually deployed and tested.</footer>
+  </div>
+);
