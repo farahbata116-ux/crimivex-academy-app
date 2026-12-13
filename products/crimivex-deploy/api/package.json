@@ -1,0 +1,18 @@
+{
+  "name": "@crimivex/deploy-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check auth.mjs && node --check store.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "express": "^4.21.2",
+    "jose": "^6.1.0"
+  }
+}
