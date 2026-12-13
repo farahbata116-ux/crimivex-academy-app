@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check auth.mjs && node --check store.mjs"
+    "check": "node --check server.mjs && node --check auth.mjs && node --check store.mjs && node --check build-policy.mjs",
+    "test": "node --test build-policy.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
