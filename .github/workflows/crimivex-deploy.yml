@@ -1,0 +1,41 @@
+name: CRIMIVEX Deploy quality gate
+
+on:
+  pull_request:
+    paths:
+      - 'products/crimivex-deploy/**'
+      - '.github/workflows/crimivex-deploy.yml'
+  push:
+    branches:
+      - product/crimivex-deploy-control-plane
+    paths:
+      - 'products/crimivex-deploy/**'
+      - '.github/workflows/crimivex-deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crimivex-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check products/crimivex-deploy/app.js
+      - name: Run product smoke tests
+        run: node --test products/crimivex-deploy/tests/*.test.mjs
+      - name: Verify required static assets
+        run: |
+          test -s products/crimivex-deploy/index.html
+          test -s products/crimivex-deploy/styles.css
+          test -s products/crimivex-deploy/app.js
+          test -s products/crimivex-deploy/README.md
