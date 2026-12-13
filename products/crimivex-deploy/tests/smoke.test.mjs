@@ -55,7 +55,7 @@ test('database draft defines tenant boundaries and encrypted secret storage', as
   assert.match(sql, /is_workspace_member/);
   assert.match(sql, /is_workspace_editor/);
   assert.match(sql, /secrets_workspace_read ON crimivex_deploy.environment_secrets/);
-  assert.match(sql, /AS \\$function\\$/);
+  assert.ok(sql.includes('AS $function$'));
   assert.match(sql, /ciphertext bytea NOT NULL/);
   assert.match(sql, /Never run this against the CRIMIVEX Academy production database/);
   assert.doesNotMatch(sql, /CREATE ROLE|ALTER ROLE|DROP DATABASE|TRUNCATE /i);
