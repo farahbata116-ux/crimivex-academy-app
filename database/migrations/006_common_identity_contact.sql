@@ -16,7 +16,7 @@ ALTER TABLE public.academy_admissions_applications
   CHECK (
     country IS NOT NULL AND char_length(country) BETWEEN 2 AND 100
     AND phone IS NOT NULL AND phone ~ '^\\+[1-9][0-9]{7,14}$'
-    AND document_type IN ('national_id','passport','other_government_id')
+    AND document_type IS NOT NULL AND document_type IN ('national_id','passport','other_government_id')
     AND document_issuing_country IS NOT NULL AND char_length(document_issuing_country) BETWEEN 2 AND 100
     AND id_number_ciphertext IS NOT NULL AND id_number_iv IS NOT NULL AND id_number_tag IS NOT NULL
     AND (applicant_type <> 'student' OR (gender IS NOT NULL AND age IS NOT NULL AND education_level IS NOT NULL))
