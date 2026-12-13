@@ -3,11 +3,15 @@ import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { registerApiBridge } from './server/express-bridge';
+import { crimivexSecurityMonitor } from './lib/security-monitor';
 
 dotenv.config();
 
 const app = express();
 app.disable('x-powered-by');
+// Baseline defensive monitoring for the Express/AI Studio runtime.
+// Vercel serverless routes still require edge firewall and per-handler controls.
+app.use(crimivexSecurityMonitor);
 app.use(express.json({ limit: '1mb' }));
 
 // All API routes share the same validated serverless handlers in every runtime.
@@ -31,7 +35,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[CRIMIVEX Academy] Server active on port ${PORT}`);
+    console.log('[CRIMIVEX Academy] Server active on port ' + PORT);
   });
 }
 
