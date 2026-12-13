@@ -44,11 +44,27 @@ Required server-side settings: `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_IS
 
 The API is a project-metadata control plane only. It does not execute user build commands, host websites, connect GitHub repositories or issue domains/TLS. Build execution must be implemented separately in isolated, disposable workers with resource and network restrictions.
 
+## Build pipeline foundation
+
+The build pipeline now has a separate schema extension at `database/002_build_pipeline.sql` for immutable build-job records and private artifact metadata. It also adds `api/build-policy.mjs`, which accepts only explicitly supported build profiles, provider repository IDs and immutable commit SHAs. Arbitrary shell commands and caller-defined fields are rejected.
+
+Run the isolated policy tests from this folder:
+
+```sh
+cd api
+npm test
+npm run check
+```
+
+The worker security contract is documented in `api/WORKER_SECURITY.md`. It requires disposable non-root sandboxes, deny-by-default network egress, bounded CPU/memory/disk/time, short-lived repository-scoped credentials, no Docker socket or host mounts, no production secrets during dependency installation/build, and immutable private artifacts.
+
+This is not a running worker fleet. The queue schema and validation contract are engineering foundations only; no worker fleet, container runtime, artifact bucket, GitHub App, domain router, TLS issuer or live hosting runtime is provisioned by this code.
+
 ## Control-plane database draft
 
 A PostgreSQL schema draft is available at `database/001_control_plane.sql`. It defines workspaces, membership roles, projects, deployments, build logs, domains, encrypted environment-secret envelopes and audit events, with workspace-level row security policies. Viewer members are read-only; developer, admin and owner roles receive controlled write access, while secret records are restricted to editor roles.
 
-This SQL is an engineering artifact only. It has **not** been applied to any database. Before applying it, create a dedicated CRIMIVEX Deploy database/branch, review the identity-claim contract with the selected authentication provider, test migrations and RLS as non-owner roles, and configure external key management for secret encryption. Do not apply it to the Academy production database. The API must never expose secret ciphertext or plaintext to browser clients.
+These SQL files are engineering artifacts only. They have **not** been applied to any database. Before applying them, create a dedicated CRIMIVEX Deploy database/branch, review the identity-claim contract with the selected authentication provider, test migrations and RLS as non-owner roles, and configure external key management for secret encryption. Do not apply them to the Academy production database. The API must never expose secret ciphertext or plaintext to browser clients.
 
 ## Architecture direction
 
