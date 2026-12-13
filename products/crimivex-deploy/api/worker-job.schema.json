@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crimivex.technology/schemas/deploy-build-job.v1.json",
+  "title": "CRIMIVEX Deploy Build Job v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourceProvider",
+    "sourceRepositoryId",
+    "sourceCommitSha",
+    "buildProfile",
+    "installProfile",
+    "outputDirectory"
+  ],
+  "properties": {
+    "sourceProvider": { "type": "string", "enum": ["github", "gitlab", "bitbucket"] },
+    "sourceRepositoryId": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,160}$" },
+    "sourceCommitSha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+    "buildProfile": { "type": "string", "enum": ["static-node", "vite-node", "nextjs-node"] },
+    "installProfile": { "type": "string", "enum": ["npm-ci", "pnpm-frozen", "yarn-immutable"] },
+    "outputDirectory": { "type": "string", "enum": ["dist", "build", "public", ".next"] },
+    "timeoutSeconds": { "type": "integer", "minimum": 60, "maximum": 900 }
+  }
+}
