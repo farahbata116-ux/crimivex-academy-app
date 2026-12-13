@@ -45,3 +45,15 @@ test('frontend contains no embedded credentials or provider tokens', async () =>
   assert.doesNotMatch(js, suspicious);
   assert.doesNotMatch(html, suspicious);
 });
+
+test('database draft defines tenant boundaries and encrypted secret storage', async () => {
+  const sql = await read('database/001_control_plane.sql');
+  for (const table of ['workspaces', 'workspace_members', 'projects', 'deployments', 'build_logs', 'domains', 'environment_secrets', 'audit_events']) {
+    assert.match(sql, new RegExp('CREATE TABLE IF NOT EXISTS crimivex_deploy\\\\.' + table));
+  }
+  assert.match(sql, /ENABLE ROW LEVEL SECURITY/);
+  assert.match(sql, /is_workspace_member/);
+  assert.match(sql, /ciphertext bytea NOT NULL/);
+  assert.match(sql, /Never run this against the CRIMIVEX Academy production database/);
+  assert.doesNotMatch(sql, /CREATE ROLE|ALTER ROLE|DROP DATABASE|TRUNCATE /i);
+});
