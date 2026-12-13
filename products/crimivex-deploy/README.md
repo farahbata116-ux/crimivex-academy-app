@@ -23,6 +23,12 @@ Not implemented yet:
 
 The browser-local registry is a prototype only: data is local to one browser and is not shared, backed up or suitable for production. Never put credentials or secrets in this frontend.
 
+## Control-plane database draft
+
+A PostgreSQL schema draft is available at `database/001_control_plane.sql`. It defines workspaces, membership roles, projects, deployments, build logs, domains, encrypted environment-secret envelopes and audit events, with workspace-level row security policies.
+
+This SQL is an engineering artifact only. It has **not** been applied to any database. Before applying it, create a dedicated CRIMIVEX Deploy database/branch, review the identity-claim contract with the selected authentication provider, test migrations and RLS as non-owner roles, and configure external key management for secret encryption. Do not apply it to the Academy production database. The API must never expose secret ciphertext or plaintext to browser clients.
+
 ## Architecture direction
 
 Keep the control plane separate from the Academy product. Integrate Academy as one managed project through a narrowly scoped Git provider connection. CRIMIBASE can provide persistent metadata and object storage; CRIMIFLARE can later provide DNS/network controls; CRIMIMAIL can deliver deployment notifications.
