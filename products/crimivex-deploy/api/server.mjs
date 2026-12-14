@@ -1,10 +1,15 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import { requirePrincipal } from './auth.mjs';
 import { createProject, listProjects } from './store.mjs';
 
 const app = express();
+const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb', strict: true }));
+
+app.get('/livez', (_req, res) => res.status(200).json({ service: 'CRIMIVEX Deploy', status: 'alive' }));
 
 app.get('/health', (_req, res) => {
   const configured = Boolean(
@@ -58,8 +63,11 @@ app.use((error, _req, res, _next) => {
   res.status(status).json({ error: status >= 500 ? 'CRIMIVEX Deploy service is not ready.' : error.message });
 });
 
-const port = Number(process.env.CRIMIVEX_DEPLOY_API_PORT || 4310);
+app.use(express.static(publicDir, { index: 'index.html', fallthrough: true, etag: true, maxAge: '5m' }));
+app.get('*', (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+
+const port = Number(process.env.PORT || process.env.CRIMIVEX_DEPLOY_API_PORT || 4310);
 if (process.env.NODE_ENV !== 'test') {
-  app.listen(port, '0.0.0.0', () => console.log(`CRIMIVEX Deploy API listening on ${port}`));
+  app.listen(port, '0.0.0.0', () => console.log(`CRIMIVEX Deploy listening on ${port}`));
 }
 export default app;
