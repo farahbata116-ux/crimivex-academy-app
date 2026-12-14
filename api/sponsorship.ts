@@ -1,6 +1,6 @@
 import {neon} from '@neondatabase/serverless';
 import crypto from 'node:crypto';
-import { setPrivateJsonHeaders } from '../lib/gemini';
+import { setPrivateJsonHeaders } from '../lib/http';
 export default async function handler(req:any,res:any){
  setPrivateJsonHeaders(res);
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
