@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { setPrivateJsonHeaders } from '../../lib/gemini';
-import { requireLearner, learnerDb } from '../_lib/learner-auth.js';
+import { requireLearner, learnerDb } from '../_lib/learner-auth';
 
 export default async function handler(req: any, res: any) {
   setPrivateJsonHeaders(res);
