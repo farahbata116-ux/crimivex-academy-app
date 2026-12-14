@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
             Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & CURRICULUM DIRECTOR: FARAH ABDI HASSAN
           </span>
         </div>
-        <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
+        <div className="flex items-center space-x-2 text-[10px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
           <button
             onClick={onOpenLearnerAccess}
             className="px-3 py-1.5 bg-zinc-950 border border-[#009EDB]/50 text-[#009EDB] hover:bg-[#009EDB] hover:text-black transition text-[10px] font-black uppercase tracking-wider"
