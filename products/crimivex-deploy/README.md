@@ -2,80 +2,62 @@
 
 CRIMIVEX Deploy is the proposed application hosting and deployment control plane owned by CRIMIVEX Technology.
 
-## Current milestone: control-panel foundation
+## Dashboard
 
-This folder is an independent, static, phone-responsive dashboard prototype. Open `index.html` in a browser or serve this folder with any static web server.
+This folder contains a responsive dashboard prototype with Projects, Deployments, Domains, Environment and Logs sections. Project registration currently stores data in browser localStorage only; it is not a shared production database. No credentials or secrets belong in the frontend.
 
-Implemented:
-- CRIMIVEX Technology workspace shell and product navigation.
-- Responsive dashboard with Projects, Deployments, Domains, Environment and Logs sections.
-- Project registration form with repository URL validation.
-- Browser-local project registry using localStorage.
-- Explicit status labels that distinguish registered projects from actual deployments.
-- GitHub connection readiness panel describing required owner-authorised permissions.
+## Server API
 
-Not implemented yet:
-- GitHub App/OAuth installation and webhook receiver.
-- Server-side project database, users, sessions, role permissions and audit events.
-- Isolated build workers, job queue, build cache and artifact storage.
-- Runtime hosting, CDN, DNS, custom domains and managed TLS.
-- Secret vault, environment-variable injection, log streaming, usage metering and rollback engine.
+The isolated Node.js API in `api/` provides:
+- JWT verification against a configured remote JWKS, issuer and audience.
+- Fail-closed authentication until trusted identity settings are configured.
+- Workspace membership and role checks on project list/create endpoints.
+- Parameterized PostgreSQL queries through the Neon serverless driver.
 
-The browser-local registry is a prototype only: data is local to one browser and is not shared, backed up or suitable for production. Never put credentials or secrets in this frontend.
+Required server-only settings are `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_ISSUER`, `CRIMIVEX_AUTH_AUDIENCE`, and `CRIMIVEX_AUTH_JWKS_URL`. The identity provider must issue UUID subject identifiers compatible with the current SQL schema. The API is project metadata control-plane software; it does not yet host customer websites or execute customer build commands.
 
-## Backend API foundation
+## CRIMIVEX Server container
 
-An isolated Node.js API starter is available in `api/`. It includes:
-- JWT verification against a configured remote JWKS, with issuer and audience validation.
-- Fail-closed behavior: protected routes return setup-required until all trusted identity settings exist.
-- Authenticated project list/create endpoints with workspace membership and role checks.
-- Parameterized Postgres queries through the Neon serverless driver.
-- Product-local dependencies, so the Academy root package manifest is not coupled to this API.
+A non-root Docker image and Compose deployment template are provided:
+- `Dockerfile`
+- `compose.yaml`
+- `.dockerignore`
+- `.env.example`
+- `SERVER-FOUNDATION.md`
 
-Run it from this directory after installing the product-local dependencies:
+Build from this folder on a Linux Docker host:
 
 ```sh
-cd api
-npm install
-npm start
+cp .env.example .env
+# Securely edit .env on the server; never commit real credentials.
+docker compose build
+docker compose up -d
+docker compose ps
 ```
 
-Required server-side settings: `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_ISSUER`, `CRIMIVEX_AUTH_AUDIENCE`, and `CRIMIVEX_AUTH_JWKS_URL`. Never expose these values to browser code or commit them. The configured identity provider must issue UUID subjects compatible with the current schema's `uuid` user columns. Authentication provider integration, database provisioning, live endpoint tests and deployment are still outstanding; without the settings, the API intentionally remains unavailable.
-
-The API is a project-metadata control plane only. It does not execute user build commands, host websites, connect GitHub repositories or issue domains/TLS. Build execution must be implemented separately in isolated, disposable workers with resource and network restrictions.
+The Compose template binds the API to host loopback only. Put a TLS reverse proxy or managed HTTPS ingress in front; do not expose port 4310 directly. A dedicated Deploy database and trusted identity provider are required. Never connect this service to Academy production data or reuse Academy production credentials.
 
 ## Build pipeline foundation
 
-The build pipeline now has a separate schema extension at `database/002_build_pipeline.sql` for immutable build-job records and private artifact metadata. It also adds `api/build-policy.mjs`, which accepts only explicitly supported build profiles, provider repository IDs and immutable commit SHAs. Arbitrary shell commands and caller-defined fields are rejected.
+`database/002_build_pipeline.sql` defines build-job and private artifact metadata. `api/build-policy.mjs` and `api/worker-job.schema.json` define an allowlisted job protocol requiring immutable commit SHAs and supported build profiles; arbitrary shell commands are rejected. `api/WORKER_SECURITY.md` specifies the required disposable non-root sandbox, bounded resources, deny-by-default egress, scoped credentials and secret isolation.
 
-Run the isolated policy tests from this folder:
+No build worker fleet or artifact store is provisioned yet. No user-submitted build code executes in the API server.
 
-```sh
-cd api
-npm test
-npm run check
-```
+## Database safety
 
-The worker security contract is documented in `api/WORKER_SECURITY.md`. It requires disposable non-root sandboxes, deny-by-default network egress, bounded CPU/memory/disk/time, short-lived repository-scoped credentials, no Docker socket or host mounts, no production secrets during dependency installation/build, and immutable private artifacts.
+SQL files in `database/` are design migrations only and have not been applied. Apply them only to a new, dedicated CRIMIVEX Deploy database after migration review and RLS tests. Never apply them to the Academy production database. Secret encryption keys must live in an external KMS/secret manager.
 
-This is not a running worker fleet. The queue schema and validation contract are engineering foundations only; no worker fleet, container runtime, artifact bucket, GitHub App, domain router, TLS issuer or live hosting runtime is provisioned by this code.
+## Not yet operational
 
-## Control-plane database draft
+- Dedicated cloud VM/container host and HTTPS ingress.
+- Dedicated Deploy database and identity provider configuration.
+- GitHub App installation and webhook receiver.
+- Isolated worker fleet, artifact object storage and customer website runtime.
+- Domain/DNS automation, managed TLS, CDN, quotas and rollback.
+- Production monitoring, backup and incident response.
 
-A PostgreSQL schema draft is available at `database/001_control_plane.sql`. It defines workspaces, membership roles, projects, deployments, build logs, domains, encrypted environment-secret envelopes and audit events, with workspace-level row security policies. Viewer members are read-only; developer, admin and owner roles receive controlled write access, while secret records are restricted to editor roles.
+Free-tier hosting has provider-specific limits and may sleep, pause or incur charges. Review pricing before provisioning. No paid resources are authorized by this repository change.
 
-These SQL files are engineering artifacts only. They have **not** been applied to any database. Before applying them, create a dedicated CRIMIVEX Deploy database/branch, review the identity-claim contract with the selected authentication provider, test migrations and RLS as non-owner roles, and configure external key management for secret encryption. Do not apply them to the Academy production database. The API must never expose secret ciphertext or plaintext to browser clients.
+## Release boundary
 
-## Architecture direction
-
-Keep the control plane separate from the Academy product. Integrate Academy as one managed project through a narrowly scoped Git provider connection. CRIMIBASE can provide persistent metadata and object storage; CRIMIFLARE can later provide DNS/network controls; CRIMIMAIL can deliver deployment notifications.
-
-Use replaceable infrastructure adapters during the early stages. Do not represent third-party hosting as CRIMIVEX-owned infrastructure. A self-operated build and runtime platform requires isolated workers, sandboxing, resource quotas, network egress controls, secret isolation, monitoring and incident response.
-
-## Release safety
-
-- This product prototype does not deploy applications.
-- No production Academy source, data, database or traffic is modified.
-- No GitHub credentials, provider tokens or cloud secrets belong in this repository.
-- Live hosting claims require successful build, runtime, domain/TLS, isolation and rollback tests.
-- Free infrastructure has provider quotas and may sleep, pause or incur usage limits.
+This project remains separate from CRIMIVEX Academy. No Academy production code, database, user data, DNS or traffic is changed by these files. Do not claim that the hosting platform is live until end-to-end build, runtime, tenant-isolation, domain/TLS and rollback tests pass.
