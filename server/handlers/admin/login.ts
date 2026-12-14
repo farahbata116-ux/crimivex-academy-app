@@ -1,5 +1,5 @@
 import { verify, sign } from '../../../api/_lib/admin.js';
-import { setPrivateJsonHeaders } from '../../../lib/gemini';
+import { setPrivateJsonHeaders } from '../../../lib/http';
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 15 * 60 * 1000;
