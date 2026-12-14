@@ -23,13 +23,11 @@ jobs:
   static-quality:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check frontend and backend JavaScript syntax
+      - name: Check JavaScript syntax
         run: |
           node --check products/crimivex-deploy/app.js
           node --check products/crimivex-deploy/api/server.mjs
@@ -38,14 +36,16 @@ jobs:
           node --check products/crimivex-deploy/api/build-policy.mjs
       - name: Run dashboard smoke tests
         run: node --test products/crimivex-deploy/tests/*.test.mjs
-      - name: Run backend build-policy security tests
+      - name: Run backend security tests
         run: node --test products/crimivex-deploy/api/*.test.mjs
-      - name: Verify required product assets
+      - name: Validate container build definition
         run: |
-          test -s products/crimivex-deploy/index.html
-          test -s products/crimivex-deploy/styles.css
-          test -s products/crimivex-deploy/app.js
-          test -s products/crimivex-deploy/README.md
-          test -s products/crimivex-deploy/api/package.json
+          docker build --check -f products/crimivex-deploy/Dockerfile products/crimivex-deploy
+      - name: Verify server deployment assets
+        run: |
+          test -s products/crimivex-deploy/Dockerfile
+          test -s products/crimivex-deploy/compose.yaml
+          test -s products/crimivex-deploy/.env.example
+          test -s products/crimivex-deploy/SERVER-FOUNDATION.md
           test -s products/crimivex-deploy/api/WORKER_SECURITY.md
           test -s products/crimivex-deploy/database/002_build_pipeline.sql
