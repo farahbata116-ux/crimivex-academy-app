@@ -1,9 +1,10 @@
 import crypto from 'node:crypto';
-import { setPrivateJsonHeaders } from '../../lib/gemini';
 import { requireLearner, learnerDb } from '../_lib/learner-auth';
 
 export default async function handler(req: any, res: any) {
-  setPrivateJsonHeaders(res);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'GET' && req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Method not allowed' });
