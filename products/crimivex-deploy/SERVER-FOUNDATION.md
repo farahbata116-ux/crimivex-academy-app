@@ -1,51 +1,46 @@
 # CRIMIVEX Server — deployment foundation
 
-This is the first containerized server component of CRIMIVEX Technology. It packages the CRIMIVEX Deploy control-plane API so it can run on a cloud VM or container host. It is not yet a complete Vercel-like hosting platform.
+This is the first containerized server component of CRIMIVEX Technology. It packages the CRIMIVEX Deploy dashboard and control-plane API for a cloud container host. It is not yet a complete Vercel-like hosting platform.
 
-## What this server component does
+## Deployable milestone
 
-- Runs the isolated CRIMIVEX Deploy Node.js API.
-- Exposes a health endpoint and authenticated workspace project endpoints.
-- Uses a dedicated PostgreSQL connection and trusted JWT/JWKS identity provider.
-- Runs as a non-root user in a read-only container with dropped Linux capabilities and no-new-privileges.
-- Binds to the host loopback interface in the Compose template so it is not directly exposed to the public internet.
+- Public dashboard prototype served by the same container.
+- API liveness endpoint at `/livez` and readiness endpoint at `/health`.
+- Protected project API routes remain fail-closed until trusted authentication and a dedicated database are configured.
+- Non-root Docker image, read-only root filesystem, dropped Linux capabilities and no-new-privileges.
+- Render Blueprint at `render.yaml` selects a free web-service plan, Frankfurt region, Dockerfile build and liveness health check. Auto-deploy is disabled to avoid accidental releases.
 
-## Required external services
+## Render setup
 
-1. A dedicated CRIMIVEX Deploy PostgreSQL database. Do not reuse the CRIMIVEX Academy production database or its preview branches.
-2. A trusted identity provider that issues UUID subject identifiers compatible with the current SQL schema.
-3. A TLS reverse proxy or managed HTTPS ingress in front of the loopback-bound API.
-4. A cloud VM/container host with Docker Compose support.
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect the GitHub repository `farahbata116-ux/crimivex-academy-app`.
+3. Set the Blueprint path to `products/crimivex-deploy/render.yaml`.
+4. Review the service name `crimivex-server`, Docker context and free plan.
+5. Create the service only after Render displays the free plan and no paid resources.
+6. After creation, inspect deployment logs and test `/livez` and `/health`.
 
-The API intentionally fails closed until database and authentication settings are configured. A blank environment template is provided in `.env.example`. Never put actual credentials in GitHub, the frontend, or this example file.
+The free web-service tier can spin down after inactivity and wake on the next request; it is not guaranteed always-on production hosting. Local filesystem changes are not persistent storage. Confirm current provider terms and usage limits before creation.
 
-## Build and run on a Linux cloud VM
+## Required before enabling authenticated users
 
-From the `products/crimivex-deploy` directory:
-
-```sh
-cp .env.example .env
-# Edit .env on the server using a secure method and set the required values.
-docker compose build
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100 crimivex-deploy-api
-```
-
-Do not publish port 4310 directly. Configure the cloud host's HTTPS reverse proxy to forward to `127.0.0.1:4310`. Restrict SSH, enable host security updates, backups and monitoring, and protect the server's environment file.
+1. Provision a dedicated CRIMIVEX Deploy PostgreSQL database. Never use the CRIMIVEX Academy production database or its preview branches.
+2. Configure a trusted identity provider that issues UUID subject identifiers compatible with the current schema, or revise the schema to the provider's actual user-ID type.
+3. Set server-only variables `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_ISSUER`, `CRIMIVEX_AUTH_AUDIENCE`, and `CRIMIVEX_AUTH_JWKS_URL` in the hosting provider's secret settings.
+4. Apply SQL migrations only to the dedicated Deploy database after review and RLS testing.
+5. Add backups, monitoring and an HTTPS/domain verification runbook.
 
 ## Current limits
 
-This container is the control-plane API only. It does not yet provide:
-- Website runtime hosting or static artifact delivery.
-- A build worker fleet or safe build sandbox runtime.
-- Git provider app/webhook integration.
-- Private object storage, artifact retention or CDN.
-- DNS automation, custom-domain verification or managed TLS issuance.
-- Secret encryption KMS integration, audit review tooling or rollback orchestration.
+This is a dashboard plus project-metadata API, not yet a website hosting platform. It does not yet provide GitHub App/webhook integration, isolated build workers, customer artifact storage/delivery, DNS automation, managed TLS issuance, KMS-backed secret encryption, log streaming, usage quotas or rollback orchestration. No untrusted customer build commands are executed by the API.
 
-The build queue schema and worker policy are foundations; no untrusted project code is executed by this API. The actual worker service must be separately isolated and provisioned before accepting user builds.
+## Security and Academy separation
+
+- SQL files are design migrations only and have not been applied.
+- Never point this service at the Academy production database.
+- No Academy production code, user data, DNS or traffic is changed by this project.
+- Never commit real secrets or expose them in browser code.
+- The server must not claim to host customer projects until isolated build workers and runtime serving are implemented and tested.
 
 ## No-cost-first note
 
-The container image itself is software and does not provide compute. A cloud VM, persistent database, storage, bandwidth and domain may have free-tier limits or charges. Confirm the provider's current pricing and resource limits before provisioning. No paid resource is authorized by this repository change.
+The Render free service is suitable for a demo and early integration tests, not uninterrupted production. Paid compute, persistent storage, database retention and bandwidth may incur charges. No paid resource is authorized by this repository change.
