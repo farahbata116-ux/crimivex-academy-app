@@ -402,7 +402,7 @@ export default function App() {
   if (isPromoCampaign) {
     return (
       <div className="min-h-screen bg-[#080d14]">
-        <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
+        <PromoCampaignLanding onApply={() => setIsLearnerAccessOpen(true)} />
         <LearnerAccessModal
         isOpen={isLearnerAccessOpen}
         onClose={() => setIsLearnerAccessOpen(false)}
@@ -461,7 +461,7 @@ export default function App() {
             <PublicHomepageView
               courses={courses}
               onNavigateTab={setActiveTab}
-              onOpenRegister={() => setIsRegistrationOpen(true)}
+              onOpenRegister={() => setIsLearnerAccessOpen(true)}
               onSelectCourseEnroll={(course) => setSelectedCourseForEnrollment(course)}
               onSelectCourseAid={(course) => setSelectedCourseForFinancialAid(course)}
             />
@@ -562,6 +562,15 @@ export default function App() {
       </div>
 
       {/* Modals */}
+      <LearnerAccessModal
+        isOpen={isLearnerAccessOpen}
+        onClose={() => setIsLearnerAccessOpen(false)}
+        sessionUser={learnerSessionUser}
+        profile={learnerProfile}
+        onAuthenticated={handleLearnerAuthenticated}
+        onSignedOut={handleLearnerSignedOut}
+      />
+
       <RegistrationModal
         isOpen={isRegistrationOpen}
         onClose={() => setIsRegistrationOpen(false)}
