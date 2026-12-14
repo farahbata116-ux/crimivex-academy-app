@@ -1,4 +1,4 @@
-import { setPrivateJsonHeaders } from '../lib/gemini';
+import { setPrivateJsonHeaders } from '../lib/http';
 import applications from '../server/handlers/admin/applications';
 import login from '../server/handlers/admin/login';
 import logout from '../server/handlers/admin/logout';

@@ -1,4 +1,4 @@
-import { setPrivateJsonHeaders } from '../lib/gemini';
+import { setPrivateJsonHeaders } from '../lib/http';
 import analyzeCase from '../server/handlers/ai/analyze-case';
 import generateCase from '../server/handlers/ai/generate-case';
 import interrogate from '../server/handlers/ai/interrogate-suspect';

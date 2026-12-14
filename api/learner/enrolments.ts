@@ -1,5 +1,5 @@
 import { requireLearner, learnerDb } from '../_lib/learner-auth.js';
-import { setPrivateJsonHeaders } from '../../lib/gemini';
+import { setPrivateJsonHeaders } from '../../lib/http';
 
 export default async function handler(req: any, res: any) {
   setPrivateJsonHeaders(res);

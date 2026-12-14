@@ -1,6 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import { session } from '../../../api/_lib/admin.js';
-import { setPrivateJsonHeaders } from '../../../lib/gemini';
+import { setPrivateJsonHeaders } from '../../../lib/http';
 
 type AdminSession = { email: string };
 
