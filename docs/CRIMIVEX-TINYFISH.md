@@ -39,7 +39,7 @@ Optional request fields: `browser_profile` (`lite` or `stealth`) and `max_steps`
 - Only public HTTP(S) targets are accepted; localhost and common private-network targets are rejected.
 - The default task budget is 75 steps.
 - Do not use this endpoint for credential entry, payments, posting, messaging, or other consequential account actions without a separate explicit user authorization and an appropriate authenticated session.
-- The current adapter is a backend integration. A dedicated CRIMIVEX Technology dashboard UI and production API-key configuration still need to be completed in the hosting environment.
+- The existing CRIMIVEX Academy dashboard includes the TinyFish controls and the free inspection result panel. Full browser automation remains optional and requires a server-side API key.
 - Existing Academy routes, courses, student data, certificates, and payment rules are not intentionally modified by this integration.
 
 ## Official references
