@@ -228,7 +228,7 @@ Provide an authoritative, detailed educational answer with:
   }
 });
 
-app.use("/api/tinyfish", tinyfishRouter);
+
 
 // Start Server & Vite Integration
 async function startServer() {
