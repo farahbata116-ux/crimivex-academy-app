@@ -57,8 +57,9 @@ export const PublisherView: React.FC = () => {
     </label>
   );
   const printProof = () => {
-    if (!passed) { setNotice('Publication is blocked. Complete and verify every applicable review gate first.'); return; }
-    setNotice('Print dialog opened. Choose Save as PDF. This creates a cover proof, not a public release.');
+    setNotice(passed
+      ? 'Print dialog opened. Save as PDF to create a review proof. Checklist notes are self-reported and do not constitute publication approval.'
+      : 'Print dialog opened for a clearly marked DRAFT proof. Publication remains blocked until all gates are evidenced and independently reviewed.');
     window.print();
   };
 
@@ -67,7 +68,7 @@ export const PublisherView: React.FC = () => {
       <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center border border-[#D4AF37] text-[#D4AF37]"><BookOpen /></div>
         <div><p className="text-[10px] font-black tracking-[.2em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY • PUBLISHING</p><h1 className="text-2xl font-black sm:text-3xl">CRIMIVEX Publisher</h1></div>
       </div>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Prepare textbook covers, back pages and publication review records. Drafts are saved in this browser only.</p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Prepare textbook manuscripts, covers, back pages and publication review records. Drafts are saved in this browser only.</p>
     </header>
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.85fr)]">
       <section className="space-y-4 rounded border border-slate-200 bg-white p-4 sm:p-5">
@@ -80,13 +81,13 @@ export const PublisherView: React.FC = () => {
         {field('Learning outcomes (one per line)','outcomes',true)}
         {field('Author biography (verified only)','biography',true)}
         {field('Textbook manuscript (structured draft)','manuscript',true)}
-        <p className="text-xs leading-5 text-slate-500">Use this editor to draft the learning material. It currently stores text in this browser only; it does not yet create a finished illustrated textbook PDF. Add citations as you write and maintain a separate permissions record for every third-party asset.</p>
+        <p className="text-xs leading-5 text-slate-500">Use the manuscript editor and print a review draft to PDF through your browser. This is a text-based proof, not a fully typeset or illustrated textbook. Add citations as you write and maintain a permissions record for every third-party asset.</p>
         <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
       </section>
       <section className="space-y-4">
         <div className="rounded border border-slate-200 bg-white p-4">
           <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Cover and back-page preview</h2></div>
-          <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
+          <div id="publisher-print-document" className="space-y-5">\n          <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
             <article className="publisher-cover-front flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
               <div className="border-b border-[#D4AF37] pb-2 text-[10px] font-black tracking-widest">CRIMIVEX <span className="text-[#D4AF37]">PUBLISHER</span></div>
               <p className="mt-5 text-[9px] font-bold tracking-widest text-[#D4AF37]">{book.subject || 'ACADEMIC TEXTBOOK'}</p>
@@ -120,7 +121,7 @@ export const PublisherView: React.FC = () => {
           <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-xs font-bold">
             {passed ? <><CheckCircle2 className="text-green-700"/> All gates have notes; independent human approval and source verification are still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter((v,i)=>v && evidenceNotes[i].trim().length>=12).length}/{checks.length} gates evidenced.</>}
           </div>
-          <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#009EDB] px-4 py-3 text-sm font-bold text-white hover:bg-sky-700"><Printer size={16}/> Print / Save cover proof</button>
+          <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#009EDB] px-4 py-3 text-sm font-bold text-white hover:bg-sky-700"><Printer size={16}/> Print draft / Save as PDF</button>
           {notice && <p role="status" className="mt-3 text-xs text-slate-600">{notice}</p>}
         </div>
       </section>
