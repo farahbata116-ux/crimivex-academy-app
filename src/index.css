@@ -90,7 +90,7 @@
 .video-library .vl-stats div { border-color: #E5E7EB; }
 
 
-/* CRIMIVEX Publisher: print only the two cover-proof pages, never the Academy app chrome. */
+/* CRIMIVEX Publisher: print cover proofs and manuscript draft, never the Academy app chrome. */
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   body * { visibility: hidden !important; }
@@ -118,8 +118,8 @@
     -webkit-print-color-adjust: exact !important;
   }
   #publisher-print-proof article:last-child {
-    break-after: page !important;
-    page-break-after: always !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
   }
   #publisher-print-document .publisher-print-manuscript {
     display: block !important;
