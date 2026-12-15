@@ -145,8 +145,9 @@ async function validatePublicUrl(raw: string): Promise<ValidatedTarget> {
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
     throw new Error("Only public HTTP(S) URLs without embedded credentials are supported.");
   }
-  if (url.port && !["80", "443"].includes(url.port)) {
-    throw new Error("Only standard web ports 80 and 443 are supported.");
+  const expectedPort = url.protocol === "https:" ? "443" : "80";
+  if (url.port && url.port !== expectedPort) {
+    throw new Error("Only the standard port for the selected HTTP protocol is supported.");
   }
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (!host || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || isIP(host)) {
