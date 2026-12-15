@@ -39,6 +39,7 @@ import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
 import { TinyFishDashboard } from './components/TinyFishDashboard';
+import { PublisherView } from './components/PublisherView';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
@@ -369,6 +370,10 @@ export default function App() {
           )}
 
           {activeTab === 'tinyfish-dashboard' && <TinyFishDashboard />}
+
+          {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'admin') && <PublisherView />}
+
+          {activeTab === 'publisher' && userRole === 'student' && <div className='rounded border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
           {activeTab === 'admin-dashboard' && (
             <SponsorshipAdminView />
