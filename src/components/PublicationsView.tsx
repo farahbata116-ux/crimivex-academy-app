@@ -1,12 +1,12 @@
 import React from 'react';
-import { BookOpen, ShieldCheck, LibraryBig } from 'lucide-react';
+import { BookOpen, ShieldCheck, LibraryBig, Mail, Phone, Globe } from 'lucide-react';
 
 export const PublicationsView: React.FC = () => (
   <div className="space-y-6">
     <header className="rounded border border-[#009EDB]/30 bg-[#172B3D] p-6 text-white sm:p-8">
       <div className="flex items-center gap-4">
         <div className="grid h-14 w-14 place-items-center border border-[#D4AF37] text-[#D4AF37]"><LibraryBig className="h-7 w-7" /></div>
-        <div><p className="text-[10px] font-black tracking-[.22em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY • ACADEMIC PUBLISHING</p><h1 className="text-2xl font-black sm:text-3xl">CRIMIVEX Publications</h1><p className="mt-1 text-sm text-slate-200">Textbooks • Learning resources • Research publications</p></div>
+        <div><p className="text-[10px] font-black tracking-[.22em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY • ACADEMIC PUBLISHING</p><h1 className="text-2xl font-black sm:text-3xl">CRIMIVEX Publications</h1><p className="mt-1 text-sm text-slate-200">Premium presentation · Free public access · Textbooks · Learning resources · Research publications</p></div>
       </div>
     </header>
     <section className="rounded border border-slate-200 bg-white p-5 text-slate-800 sm:p-7">
