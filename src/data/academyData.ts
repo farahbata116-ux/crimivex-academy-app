@@ -337,6 +337,177 @@ A. Use a theory to decide a named person's guilt · B. Test explanations against
 **Study task:** Write a 400–600 word comparison of classical and positivist approaches. Include one strength, one limitation and one ethical risk for each. Do not use either theory to infer the guilt of a real person. `,
 
             isCompleted: false,
+          },
+          {
+            id: 'les-101-12',
+            title: '1.3 Crime, Deviance, Harm and Social Norms',
+            duration: '50 mins guided study',
+            type: 'lecture',
+            description: 'Distinguish criminal conduct from social deviance and examine how law, culture, power and harm shape definitions.',
+            keyConcepts: ['Deviance', 'Criminalisation', 'Social Norms', 'Moral Regulation'],
+            contentMarkdown: `# Unit 1.3 — Crime, Deviance, Harm and Social Norms
+
+## Learning outcomes
+Explain the difference between crime and deviance; identify formal and informal social control; discuss how criminalisation changes across time and place; and evaluate claims about harm without confusing moral disapproval with criminal liability.
+
+## 1. Crime and deviance are not identical
+**Crime** is conduct or an omission defined as an offence by applicable law. **Deviance** is behaviour that departs from the norms or expectations of a particular social group. Some conduct is both criminal and socially disapproved; some is deviant but lawful; and some offences may be committed without attracting strong social disapproval.
+
+Norms vary between communities and change over time. A researcher must therefore identify whose norm is being described, in what setting, and at what historical moment. Describing behaviour as unusual does not establish that it is harmful or criminal.
+
+## 2. Formal and informal social control
+**Formal social control** includes laws, regulations and actions by institutions with legal authority, such as courts and law-enforcement agencies. Formal powers must have a lawful basis and remain subject to constitutional safeguards.
+
+**Informal social control** includes family expectations, community practices, peer influence, education and workplace rules. Informal responses can encourage cooperation and prevent harm, but can also reproduce stigma, exclusion or discriminatory pressure.
+
+## 3. Criminalisation and decriminalisation
+Criminalisation is the legal process by which conduct becomes an offence. It may reflect public safety concerns, protection of rights, political priorities, economic interests or prevailing social values. Decriminalisation removes criminal penalties for specified conduct, though other regulatory or civil rules may remain.
+
+Comparative criminology asks:
+- What law applied at the relevant time and place?
+- What harm or public interest was the law intended to address?
+- Whose experiences were considered in making the law?
+- Is enforcement applied consistently and without discrimination?
+- What evidence exists about the law's outcomes and unintended effects?
+
+Do not assume that a law is effective merely because it exists. Evaluate its purpose, implementation, proportionality and impact.
+
+## 4. Harm, morality and legal responsibility
+Harm is an important concept in debates about criminalisation, but harm alone does not automatically establish a criminal offence. Legal responsibility requires the elements of an applicable offence and consideration of any relevant defence. Equally, conduct may be criminal even where the harm is indirect or difficult to observe.
+
+A balanced analysis distinguishes:
+1. **Moral judgement:** whether conduct is considered right or wrong by a person or community.
+2. **Social response:** how groups react, including approval, criticism, exclusion or support.
+3. **Legal classification:** whether the conduct falls within a valid legal offence.
+4. **Empirical impact:** what reliable evidence shows about actual harms and outcomes.
+
+## 5. Power, inequality and enforcement
+Criminologists examine whether laws and enforcement practices affect groups differently. Differences in recorded arrests or convictions may reflect multiple factors, including exposure to policing, reporting patterns, access to legal assistance, socioeconomic conditions and institutional practices. A disparity should be investigated carefully; it does not, by itself, prove either discriminatory intent or equal treatment.
+
+Use disaggregated data responsibly, protect privacy, explain missing data and avoid presenting group-level statistics as evidence against an individual.
+
+## 6. Applied exercise — fictional policy review
+A town introduces a rule prohibiting street vending in a designated public area. Some residents support it because of pedestrian access; vendors argue that enforcement threatens their livelihoods. The rule is later amended.
+
+Learner tasks:
+- Identify the formal rule and the informal community norms involved.
+- Separate claims about inconvenience, economic impact and legal status.
+- Identify whose views and data would be needed for a fair evaluation.
+- Consider less restrictive alternatives and safeguards against selective enforcement.
+
+This exercise does not determine the legality of any real local rule.
+
+## 7. Knowledge check
+**1. Which statement is correct?**  
+A. All deviance is criminal · B. Crime is defined by applicable law; deviance concerns social norms · C. Moral disapproval proves guilt · D. Social norms never change  
+**Answer: B.** The concepts overlap but are not identical.
+
+**2. A change that removes criminal penalties for specified conduct is commonly called:**  
+A. Criminalisation · B. Decriminalisation · C. Sentencing · D. Victimisation  
+**Answer: B.** Other regulatory rules may still apply.
+
+**3. A difference in recorded arrest rates automatically proves the cause of that difference.**  
+A. True · B. False  
+**Answer: B.** Data require context, careful measurement and consideration of alternative explanations.
+
+## Further reading
+- Republic of Kenya (2010). *Constitution of Kenya*, especially equality, dignity, privacy and fair-hearing protections.
+- United Nations (1948). *Universal Declaration of Human Rights*.
+- Becker, H. S. (1963). *Outsiders: Studies in the Sociology of Deviance*. Consult a scholarly edition.
+- Garland, D. (1990). *Punishment and Modern Society: A Study in Social Theory*.
+
+**Study task:** In 300–400 words, explain why an act can be socially disapproved but lawful. Include one example that does not identify or stigmatise a real person.`,
+            isCompleted: false,
+            quiz: [
+              {
+                id: 'q101-13-1',
+                question: 'Which statement best distinguishes crime from deviance?',
+                options: ['All deviance is criminal', 'Crime is defined by law while deviance concerns social norms', 'Moral disapproval proves criminal guilt', 'Social norms never change'],
+                correctAnswer: 1,
+                explanation: 'Crime is a legal category; deviance is a departure from social norms. The categories can overlap but are not identical.'
+              }
+            ]
+          },
+          {
+            id: 'les-101-13',
+            title: '1.4 Criminal Justice Institutions, Roles and Accountability',
+            duration: '55 mins guided study',
+            type: 'lecture',
+            description: 'Examine the distinct responsibilities of police, prosecution, courts, corrections and victim-support services.',
+            keyConcepts: ['Separation of Powers', 'Institutional Accountability', 'Oversight', 'Victim Support'],
+            contentMarkdown: `# Unit 1.4 — Criminal Justice Institutions, Roles and Accountability
+
+## Learning outcomes
+Identify the principal criminal justice institutions; distinguish investigative, prosecutorial and judicial functions; explain accountability and oversight; and describe why cooperation must not erase institutional independence.
+
+## 1. Why institutions have distinct roles
+A criminal justice system distributes responsibilities among institutions so that no single actor should investigate, decide whether to prosecute and determine guilt without appropriate checks. Institutional design varies by country, but role clarity, lawful authority, transparency and review are essential principles.
+
+## 2. Police and investigative agencies
+Investigators receive reports, respond to incidents, preserve scenes, gather information and test reasonable lines of inquiry within their legal powers. Their work should be documented and reviewable. Investigators should preserve relevant material, including information that may undermine an initial theory, and avoid coercion, discrimination or premature public claims.
+
+An investigator does not decide guilt. A suspect's rights remain protected during investigation, and investigative powers must be exercised under the Constitution and applicable statutes.
+
+## 3. Prosecutorial authority
+Prosecutors assess whether a case should proceed under the legal and policy standards applicable in their jurisdiction. They review evidence, consider disclosure obligations and present the case in court where authorised. Prosecutorial independence and accountability are important safeguards against improper influence.
+
+A decision to charge is not a finding of guilt. The prosecution must prove the case to the applicable criminal standard, subject to the law and fair-trial protections.
+
+## 4. Courts and judicial independence
+Courts resolve legal disputes, supervise lawful procedure and determine cases based on the evidence and law presented. Judicial independence protects decision-making from improper pressure. The accused is entitled to a fair hearing, and victims and witnesses should be treated with dignity and respect.
+
+The court—not social media, an investigator, a news report or a training simulation—makes the judicial determination.
+
+## 5. Corrections, rehabilitation and community services
+Correctional institutions implement lawful custodial sentences and support safety, rehabilitation and reintegration. Community-based services may supervise non-custodial orders and connect people to education, treatment, skills development and other support. Victim-support services may provide information, safety planning, referrals and assistance, according to their mandate.
+
+Rehabilitation and accountability are not mutually exclusive. Programmes should be evaluated for effectiveness, fairness, safety and respect for human rights.
+
+## 6. Oversight and accountability
+Accountability mechanisms may include internal professional standards, independent oversight bodies, courts, legislative scrutiny, complaints systems, audits and public reporting. The exact bodies and powers depend on national law.
+
+Effective accountability requires accessible complaint routes, protection against retaliation, impartial review, reasoned decisions and appropriate remedies. Transparency must be balanced with privacy, confidentiality, witness safety and fair-trial rights.
+
+## 7. Kenya: constitutional reference points
+The Constitution of Kenya, 2010 establishes the constitutional framework for the National Police Service, the Office of the Director of Public Prosecutions and the Judiciary. Relevant provisions include Articles 157 (Director of Public Prosecutions), 159 (Judicial Authority), 243–247 (National Police Service) and the Bill of Rights. Learners should consult the current official text and relevant legislation rather than relying on a summary.
+
+This overview is not a complete description of institutional mandates or current procedure. Verify the applicable statutes, regulations and case law.
+
+## 8. Applied workflow — fictional case
+A person reports a suspected burglary. Police record the report and investigate; a prosecutor independently reviews the file; the court hears admissible evidence and determines the case; any lawful sentence is administered by the relevant correctional authority. Victim-support services may assist the complainant throughout.
+
+At each stage, ask: Who has legal authority? What decision is being made? What information is required? How can the decision be reviewed? Which rights and confidentiality duties apply?
+
+## 9. Knowledge check
+**1. Which institution determines guilt after a fair trial?**  
+A. The investigator · B. The media · C. The court · D. The witness  
+**Answer: C.** Courts determine legal issues and guilt under the applicable law.
+
+**2. A prosecutorial decision to charge means the accused is guilty.**  
+A. True · B. False  
+**Answer: B.** A charge is an allegation; guilt must be established in court.
+
+**3. Why are institutional checks important?**  
+A. To remove all oversight · B. To prevent unchecked power and enable accountability · C. To guarantee conviction · D. To replace legal rights  
+**Answer: B.** Role separation and review help protect legality and fairness.
+
+## Further reading
+- Republic of Kenya (2010). *Constitution of Kenya*, Articles 157, 159 and 243–247, together with relevant Bill of Rights provisions.
+- Republic of Kenya. *National Police Service Act, 2011*, current revised text.
+- Republic of Kenya. *Office of the Director of Public Prosecutions Act, 2013*, current revised text.
+- United Nations (1985). *Basic Principles on the Independence of the Judiciary*.
+
+**Study task:** Draw a simple flow diagram showing the separate roles of police, prosecution, court, corrections and victim-support services. Add one accountability safeguard at each stage.`,
+            isCompleted: false,
+            quiz: [
+              {
+                id: 'q101-14-1',
+                question: 'Which institution determines guilt after a fair trial?',
+                options: ['The investigator', 'The media', 'The court', 'The witness'],
+                correctAnswer: 2,
+                explanation: 'The court determines guilt by applying the relevant law and standard of proof.'
+              }
+            ]
           }
         ]
       },
