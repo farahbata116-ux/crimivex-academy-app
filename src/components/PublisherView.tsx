@@ -87,7 +87,8 @@ export const PublisherView: React.FC = () => {
       <section className="space-y-4">
         <div className="rounded border border-slate-200 bg-white p-4">
           <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Cover and back-page preview</h2></div>
-          <div id="publisher-print-document" className="space-y-5">\n          <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
+          <div id="publisher-print-document" className="space-y-5">
+          <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
             <article className="publisher-cover-front flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
               <div className="border-b border-[#D4AF37] pb-2 text-[10px] font-black tracking-widest">CRIMIVEX <span className="text-[#D4AF37]">PUBLISHER</span></div>
               <p className="mt-5 text-[9px] font-bold tracking-widest text-[#D4AF37]">{book.subject || 'ACADEMIC TEXTBOOK'}</p>
@@ -107,7 +108,24 @@ export const PublisherView: React.FC = () => {
               <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div>
             </article>
           </div>
-          <p className="mt-3 text-[10px] text-slate-500">Concept preview. No image, ISBN, barcode or endorsement is fabricated.</p>
+          <section className="publisher-print-manuscript hidden border border-slate-300 bg-white p-6 text-slate-900">
+            <div className="mb-5 border-b-2 border-[#009EDB] pb-3">
+              <p className="text-xs font-black tracking-widest text-[#009EDB]">CRIMIVEX PUBLISHER • REVIEW DRAFT</p>
+              <h1 className="mt-2 text-2xl font-black">{book.title || 'Untitled textbook'}</h1>
+              <p className="mt-1 text-sm">{book.subtitle}</p>
+              <p className="mt-2 text-xs">Author: {book.author || 'Not supplied'} • {book.edition} • {book.year} • {book.language}</p>
+            </div>
+            <p className="mb-4 text-sm font-bold text-amber-800">DRAFT — NOT APPROVED FOR PUBLICATION OR DISTRIBUTION</p>
+            <h2 className="mb-2 text-lg font-bold">About this textbook</h2>
+            <p className="mb-4 whitespace-pre-wrap text-sm leading-6">{book.description}</p>
+            <h2 className="mb-2 text-lg font-bold">Learning outcomes</h2>
+            <ul className="mb-5 list-disc space-y-1 pl-5 text-sm">{book.outcomes.split('\n').filter(Boolean).map((x,i)=><li key={i}>{x}</li>)}</ul>
+            <h2 className="mb-2 text-lg font-bold">Manuscript</h2>
+            <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-6">{book.manuscript}</pre>
+            <div className="mt-8 border-t border-slate-300 pt-3 text-xs text-slate-600">CRIMIVEX Publisher • Educational draft. Verify facts, references, permissions and legal matters before release.</div>
+          </section>
+          </div>
+          <p className="mt-3 text-[10px] text-slate-500">Draft proof only. No image, ISBN, barcode, endorsement or publication approval is fabricated.</p>
         </div>
         <div className="rounded border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2"><ClipboardCheck className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Mandatory publication gates</h2></div>
