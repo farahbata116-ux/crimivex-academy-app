@@ -1,18 +1,32 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { neon } from '@neondatabase/serverless';
+import { isIP } from 'node:net';
 
 const json = (res: any, status: number, body: Record<string, unknown>) =>
   res.status(status).setHeader('Cache-Control', 'no-store').json(body);
 
-function isPublicHttpUrl(value: unknown): value is string {
+export function isPublicHttpUrl(value: unknown): value is string {
   if (typeof value !== 'string' || value.length > 2048) return false;
   try {
     const url = new URL(value);
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return false;
-    const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host === '::1') return false;
-    if (/^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return false;
-    if (/^(0|127|10|192\.168)\./.test(host) || host === '0.0.0.0') return false;
+    const host = url.hostname.toLowerCase().replace(/^\\[|\\]$/g, '').replace(/\\.$/, '');
+    if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') ||
+        host.endsWith('.internal') || host.endsWith('.home.arpa') || host.endsWith('.test') ||
+        host.endsWith('.invalid') || host.endsWith('.example') || !host.includes('.')) return false;
+
+    const ipVersion = isIP(host);
+    if (ipVersion === 6) return false; // Reject IPv6 literals, including mapped/loopback/link-local forms.
+    if (ipVersion === 4) {
+      const [a, b, c] = host.split('.').map(Number);
+      if (a === 0 || a === 10 || a === 127 || a >= 224 ||
+          (a === 100 && b >= 64 && b <= 127) ||
+          (a === 169 && b === 254) ||
+          (a === 172 && b >= 16 && b <= 31) ||
+          (a === 192 && (b === 0 || b === 2 || b === 88 && c === 99 || b === 168)) ||
+          (a === 198 && (b === 18 || b === 19 || b === 51)) ||
+          (a === 203 && b === 0 && c === 113)) return false;
+    }
     return true;
   } catch { return false; }
 }
