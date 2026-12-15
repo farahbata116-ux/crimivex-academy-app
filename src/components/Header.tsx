@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
             Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN
           </span>
         </div>
-        <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
+        <div className="flex items-center space-x-1.5 text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
           {/* Quick Role Switcher */}
           <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
             <button
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
           <span className="opacity-40">|</span>
-          <span className="text-slate-200">CADET #{cadet.badgeNumber}</span>
+          <span className="hidden sm:inline text-slate-600">CADET #{cadet.badgeNumber}</span>
         </div>
       </div>
 
