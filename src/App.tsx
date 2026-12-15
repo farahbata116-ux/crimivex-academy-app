@@ -40,6 +40,7 @@ import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
 import { TinyFishDashboard } from './components/TinyFishDashboard';
 import { PublisherView } from './components/PublisherView';
+import { PublicationsView } from './components/PublicationsView';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
@@ -370,6 +371,8 @@ export default function App() {
           )}
 
           {activeTab === 'tinyfish-dashboard' && <TinyFishDashboard />}
+
+          {activeTab === 'publications' && <PublicationsView />}
 
           {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'admin') && <PublisherView />}
 
