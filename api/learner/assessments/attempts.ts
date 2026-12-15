@@ -1,5 +1,5 @@
 import { requireLearner, learnerDb } from '../../_lib/learner-auth.js';
-import { setPrivateJsonHeaders } from '../../lib/http';
+import { setPrivateJsonHeaders } from '../../../lib/http';
 import { ACADEMY_COURSES } from '../../../src/data/academyData.js';
 import { QUIZ_ANSWER_KEYS } from '../../_lib/quiz-answer-keys.js';
 
