@@ -7,11 +7,11 @@ type BookDetails = {
 };
 const initialBook: BookDetails = {
   title: 'Textbook title', subtitle: 'A clear academic subtitle describing the subject',
-  subject: 'FORENSIC SCIENCE', author: '', edition: 'First edition', year: String(new Date().getFullYear()),
+  subject: 'FORENSIC SCIENCE', author: 'Farah Abdi Hassan', edition: 'First edition', year: String(new Date().getFullYear()),
   description: 'Describe the subject, scope, educational purpose and limits of this textbook.',
   audience: 'Students and independent learners studying the subject.',
   outcomes: 'Explain core principles and terminology\nAnalyse relevant examples and case studies\nApply ethical and evidence-based reasoning',
-  biography: 'Add a short, verified author biography and accurate contributor role.', language: 'English', manuscript: '# Textbook manuscript\n\n## Module overview\nDescribe the scope, prerequisites and relevance.\n\n## Learning outcomes\nList measurable outcomes.\n\n## Key concepts and definitions\nExplain terms accurately and cite authoritative sources.\n\n## Teaching content\nDevelop the topic in a logical sequence with examples.\n\n## Applied example / fictional case study\nUse fictional or properly anonymised examples. State limitations.\n\n## Figures and tables register\nList each figure/table, creator, source and reuse licence.\n\n## Knowledge check\nWrite questions and explain the rationale for correct answers.\n\n## Further reading and references\nUse a consistent citation style and verify every source.'
+  biography: "Farah Abdi Hassan is a Kenyan independent criminology and forensic science researcher, educational content developer, and founder of CRIMIVEX Academy, an independent educational initiative focused on forensic science and criminal investigation. His research interests include criminology, criminal justice, criminal investigation, forensic science, digital forensics, crime prevention, cybersecurity, cybercrime, threat intelligence, fraud detection, open-source intelligence (OSINT), and evidence analysis. He develops accessible, structured educational resources that promote critical thinking, ethical investigation, evidence-based learning, and responsible use of emerging technologies. His academic background includes studies in Criminology and Criminal Justice, alongside additional professional learning in digital forensics, cybersecurity, and related fields. He communicates in English, Kiswahili, Somali, and Arabic.", language: 'English', manuscript: '# Textbook manuscript\n\n## Module overview\nDescribe the scope, prerequisites and relevance.\n\n## Learning outcomes\nList measurable outcomes.\n\n## Key concepts and definitions\nExplain terms accurately and cite authoritative sources.\n\n## Teaching content\nDevelop the topic in a logical sequence with examples.\n\n## Applied example / fictional case study\nUse fictional or properly anonymised examples. State limitations.\n\n## Figures and tables register\nList each figure/table, creator, source and reuse licence.\n\n## Knowledge check\nWrite questions and explain the rationale for correct answers.\n\n## Further reading and references\nUse a consistent citation style and verify every source.'
 };
 const checks = [
   'Author identities, roles and permissions confirmed',
@@ -144,7 +144,7 @@ export const PublisherView: React.FC = () => {
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[9px] leading-4">{book.outcomes.split('\n').filter(Boolean).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHO THIS BOOK IS FOR</h4><p className="mt-1 text-[9px] leading-4">{book.audience}</p>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">ABOUT THE AUTHOR</h4><p className="mt-1 text-[9px] leading-4">{book.biography}</p>
-              <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div>
+              <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div><div className="mt-2 text-[9px] leading-4 text-slate-700">Contact: 0724252422 · 0141885747</div>
             </article>
           </div>
           <section className="publisher-print-manuscript hidden border border-slate-300 bg-white p-6 text-slate-900">
@@ -161,7 +161,7 @@ export const PublisherView: React.FC = () => {
             <ul className="mb-5 list-disc space-y-1 pl-5 text-sm">{book.outcomes.split('\n').filter(Boolean).map((x,i)=><li key={i}>{x}</li>)}</ul>
             <h2 className="mb-2 text-lg font-bold">Manuscript</h2>
             <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-6">{book.manuscript}</pre>
-            <div className="mt-8 border-t border-slate-300 pt-3 text-xs text-slate-600">CRIMIVEX Publisher • Educational draft. Verify facts, references, permissions and legal matters before release.</div>
+            <div className="mt-8 border-t border-slate-300 pt-3 text-xs text-slate-600">CRIMIVEX Publisher • Contact: 0724252422 · 0141885747 • Educational draft. Verify facts, references, permissions and legal matters before release.</div>
           </section>
           </div>
           <p className="mt-3 text-[10px] text-slate-500">Draft proof only. No image, ISBN, barcode, endorsement or publication approval is fabricated.</p>
