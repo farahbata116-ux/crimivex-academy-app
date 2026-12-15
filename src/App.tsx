@@ -507,7 +507,7 @@ export default function App() {
             <SecurityPrivacyView cadet={cadet} courses={courses} />
           )}
 
-          {activeTab === 'developer' && <DeveloperPortalView />}
+          {activeTab === 'developer' && <DeveloperPortalView getAccessToken={getFreshLearnerToken} />}
 
           {activeTab === 'forensic-lab' && <ForensicLabView />}
 
