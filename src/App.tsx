@@ -44,7 +44,7 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
   const [userRole, setUserRole] = useState<UserRole>('student');
-  const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
+  const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
   const [courses, setCourses] = useState<Course[]>(ACADEMY_COURSES);
@@ -261,8 +261,8 @@ export default function App() {
   return (
     <div className={`min-h-screen font-sans flex flex-col justify-between transition-colors duration-200 ${
       themeMode === 'light'
-        ? 'bg-slate-200 text-slate-900 selection:bg-cyan-500 selection:text-black'
-        : 'bg-[#0A0A0A] text-zinc-100 selection:bg-cyan-500 selection:text-black'
+        ? 'bg-white text-slate-900 selection:bg-[#009EDB] selection:text-white'
+        : 'bg-[#0A0A0A] text-zinc-100 selection:bg-[#009EDB] selection:text-white'
     }`}>
       
       <div>
