@@ -118,6 +118,7 @@ export const PublisherView: React.FC = () => {
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Working status</p><p className="mt-1 text-sm font-semibold text-[#F5D978]">Draft · Not approved</p></div>
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Draft storage</p><p className="mt-1 text-sm font-semibold">This browser only</p></div>
       </div>
+      <div className="relative mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-slate-200"><span className="font-bold text-[#F5D978]">FREE PUBLIC ACCESS</span><a className="underline decoration-[#D4AF37] underline-offset-4" href="https://crimivex-academy-app-hsdq.vercel.app" target="_blank" rel="noreferrer">CRIMIVEX Academy website</a><a className="underline underline-offset-4" href="mailto:crimivextech116@gmail.com">crimivextech116@gmail.com</a><a className="underline underline-offset-4" href="tel:0724252422">0724252422</a><a className="underline underline-offset-4" href="tel:0141885747">0141885747</a></div>
     </header>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
       <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
