@@ -1,4 +1,8 @@
 import { Router } from "express";
+import * as http from "node:http";
+import * as https from "node:https";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 
 export const tinyfishRouter = Router();
 const API_BASE = "https://agent.tinyfish.ai";
@@ -109,47 +113,97 @@ tinyfishRouter.get("/runs/:id", async (req, res) => {
 });
 
 /**
- * Free, keyless inspection mode. This is a lightweight HTTP page check, not
- * a full browser session: it does not execute JavaScript or interact with forms.
- * Redirects are followed manually and each destination is revalidated.
+ * Free, keyless inspection mode. Uses a pinned, prevalidated DNS address for
+ * every request to prevent DNS-rebinding SSRF. This is HTTP inspection only.
  */
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
-
 function isPublicAddress(address: string): boolean {
-  if (isIP(address) === 4) {
+  const family = isIP(address);
+  if (family === 4) {
     const p = address.split(".").map(Number);
-    const [a,b] = p;
+    const [a,b,c] = p;
     return !(a === 0 || a === 10 || a === 127 || a >= 224 ||
       (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) || (a === 192 && b === 0) ||
-      (a === 198 && (b === 18 || b === 19)) || (a === 198 && b === 51) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && (b === 168 || b === 0 || (b === 88 && c === 99))) ||
+      (a === 198 && (b === 18 || b === 19 || b === 51)) ||
       (a === 203 && b === 0));
   }
-  // Conservatively allow only globally routable IPv6 unicast space.
-  const normalized = address.toLowerCase();
-  return normalized.startsWith("2") || normalized.startsWith("3");
+  if (family === 6) {
+    const normalized = address.toLowerCase();
+    return (normalized.startsWith("2") || normalized.startsWith("3")) &&
+      !normalized.startsWith("2001:db8:") &&
+      !normalized.startsWith("2001:0000:");
+  }
+  return false;
 }
 
-async function validatePublicUrl(raw: string): Promise<URL> {
+type ValidatedTarget = { url: URL; address: string; family: number };
+
+async function validatePublicUrl(raw: string): Promise<ValidatedTarget> {
   const url = new URL(raw);
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
     throw new Error("Only public HTTP(S) URLs without embedded credentials are supported.");
   }
-  const host = url.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) {
-    throw new Error("Private and local network addresses are not allowed.");
+  const expectedPort = url.protocol === "https:" ? "443" : "80";
+  if (url.port && url.port !== expectedPort) {
+    throw new Error("Only the standard port for the selected HTTP protocol is supported.");
   }
-  if (isIP(host)) {
-    if (!isPublicAddress(host)) throw new Error("Private and reserved IP addresses are not allowed.");
-  } else {
-    const records = await lookup(host, { all: true, verbatim: true });
-    if (!records.length || records.some(record => !isPublicAddress(record.address))) {
-      throw new Error("The website does not resolve exclusively to public IP addresses.");
-    }
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (!host || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || isIP(host)) {
+    throw new Error("Private, local, and literal IP addresses are not allowed.");
   }
-  return url;
+  const records = await lookup(host, { all: true, verbatim: true });
+  if (!records.length || records.some(record => !isPublicAddress(record.address))) {
+    throw new Error("The website does not resolve exclusively to public IP addresses.");
+  }
+  const selected = records.find(record => isPublicAddress(record.address));
+  if (!selected) throw new Error("No safe public address was found.");
+  return { url, address: selected.address, family: isIP(selected.address) };
+}
+
+function requestPinned(target: ValidatedTarget): Promise<{ status: number; contentType: string; location: string | null; body: string }> {
+  return new Promise((resolve, reject) => {
+    const { url, address, family } = target;
+    const transport = url.protocol === "https:" ? https : http;
+    const options: any = {
+      protocol: url.protocol,
+      hostname: url.hostname,
+      port: url.port || (url.protocol === "https:" ? 443 : 80),
+      path: url.pathname + url.search,
+      method: "GET",
+      headers: {
+        "User-Agent": "CRIMIVEX-Free-Page-Inspector/1.0",
+        "Accept": "text/html,text/plain;q=0.9"
+      },
+      lookup: (_hostname: string, opts: any, callback: any) => {
+        if (opts?.all) callback(null, [{ address, family }]);
+        else callback(null, address, family);
+      }
+    };
+    const req = transport.request(options, (res) => {
+      const chunks: Buffer[] = [];
+      let total = 0;
+      res.on("data", (chunk: Buffer) => {
+        total += chunk.length;
+        if (total > 1024 * 1024) {
+          req.destroy(new Error("The page exceeds the 1 MB inspection limit."));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      res.on("end", () => resolve({
+        status: res.statusCode || 0,
+        contentType: String(res.headers["content-type"] || ""),
+        location: res.headers.location ? String(res.headers.location) : null,
+        body: Buffer.concat(chunks).toString("utf8")
+      }));
+      res.on("error", reject);
+    });
+    req.setTimeout(8000, () => req.destroy(new Error("The website request timed out.")));
+    req.on("error", reject);
+    req.end();
+  });
 }
 
 tinyfishRouter.post("/free-inspect", async (req, res) => {
@@ -157,41 +211,22 @@ tinyfishRouter.post("/free-inspect", async (req, res) => {
   if (typeof rawUrl !== "string" || rawUrl.length > 2048) {
     return res.status(400).json({ error: "Provide a valid public website URL." });
   }
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    let current = await validatePublicUrl(rawUrl);
-    let upstream: Response | undefined;
+    let target = await validatePublicUrl(rawUrl);
+    let response: Awaited<ReturnType<typeof requestPinned>> | undefined;
     for (let hop = 0; hop <= 3; hop++) {
-      upstream = await fetch(current, {
-        method: "GET", redirect: "manual", signal: controller.signal,
-        headers: { "User-Agent": "CRIMIVEX-Free-Page-Inspector/1.0", "Accept": "text/html,text/plain;q=0.9" }
-      });
-      if (![301,302,303,307,308].includes(upstream.status)) break;
-      const location = upstream.headers.get("location");
-      if (!location || hop === 3) throw new Error("The website redirected too many times.");
-      current = await validatePublicUrl(new URL(location, current).toString());
+      response = await requestPinned(target);
+      if (![301, 302, 303, 307, 308].includes(response.status)) break;
+      if (!response.location || hop === 3) throw new Error("The website redirected too many times.");
+      target = await validatePublicUrl(new URL(response.location, target.url).toString());
     }
-    if (!upstream) throw new Error("The website could not be reached.");
-    const contentType = upstream.headers.get("content-type") || "";
-    if (!contentType.includes("text/html") && !contentType.includes("text/plain")) {
+    if (!response) throw new Error("The website could not be reached.");
+    if (!response.contentType.includes("text/html") && !response.contentType.includes("text/plain")) {
       return res.status(415).json({ error: "Free inspection supports HTML and plain-text pages only." });
     }
-    const reader = upstream.body?.getReader();
-    let body = "";
-    if (reader) {
-      const decoder = new TextDecoder();
-      let total = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        total += value.byteLength;
-        if (total > 1024 * 1024) { await reader.cancel(); break; }
-        body += decoder.decode(value, { stream: true });
-      }
-      body += decoder.decode();
-    }
-    const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "";
+    const body = response.body;
+    const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+      ?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "";
     const textContent = body.replace(/<script\b[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&")
@@ -199,14 +234,12 @@ tinyfishRouter.post("/free-inspect", async (req, res) => {
     const headings = [...body.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
       .slice(0, 12).map(match => match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
     return res.json({
-      mode: "free-http-inspection", url: current.toString(), status: upstream.status,
-      content_type: contentType, title, headings, text_excerpt: textContent.slice(0, 5000),
+      mode: "free-http-inspection", url: target.url.toString(), status: response.status,
+      content_type: response.contentType, title, headings, text_excerpt: textContent.slice(0, 5000),
       note: "Free, keyless HTTP inspection. JavaScript is not executed; this is not a full browser automation run."
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "The free inspection could not complete.";
     return res.status(400).json({ error: message });
-  } finally {
-    clearTimeout(timer);
   }
 });
