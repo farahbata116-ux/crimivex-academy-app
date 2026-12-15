@@ -59,3 +59,8 @@
 .bg-cyan-500, .bg-cyan-600 { background-color: var(--crimivex-blue) !important; }
 .border-cyan-400, .border-cyan-500, .border-cyan-500\/30, .border-cyan-500\/40 { border-color: var(--crimivex-blue) !important; }
 .selection\\:bg-cyan-500 ::selection { background: var(--crimivex-blue); color: white; }
+
+
+/* CRIMIVEX Academy light identity refinements */
+:root { color-scheme: light; }
+.crimivex-brand-wordmark { color:#0f172a; }
