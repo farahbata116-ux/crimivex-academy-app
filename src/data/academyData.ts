@@ -70,16 +70,138 @@ export const ACADEMY_COURSES: Course[] = [
             type: 'lecture',
             description: 'Understanding crime as a social and legal phenomenon, criminal law elements, and state prosecution.',
             keyConcepts: ['Actus Reus', 'Mens Rea', 'Deviance vs. Crime', 'Due Process'],
-            contentMarkdown: `### 1. Defining Criminology & Lawful Systems
-Criminology is the scientific study of the nature, extent, management, causes, control, consequences, and prevention of criminal behavior, both on the individual and social levels.
+            contentMarkdown: `# Unit 1.1 — Criminology, Crime and the Criminal Justice System
 
-#### Core Elements of Crime in Criminal Law:
-1. **Actus Reus**: The physical wrongful act or unlawful omission.
-2. **Mens Rea**: The culpable mental state (intent, knowledge, recklessness, or criminal negligence).
-3. **Concurrence**: The act and the intent must occur together.
-4. **Harm & Causation**: The conduct must cause demonstrable harm prohibited by law.
+## Unit purpose
+This lesson introduces criminology as an evidence-informed, interdisciplinary field. It distinguishes explanations of crime from legal decisions about individual responsibility and provides a foundation for studying criminal justice in Kenya and comparatively.
 
-> *Legal Notice: CRIMIVEX Academy provides strictly lawful educational training to assist academic understanding and ethical public service.*`,
+## Learning outcomes
+By the end, learners should be able to:
+1. Define criminology and distinguish it from criminal law, criminalistics and criminal justice.
+2. Explain how crime is both a legal category and a social phenomenon.
+3. Outline the principal stages and institutions in a criminal justice process.
+4. Distinguish an allegation, suspect, charge, evidence and judicial finding.
+5. Explain actus reus, mens rea and why offence-specific law must be consulted.
+6. Apply legality, fairness, presumption of innocence and evidence-led reasoning to a fictional case.
+
+## 1. Defining criminology
+Criminology is the systematic study of crime, offending, victimisation, social responses to crime and prevention. It draws on sociology, psychology, law, economics, statistics, public health and political science. It examines patterns and contexts at individual, community and societal levels.
+
+Criminologists ask: What kinds of harm are recorded? Who experiences victimisation? What individual and structural factors may be associated with offending? How do institutions respond? Which prevention measures reduce harm, and how can their effects be evaluated?
+
+Criminology does not determine whether a particular person is guilty. A population-level pattern cannot prove an individual's conduct. Responsible analysis avoids stereotypes, unsupported causal claims and the assumption that one theory explains every offence.
+
+## 2. Four related fields
+**Criminal law** defines offences, defences, procedures and sanctions. It asks whether the legal requirements of a specific offence are established under the applicable law.
+
+**Criminalistics and forensic science** apply scientific methods to recognise, recover, examine and interpret physical, biological, chemical and digital traces. Results must be evaluated within the method's limitations and the circumstances of the case.
+
+**Criminal justice** studies the institutions and policies through which society responds to crime: policing, prosecution, courts, corrections and victim-support services.
+
+**Criminal investigation** is the lawful and structured gathering and testing of information about an incident. A sound investigation considers competing explanations, documents decisions and preserves material that may support or weaken an allegation.
+
+These fields overlap but are not interchangeable. A forensic examiner may report findings about a trace; investigators assess those findings with other information; prosecutors make decisions within their authority; and a court determines legal issues under applicable rules.
+
+## 3. Crime, law and social norms
+Crime is not simply behaviour that a community dislikes. In a rule-of-law system, criminal liability must have a basis in law. Some conduct may be harmful or socially disapproved without being criminal. Definitions also change across time and jurisdictions.
+
+The **principle of legality** means that offences and penalties must be grounded in law. Investigators must identify the actual legal provision relevant to an allegation rather than inventing offence labels or treating moral judgement as legal proof. Comparative study must ask which jurisdiction's law applies and when it was in force.
+
+## 4. Basic concepts of criminal responsibility
+Many offences require proof of a prohibited act or omission and a specified mental element. The precise requirements depend on the wording of the offence and its governing law.
+
+- **Actus reus:** the external element of an offence; it may involve conduct, circumstances, a result or a legally significant omission.
+- **Mens rea:** the fault element required by the offence, such as intention, knowledge, recklessness or negligence. Not every offence uses the same mental element.
+- **Causation:** where a prohibited result is required, the legally necessary connection between conduct and result may need to be proved.
+- **Concurrence:** where required, the relevant fault element must coincide with the prohibited conduct or circumstances.
+- **Defences:** recognised legal rules may affect liability; their requirements are offence- and jurisdiction-specific.
+
+Do not apply a single formula to every offence. Statutory wording, judicial interpretation and available defences matter. This lesson is educational, not legal advice.
+
+## 5. A simplified criminal justice pathway
+1. **Report or discovery:** an incident is reported or identified. An initial account is information to assess, not automatically an established fact.
+2. **Initial response:** safety, urgent medical needs, scene preservation and lawful authority are considered.
+3. **Investigation:** relevant lines of inquiry are identified; observations, interviews and recovered material are documented lawfully.
+4. **Evidence assessment:** relevance, reliability, continuity, contamination risks, alternative explanations and limitations are examined.
+5. **Prosecutorial decision:** the authorised institution applies the relevant evidential and public-interest tests.
+6. **Court process:** parties present their cases under procedural and evidential rules. The accused is entitled to a fair process and is presumed innocent unless guilt is proved according to law.
+7. **Outcome and review:** a court may acquit, convict or make another lawful order; appeal or review may be available.
+8. **Post-court response:** lawful outcomes may include custody, community sanctions, rehabilitation, restitution or restorative processes, subject to safeguards.
+
+Actual procedures vary. This pathway is a learning map, not a substitute for current legislation or court rules.
+
+## 6. Kenyan constitutional context
+The Constitution of Kenya, 2010 provides the foundational framework for public power, rights and justice. Relevant provisions include equality before the law (Article 27), human dignity (Article 28), privacy (Article 31), access to justice (Article 48), rights of arrested persons (Article 49) and fair-hearing rights (Article 50). Article 50 includes the presumption of innocence and the right to be informed of the charge.
+
+Investigative powers operate within constitutional and statutory limits. Suspicion is not a finding of guilt. Investigators must act lawfully, proportionately and accountably, and must avoid coercion, discrimination, unlawful disclosure and the destruction or suppression of relevant material.
+
+For Kenyan legal research, consult current official consolidated versions and amendments of the Constitution, Penal Code (Cap. 63), Criminal Procedure Code (Cap. 75) and National Police Service Act, 2011. Verify the current text before citing a section; this lesson does not provide a complete statement of Kenyan law.
+
+## 7. Five distinctions every learner must remember
+- **Information/intelligence:** may generate a lead; it is not automatically admissible evidence.
+- **Allegation:** an assertion that an event occurred; it must be assessed fairly.
+- **Suspect:** a person being investigated; the term does not mean guilty.
+- **Charge:** a formal accusation through legal process; it is not proof.
+- **Judicial finding:** a court's determination after applying the relevant law and standard of proof.
+
+A fair investigation records both inculpatory information (which may support an allegation) and exculpatory information (which may weaken it or support another explanation).
+
+## 8. Fictional applied case
+**Scenario:** A shop reports a phone missing after a busy afternoon. A worker recalls seeing a customer near the counter. A camera recording is partly obstructed. A similar-looking phone is later found in a shared staff area.
+
+**Separate known facts from assumptions.** Known at this stage: a phone was reported missing; a witness recalls a customer; a recording exists but is obstructed; a similar-looking phone was found in a shared area. Not established: who took the phone, whether the recovered device is the missing phone, when it was moved, or whether any named person committed an offence.
+
+**Lawful lines of inquiry:** verify ownership and identifying features; preserve the original recording and document its source and handling; obtain accounts independently; establish who could access the shared area; consider innocent explanations; record decisions and preserve relevant material.
+
+**Ethical safeguard:** do not publicly identify a suspect, pressure a witness to adopt a theory, or treat resemblance as proof. This is a fictional teaching scenario, not a real case.
+
+## 9. Common reasoning errors
+1. **Confirmation bias:** looking only for information supporting the first theory. Test alternative hypotheses.
+2. **Stereotyping:** treating identity, poverty, occupation or neighbourhood as proof. Assess case-specific evidence.
+3. **Presumption of guilt:** describing a suspect as an offender before a lawful finding. Use neutral language.
+4. **Correlation/causation error:** an association between variables does not prove that one caused the other.
+5. **Overstatement:** a forensic observation cannot support a conclusion beyond the method's validated capability.
+6. **Ignoring missing data:** recorded crime is not all crime; reporting and recording practices affect statistics.
+
+## 10. Key terms
+**Criminology:** systematic study of crime, offending, victimisation and social responses.  
+**Deviance:** departure from social norms; not necessarily criminal.  
+**Criminalisation:** defining conduct as a criminal offence through law.  
+**Due process:** lawful and fair procedures constraining state power.  
+**Victimisation:** experience and consequences of harm associated with crime.  
+**Recidivism:** reoffending, measured using a clearly specified definition and period.  
+**Exculpatory material:** information that may weaken an allegation or support an alternative account.
+
+## 11. Knowledge check with explanations
+**1. Which best describes criminology?**  
+A. Study of fingerprints only · B. Systematic study of crime, victimisation and social responses · C. Deciding guilt before trial · D. Same as criminal law  
+**Answer: B.** Criminology is interdisciplinary and broader than legal rules or forensic techniques.
+
+**2. A person formally charged with an offence is best described as:**  
+A. Convicted · B. Guilty · C. Accused · D. Sentenced  
+**Answer: C.** A charge is an accusation, not a judicial finding.
+
+**3. A statistical association proves that one factor caused every offence in the dataset.**  
+A. True · B. False  
+**Answer: B.** Association alone does not establish causation or individual responsibility.
+
+**4. Why record information that weakens an initial theory?**  
+A. It is irrelevant · B. It supports objective inquiry and fairness · C. It automatically ends the investigation · D. It replaces evidence  
+**Answer: B.** Competing explanations must be tested rather than ignored.
+
+## 12. Further reading and primary references
+- Beccaria, C. (1764). *On Crimes and Punishments*. Consult a reputable scholarly edition and translation.
+- United Nations (1948). *Universal Declaration of Human Rights*, Articles 7, 10 and 11.
+- Republic of Kenya (2010). *Constitution of Kenya*, especially Articles 27–31 and 48–50.
+- Republic of Kenya. *Penal Code*, Cap. 63, current revised edition and amendments.
+- Republic of Kenya. *Criminal Procedure Code*, Cap. 75, current revised edition and amendments.
+- Republic of Kenya (2011). *National Police Service Act*, current revised edition and amendments.
+- Siegel, L. J. *Criminology: The Core*. Consult a recognised library or publisher catalogue for the edition used.
+
+**Study task:** In 300–500 words, explain the difference between criminological explanation and proof of individual criminal responsibility. Use the fictional shop scenario, identify two competing hypotheses and explain how fairness should guide evidence collection.
+
+**Academic note:** This is an introductory educational resource, not legal advice. Verify current law using authoritative sources. The case is fictional. `,
+
             isCompleted: false,
             quiz: [
               {
