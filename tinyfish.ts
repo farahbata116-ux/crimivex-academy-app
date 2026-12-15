@@ -107,3 +107,106 @@ tinyfishRouter.get("/runs/:id", async (req, res) => {
     return res.status(502).json({ error: "Unable to reach TinyFish. Please try again later." });
   }
 });
+
+/**
+ * Free, keyless inspection mode. This is a lightweight HTTP page check, not
+ * a full browser session: it does not execute JavaScript or interact with forms.
+ * Redirects are followed manually and each destination is revalidated.
+ */
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+
+function isPublicAddress(address: string): boolean {
+  if (isIP(address) === 4) {
+    const p = address.split(".").map(Number);
+    const [a,b] = p;
+    return !(a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) || (a === 192 && b === 0) ||
+      (a === 198 && (b === 18 || b === 19)) || (a === 198 && b === 51) ||
+      (a === 203 && b === 0));
+  }
+  // Conservatively allow only globally routable IPv6 unicast space.
+  const normalized = address.toLowerCase();
+  return normalized.startsWith("2") || normalized.startsWith("3");
+}
+
+async function validatePublicUrl(raw: string): Promise<URL> {
+  const url = new URL(raw);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
+    throw new Error("Only public HTTP(S) URLs without embedded credentials are supported.");
+  }
+  const host = url.hostname.toLowerCase();
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) {
+    throw new Error("Private and local network addresses are not allowed.");
+  }
+  if (isIP(host)) {
+    if (!isPublicAddress(host)) throw new Error("Private and reserved IP addresses are not allowed.");
+  } else {
+    const records = await lookup(host, { all: true, verbatim: true });
+    if (!records.length || records.some(record => !isPublicAddress(record.address))) {
+      throw new Error("The website does not resolve exclusively to public IP addresses.");
+    }
+  }
+  return url;
+}
+
+tinyfishRouter.post("/free-inspect", async (req, res) => {
+  const rawUrl = req.body?.url;
+  if (typeof rawUrl !== "string" || rawUrl.length > 2048) {
+    return res.status(400).json({ error: "Provide a valid public website URL." });
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    let current = await validatePublicUrl(rawUrl);
+    let upstream: Response | undefined;
+    for (let hop = 0; hop <= 3; hop++) {
+      upstream = await fetch(current, {
+        method: "GET", redirect: "manual", signal: controller.signal,
+        headers: { "User-Agent": "CRIMIVEX-Free-Page-Inspector/1.0", "Accept": "text/html,text/plain;q=0.9" }
+      });
+      if (![301,302,303,307,308].includes(upstream.status)) break;
+      const location = upstream.headers.get("location");
+      if (!location || hop === 3) throw new Error("The website redirected too many times.");
+      current = await validatePublicUrl(new URL(location, current).toString());
+    }
+    if (!upstream) throw new Error("The website could not be reached.");
+    const contentType = upstream.headers.get("content-type") || "";
+    if (!contentType.includes("text/html") && !contentType.includes("text/plain")) {
+      return res.status(415).json({ error: "Free inspection supports HTML and plain-text pages only." });
+    }
+    const reader = upstream.body?.getReader();
+    let body = "";
+    if (reader) {
+      const decoder = new TextDecoder();
+      let total = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > 1024 * 1024) { await reader.cancel(); break; }
+        body += decoder.decode(value, { stream: true });
+      }
+      body += decoder.decode();
+    }
+    const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "";
+    const textContent = body.replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/\s+/g, " ").trim();
+    const headings = [...body.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
+      .slice(0, 12).map(match => match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+    return res.json({
+      mode: "free-http-inspection", url: current.toString(), status: upstream.status,
+      content_type: contentType, title, headings, text_excerpt: textContent.slice(0, 5000),
+      note: "Free, keyless HTTP inspection. JavaScript is not executed; this is not a full browser automation run."
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "The free inspection could not complete.";
+    return res.status(400).json({ error: message });
+  } finally {
+    clearTimeout(timer);
+  }
+});

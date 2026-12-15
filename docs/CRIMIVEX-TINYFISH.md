@@ -39,7 +39,7 @@ Optional request fields: `browser_profile` (`lite` or `stealth`) and `max_steps`
 - Only public HTTP(S) targets are accepted; localhost and common private-network targets are rejected.
 - The default task budget is 75 steps.
 - Do not use this endpoint for credential entry, payments, posting, messaging, or other consequential account actions without a separate explicit user authorization and an appropriate authenticated session.
-- The current adapter is a backend integration. A dedicated CRIMIVEX Technology dashboard UI and production API-key configuration still need to be completed in the hosting environment.
+- The existing CRIMIVEX Academy dashboard includes the TinyFish controls and the free inspection result panel. Full browser automation remains optional and requires a server-side API key.
 - Existing Academy routes, courses, student data, certificates, and payment rules are not intentionally modified by this integration.
 
 ## Official references
@@ -47,3 +47,19 @@ Optional request fields: `browser_profile` (`lite` or `stealth`) and `max_steps`
 - API keys: https://agent.tinyfish.ai/api-keys
 - Async automation: https://docs.tinyfish.ai/api-reference/automation/start-automation-asynchronously
 - Get run: https://docs.tinyfish.ai/api-reference/runs/get-run-by-id
+
+
+## Free mode (no TinyFish account or key)
+
+The keyless endpoint `POST /api/tinyfish/free-inspect` performs a lightweight public-page HTTP inspection. Example:
+
+```http
+POST /api/tinyfish/free-inspect
+Content-Type: application/json
+
+{ "url": "https://example.com" }
+```
+
+It returns the HTTP status, page title, headings, and a limited text excerpt. It requires no TinyFish API key and makes no TinyFish wallet calls. It is not a full browser: it does not execute JavaScript, click controls, sign in, or submit forms. It limits response size and time, rejects local/private destinations, and revalidates redirects.
+
+Keep paid TinyFish automation optional. Do not configure auto-reload or add a paid API key unless the project owner explicitly chooses to do so.
