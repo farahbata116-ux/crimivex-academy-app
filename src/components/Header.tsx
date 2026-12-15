@@ -23,8 +23,7 @@ import {
   Sun,
   Moon,
   Smartphone,
-  Monitor,
-  Bot
+  Monitor
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
