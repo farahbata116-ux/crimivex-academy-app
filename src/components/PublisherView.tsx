@@ -31,6 +31,28 @@ const checks = [
 export const PublisherView: React.FC = () => {
   const [documentType, setDocumentType] = useState<string>(() => { try { return localStorage.getItem('crimivex-publisher-type-v1') || 'Textbook'; } catch { return 'Textbook'; } });
   const changeDocumentType = (value: string) => { setDocumentType(value); try { localStorage.setItem('crimivex-publisher-type-v1', value); } catch { /* storage may be unavailable */ } };
+  type LibraryRecord = { id: string; type: string; title: string; author: string; savedAt: string; book: BookDetails };
+  const [library, setLibrary] = useState<LibraryRecord[]>(() => {
+    try { const raw = localStorage.getItem('crimivex-publisher-library-v1'); return raw ? JSON.parse(raw) : []; } catch { return []; }
+  });
+  const [librarySearch, setLibrarySearch] = useState('');
+  const [libraryNotice, setLibraryNotice] = useState('');
+  const persistLibrary = (items: LibraryRecord[]) => {
+    setLibrary(items);
+    try { localStorage.setItem('crimivex-publisher-library-v1', JSON.stringify(items)); setLibraryNotice('Library updated on this browser.'); }
+    catch { setLibraryNotice('Could not save. Browser storage may be full or unavailable.'); }
+  };
+  const saveToLibrary = () => {
+    const record: LibraryRecord = { id: String(Date.now()), type: documentType, title: book.title.trim() || 'Untitled document', author: book.author, savedAt: new Date().toISOString(), book: { ...book } };
+    persistLibrary([record, ...library]);
+  };
+  const openLibraryRecord = (record: LibraryRecord) => {
+    setBook(record.book);
+    changeDocumentType(record.type);
+    setNotice('Loaded "' + record.title + '" from this browser library.');
+  };
+  const deleteLibraryRecord = (id: string) => persistLibrary(library.filter(item => item.id !== id));
+  const visibleLibrary = library.filter(item => (item.title + ' ' + item.type + ' ' + item.author).toLowerCase().includes(librarySearch.toLowerCase()));
   const [authenticated, setAuthenticated] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
@@ -124,6 +146,24 @@ export const PublisherView: React.FC = () => {
       </div>
       <div className="relative mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-slate-200"><span className="font-bold text-[#F5D978]">FREE PUBLIC ACCESS</span><a className="underline decoration-[#D4AF37] underline-offset-4" href="https://crimivex-academy-app-hsdq.vercel.app" target="_blank" rel="noreferrer">CRIMIVEX Academy website</a><a className="underline underline-offset-4" href="mailto:crimivextech116@gmail.com">crimivextech116@gmail.com</a><a className="underline underline-offset-4" href="tel:0724252422">0724252422</a><a className="underline underline-offset-4" href="tel:0141885747">0141885747</a></div>
     </header>
+      <section className="rounded-2xl border border-[#D4AF37]/60 bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><p className="text-[10px] font-black tracking-[.18em] text-[#009EDB]">CRIMIVEX PUBLISHER</p><h2 className="text-lg font-black text-slate-900">Document Library</h2><p className="mt-1 text-xs text-slate-500">Organise and retrieve saved manuscripts and working documents.</p></div>
+          <button type="button" onClick={saveToLibrary} className="rounded-lg bg-[#009EDB] px-4 py-2.5 text-xs font-bold text-white">Save current document to Library</button>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+          <input aria-label="Search library" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="Search by title, type or author…" className="w-full border border-slate-300 p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none"/>
+          <span className="self-center text-xs font-semibold text-slate-600">{library.length} saved item(s)</span>
+        </div>
+        {libraryNotice && <p role="status" className="mt-2 text-xs text-slate-600">{libraryNotice}</p>}
+        <div className="mt-4 space-y-2">
+          {visibleLibrary.length === 0 ? <p className="rounded border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">{library.length ? 'No library items match your search.' : 'Your library is empty. Save a memo, letter, book or other document to begin.'}</p> : visibleLibrary.map(item=><article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
+            <div className="min-w-0"><p className="break-words text-sm font-bold text-slate-900">{item.title}</p><p className="mt-1 text-[11px] text-slate-500">{item.type} · {item.author || 'Author not specified'} · {new Date(item.savedAt).toLocaleDateString()}</p></div>
+            <div className="flex shrink-0 gap-2"><button type="button" onClick={()=>openLibraryRecord(item)} className="rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Open</button><button type="button" onClick={()=>deleteLibraryRecord(item.id)} className="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete</button></div>
+          </article>)}
+        </div>
+        <p className="mt-3 text-[10px] leading-4 text-amber-800">Storage notice: this first Library version stores drafts in this browser only. It is not cloud-synchronised, backed up, or shared across devices or users. Do not store confidential or sensitive records here.</p>
+      </section>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
       <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><div><h2 className="text-lg font-bold text-slate-900">Document workspace</h2><p className="mt-1 text-xs text-slate-500">Create CRIMIVEX-branded professional documents, publications and manuscripts.</p></div></div>
