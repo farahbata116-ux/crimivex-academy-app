@@ -38,6 +38,7 @@ import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
 import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
+import { TinyFishDashboard } from './components/TinyFishDashboard';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
@@ -366,6 +367,8 @@ export default function App() {
               onAddCourse={(newC) => setCourses([newC, ...courses])}
             />
           )}
+
+          {activeTab === 'tinyfish-dashboard' && <TinyFishDashboard />}
 
           {activeTab === 'admin-dashboard' && (
             <SponsorshipAdminView />
