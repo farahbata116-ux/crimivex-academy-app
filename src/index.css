@@ -64,3 +64,27 @@
 /* CRIMIVEX Academy light identity refinements */
 :root { color-scheme: light; }
 .crimivex-brand-wordmark { color:#0f172a; }
+
+
+/* Video Library — enforce the approved CRIMIVEX Academy palette */
+.video-library .vl-header { border-bottom-color: rgba(0,158,219,.45); background: #FFFFFF; color: #111827; }
+.video-library .vl-mark { color: #009EDB; border-color: #009EDB; background: #E5E7EB; }
+.video-library .vl-tagline,
+.video-library .vl-eyebrow,
+.video-library .vl-stats strong,
+.video-library .vl-meta,
+.video-library .vl-player-brand i,
+.video-library .vl-playlist-head h2 svg { color: #009EDB; }
+.video-library .vl-empty-label,
+.video-library .vl-item-copy small { color: #FFD700; }
+.video-library .vl-watermark { color: #009EDB; background: #E5E7EB; border-color: #009EDB; }
+.video-library .vl-sim-note,
+.video-library .vl-objective { color: #009EDB; border-color: #009EDB; background: rgba(0,158,219,.09); }
+.video-library .vl-objective b { color: #D4AF37; }
+.video-library .vl-button:hover { border-color: #009EDB; color: #009EDB; }
+.video-library .vl-upload { color: #FFFFFF; background: #009EDB; border-color: #009EDB; }
+.video-library .vl-item.is-selected { background: rgba(0,158,219,.12); box-shadow: inset 3px 0 #009EDB; }
+.video-library .vl-progress i { background: #009EDB; }
+.video-library .vl-ethical { border-left-color: #009EDB; }
+.video-library .vl-ethical svg { color: #009EDB; }
+.video-library .vl-stats div { border-color: #E5E7EB; }
