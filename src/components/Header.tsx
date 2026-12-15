@@ -79,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#009EDB]/30 text-slate-900 shadow-md">
       {/* Top Banner / Announcement Ticker */}
-      <div className="bg-[#E5E7EB] border-b border-cyan-500/30 px-4 py-1.5 text-xs text-slate-800 font-mono font-bold uppercase tracking-wider flex justify-between items-center overflow-hidden">
+      <div className="bg-[#E5E7EB] border-b border-[#009EDB]/30 px-4 py-1.5 text-xs text-slate-800 font-mono font-bold uppercase tracking-wider flex justify-between items-center overflow-hidden">
         <div className="flex items-center space-x-3 text-[11px] truncate">
           <span className="bg-[#009EDB]/10/80 text-[#009EDB] border border-cyan-500/40 px-2 py-0.5 text-[9px] font-mono tracking-widest font-black">
             CRIMIVEX ACADEMY • INDEPENDENT FORENSIC LEARNING
@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
             Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN
           </span>
         </div>
-        <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
+        <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
           {/* Quick Role Switcher */}
           <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
             <button
@@ -96,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setUserRole?.('student');
                 setActiveTab('cadet-dossier');
               }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-black font-black' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-600 hover:text-slate-900'}`}
             >
               LEARNER
             </button>
@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setUserRole?.('instructor');
                 setActiveTab('instructor-dashboard');
               }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-slate-900'}`}
             >
               INSTRUCTOR
             </button>
@@ -114,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setUserRole?.('admin');
                 setActiveTab('admin-dashboard');
               }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-white'}`}
             >
               ADMIN
             </button>
@@ -125,23 +125,20 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4 border-b border-white/10">
+        <div className="flex items-center justify-between h-20 gap-4 border-b border-[#E5E7EB]">
           
           {/* Brand & Logo */}
-          <div className="flex items-center space-x-3 cursor-pointer select-none" onClick={() => setActiveTab('courses')}>
-            <div className="w-11 h-11 bg-gradient-to-br from-cyan-600 via-[#009EDB]/20 to-black text-cyan-400 flex items-center justify-center font-black text-xl tracking-tighter border-2 border-cyan-500/40 shadow-[0_0_15px_rgba(0,158,219,0.22)]">
-              <Shield className="w-6 h-6 text-cyan-400 fill-cyan-950/50" />
-            </div>
-            <div>
+          <div className="flex items-center space-x-3 cursor-pointer select-none" onClick={() => setActiveTab('home')}>
+            <div className="flex flex-col justify-center min-w-0">
               <div className="flex items-baseline space-x-1.5">
-                <span className="font-black text-2xl tracking-tighter uppercase text-white">
-                  CRIMIVEX<span className="text-cyan-400">.</span>
+                <span className="font-black text-2xl tracking-tighter uppercase text-slate-900">
+                  CRIMIVEX<span className="text-[#009EDB]">.</span>
                 </span>
-                <span className="text-[10px] font-mono font-black uppercase tracking-widest text-slate-300 bg-white border border-slate-700/60 px-2 py-0.5">
+                <span className="text-[10px] font-mono font-black uppercase tracking-widest text-[#009EDB] bg-[#E5E7EB] border border-[#009EDB]/30 px-2 py-0.5">
                   ACADEMY
                 </span>
               </div>
-              <p className="text-[9px] text-cyan-400/90 font-mono tracking-wider uppercase font-bold">
+              <p className="text-[9px] text-[#009EDB] font-mono tracking-wider uppercase font-bold">
                 Criminology • Criminal Justice • Forensic Science • Cybersecurity
               </p>
             </div>
@@ -155,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
               placeholder="SEARCH CURRICULUM, FORENSIC LABS, CASE FILES..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-zinc-900 border border-white/10 rounded-none pl-10 pr-4 py-2 text-xs font-mono text-zinc-100 placeholder-zinc-600 uppercase focus:outline-none focus:border-cyan-500 transition"
+              className="w-full bg-white border border-white/10 rounded-none pl-10 pr-4 py-2 text-xs font-mono text-slate-900 placeholder-zinc-600 uppercase focus:outline-none focus:border-cyan-500 transition"
             />
           </div>
 
@@ -168,17 +165,17 @@ export const Header: React.FC<HeaderProps> = ({
               className={`px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border flex items-center space-x-1.5 transition ${
                 isMobileSimulatorActive 
                   ? 'bg-cyan-500 text-black border-[#009EDB]'
-                  : 'bg-zinc-900 text-cyan-400 border-cyan-500/40 hover:bg-cyan-950'
+                  : 'bg-zinc-900 text-[#009EDB] border-cyan-500/40 hover:bg-[#E5E7EB]'
               }`}
               title="Download Smartphone App (Android APK / iOS PWA)"
             >
               <Smartphone className="w-4 h-4" />
               <span className="hidden sm:inline">MOBILE APP</span>
-              <span className="bg-cyan-950 text-cyan-400 border border-cyan-500/50 px-1 py-0.2 text-[9px]">APK</span>
+              <span className="bg-[#E5E7EB] text-[#009EDB] border border-cyan-500/50 px-1 py-0.2 text-[9px]">APK</span>
             </button>
 
             {/* Dark / Light Theme Toggle */}
-            <div className="flex items-center bg-zinc-900 border border-slate-800 p-0.5 font-mono text-[10px]">
+            <div className="flex items-center bg-zinc-900 border border-[#E5E7EB] p-0.5 font-mono text-[10px]">
               <button
                 onClick={() => setThemeMode?.('dark')}
                 className={`p-1.5 transition ${themeMode === 'dark' ? 'bg-cyan-500 text-black font-bold' : 'text-slate-400 hover:text-white'}`}
@@ -212,11 +209,11 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <div className="hidden sm:block text-left">
                 <div className="flex items-center justify-between gap-3 text-[10px] font-mono font-bold uppercase tracking-wider">
-                  <span className="text-zinc-200 truncate max-w-[110px]">{cadet.rank}</span>
+                  <span className="text-slate-800 truncate max-w-[110px]">{cadet.rank}</span>
                   <span className="text-cyan-400">{cadet.xp} XP</span>
                 </div>
                 {/* Progress bar */}
-                <div className="w-24 bg-zinc-800 h-1.5 mt-1 overflow-hidden">
+                <div className="w-24 bg-[#E5E7EB] h-1.5 mt-1 overflow-hidden">
                   <div 
                     className="bg-cyan-500 h-full transition-all duration-500" 
                     style={{ width: `${xpPercentage}%` }}
@@ -228,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Notifications Button */}
             <button 
               onClick={() => setActiveTab('workshops')}
-              className="relative p-2.5 bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500 transition"
+              className="relative p-2.5 bg-zinc-900 border border-white/10 text-slate-600 hover:text-white hover:border-cyan-500 transition"
               title="Academy Alerts & Masterclasses"
             >
               <Bell className="w-4 h-4" />
@@ -251,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`flex items-center space-x-2 px-4 py-2.5 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors duration-150 ${
                   isActive
                     ? 'bg-cyan-500 text-black shadow-lg font-black'
-                    : 'text-zinc-400 hover:text-white hover:bg-slate-100'
+                    : 'text-zinc-400 hover:text-white hover:bg-[#E5E7EB]'
                 }`}
               >
                 <span>{tab.icon}</span>
