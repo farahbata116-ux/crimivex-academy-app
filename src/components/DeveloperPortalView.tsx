@@ -25,7 +25,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({ getAcc
     try {
       const token = await getAccessToken();
       if (!token) throw new Error('Sign in with an authorised administrator account first.');
-      const payload = operation === 'search' ? { mode: 'search', query } : { mode: 'fetch', urls: urls.split(/\\r?\\n/).map((item) => item.trim()).filter(Boolean) };
+      const payload = operation === 'search' ? { mode: 'search', query } : { mode: 'fetch', urls: urls.split(/\r?\n/).map((item) => item.trim()).filter(Boolean) };
       const response = await fetch('/api/web-intelligence', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(payload) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'TinyFish request failed.');
