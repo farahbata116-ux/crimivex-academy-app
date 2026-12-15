@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({
   setSearchQuery,
   userRole = 'student',
   setUserRole,
-  themeMode = 'dark',
+  themeMode = 'light',
   setThemeMode,
   onOpenMobileApp,
   isMobileSimulatorActive = false
@@ -77,26 +77,26 @@ export const Header: React.FC<HeaderProps> = ({
   const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-cyan-500/30 text-zinc-100 shadow-2xl">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#009EDB]/30 text-slate-900 shadow-md">
       {/* Top Banner / Announcement Ticker */}
-      <div className="bg-[#0B0C0E] border-b border-cyan-500/30 px-4 py-1.5 text-xs text-slate-200 font-mono font-bold uppercase tracking-wider flex justify-between items-center overflow-hidden">
+      <div className="bg-[#E5E7EB] border-b border-cyan-500/30 px-4 py-1.5 text-xs text-slate-800 font-mono font-bold uppercase tracking-wider flex justify-between items-center overflow-hidden">
         <div className="flex items-center space-x-3 text-[11px] truncate">
-          <span className="bg-cyan-950/80 text-cyan-400 border border-cyan-500/40 px-2 py-0.5 text-[9px] font-mono tracking-widest font-black">
-            CRIMIVEX ACADEMY BRAND IDENTITY
+          <span className="bg-[#009EDB]/10/80 text-[#009EDB] border border-cyan-500/40 px-2 py-0.5 text-[9px] font-mono tracking-widest font-black">
+            CRIMIVEX ACADEMY • INDEPENDENT FORENSIC LEARNING
           </span>
-          <span className="truncate text-slate-300">
+          <span className="truncate text-slate-700">
             Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN
           </span>
         </div>
         <div className="hidden md:flex items-center space-x-3 text-[11px] font-mono font-bold tracking-widest text-slate-400 shrink-0">
           {/* Quick Role Switcher */}
-          <div className="flex items-center bg-zinc-950 border border-cyan-500/30 p-0.5 text-[10px]">
+          <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
             <button
               onClick={() => {
                 setUserRole?.('student');
                 setActiveTab('cadet-dossier');
               }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-cyan-500 text-black font-black' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-black font-black' : 'text-slate-400 hover:text-white'}`}
             >
               LEARNER
             </button>
@@ -129,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
           
           {/* Brand & Logo */}
           <div className="flex items-center space-x-3 cursor-pointer select-none" onClick={() => setActiveTab('courses')}>
-            <div className="w-11 h-11 bg-gradient-to-br from-cyan-600 via-zinc-900 to-black text-cyan-400 flex items-center justify-center font-black text-xl tracking-tighter border-2 border-cyan-500/40 shadow-[0_0_15px_rgba(0,229,255,0.2)]">
+            <div className="w-11 h-11 bg-gradient-to-br from-cyan-600 via-[#009EDB]/20 to-black text-cyan-400 flex items-center justify-center font-black text-xl tracking-tighter border-2 border-cyan-500/40 shadow-[0_0_15px_rgba(0,158,219,0.22)]">
               <Shield className="w-6 h-6 text-cyan-400 fill-cyan-950/50" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="font-black text-2xl tracking-tighter uppercase text-white">
                   CRIMIVEX<span className="text-cyan-400">.</span>
                 </span>
-                <span className="text-[10px] font-mono font-black uppercase tracking-widest text-slate-300 bg-zinc-900 border border-slate-700/60 px-2 py-0.5">
+                <span className="text-[10px] font-mono font-black uppercase tracking-widest text-slate-300 bg-white border border-slate-700/60 px-2 py-0.5">
                   ACADEMY
                 </span>
               </div>
@@ -149,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Search Bar */}
           <div className="hidden md:flex flex-1 max-w-md relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
             <input
               type="text"
               placeholder="SEARCH CURRICULUM, FORENSIC LABS, CASE FILES..."
@@ -167,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenMobileApp}
               className={`px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border flex items-center space-x-1.5 transition ${
                 isMobileSimulatorActive 
-                  ? 'bg-cyan-500 text-black border-cyan-400'
+                  ? 'bg-cyan-500 text-black border-[#009EDB]'
                   : 'bg-zinc-900 text-cyan-400 border-cyan-500/40 hover:bg-cyan-950'
               }`}
               title="Download Smartphone App (Android APK / iOS PWA)"
@@ -189,14 +189,14 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={() => setThemeMode?.('light')}
                 className={`p-1.5 transition ${themeMode === 'light' ? 'bg-cyan-500 text-black font-bold' : 'text-slate-400 hover:text-white'}`}
-                title="Light Theme (Titanium Silver Canvas)"
+                title="Light Theme"
               >
                 <Sun className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Streak */}
-            <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200">
+            <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-slate-800">
               <Flame className="w-4 h-4 text-red-600 fill-red-600" />
               <span className="font-black">{cadet.streakDays}D</span>
               <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">STREAK</span>
@@ -240,7 +240,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Navigation Tabs Bar */}
-      <div className="bg-[#0A0A0A] px-4 border-b border-white/10">
+      <div className="bg-white px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -251,7 +251,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`flex items-center space-x-2 px-4 py-2.5 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors duration-150 ${
                   isActive
                     ? 'bg-cyan-500 text-black shadow-lg font-black'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                    : 'text-zinc-400 hover:text-white hover:bg-slate-100'
                 }`}
               >
                 <span>{tab.icon}</span>
