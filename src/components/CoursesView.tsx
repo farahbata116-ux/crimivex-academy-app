@@ -140,14 +140,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           <div className="bg-[#0A0A0A] px-6 py-4 border-b border-white/10 flex items-center justify-between">
             <button
               onClick={() => setActiveCourse(null)}
-              className="flex items-center space-x-2 text-xs font-black uppercase tracking-widest text-red-500 hover:text-white transition"
+              className="flex items-center space-x-2 text-xs font-black uppercase tracking-widest text-[#009EDB] hover:text-white transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO COURSE CATALOG</span>
             </button>
             <div className="flex items-center space-x-3">
               <span className="text-xs text-zinc-400 font-mono uppercase">COURSE TRACK:</span>
-              <span className="text-xs font-black px-3 py-1 bg-red-600 text-white uppercase tracking-widest">
+              <span className="text-xs font-black px-3 py-1 bg-[#009EDB] text-white uppercase tracking-widest">
                 {activeCourse.category}
               </span>
             </div>
@@ -158,7 +158,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <div className="lg:col-span-4 bg-[#0A0A0A] border-r border-white/10 p-5 space-y-4">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs font-mono uppercase tracking-widest text-red-500 font-black">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#009EDB] font-black">
                     {activeCourse.id}
                   </span>
                   {activeCourse.isEnrolled && (
@@ -182,7 +182,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   {activeCourse.prerequisites && activeCourse.prerequisites.length > 0 ? (
                     activeCourse.prerequisites.map((req, idx) => (
                       <li key={idx} className="flex items-start space-x-1.5">
-                        <Check className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#009EDB] shrink-0 mt-0.5" />
                         <span>{req}</span>
                       </li>
                     ))
@@ -202,18 +202,18 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 <div className="bg-zinc-900 border border-white/10 p-4 space-y-3">
                   <div className="flex justify-between items-center text-xs font-mono font-bold uppercase tracking-widest">
                     <span className="text-zinc-400">PROGRESS</span>
-                    <span className="text-red-500">{activeCourse.progressPercent || 0}%</span>
+                    <span className="text-[#009EDB]">{activeCourse.progressPercent || 0}%</span>
                   </div>
                   <div className="w-full bg-zinc-800 h-2 overflow-hidden">
                     <div
-                      className="bg-red-600 h-full transition-all duration-300"
+                      className="bg-[#009EDB] h-full transition-all duration-300"
                       style={{ width: `${activeCourse.progressPercent || 0}%` }}
                     />
                   </div>
 
                   <button
                     onClick={() => setShowCertificateModal(true)}
-                    className="w-full py-2 bg-red-600 hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2"
+                    className="w-full py-2 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2"
                   >
                     <Printer className="w-4 h-4" />
                     <span>CLAIM / VIEW CERTIFICATE</span>
@@ -223,7 +223,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
               {/* Modules Accordion */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-black uppercase tracking-widest text-red-500">
+                <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">
                   SYLLABUS MODULES ({activeCourse.modules.length})
                 </h3>
 
@@ -253,7 +253,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                               }}
                               className={`w-full p-3 text-left flex items-start space-x-3 text-xs transition ${
                                 isSelected
-                                  ? 'bg-red-600 text-white font-bold'
+                                  ? 'bg-[#009EDB] text-white font-bold'
                                   : 'text-zinc-300 hover:bg-zinc-800'
                               }`}
                             >
@@ -287,7 +287,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   {/* Lesson Header */}
                   <div className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <span className="text-xs font-mono font-black text-red-500 uppercase tracking-widest">
+                      <span className="text-xs font-mono font-black text-[#009EDB] uppercase tracking-widest">
                         LESSON {activeLesson.id}
                       </span>
                       <h1 className="text-2xl font-black text-white mt-1 uppercase tracking-tighter">
@@ -296,7 +296,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs px-3 py-1 bg-zinc-900 text-zinc-300 border border-white/10 font-mono flex items-center space-x-1.5 uppercase font-bold">
-                        <Clock className="w-3.5 h-3.5 text-red-500" />
+                        <Clock className="w-3.5 h-3.5 text-[#009EDB]" />
                         <span>{activeLesson.duration}</span>
                       </span>
                     </div>
@@ -306,7 +306,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   <div className="bg-[#111111] border border-white/10 p-6 space-y-6 shadow-2xl">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-red-600/20 border border-red-600 text-red-500 flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 bg-[#009EDB]/10 border border-[#009EDB] text-[#009EDB] flex items-center justify-center font-bold">
                           <BookOpen className="w-5 h-5" />
                         </div>
                         <div>
@@ -329,7 +329,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     {/* PDF Document Preview Box */}
                     <div className="bg-zinc-950 border border-white/10 p-4 flex items-center justify-between font-mono text-xs">
                       <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-red-950 border border-red-600 text-red-400 flex items-center justify-center font-black">
+                        <div className="w-8 h-8 bg-[#009EDB]/10 border border-[#009EDB] text-[#009EDB] flex items-center justify-center font-black">
                           PDF
                         </div>
                         <div>
@@ -361,7 +361,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                   {/* Lesson Markdown Reading Content */}
                   <div className="bg-zinc-900 border border-white/10 p-6 text-zinc-300 text-xs leading-relaxed space-y-4">
-                    <h3 className="text-xs font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
+                    <h3 className="text-xs font-black text-[#009EDB] uppercase tracking-widest border-b border-white/10 pb-2">
                       ACADEMY LECTURE NOTES & LEGAL STANDARDS
                     </h3>
                     <div className="rounded-lg bg-white p-5 sm:p-7">
@@ -371,15 +371,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                   {/* Quiz Challenge Section */}
                   {activeLesson.quiz && activeLesson.quiz.length > 0 && (
-                    <div className="bg-zinc-900 border border-red-600/40 p-6 space-y-4 shadow-xl">
+                    <div className="bg-zinc-900 border border-[#009EDB]/40 p-6 space-y-4 shadow-xl">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2 text-red-500">
+                        <div className="flex items-center space-x-2 text-[#009EDB]">
                           <HelpCircle className="w-5 h-5" />
                           <h3 className="text-sm font-black uppercase tracking-wider text-white">
                             KNOWLEDGE VERIFICATION QUIZ (+150 XP)
                           </h3>
                         </div>
-                        <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-red-600 text-white font-black tracking-widest">
+                        <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-[#009EDB] text-white font-black tracking-widest">
                           REQUIRED
                         </span>
                       </div>
@@ -390,7 +390,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           <div className="space-y-2">
                             {q.options.map((option, oIdx) => {
                               const isSelected = selectedAnswer === oIdx;
-                              let btnClass = 'bg-black border-white/10 text-zinc-300 hover:border-red-600';
+                              let btnClass = 'bg-black border-white/10 text-zinc-300 hover:border-[#009EDB]';
                               if (quizSubmitted) {
                                 if (oIdx === q.correctAnswer) {
                                   btnClass = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-bold';
@@ -398,7 +398,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                                   btnClass = 'bg-rose-950 border-rose-500 text-rose-200';
                                 }
                               } else if (isSelected) {
-                                btnClass = 'bg-red-600 border-red-600 text-white font-black';
+                                btnClass = 'bg-[#009EDB] border-[#009EDB] text-white font-black';
                               }
 
                               return (
@@ -421,7 +421,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             <button
                               onClick={handleQuizSubmit}
                               disabled={selectedAnswer === null}
-                              className="mt-3 px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50"
+                              className="mt-3 px-8 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50"
                             >
                               SUBMIT ANSWER & VERIFY
                             </button>
@@ -445,7 +445,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   {/* Ask AI Professor Button */}
                   <div className="bg-black border border-white/10 p-5 flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-red-600 text-white flex items-center justify-center font-black">
+                      <div className="w-10 h-10 bg-[#009EDB] text-white flex items-center justify-center font-black">
                         <Sparkles className="w-5 h-5" />
                       </div>
                       <div>
@@ -455,7 +455,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                     <button
                       onClick={() => setActiveTab('crimivex-ai')}
-                      className="px-4 py-2 bg-zinc-900 border border-white/20 hover:border-red-600 text-white text-xs font-black uppercase tracking-widest transition"
+                      className="px-4 py-2 bg-zinc-900 border border-white/20 hover:border-[#009EDB] text-white text-xs font-black uppercase tracking-widest transition"
                     >
                       OPEN AI ASSISTANT
                     </button>
@@ -481,7 +481,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onClick={() => setViewMode('all')}
                 className={`px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono transition ${
                   viewMode === 'all'
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-[#009EDB] text-white'
                     : 'bg-black text-zinc-400 hover:text-white border border-white/10'
                 }`}
               >
@@ -491,7 +491,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onClick={() => setViewMode('enrolled')}
                 className={`px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono transition flex items-center space-x-2 ${
                   viewMode === 'enrolled'
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-[#009EDB] text-white'
                     : 'bg-black text-zinc-400 hover:text-white border border-white/10'
                 }`}
               >
@@ -544,7 +544,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 placeholder="SEARCH COURSES BY TITLE, DESCRIPTION, INSTRUCTOR, PREREQUISITES..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-zinc-900 border border-white/10 pl-10 pr-4 py-2.5 text-xs font-mono text-white placeholder-zinc-500 uppercase focus:outline-none focus:border-red-600"
+                className="w-full bg-zinc-900 border border-white/10 pl-10 pr-4 py-2.5 text-xs font-mono text-white placeholder-zinc-500 uppercase focus:outline-none focus:border-[#009EDB]"
               />
               {searchQuery && (
                 <button
@@ -558,12 +558,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
             {/* Sort Options Dropdown */}
             <div className="md:col-span-4 flex items-center space-x-2">
-              <ArrowUpDown className="w-4 h-4 text-red-500 shrink-0" />
+              <ArrowUpDown className="w-4 h-4 text-[#009EDB] shrink-0" />
               <span className="text-xs font-mono font-bold text-zinc-400 uppercase shrink-0">SORT BY:</span>
               <select
                 value={sortOption}
                 onChange={(e: any) => setSortOption(e.target.value)}
-                className="w-full bg-zinc-900 border border-white/10 px-3 py-2.5 text-xs font-mono text-white uppercase focus:outline-none focus:border-red-600"
+                className="w-full bg-zinc-900 border border-white/10 px-3 py-2.5 text-xs font-mono text-white uppercase focus:outline-none focus:border-[#009EDB]"
               >
                 <option value="rating-desc">Highest Rated ⭐</option>
                 <option value="title-asc">Title (A to Z)</option>
@@ -586,7 +586,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-5 py-2.5 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all ${
                     isActive
-                      ? 'bg-red-600 text-white shadow-lg'
+                      ? 'bg-[#009EDB] text-white shadow-lg'
                       : 'bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white hover:bg-zinc-800'
                   }`}
                 >
@@ -610,7 +610,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   setSelectedCategory('All Tracks');
                   setViewMode('all');
                 }}
-                className="px-6 py-2.5 bg-red-600 text-white font-black text-xs uppercase tracking-widest"
+                className="px-6 py-2.5 bg-[#009EDB] text-white font-black text-xs uppercase tracking-widest"
               >
                 RESET CATALOG FILTERS
               </button>
@@ -623,7 +623,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 return (
                   <div
                     key={course.id}
-                    className="bg-zinc-900 border border-white/10 hover:border-red-600 transition-colors duration-300 flex flex-col justify-between group shadow-xl"
+                    className="bg-zinc-900 border border-white/10 hover:border-[#009EDB] transition-colors duration-300 flex flex-col justify-between group shadow-xl"
                   >
                     <div>
                       {/* Image & Badge Header */}
@@ -636,7 +636,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
                         
                         <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-red-600 text-white">
+                          <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-[#009EDB] text-white">
                             {course.id}
                           </span>
                           <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-black text-zinc-300 border border-white/20">
@@ -665,10 +665,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                         <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-zinc-200 font-mono font-bold uppercase tracking-wider">
                           <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10">
-                            <Clock className="w-3.5 h-3.5 text-red-500" />
+                            <Clock className="w-3.5 h-3.5 text-[#009EDB]" />
                             <span>{course.duration}</span>
                           </span>
-                          <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10 text-red-500">
+                          <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10 text-[#009EDB]">
                             <Star className="w-3.5 h-3.5 fill-red-500" />
                             <span>{course.rating}</span>
                           </span>
@@ -677,11 +677,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                       {/* Course Body Information */}
                       <div className="p-6 space-y-4">
-                        <span className="text-xs font-black text-red-500 uppercase tracking-widest font-mono">
+                        <span className="text-xs font-black text-[#009EDB] uppercase tracking-widest font-mono">
                           {course.category}
                         </span>
 
-                        <h3 className="text-xl font-black text-white uppercase tracking-tighter group-hover:text-red-500 transition leading-tight">
+                        <h3 className="text-xl font-black text-white uppercase tracking-tighter group-hover:text-[#009EDB] transition leading-tight">
                           {course.title}
                         </h3>
 
@@ -692,14 +692,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         {/* PREREQUISITES FIELD DISPLAY (Mandatory requirement!) */}
                         <div className="bg-black/60 border border-white/10 p-3.5 space-y-1.5">
                           <div className="flex items-center space-x-1.5 text-xs font-mono font-black text-zinc-300 uppercase">
-                            <BookOpen className="w-3.5 h-3.5 text-red-500" />
+                            <BookOpen className="w-3.5 h-3.5 text-[#009EDB]" />
                             <span>COURSE PREREQUISITES:</span>
                           </div>
                           <ul className="text-xs text-zinc-400 font-mono space-y-1">
                             {course.prerequisites && course.prerequisites.length > 0 ? (
                               course.prerequisites.map((req, idx) => (
                                 <li key={idx} className="flex items-start space-x-1.5">
-                                  <span className="text-red-500 font-bold">•</span>
+                                  <span className="text-[#009EDB] font-bold">•</span>
                                   <span>{req}</span>
                                 </li>
                               ))
@@ -738,7 +738,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       {course.isEnrolled ? (
                         <button
                           onClick={() => handleSelectCourse(course)}
-                          className="w-full py-4 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition duration-200"
+                          className="w-full py-4 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition duration-200"
                         >
                           <span>CONTINUE STUDYING SYLLABUS ({course.progressPercent || 0}%)</span>
                           <ChevronRight className="w-4 h-4" />
@@ -747,7 +747,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <button
                             onClick={() => onEnrollClick(course)}
-                            className="w-full py-3.5 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
+                            className="w-full py-3.5 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                           >
                             <span>ENROLL NOW ({isFree ? 'FREE' : '3,000 sh'})</span>
                             <ChevronRight className="w-4 h-4" />
@@ -774,7 +774,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
       {/* Official Certificate Printable Preview Modal */}
       {showCertificateModal && activeCourse && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border-2 border-red-600 max-w-2xl w-full p-8 space-y-6 text-center shadow-2xl relative">
+          <div className="bg-zinc-900 border-2 border-[#009EDB] max-w-2xl w-full p-8 space-y-6 text-center shadow-2xl relative">
             <button
               onClick={() => setShowCertificateModal(false)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white text-xs font-mono font-black uppercase"
@@ -783,15 +783,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             </button>
 
             {/* Certificate Canvas */}
-            <div className="border-4 border-double border-red-600 p-8 bg-black space-y-4">
-              <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
+            <div className="border-4 border-double border-[#009EDB] p-8 bg-black space-y-4">
+              <span className="text-xs font-mono font-black uppercase tracking-widest text-[#009EDB]">
                 OFFICIAL VERIFIED ACADEMIC CREDENTIAL
               </span>
               <h2 className="text-2xl font-black font-sans text-white uppercase tracking-tighter">
                 CRIMIVEX ACADEMY OF FORENSIC SCIENCES
               </h2>
               <p className="text-xs text-zinc-400 italic">This official certificate is awarded to</p>
-              <h3 className="text-2xl font-black text-red-500 border-b-2 border-red-600 pb-2 inline-block px-8 uppercase tracking-wider">
+              <h3 className="text-2xl font-black text-[#009EDB] border-b-2 border-[#009EDB] pb-2 inline-block px-8 uppercase tracking-wider">
                 {cadet.name}
               </h3>
               <p className="text-xs text-zinc-300 font-mono max-w-lg mx-auto leading-relaxed">
@@ -802,7 +802,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
               <div className="flex justify-between items-center pt-6 text-[10px] font-mono text-zinc-400 border-t border-white/10 uppercase">
                 <span>ISSUED: AUGUST 2026</span>
-                <span className="font-black text-red-500">CADET ID #{cadet.badgeNumber}</span>
+                <span className="font-black text-[#009EDB]">CADET ID #{cadet.badgeNumber}</span>
                 <span>FARAH ABDI HASSAN, FOUNDER & INSTRUCTOR</span>
               </div>
             </div>
@@ -810,7 +810,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <div className="flex justify-center space-x-3">
               <button
                 onClick={() => window.print()}
-                className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
+                className="px-8 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
               >
                 PRINT / DOWNLOAD CERTIFICATE (PDF)
               </button>
