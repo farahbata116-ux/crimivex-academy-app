@@ -19,6 +19,8 @@ import {
   UserCog,
   BookOpen,
   FileText,
+  LibraryBig,
+  QrCode,
   Newspaper,
   Lock,
   Sun,
@@ -72,6 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
     { id: 'tinyfish-dashboard', label: 'CRIMIVEX TinyFish', icon: <Bot className="w-4 h-4" />, badge: 'Technology' },
+    { id: 'publications', label: 'CRIMIVEX Publications', icon: <LibraryBig className="w-4 h-4" />, badge: 'Public' },
     { id: 'publisher', label: 'CRIMIVEX Publisher', icon: <FileText className="w-4 h-4" />, badge: 'Editorial' },
     { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
   ];
@@ -223,6 +226,24 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
             </div>
+
+            {/* Public QR/share shortcut — shown to every visitor */}
+            <button
+              type="button"
+              onClick={() => {
+                const shareUrl = window.location.origin + window.location.pathname;
+                if (navigator.clipboard?.writeText) {
+                  navigator.clipboard.writeText(shareUrl).catch(() => window.prompt('Copy the official CRIMIVEX Academy link:', shareUrl));
+                } else {
+                  window.prompt('Copy the official CRIMIVEX Academy link:', shareUrl);
+                }
+              }}
+              className="relative p-2.5 bg-white border border-[#009EDB]/40 text-[#009EDB] hover:bg-[#E5E7EB] transition"
+              title="CRIMIVEX QR code and share link"
+              aria-label="Copy CRIMIVEX Academy link for QR sharing"
+            >
+              <QrCode className="w-5 h-5" />
+            </button>
 
             {/* Notifications Button */}
             <button 
