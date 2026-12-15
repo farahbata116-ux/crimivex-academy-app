@@ -35,7 +35,7 @@ test('prototype labels local persistence and does not claim live deployment', as
   assert.match(js, /localStorage/);
   assert.match(html, /Deployment engine not connected/);
   assert.match(html, /does not connect a repository or deploy code/);
-  assert.match(docs, /not shared, backed up or suitable for production/);
+  assert.match(docs, /browser localStorage only/);\n  assert.match(docs, /not yet operational/);\n  assert.match(docs, /Never apply them to the Academy production database/);
 });
 
 test('frontend contains no embedded credentials or provider tokens', async () => {
