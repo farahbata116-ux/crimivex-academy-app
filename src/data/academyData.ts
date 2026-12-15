@@ -66,7 +66,7 @@ export const ACADEMY_COURSES: Course[] = [
           {
             id: 'les-101-1',
             title: '1.1 What is Criminology & The Criminal Justice System',
-            duration: '25 mins read',
+            duration: '60–75 mins guided study',
             type: 'lecture',
             description: 'Understanding crime as a social and legal phenomenon, criminal law elements, and state prosecution.',
             keyConcepts: ['Actus Reus', 'Mens Rea', 'Deviance vs. Crime', 'Due Process'],
@@ -221,7 +221,7 @@ A. It is irrelevant · B. It supports objective inquiry and fairness · C. It au
           {
             id: 'les-101-2',
             title: '1.2 Classical vs. Positivist Theories of Crime Causation',
-            duration: '30 mins read',
+            duration: '60 mins guided study',
             type: 'lecture',
             description: 'Compare Cesare Beccaria\'s rational choice model with Cesare Lombroso\'s biological determinism.',
             keyConcepts: ['Rational Choice Theory', 'Deterrence', 'Biological Positivism', 'Hedonistic Calculus'],
@@ -264,12 +264,11 @@ Different strands have examined:
 Early biological theories, including Cesare Lombroso's work, proposed now-discredited claims that offenders could be identified through inherited physical characteristics. Such claims are not a valid basis for modern forensic assessment, policing or profiling. Contemporary research requires rigorous methods, representative samples, ethical safeguards and careful separation of correlation from causation.
 
 ## 4. Comparing the traditions
-| Question | Classical approaches | Positivist approaches |
-| --- | --- | --- |
-| Main emphasis | Agency, choice, legality and proportionate response | Empirical study of factors associated with behaviour |
-| Typical question | How do perceived costs, benefits and sanctions influence decisions? | Which measured individual or social factors are associated with outcomes? |
-| Policy implications | Fair laws, proportionate sanctions, opportunity reduction | Evidence-based prevention, treatment and social interventions |
-| Caution | People do not always make fully informed calculations | Correlation does not prove cause; avoid determinism and stigma |
+**Classical approaches:** Emphasise agency, choice, legality and proportionate response. They ask how perceived costs, benefits and sanctions may influence decisions. A limitation is that people do not always make fully informed calculations.
+
+**Positivist approaches:** Emphasise empirical study of factors associated with behaviour. They ask which measured individual or social factors may be relevant. A limitation is the risk of confusing correlation with cause or falling into determinism and stigma.
+
+**Policy implications:** Classical perspectives inform debates about fair laws, proportionate sanctions and opportunity reduction. Positivist perspectives inform evidence-based prevention, treatment and social interventions.
 
 Neither tradition should be treated as a complete explanation. Modern criminology often combines individual, situational and structural perspectives.
 
@@ -323,6 +322,10 @@ A. True · B. False
 **4. Routine activity theory primarily focuses on:**  
 A. Genetic destiny · B. Opportunity and guardianship · C. Court sentencing only · D. Fingerprint classification  
 **Answer: B.** It examines how target suitability and guardianship relate to opportunities for crime.
+
+**5. Which statement best describes a responsible use of criminological theory?**  
+A. Use a theory to decide a named person's guilt · B. Test explanations against evidence and alternatives · C. Treat every association as causal · D. Ignore research limitations  
+**Answer: B.** Theories guide questions; they do not replace evidence or legal decision-making.
 
 ## 10. Further reading
 - Beccaria, C. (1764). *On Crimes and Punishments*. Use a reputable scholarly translation.
