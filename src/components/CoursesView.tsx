@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LessonMarkdown } from './LessonMarkdown';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -363,8 +364,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     <h3 className="text-xs font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
                       ACADEMY LECTURE NOTES & LEGAL STANDARDS
                     </h3>
-                    <div className="whitespace-pre-line font-mono text-zinc-200 text-xs">
-                      {activeLesson.contentMarkdown || activeLesson.description}
+                    <div className="rounded-lg bg-white p-5 sm:p-7">
+                      <LessonMarkdown content={activeLesson.contentMarkdown || activeLesson.description} />
                     </div>
                   </div>
 
