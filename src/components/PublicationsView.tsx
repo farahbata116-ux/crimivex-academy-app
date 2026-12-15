@@ -18,5 +18,17 @@ export const PublicationsView: React.FC = () => (
       </div>
       <p className="mt-5 text-xs text-slate-500">CRIMIVEX Academy is an independent educational initiative. Publication in this catalogue does not imply government accreditation or endorsement by an external institution.</p>
     </section>
+    <section className="rounded border border-[#D4AF37]/60 bg-[#172B3D] p-5 text-white sm:p-7">
+      <p className="text-[10px] font-black tracking-[.2em] text-[#D4AF37]">PUBLISHER CONTACT &amp; IMPRINT</p>
+      <h2 className="mt-2 text-xl font-black">CRIMIVEX Publisher</h2>
+      <p className="mt-1 text-sm text-slate-200">Premium-quality publishing presentation, free public access.</p>
+      <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+        <a className="flex items-center gap-2 underline underline-offset-4" href="https://crimivex-academy-app-hsdq.vercel.app" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 text-[#D4AF37]"/> https://crimivex-academy-app-hsdq.vercel.app</a>
+        <a className="flex items-center gap-2 underline underline-offset-4" href="mailto:crimivextech116@gmail.com"><Mail className="h-4 w-4 text-[#D4AF37]"/> crimivextech116@gmail.com</a>
+        <a className="flex items-center gap-2 underline underline-offset-4" href="tel:0724252422"><Phone className="h-4 w-4 text-[#D4AF37]"/> 0724252422</a>
+        <a className="flex items-center gap-2 underline underline-offset-4" href="tel:0141885747"><Phone className="h-4 w-4 text-[#D4AF37]"/> 0141885747</a>
+      </div>
+      <p className="mt-5 border-t border-white/15 pt-3 text-xs text-slate-300">Publisher: CRIMIVEX Publisher · Founder: Farah Abdi Hassan · HTTPS website address. This uses the Academy platform; a separate Publisher domain has not been registered.</p>
+    </section>
   </div>
 );
