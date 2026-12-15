@@ -414,7 +414,7 @@ export default function App() {
       />
 
       {/* Ticker & Disclaimer Footer */}
-      <footer className="bg-red-600 py-3 overflow-hidden border-t border-white/10 select-none">
+      <footer className="bg-[#009EDB] py-3 overflow-hidden border-t border-white/10 select-none">
         <div className="flex whitespace-nowrap text-white font-black text-xs uppercase tracking-wider space-x-8 animate-pulse">
           <span className="flex items-center space-x-2">
             <Shield className="w-4 h-4" />
