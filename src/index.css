@@ -88,3 +88,36 @@
 .video-library .vl-ethical { border-left-color: #009EDB; }
 .video-library .vl-ethical svg { color: #009EDB; }
 .video-library .vl-stats div { border-color: #E5E7EB; }
+
+
+/* CRIMIVEX Publisher: print only the two cover-proof pages, never the Academy app chrome. */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  #publisher-print-proof, #publisher-print-proof * { visibility: visible !important; }
+  #publisher-print-proof {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #publisher-print-proof article {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 270mm !important;
+    height: 270mm !important;
+    margin: 0 !important;
+    padding: 18mm !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    box-shadow: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  #publisher-print-proof article:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}
