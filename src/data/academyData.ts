@@ -225,13 +225,114 @@ A. It is irrelevant · B. It supports objective inquiry and fairness · C. It au
             type: 'lecture',
             description: 'Compare Cesare Beccaria\'s rational choice model with Cesare Lombroso\'s biological determinism.',
             keyConcepts: ['Rational Choice Theory', 'Deterrence', 'Biological Positivism', 'Hedonistic Calculus'],
-            contentMarkdown: `### Classical Criminology & Rational Choice
-Classical criminology, pioneered by Cesare Beccaria and Jeremy Bentham, asserts that human beings possess free will and make rational decisions based on hedonistic calculus (weighing pleasure vs. pain).
+            contentMarkdown: `# Unit 1.2 — Classical, Positivist and Contemporary Explanations of Crime
 
-#### Pillars of Effective Deterrence:
-- **Certainty**: The likelihood of being apprehended.
-- **Swiftness (Celerity)**: The speed with which punishment follows the act.
-- **Severity**: The proportionality of the penalty to fit the crime.`,
+## Learning outcomes
+After this lesson, learners should be able to compare classical and positivist traditions, explain deterrence and rational choice, identify limitations in early theories, and distinguish a theory from evidence about an individual case.
+
+## 1. Why criminological theories matter
+A theory is an organised explanation that connects concepts and proposes relationships that can be examined. Criminological theories help researchers frame questions about offending, victimisation and social control. They do not automatically predict an individual's behaviour and should not be used as shortcuts for profiling or assigning guilt.
+
+A useful theory should be clearly defined, logically consistent, open to empirical testing, attentive to alternative explanations and limited to the conditions its evidence supports. Researchers should ask who was studied, how concepts were measured, whether the sample was representative and whether findings have been replicated.
+
+## 2. The classical school
+The classical tradition developed during the Enlightenment. Thinkers including Cesare Beccaria and Jeremy Bentham challenged arbitrary punishment and argued for clear laws, proportionate penalties and predictable justice.
+
+Classical accounts commonly emphasise human agency and the idea that people consider possible benefits and costs when making decisions. Beccaria argued that punishment should be lawful, proportionate and designed to prevent harm rather than express cruelty. His work is historically important to debates about legality, due process and limits on state power.
+
+### Deterrence
+Deterrence theory proposes that the threat or experience of sanctions may influence decisions. Three commonly discussed dimensions are:
+- **Certainty:** perceived likelihood that prohibited conduct will be detected and sanctioned.
+- **Celerity:** perceived speed of the response.
+- **Severity:** perceived magnitude of the sanction.
+
+These dimensions are not interchangeable. Increasing severity alone does not guarantee prevention. The effect of sanctions can vary by offence, social context, perceived legitimacy, impulsivity, substance use, opportunity and an individual's knowledge of the law. Deterrence is a hypothesis to evaluate, not a universal law of behaviour.
+
+### Rational choice
+Rational choice approaches examine how a person may perceive opportunities, risks and rewards in a particular situation. Decisions may be bounded by incomplete information, emotion, habit, pressure, limited time and cognitive bias. Therefore, “rational” does not mean perfectly informed or morally justified.
+
+Situational crime prevention applies this perspective by changing environments and opportunities—for example, improving access control, guardianship, lighting, asset marking or reporting systems. Prevention measures must remain lawful, proportionate and respectful of privacy and equality.
+
+## 3. The positivist tradition
+Positivist criminology developed with an emphasis on observation, measurement and empirical explanation. Rather than relying only on abstract assumptions about free choice, positivist approaches investigate factors associated with behaviour.
+
+Different strands have examined:
+- **Biological factors:** health, neurodevelopment and other biological correlates. Findings must not be turned into biological determinism or claims that a physical feature identifies a criminal.
+- **Psychological factors:** cognition, learning, trauma, personality and decision-making. No single psychological characteristic establishes criminality.
+- **Social factors:** family relationships, peer networks, education, employment, inequality, neighbourhood conditions and institutional responses.
+
+Early biological theories, including Cesare Lombroso's work, proposed now-discredited claims that offenders could be identified through inherited physical characteristics. Such claims are not a valid basis for modern forensic assessment, policing or profiling. Contemporary research requires rigorous methods, representative samples, ethical safeguards and careful separation of correlation from causation.
+
+## 4. Comparing the traditions
+| Question | Classical approaches | Positivist approaches |
+| --- | --- | --- |
+| Main emphasis | Agency, choice, legality and proportionate response | Empirical study of factors associated with behaviour |
+| Typical question | How do perceived costs, benefits and sanctions influence decisions? | Which measured individual or social factors are associated with outcomes? |
+| Policy implications | Fair laws, proportionate sanctions, opportunity reduction | Evidence-based prevention, treatment and social interventions |
+| Caution | People do not always make fully informed calculations | Correlation does not prove cause; avoid determinism and stigma |
+
+Neither tradition should be treated as a complete explanation. Modern criminology often combines individual, situational and structural perspectives.
+
+## 5. Contemporary perspectives
+**Social learning approaches** examine how behaviour may be learned through observation, interaction, reinforcement and definitions favourable or unfavourable to offending.
+
+**Strain approaches** examine how pressures, blocked opportunities, loss or adverse experiences may contribute to negative emotions and coping responses. Strain does not make offending inevitable; people respond in different ways and many respond lawfully.
+
+**Social control approaches** ask how bonds to family, school, work and community, and commitments to conventional activities, may influence behaviour.
+
+**Routine activity theory** examines the convergence of a motivated offender, a suitable target and the absence of capable guardianship in a particular time and place. It is a framework for analysing opportunity, not a method for labelling people.
+
+**Labelling perspectives** examine how social reaction and official labels can affect identity, opportunity and future interactions with institutions. Labelling theory does not mean that every allegation is false or that accountability is unnecessary.
+
+## 6. Evaluating theory responsibly
+When reading a study, ask:
+1. What is the exact research question and how are key terms defined?
+2. Is the study descriptive, correlational, experimental or qualitative?
+3. Who was included and excluded from the sample?
+4. Could measurement, reporting or selection bias affect the results?
+5. Are alternative explanations considered?
+6. Do the authors distinguish association from causation?
+7. Can the findings be generalised to another population or jurisdiction?
+8. Are ethical risks, privacy and participant protections addressed?
+
+A theory should be revised when reliable evidence challenges it. Avoid selecting only studies that support a preferred conclusion.
+
+## 7. Applied comparison — fictional scenarios
+**Scenario A:** A person reports that a visible security measure and consistent staff presence changed their perception of the risk of shop theft. A situational or deterrence perspective may help frame a research question about perceived certainty and opportunity.
+
+**Scenario B:** A youth support programme reports that participants facing school exclusion and unstable housing need additional support. Strain and social control perspectives may help frame questions about social conditions and protective relationships.
+
+Neither scenario proves why a particular individual committed an offence. A responsible researcher would define the outcome, gather appropriate data, protect participants and consider alternative explanations.
+
+## 8. Ethics and human rights
+Theories must never be used to justify discrimination, collective suspicion, coercive treatment or the assumption that poverty, disability, trauma, age, ethnicity or neighbourhood predicts guilt. Research involving people requires lawful authority, informed consent where applicable, confidentiality, data minimisation and safeguards for vulnerable participants. Investigative decisions must be based on relevant, reliable and lawfully obtained case information.
+
+## 9. Knowledge check
+**1. Which principle is most closely associated with Beccaria's classical reform arguments?**  
+A. Arbitrary punishment · B. Clear laws and proportionate penalties · C. Biological determinism · D. Guilt by association  
+**Answer: B.** Beccaria argued for lawful, proportionate and less arbitrary justice.
+
+**2. Which deterrence dimension concerns the perceived likelihood of detection and sanction?**  
+A. Certainty · B. Celerity · C. Severity · D. Labelling  
+**Answer: A.** Certainty concerns the perceived probability of a response.
+
+**3. A correlation between a biological measure and an outcome proves that the measure causes offending.**  
+A. True · B. False  
+**Answer: B.** Correlation alone cannot establish causation or individual guilt.
+
+**4. Routine activity theory primarily focuses on:**  
+A. Genetic destiny · B. Opportunity and guardianship · C. Court sentencing only · D. Fingerprint classification  
+**Answer: B.** It examines how target suitability and guardianship relate to opportunities for crime.
+
+## 10. Further reading
+- Beccaria, C. (1764). *On Crimes and Punishments*. Use a reputable scholarly translation.
+- Bentham, J. (1789). *An Introduction to the Principles of Morals and Legislation*.
+- Cohen, L. E., & Felson, M. (1979). “Social Change and Crime Rate Trends: A Routine Activity Approach.” *American Sociological Review*, 44(4), 588–608.
+- Akers, R. L., & Sellers, C. S. *Criminological Theories: Introduction, Evaluation, and Application*. Consult the edition available through a recognised library.
+- Read contemporary peer-reviewed reviews alongside historical texts; distinguish historical influence from current scientific validity.
+
+**Study task:** Write a 400–600 word comparison of classical and positivist approaches. Include one strength, one limitation and one ethical risk for each. Do not use either theory to infer the guilt of a real person. `,
+
             isCompleted: false,
           }
         ]
