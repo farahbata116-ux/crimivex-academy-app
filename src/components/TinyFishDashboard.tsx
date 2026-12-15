@@ -6,7 +6,7 @@ type RunRecord = { run_id: string; status: RunStatus; goal?: string; created_at?
 
 export const TinyFishDashboard: React.FC = () => {
   const [configured, setConfigured] = useState<boolean | null>(null);
-  const [url, setUrl] = useState('https://crimivex-academy-website-upgrade.vercel.app');
+  const [url, setUrl] = useState('https://crimivex-academy-app-hsdq-47mxc5s0i-farahbata116-3103s-projects.vercel.app');
   const [goal, setGoal] = useState('Inspect the public homepage. Check navigation, mobile usability, visible course information, registration links and obvious errors. Do not submit forms, sign in, make purchases, or change any data. Return a concise QA report.');
   const [run, setRun] = useState<RunRecord | null>(null);
   const [busy, setBusy] = useState(false);
