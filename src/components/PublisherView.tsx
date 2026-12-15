@@ -3,7 +3,7 @@ import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Image as ImageIcon, P
 
 type BookDetails = {
   title: string; subtitle: string; subject: string; author: string; edition: string; year: string;
-  description: string; audience: string; outcomes: string; biography: string; language: string;
+  description: string; audience: string; outcomes: string; biography: string; language: string; manuscript: string;
 };
 const initialBook: BookDetails = {
   title: 'Textbook title', subtitle: 'A clear academic subtitle describing the subject',
@@ -11,7 +11,7 @@ const initialBook: BookDetails = {
   description: 'Describe the subject, scope, educational purpose and limits of this textbook.',
   audience: 'Students and independent learners studying the subject.',
   outcomes: 'Explain core principles and terminology\nAnalyse relevant examples and case studies\nApply ethical and evidence-based reasoning',
-  biography: 'Add a short, verified author biography and accurate contributor role.', language: 'English'
+  biography: 'Add a short, verified author biography and accurate contributor role.', language: 'English', manuscript: '# Textbook manuscript\n\n## Module overview\nDescribe the scope, prerequisites and relevance.\n\n## Learning outcomes\nList measurable outcomes.\n\n## Key concepts and definitions\nExplain terms accurately and cite authoritative sources.\n\n## Teaching content\nDevelop the topic in a logical sequence with examples.\n\n## Applied example / fictional case study\nUse fictional or properly anonymised examples. State limitations.\n\n## Figures and tables register\nList each figure/table, creator, source and reuse licence.\n\n## Knowledge check\nWrite questions and explain the rationale for correct answers.\n\n## Further reading and references\nUse a consistent citation style and verify every source.'
 };
 const checks = [
   'Author identities, roles and permissions confirmed',
@@ -79,6 +79,8 @@ export const PublisherView: React.FC = () => {
         {field('Intended audience','audience',true)}
         {field('Learning outcomes (one per line)','outcomes',true)}
         {field('Author biography (verified only)','biography',true)}
+        {field('Textbook manuscript (structured draft)','manuscript',true)}
+        <p className="text-xs leading-5 text-slate-500">Use this editor to draft the learning material. It currently stores text in this browser only; it does not yet create a finished illustrated textbook PDF. Add citations as you write and maintain a separate permissions record for every third-party asset.</p>
         <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
       </section>
       <section className="space-y-4">
