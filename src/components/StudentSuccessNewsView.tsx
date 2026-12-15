@@ -19,79 +19,17 @@ import {
 export const StudentSuccessNewsView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'success' | 'news'>('success');
 
-  // Testimonials & Cadet Completion Stories
-  const cadetTestimonials = [
-    {
-      id: 'test-1',
-      name: 'Cadet James Ochieng',
-      badge: 'CRIM-884-VX',
-      course: 'CRIM101: Introduction to Criminology',
-      completionDate: 'July 2026',
-      grade: 'Distinction (96%)',
-      financialStatus: '100% Scholarship Aid Graduate',
-      quote: 'CRIMIVEX Academy opened doors I thought were closed due to tuition constraints. The text-based lectures and quiz challenges prepared me directly for my security management career.',
-      role: 'Private Security Analyst',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
-    },
-    {
-      id: 'test-2',
-      name: 'Scholar Amina Hassan',
-      badge: 'CRIM-912-VX',
-      course: 'Cybersecurity & Threat Intelligence',
-      completionDate: 'June 2026',
-      grade: 'Distinction (98%)',
-      financialStatus: 'Standard Cadet',
-      quote: 'Instructor Farah Abdi Hassan’s modules on Threat Intelligence and OSINT investigation provided hands-on, practical insights that I use daily in my IT auditing work.',
-      role: 'Junior SOC Analyst',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
-    },
-    {
-      id: 'test-3',
-      name: 'Cadet Emmanuel Kiprop',
-      badge: 'CRIM-104-VX',
-      course: 'Digital Forensics & Incident Response',
-      completionDate: 'August 2026',
-      grade: 'Merit (92%)',
-      financialStatus: 'PWD Financial Aid Grantee',
-      quote: 'The instant certificate verification ledger allowed my employer to verify my credentials in seconds. High quality, accessible, and deeply structured educational platform.',
-      role: 'Compliance & Legal Investigator',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
-    }
-  ];
+  // Do not publish invented learner identities, testimonials, outcomes or announcements.
+  // Add records only after source evidence and publication consent are verified.
+  const cadetTestimonials: Array<{
+    id: string; name: string; badge: string; course: string; completionDate: string;
+    grade: string; financialStatus: string; quote: string; role: string; avatar: string;
+  }> = [];
 
-  // Official Announcements & News
-  const announcements = [
-    {
-      id: 'news-1',
-      date: 'August 04, 2026',
-      category: 'NEW COURSE RELEASE',
-      title: 'CRIMIVEX Academy Launches Digital Forensics & OSINT Practical Module',
-      author: 'Farah Abdi Hassan (Founder)',
-      summary: 'CRIMIVEX Academy is proud to announce the immediate availability of FOR-401 Digital Forensics Basics. Students can now practice memory dump extraction and network packet decoding inside the online simulator.',
-      tag: 'Curriculum Update',
-      isHighPriority: true
-    },
-    {
-      id: 'news-[#2]',
-      date: 'July 28, 2026',
-      category: 'SCHOLARSHIP ANNOUNCEMENT',
-      title: 'Expanded 100% Free Financial Aid Sponsorship for 2026 Cohort',
-      author: 'CRIMIVEX Admissions Board',
-      summary: 'In alignment with our founding mission, CRIMIVEX Academy has expanded financial aid funding to guarantee 100% free tuition for all verified orphans and cadets with disabilities across East Africa.',
-      tag: 'Financial Aid',
-      isHighPriority: false
-    },
-    {
-      id: 'news-3',
-      date: 'July 15, 2026',
-      category: 'SYSTEM ENHANCEMENT',
-      title: 'Public Certificate Verification Ledger System Deployed',
-      author: 'Technical Operations',
-      summary: 'Employers and academic institutions can now instantly authenticate CRIMIVEX Certificates using unique document serial hashes and direct QR code scans on our verification tab.',
-      tag: 'Platform Tech',
-      isHighPriority: false
-    }
-  ];
+  const announcements: Array<{
+    id: string; date: string; category: string; title: string; author: string;
+    summary: string; tag: string; isHighPriority: boolean;
+  }> = [];
 
   return (
     <div className="space-y-8 animate-fadeIn text-left font-sans">
@@ -144,24 +82,27 @@ export const StudentSuccessNewsView: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
             <div className="bg-[#111111] p-5 border border-slate-800 space-y-1">
               <span className="text-slate-500 text-[10px] uppercase block">TOTAL PROGRAM COMPLETIONS</span>
-              <span className="text-cyan-400 font-black text-2xl">840+ Completed</span>
-              <p className="text-slate-400 text-[11px]">Across 10+ professional training tracks</p>
+              <span className="text-cyan-400 font-black text-2xl">Not published</span>
+              <p className="text-slate-400 text-[11px]">No verified completion dataset is connected to this public page.</p>
             </div>
 
             <div className="bg-[#111111] p-5 border border-slate-800 space-y-1">
               <span className="text-slate-500 text-[10px] uppercase block">SATISFACTION RATING</span>
-              <span className="text-emerald-400 font-black text-2xl">99.4% Approval</span>
-              <p className="text-slate-400 text-[11px]">Based on verified post-training surveys</p>
+              <span className="text-emerald-400 font-black text-2xl">Not published</span>
+              <p className="text-slate-400 text-[11px]">No verified learner survey dataset is available.</p>
             </div>
 
             <div className="bg-[#111111] p-5 border border-slate-800 space-y-1">
               <span className="text-slate-500 text-[10px] uppercase block">LEARNING SUPPORT BENEFICIARIES</span>
-              <span className="text-cyan-400 font-black text-2xl">380+ Sponsored Learners</span>
-              <p className="text-slate-400 text-[11px]">100% Free support awarded to PWDs & Orphans</p>
+              <span className="text-cyan-400 font-black text-2xl">Review required</span>
+              <p className="text-slate-400 text-[11px]">CRIMIDEC26 applications are subject to review; no award is guaranteed.</p>
             </div>
           </div>
 
           {/* Testimonials Grid */}
+          {cadetTestimonials.length === 0 && (
+            <p className="border border-slate-700 bg-zinc-950 p-5 text-sm text-slate-300">No learner testimonials or completion stories are currently published. Stories will appear only after the learner's identity, outcome and explicit publication consent have been verified.</p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {cadetTestimonials.map((item) => (
               <div 
@@ -215,6 +156,9 @@ export const StudentSuccessNewsView: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-6">
+          {announcements.length === 0 && (
+            <p className="border border-slate-700 bg-zinc-950 p-5 text-sm text-slate-300">There are no verified public announcements at this time. Updates will be added when the underlying release or event has been confirmed.</p>
+          )}
           {announcements.map((news) => (
             <div 
               key={news.id}
@@ -244,7 +188,7 @@ export const StudentSuccessNewsView: React.FC = () => {
 
               <div className="flex justify-between items-center pt-2">
                 <span className="text-cyan-400 text-[10px] font-bold">TAG: #{news.tag}</span>
-                <span className="text-slate-500 text-[10px]">CRIMIVEX ACADEMY OFFICIAL PRESS</span>
+                <span className="text-slate-500 text-[10px]">CRIMIVEX ACADEMY • INFORMATIONAL UPDATES</span>
               </div>
             </div>
           ))}

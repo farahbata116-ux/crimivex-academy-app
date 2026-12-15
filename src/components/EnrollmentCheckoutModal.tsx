@@ -19,8 +19,8 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
 }) => {
   if (!isOpen || !course) return null;
 
-  const courseFee = course.courseFee || 3000;
-  const certificateFee = course.certificateFee || 2000;
+  const courseFee = course.courseFee;
+  const certificateFee = course.certificateFee;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -49,11 +49,11 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
           <div className="border-t border-slate-800 pt-3 mt-3 space-y-2 text-xs font-mono">
             <div className="flex justify-between gap-3">
               <span className="text-slate-300">Course tuition (listed)</span>
-              <strong className="text-white">KSh {courseFee.toLocaleString()}</strong>
+              <strong className="text-white">{typeof courseFee === 'number' ? `KSh ${courseFee.toLocaleString()}` : 'Not published'}</strong>
             </div>
             <div className="flex justify-between gap-3">
               <span className="text-slate-300">Optional certificate processing (listed)</span>
-              <strong className="text-white">KSh {certificateFee.toLocaleString()}</strong>
+              <strong className="text-white">{typeof certificateFee === 'number' ? `KSh ${certificateFee.toLocaleString()}` : 'Not published'}</strong>
             </div>
           </div>
         </div>

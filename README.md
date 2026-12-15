@@ -1,50 +1,39 @@
-CRIMIVEX Academy
+# CRIMIVEX Academy
 
-Learn. Investigate. Lead.
+**Learn. Investigate. Lead.**
 
-An independent educational initiative in criminology, criminal justice, forensic science and digital forensics.
+CRIMIVEX Academy is an independent educational initiative founded by Farah Abdi Hassan. It focuses on criminology, criminal justice, forensic science, digital forensics and cybersecurity education.
 
-CRIMIVEX Academy is a digital learning platform founded by Farah Abdi Hassan. It aims to make forensic science and criminal investigation education more accessible through structured learning, interactive simulations and AI-assisted educational tools.
-
-Learning Areas
-
+## Learning areas
 - Crime Scene Investigation
 - Fingerprint Science
 - DNA Evidence Fundamentals
 - Footwear and Impression Evidence
 - Firearms and Cartridge Evidence
-- Evidence Collection and Preservation
-- Chain of Custody
-- Digital Forensics
-- Cybercrime Awareness
+- Evidence Collection, Preservation and Chain of Custody
+- Digital Forensics and Cybercrime Awareness
 - Criminal Investigation and Case Analysis
 
-Platform Features
-
-- Interactive forensic learning simulations
-- Fictional cold-case exercises
-- AI-assisted educational tutor
-- Case generation and analysis exercises
-- Student learning interfaces
-- Administrative dashboard
+## Platform features
+- Structured courses and interactive learning units
+- Fictional forensic and cold-case exercises
+- AI-assisted educational tutor and case exercises
+- Student learning interfaces and administrative dashboards
+- Sponsorship application workflow
 - Certificate verification development
+- Publications and Academy learning resources
 
-Website
+## Website
+- Production: https://crimivex-academy-app-hsdq.vercel.app
+- Source: https://github.com/farahbata116-ux/crimivex-academy-app
 
-"Visit CRIMIVEX Academy" (https://crimivex-academy-website-upgrade.vercel.app/)
+## CRIMIVEX Technology integration
+See `docs/CRIMIVEX_TECHNOLOGY_INTEGRATION.md` for the Academy's CRIMIBASE, CRIMIFLARE and CRIMIMAIL integration map and current verification boundaries.
 
-Project Documentation
+## Development status
+The Academy is an evolving platform. A successful website response or deployment status does not prove that every backend feature is operational. See `docs/STAGE_1_REPOSITORY_AUDIT_2026-12-05.md` and `docs/STAGE_2_BACKEND_SETUP.md` for verified findings and setup requirements.
 
-See the "docs" directory for development documentation and production-readiness information.
+## Important notice
+CRIMIVEX Academy is an independent, unregistered educational initiative. It is not a TVETA-accredited institution, an operational forensic laboratory or a law-enforcement agency. Simulations are educational exercises, not actual forensic examinations or official investigations. Certificates must not be represented as accredited qualifications.
 
-Development Status
-
-CRIMIVEX Academy is an evolving educational prototype. Features and security controls are under continuous development.
-
-Important Notice
-
-CRIMIVEX Academy is an independent, unregistered educational initiative. It is not a TVETA-accredited institution, an operational forensic laboratory or a law-enforcement agency. Simulations are educational exercises, not actual forensic examinations or official investigations.
-
-Founder: Farah Abdi Hassan
-
-Focus: Criminology | Criminal Justice | Forensic Science | Digital Forensics | Cybersecurity
+**Founder:** Farah Abdi Hassan

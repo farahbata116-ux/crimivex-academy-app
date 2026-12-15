@@ -1,20 +1,33 @@
-# AGENTS.md - CRIMIVEX Academy Development Instructions
+# CRIMIVEX Academy — Development Instructions
 
-## Brand Guidelines
-- **Academy Name**: CRIMIVEX Academy
-- **Tagline**: Criminology • Criminal Justice • Forensic Science • Cybersecurity
-- **Classification**: Independent Online Education & Professional Training Platform
-- **Founder & Lead Instructor**: Farah Abdi Hassan
+## Identity
+- Product: CRIMIVEX Academy
+- Tagline: Learn. Investigate. Lead.
+- Founder & Curriculum Director: Farah Abdi Hassan
+- Classification: independent educational initiative in criminology, criminal justice, forensic science and digital forensics.
+- Do not claim institutional accreditation, an operational forensic laboratory, law-enforcement authority, or affiliation with an international organization.
 
-## Official Brand Palette
-- **Obsidian Black (`#0B0C0E` / `bg-[#0B0C0E]` / `bg-zinc-950`)**: Base canvas & professional authority.
-- **Aurora Cyan (`text-cyan-400` / `border-cyan-500` / `bg-cyan-500/10`)**: Technology, innovation, cyber intelligence.
-- **Titanium Silver (`text-slate-300` / `border-slate-700` / `bg-slate-900`)**: Modern academic structure & silver metallic styling.
-- **Crimson Red Accent (`text-red-500` / `bg-red-600`)**: Emergency alert & high-priority tags.
+## Approved Academy palette — do not substitute
+- UN Blue: #009EDB — headings and topics.
+- Gold: #D4AF37 — definitions and key concepts.
+- Light Grey: #E5E7EB — panels and neutral surfaces.
+- Yellow: #FFD700 — warnings and reminders.
+- White: #FFFFFF — text and clean surfaces.
 
-## Document & Layout Requirements
-All UI components, generated documents, student forms, certificates, handbooks, assignments, and reports must adhere to:
-- Official Logo & Tagline block at top center or top left.
-- Unique Document Identification Code (e.g., `CRIM-DOC-2026-XXXX`).
-- Official Contact Footer (`farahbata116@gmail.com`).
-- Legal notice confirming independent professional training status.
+Preserve the existing Academy logo, visual identity, courses, research, books, simulations, dashboards and integrations. Do not rebuild the product or merge it with ANZAL. Do not invent learner counts, staff, partnerships, awards, credentials or outcomes.
+
+## Product and academic integrity
+- Clearly label fictional cases and AI-generated training content.
+- Never use AI output as a real forensic finding or legal determination.
+- Do not infer deception, guilt, stress, or micro-expressions from generated text or a single behaviour.
+- Unknown certificate IDs must never be shown as verified.
+- Payment is complete only after provider-side verification.
+- Sponsorship is complete only after authorized human review.
+- Keep learning resources in their Academy units when also publishing them.
+
+## Security and release
+- Secrets belong only in the hosting provider's secret manager.
+- Enforce identity and permissions on the server, never from a client-selected role.
+- Back up and review production data before migrations.
+- Do not mark a feature Passed without reproducible test evidence.
+- Keep layouts responsive and test on small Android screens.

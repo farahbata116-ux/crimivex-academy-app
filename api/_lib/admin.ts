@@ -20,8 +20,8 @@ export async function verify(email:string,password:string){
  if(!allowed||!hash||email.toLowerCase().trim()!==allowed||!password)return false;
  if(hash.startsWith('$2'))return bcrypt.compare(password,hash);
  if(hash.toLowerCase().includes('scrypt'))return verifyScrypt(password,hash);
- const expected=hash.replace(/^sha256:/i,'').toLowerCase(),actual=crypto.createHash('sha256').update(password).digest('hex');
- return /^[a-f0-9]{64}$/.test(expected)&&safeEqual(actual,expected);
+ // Never accept fast, unsalted SHA-256 or plaintext password fallbacks.
+ return false;
 }
 export function sign(email:string){
  const secret=process.env.CRIMIVEX_SESSION_SECRET;if(!secret)throw new Error('Missing session secret');

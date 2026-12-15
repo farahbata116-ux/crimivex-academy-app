@@ -122,7 +122,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
 
   const handleToggleCertStatus = (certId: string) => {
     setCertificates(prev => prev.map(c => {
-      if (c.certId === certId) {
+      if (c.certId === certId && c.status !== 'Preview') {
         const nextStatus = c.status === 'Valid' ? 'Revoked' : 'Valid';
         return { ...c, status: nextStatus };
       }
@@ -133,20 +133,20 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   const handleIssueCertificate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCertStudent) return;
-    const certCode = `CRIM-CERT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const certCode = `PREVIEW-${Date.now()}`;
     const newCert: CertificateRecord = {
       certId: certCode,
       studentName: newCertStudent,
-      studentBadge: newCertBadge || '8000',
+      studentBadge: newCertBadge || 'Not assigned',
       courseCode: newCertCourse,
       courseTitle: newCertCourseTitle,
-      issueDate: new Date().toISOString().split('T')[0],
-      grade: 'Distinction (Score: 95%)',
-      modulesCompleted: 10,
-      verificationHash: `hash-${Math.random().toString(36).substring(2)}${Date.now()}`,
+      issueDate: 'Preview only',
+      grade: 'Not assessed',
+      modulesCompleted: 0,
+      verificationHash: '',
       instructorName: 'Farah Abdi Hassan',
-      instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
+      instructorTitle: 'Founder & Curriculum Director',
+      status: 'Preview'
     };
     setCertificates([newCert, ...certificates]);
     setNewCertStudent('');
@@ -987,10 +987,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Award className="w-5 h-5 text-cyan-400" />
-                <span>OFFICIAL CERTIFICATE GENERATION & VERIFICATION LEDGER</span>
+                <span>CERTIFICATE PREVIEW BUILDER • LOCAL ONLY</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Issue, track, validate, or revoke official CRIMIVEX Academy certificates with unique document identification serials.
+                Create temporary local previews only. This screen does not issue, persist, verify or revoke certificates.
               </p>
             </div>
 
@@ -1011,7 +1011,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-4 py-2 flex items-center space-x-2"
               >
                 <Download className="w-4 h-4" />
-                <span>EXPORT REGISTRY</span>
+                <span>EXPORT PREVIEW DATA</span>
               </button>
             </div>
           </div>
@@ -1020,7 +1020,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="bg-zinc-950 border-2 border-cyan-500/40 p-6 space-y-4">
             <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
               <Plus className="w-4 h-4 text-cyan-400" />
-              <span>ISSUE NEW ACADEMY CERTIFICATE OF COMPLETION</span>
+              <span>CREATE LOCAL CERTIFICATE PREVIEW — NOT ISSUED</span>
             </h3>
             <form onSubmit={handleIssueCertificate} className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div>
@@ -1069,7 +1069,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
                 >
                   <Award className="w-4 h-4" />
-                  <span>GENERATE & ISSUE VERIFIED CERTIFICATE</span>
+                  <span>GENERATE PREVIEW ONLY</span>
                 </button>
               </div>
             </form>
@@ -1080,11 +1080,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <table className="w-full text-left font-mono text-xs">
               <thead className="bg-zinc-950 text-slate-400 border-b border-slate-800 uppercase text-[10px]">
                 <tr>
-                  <th className="p-4">Certificate ID</th>
+                  <th className="p-4">Preview ID</th>
                   <th className="p-4">Student Name</th>
                   <th className="p-4">Badge #</th>
                   <th className="p-4">Course Title</th>
-                  <th className="p-4">Issue Date</th>
+                  <th className="p-4">Preview Date</th>
                   <th className="p-4">Grade</th>
                   <th className="p-4">Status</th>
                   <th className="p-4 text-right">Actions</th>
@@ -1100,7 +1100,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <td className="p-4">{c.issueDate}</td>
                     <td className="p-4 text-emerald-400 font-bold">{c.grade}</td>
                     <td className="p-4">
-                      {c.status === 'Valid' ? (
+                      {c.status === 'Preview' ? (
+                        <span className="bg-amber-950 text-amber-300 border border-amber-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">
+                          PREVIEW ONLY
+                        </span>
+                      ) : c.status === 'Valid' ? (
                         <span className="bg-emerald-950 text-emerald-400 border border-emerald-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">
                           VALID
                         </span>
@@ -1112,14 +1116,15 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     </td>
                     <td className="p-4 text-right">
                       <button
+                        disabled={c.status === 'Preview'}
                         onClick={() => handleToggleCertStatus(c.certId)}
-                        className={`px-3 py-1 text-[10px] font-bold border uppercase transition ${
+                        className={`px-3 py-1 text-[10px] font-bold border uppercase transition disabled:opacity-50 disabled:cursor-not-allowed ${
                           c.status === 'Valid'
                             ? 'bg-red-950 text-red-400 border-red-700 hover:bg-red-900'
                             : 'bg-emerald-950 text-emerald-400 border-emerald-700 hover:bg-emerald-900'
                         }`}
                       >
-                        {c.status === 'Valid' ? 'REVOKE CERT' : 'REINSTATE'}
+                        {c.status === 'Preview' ? 'NOT ISSUED' : c.status === 'Valid' ? 'REVOKE CERT' : 'REINSTATE'}
                       </button>
                     </td>
                   </tr>
