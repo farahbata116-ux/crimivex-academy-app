@@ -53,6 +53,18 @@ export const PublisherView: React.FC = () => {
   };
   const deleteLibraryRecord = (id: string) => persistLibrary(library.filter(item => item.id !== id));
   const visibleLibrary = library.filter(item => (item.title + ' ' + item.type + ' ' + item.author).toLowerCase().includes(librarySearch.toLowerCase()));
+  const knownBookProjects = [
+    { id: 'leadership-book-one', title: 'The Leadership Record', subtitle: 'Ali Ibrahim Roba — A Journey of Leadership', type: 'Biography / Historical Leadership Book', status: 'Priority review · manuscript and interview replies to be recovered', evidence: 'Saved cover concepts are available. The full manuscript and original interview-response files have not yet been located in the Library search.' },
+    { id: 'lafey-development', title: 'Five Years of Development in Lafey Constituency', subtitle: '2022–2027 · A record of projects, service and impact', type: 'Research / Development Book', status: 'Working draft · evidence required', evidence: 'A draft DOCX and PDF template are available. Chapters still require verified project data and citations.' },
+    { id: 'intelligence-studies', title: 'Fundamentals of Intelligence Studies', subtitle: 'The Intelligence Studies Library', type: 'Textbook / Academic Book', status: 'Project assets found · manuscript not yet verified', evidence: 'Cover artwork is present in the Library. The complete manuscript has not been confirmed.' },
+    { id: 'criminology-guide', title: 'Criminology: A Forensic Course Guide', subtitle: 'Criminology Mini Course', type: 'Textbook / Course Guide', status: 'Project assets found · manuscript not yet verified', evidence: 'Cover artwork is present in the Library. The complete manuscript has not been confirmed.' },
+    { id: 'leadership-unity', title: 'Handbook for Strong Leadership and Unity', subtitle: 'Leadership and community handbook', type: 'Handbook', status: 'Project assets found · content review required', evidence: 'Cover artwork is present in the Library. The full manuscript and supporting sources have not been confirmed.' }
+  ];
+  const openBookProject = (project: typeof knownBookProjects[number]) => {
+    setBook({ ...initialBook, title: project.title, subtitle: project.subtitle, subject: project.type, author: 'Farah Abdi Hassan', description: project.evidence, manuscript: '# ' + project.title + '\n\nProject workspace opened. Import the original manuscript and supporting evidence before editing or publication.' });
+    changeDocumentType(project.type);
+    setNotice('Opened project record: ' + project.title + '. Existing source files must be imported; this project record does not replace the manuscript.');
+  };
   const [authenticated, setAuthenticated] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
@@ -146,6 +158,16 @@ export const PublisherView: React.FC = () => {
       </div>
       <div className="relative mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-slate-200"><span className="font-bold text-[#F5D978]">FREE PUBLIC ACCESS</span><a className="underline decoration-[#D4AF37] underline-offset-4" href="https://crimivex-academy-app-hsdq.vercel.app" target="_blank" rel="noreferrer">CRIMIVEX Academy website</a><a className="underline underline-offset-4" href="mailto:crimivextech116@gmail.com">crimivextech116@gmail.com</a><a className="underline underline-offset-4" href="tel:0724252422">0724252422</a><a className="underline underline-offset-4" href="tel:0141885747">0141885747</a></div>
     </header>
+
+      <section className="rounded-2xl border border-[#D4AF37]/60 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-4"><p className="text-[10px] font-black tracking-[.18em] text-[#009EDB]">AUTHOR PROJECT REGISTER</p><h2 className="text-lg font-black text-slate-900">My Books &amp; Publications</h2><p className="mt-1 text-xs leading-5 text-slate-600">A central register for Book One and your other identified book projects. Statuses describe the files found so far; no project is marked published or approved.</p></div>
+        <div className="grid gap-3">
+          {knownBookProjects.map(project=><article key={project.id} className="rounded-lg border border-slate-200 p-3">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><p className="text-sm font-bold text-slate-900">{project.title}</p><p className="mt-1 text-xs text-slate-600">{project.subtitle}</p><p className="mt-1 text-[10px] font-bold text-[#007EAF]">{project.type}</p></div><button type="button" onClick={()=>openBookProject(project)} className="shrink-0 rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Open workspace</button></div>
+            <p className="mt-2 text-[11px] font-semibold text-amber-800">{project.status}</p><p className="mt-1 text-[11px] leading-5 text-slate-500">{project.evidence}</p>
+          </article>)}
+        </div>
+      </section>
       <section className="rounded-2xl border border-[#D4AF37]/60 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><p className="text-[10px] font-black tracking-[.18em] text-[#009EDB]">CRIMIVEX PUBLISHER</p><h2 className="text-lg font-black text-slate-900">Document Library</h2><p className="mt-1 text-xs text-slate-500">Organise and retrieve saved manuscripts and working documents.</p></div>
