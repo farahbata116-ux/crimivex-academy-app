@@ -8,6 +8,7 @@ import learnerMe from '../api/learner/me';
 import learnerEnrolments from '../api/learner/enrolments';
 import learnerProgress from '../api/learner/progress';
 import learnerAttempts from '../api/learner/assessments/attempts';
+import { isPublicHttpUrl } from '../api/web-intelligence';
 
 test('Express runtime routes all AI requests through the shared gated handlers', () => {
   const routes = new Set<string>();
@@ -110,4 +111,24 @@ test('authenticated learner endpoints reject anonymous requests without caching 
     assert.match(response.headers['Cache-Control'] || '', /no-store/);
     assert.equal(response.headers['X-Content-Type-Options'], 'nosniff');
   }
+});
+
+
+test('TinyFish URL validation rejects local, private and IPv6 literal destinations', () => {
+  for (const value of [
+    'http://localhost',
+    'http://service.local',
+    'http://127.0.0.1',
+    'http://2130706433',
+    'http://10.0.0.8',
+    'http://172.16.0.1',
+    'http://192.168.1.1',
+    'http://169.254.169.254',
+    'http://[::1]',
+    'http://[::ffff:127.0.0.1]',
+    'file:///etc/passwd',
+    'https://user:pass@example.com',
+  ]) assert.equal(isPublicHttpUrl(value), false, value);
+  assert.equal(isPublicHttpUrl('https://example.com/research'), true);
+  assert.equal(isPublicHttpUrl('https://8.8.8.8/'), true);
 });
