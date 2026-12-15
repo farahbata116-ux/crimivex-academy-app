@@ -32,13 +32,23 @@ export const PublisherView: React.FC = () => {
     catch { return initialBook; }
   });
   const [approvedChecks, setApprovedChecks] = useState<boolean[]>(checks.map(() => false));
+  const [evidenceNotes, setEvidenceNotes] = useState<string[]>(() => {
+    try { const saved = localStorage.getItem('crimivex-publisher-evidence-v1'); return saved ? JSON.parse(saved) : checks.map(() => ''); }
+    catch { return checks.map(() => ''); }
+  });
   const [notice, setNotice] = useState('');
-  const passed = useMemo(() => approvedChecks.every(Boolean), [approvedChecks]);
+  const passed = useMemo(() => approvedChecks.every(Boolean) && evidenceNotes.every(note => note.trim().length >= 12), [approvedChecks, evidenceNotes]);
   const update = (key: keyof BookDetails, value: string) => {
     const next = { ...book, [key]: value }; setBook(next);
     try { localStorage.setItem('crimivex-publisher-draft-v1', JSON.stringify(next)); } catch { /* local storage may be unavailable */ }
   };
   const mark = (index: number, value: boolean) => setApprovedChecks(prev => prev.map((item, i) => i === index ? value : item));
+  const recordEvidence = (index: number, value: string) => {
+    setEvidenceNotes(prev => { const next = prev.map((item, i) => i === index ? value : item);
+      try { localStorage.setItem('crimivex-publisher-evidence-v1', JSON.stringify(next)); } catch { /* storage may be unavailable */ }
+      return next;
+    });
+  };
   const field = (label: string, key: keyof BookDetails, multiline = false) => (
     <label className="block space-y-1.5">
       <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{label}</span>
@@ -74,8 +84,8 @@ export const PublisherView: React.FC = () => {
       <section className="space-y-4">
         <div className="rounded border border-slate-200 bg-white p-4">
           <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Cover and back-page preview</h2></div>
-          <div className="grid grid-cols-2 gap-3">
-            <article className="flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
+          <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
+            <article className="publisher-cover-front flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
               <div className="border-b border-[#D4AF37] pb-2 text-[10px] font-black tracking-widest">CRIMIVEX <span className="text-[#D4AF37]">PUBLISHER</span></div>
               <p className="mt-5 text-[9px] font-bold tracking-widest text-[#D4AF37]">{book.subject || 'ACADEMIC TEXTBOOK'}</p>
               <h3 className="mt-2 break-words text-xl font-black leading-tight">{book.title}</h3>
@@ -84,7 +94,7 @@ export const PublisherView: React.FC = () => {
               <p className="text-xs font-bold">{book.author || 'Author name'}</p>
               <p className="mt-1 text-[9px] text-[#D4AF37]">{book.edition} • {book.year}</p>
             </article>
-            <article className="flex min-h-[340px] flex-col border border-slate-200 bg-[#F3F4F6] p-4 text-slate-800">
+            <article className="publisher-cover-back flex min-h-[340px] flex-col border border-slate-200 bg-[#F3F4F6] p-4 text-slate-800">
               <h3 className="text-sm font-black text-[#142D43]">ABOUT THIS TEXTBOOK</h3>
               <p className="mt-2 text-[10px] leading-4">{book.description}</p>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHAT YOU WILL LEARN</h4>
@@ -98,10 +108,15 @@ export const PublisherView: React.FC = () => {
         </div>
         <div className="rounded border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2"><ClipboardCheck className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Mandatory publication gates</h2></div>
-          <p className="my-2 text-xs leading-5 text-slate-600">Mark a gate only after the check has actually been completed. These checkboxes are a self-reported checklist, not independent verification.</p>
-          <div className="space-y-2">{checks.map((item,i)=><label key={item} className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-slate-700"><input type="checkbox" checked={approvedChecks[i]} onChange={e=>mark(i,e.target.checked)} className="mt-1 accent-[#009EDB]"/><span>{item}</span></label>)}</div>
+          <p className="my-2 text-xs leading-5 text-slate-600">Each gate requires a tick and a written evidence note. This is still a self-reported record, not independent verification or legal clearance.</p>
+          <div className="space-y-3">{checks.map((item,i)=><div key={item} className="rounded border border-slate-200 p-3">
+            <label className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-slate-700"><input type="checkbox" checked={approvedChecks[i]} onChange={e=>mark(i,e.target.checked)} className="mt-1 accent-[#009EDB]"/><span className="font-semibold">{item}</span></label>
+            <label className="mt-2 block text-[10px] font-bold uppercase tracking-wide text-slate-500">Evidence / reviewer note (minimum 12 characters)
+              <textarea value={evidenceNotes[i]} onChange={e=>recordEvidence(i,e.target.value)} rows={2} placeholder="Record what was checked, the source or licence, reviewer and date where relevant." className="mt-1 w-full border border-slate-300 bg-white p-2 text-xs text-slate-900 focus:border-[#009EDB] focus:outline-none"/>
+            </label>
+          </div>)}</div>
           <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-xs font-bold">
-            {passed ? <><CheckCircle2 className="text-green-700"/> Checklist marked complete; human approval still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter(Boolean).length}/{checks.length} gates marked.</>}
+            {passed ? <><CheckCircle2 className="text-green-700"/> All gates have notes; independent human approval and source verification are still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter((v,i)=>v && evidenceNotes[i].trim().length>=12).length}/{checks.length} gates evidenced.</>}
           </div>
           <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#009EDB] px-4 py-3 text-sm font-bold text-white hover:bg-sky-700"><Printer size={16}/> Print / Save cover proof</button>
           {notice && <p role="status" className="mt-3 text-xs text-slate-600">{notice}</p>}
