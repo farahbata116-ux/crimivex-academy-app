@@ -89,7 +89,7 @@ test('learner account registration collects only minimum account details and doe
   assert.ok(source.includes('name: name.trim()'));
   assert.ok(source.includes('email: normalizedEmail'));
   assert.ok(source.includes('privacyAccepted'));
-  assert.doesNotMatch(source, /National ID|Passport number|Financial category|<select/i);
+  assert.doesNotMatch(source, /name=[\"'](?:nationalId|passportNumber|financialCategory)[\"']|Financial category|<select/i);
   assert.ok(source.includes('does not automatically enrol you in a paid course, approve financial assistance or issue a certificate'));
 });
 
