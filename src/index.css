@@ -44,3 +44,18 @@
 @media(max-width:900px){.vl-intro{align-items:flex-start;flex-direction:column}.vl-layout{grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr)}.vl-stats{width:100%}.vl-stats div{flex:1}.vl-playlist{max-height:calc(100vh - 90px)}}
 @media(max-width:680px){.vl-header{height:64px;padding:0 13px}.vl-header-right{gap:7px}.vl-header-right>span{display:none}.vl-back{padding:8px;font-size:9px}.vl-brand-title{font-size:14px}.vl-mark{width:36px;height:36px}.vl-main{padding:23px 13px}.vl-intro p{font-size:12px}.vl-stats div{min-width:0;padding:9px}.vl-stats strong{font-size:16px}.vl-stats span{font-size:7px;letter-spacing:.05em}.vl-toolbar{flex-direction:column}.vl-search{max-width:none;min-height:46px}.vl-filter-label{justify-content:space-between}.vl-filter-label select{flex:1;max-width:none}.vl-layout{grid-template-columns:1fr;gap:16px}.vl-player-frame{border-radius:2px}.vl-empty{padding:17px}.vl-empty>p{font-size:10px}.vl-sim-note{font-size:9px}.vl-player-actions{gap:7px}.vl-button{padding:9px;font-size:9px}.vl-playlist{min-height:360px;max-height:55vh}.vl-info-grid{gap:12px}.vl-details h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.video-library *{scroll-behavior:auto!important;}}
+
+
+/* CRIMIVEX Academy approved identity — UN Blue / Gold / Grey / Yellow / White */
+:root {
+  --crimivex-blue: #009EDB;
+  --crimivex-gold: #D4AF37;
+  --crimivex-grey: #E5E7EB;
+  --crimivex-yellow: #FFD700;
+  --crimivex-white: #FFFFFF;
+}
+/* Keep legacy component utility classes on the approved primary blue. */
+.text-cyan-400, .text-cyan-500, .text-cyan-600 { color: var(--crimivex-blue) !important; }
+.bg-cyan-500, .bg-cyan-600 { background-color: var(--crimivex-blue) !important; }
+.border-cyan-400, .border-cyan-500, .border-cyan-500\/30, .border-cyan-500\/40 { border-color: var(--crimivex-blue) !important; }
+.selection\\:bg-cyan-500 ::selection { background: var(--crimivex-blue); color: white; }
