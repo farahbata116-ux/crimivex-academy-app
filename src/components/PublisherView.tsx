@@ -109,7 +109,7 @@ export const PublisherView: React.FC = () => {
       <div className="relative flex flex-wrap items-start justify-between gap-5">
         <div className="flex items-center gap-4">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-[#D4AF37] bg-white/5 text-[#D4AF37] shadow-inner"><BookOpen size={27} /></div>
-          <div><p className="text-[10px] font-black tracking-[.22em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY · ACADEMIC PUBLISHING</p><h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">CRIMIVEX Publisher</h1><p className="mt-1 text-xs text-slate-300">A disciplined workspace for responsible publishing</p></div>
+          <div><p className="text-[10px] font-black tracking-[.22em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY · ACADEMIC PUBLISHING</p><h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">CRIMIVEX Publisher</h1><p className="mt-1 text-xs text-slate-300">Premium publishing experience · Free access</p></div>
         </div>
         <span className="rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-[#F5D978]">EDITORIAL WORKSPACE</span>
       </div>
@@ -154,7 +154,7 @@ export const PublisherView: React.FC = () => {
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[9px] leading-4">{book.outcomes.split('\n').filter(Boolean).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHO THIS BOOK IS FOR</h4><p className="mt-1 text-[9px] leading-4">{book.audience}</p>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">ABOUT THE AUTHOR</h4><p className="mt-1 text-[9px] leading-4">{book.biography}</p>
-              <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div><div className="mt-2 text-[9px] leading-4 text-slate-700">Contact: 0724252422 · 0141885747</div>
+              <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div><div className="mt-2 text-[9px] leading-4 text-slate-700">Website: https://crimivex-academy-app-hsdq.vercel.app\nEmail: crimivextech116@gmail.com\nTel: 0724252422 · 0141885747</div>
             </article>
           </div>
           <section className="publisher-print-manuscript hidden border border-slate-300 bg-white p-6 text-slate-900">
@@ -171,7 +171,7 @@ export const PublisherView: React.FC = () => {
             <ul className="mb-5 list-disc space-y-1 pl-5 text-sm">{book.outcomes.split('\n').filter(Boolean).map((x,i)=><li key={i}>{x}</li>)}</ul>
             <h2 className="mb-2 text-lg font-bold">Manuscript</h2>
             <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-6">{book.manuscript}</pre>
-            <div className="mt-8 border-t border-slate-300 pt-3 text-xs text-slate-600">CRIMIVEX Publisher • Contact: 0724252422 · 0141885747 • Educational draft. Verify facts, references, permissions and legal matters before release.</div>
+            <div className="mt-8 border-t border-slate-300 pt-3 text-xs text-slate-600">CRIMIVEX Publisher • https://crimivex-academy-app-hsdq.vercel.app • crimivextech116@gmail.com • 0724252422 / 0141885747 • Educational draft. Verify facts, references, permissions and legal matters before release.</div>
           </section>
           </div>
           <p className="mt-3 text-[10px] text-slate-500">Draft proof only. No image, ISBN, barcode, endorsement or publication approval is fabricated.</p>
