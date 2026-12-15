@@ -29,6 +29,8 @@ const getGenAI = () => {
 
 import { tinyfishRouter } from "./tinyfish";
 
+app.use("/api/tinyfish", tinyfishRouter);
+
 // --- API Endpoints ---
 
 // Health Check
