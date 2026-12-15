@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Image as ImageIcon, Printer, ShieldCheck } from 'lucide-react';
 
 type BookDetails = {
@@ -27,6 +27,32 @@ const checks = [
 ];
 
 export const PublisherView: React.FC = () => {
+  const [authenticated, setAuthenticated] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/session', { credentials: 'same-origin' })
+      .then(response => response.ok ? response.json() : { authenticated: false })
+      .then(data => { if (active) setAuthenticated(data.authenticated === true); })
+      .catch(() => { if (active) setAuthenticated(false); })
+      .finally(() => { if (active) setCheckingSession(false); });
+    return () => { active = false; };
+  }, []);
+  const signIn = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setSigningIn(true); setAuthError('');
+    try {
+      const response = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ email, password }) });
+      const data = await response.json();
+      if (!response.ok || data.authenticated !== true) throw new Error(data.error || 'Sign-in failed.');
+      setAuthenticated(true); setPassword('');
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Sign-in unavailable. Check server configuration.');
+    } finally { setSigningIn(false); }
+  };
   const [book, setBook] = useState<BookDetails>(() => {
     try { const saved = localStorage.getItem('crimivex-publisher-draft-v1'); return saved ? { ...initialBook, ...JSON.parse(saved) } : initialBook; }
     catch { return initialBook; }
@@ -62,6 +88,19 @@ export const PublisherView: React.FC = () => {
       : 'Print dialog opened for a clearly marked DRAFT proof. Publication remains blocked until all gates are evidenced and independently reviewed.');
     window.print();
   };
+
+  if (checkingSession) return <div className="mx-auto max-w-lg rounded border border-slate-200 bg-white p-6 text-sm text-slate-700">Checking secure Publisher access…</div>;
+  if (!authenticated) return <div className="mx-auto max-w-lg space-y-4 rounded border border-slate-200 bg-white p-6 text-slate-900">
+    <div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center border border-[#D4AF37] bg-[#172B3D] text-[#D4AF37]"><ShieldCheck /></div><div><p className="text-[10px] font-black tracking-widest text-[#009EDB]">CRIMIVEX TECHNOLOGY</p><h2 className="text-xl font-black">Publisher administrator sign-in</h2></div></div>
+    <p className="text-sm leading-6 text-slate-600">The Publisher editor is restricted to the configured CRIMIVEX administrator account. The public role selector does not grant access.</p>
+    <form onSubmit={signIn} className="space-y-3">
+      <label className="block text-xs font-bold text-slate-600">Administrator email<input type="email" required autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} className="mt-1 w-full border border-slate-300 p-3 text-sm" /></label>
+      <label className="block text-xs font-bold text-slate-600">Password<input type="password" required autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1 w-full border border-slate-300 p-3 text-sm" /></label>
+      {authError && <p role="alert" className="text-xs text-red-700">{authError}</p>}
+      <button disabled={signingIn} className="w-full bg-[#009EDB] px-4 py-3 text-sm font-bold text-white disabled:opacity-60">{signingIn ? 'Signing in…' : 'Sign in to Publisher'}</button>
+    </form>
+    <p className="text-xs leading-5 text-amber-800">If administrator credentials and CRIMIVEX_SESSION_SECRET are not configured on the server, access remains unavailable. Do not place passwords or secrets in frontend code.</p>
+  </div>;
 
   return <div className="space-y-7">
     <header className="rounded-sm bg-[#172B3D] p-5 text-white sm:p-7">
