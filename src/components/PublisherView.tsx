@@ -103,15 +103,25 @@ export const PublisherView: React.FC = () => {
   </div>;
 
   return <div className="space-y-7">
-    <header className="rounded-sm bg-[#172B3D] p-5 text-white sm:p-7">
-      <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center border border-[#D4AF37] text-[#D4AF37]"><BookOpen /></div>
-        <div><p className="text-[10px] font-black tracking-[.2em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY • PUBLISHING</p><h1 className="text-2xl font-black sm:text-3xl">CRIMIVEX Publisher</h1></div>
+    <header className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#10283B] p-5 text-white shadow-xl sm:p-8">
+      <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-[#D4AF37]/20" />
+      <div className="pointer-events-none absolute -right-2 -top-7 h-44 w-44 rounded-full border border-[#009EDB]/30" />
+      <div className="relative flex flex-wrap items-start justify-between gap-5">
+        <div className="flex items-center gap-4">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-[#D4AF37] bg-white/5 text-[#D4AF37] shadow-inner"><BookOpen size={27} /></div>
+          <div><p className="text-[10px] font-black tracking-[.22em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY · ACADEMIC PUBLISHING</p><h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">CRIMIVEX Publisher</h1><p className="mt-1 text-xs text-slate-300">A disciplined workspace for responsible publishing</p></div>
+        </div>
+        <span className="rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-[#F5D978]">EDITORIAL WORKSPACE</span>
       </div>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Prepare textbook manuscripts, covers, back pages and publication review records. Drafts are saved in this browser only.</p>
+      <div className="relative mt-6 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
+        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Current document</p><p className="mt-1 text-sm font-semibold">Textbook manuscript</p></div>
+        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Working status</p><p className="mt-1 text-sm font-semibold text-[#F5D978]">Draft · Not approved</p></div>
+        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Draft storage</p><p className="mt-1 text-sm font-semibold">This browser only</p></div>
+      </div>
     </header>
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.85fr)]">
-      <section className="space-y-4 rounded border border-slate-200 bg-white p-4 sm:p-5">
-        <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><h2 className="text-lg font-bold text-slate-900">Textbook details</h2></div>
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
+      <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><div><h2 className="text-lg font-bold text-slate-900">Textbook details</h2><p className="mt-1 text-xs text-slate-500">Build the title page, book description and structured learning content.</p></div></div>
         <div className="grid gap-4 sm:grid-cols-2">
           {field('Main title','title')}{field('Subtitle','subtitle')}{field('Subject / series','subject')}{field('Author(s)','author')}{field('Edition','edition')}{field('Publication year','year')}{field('Language','language')}
         </div>
@@ -123,9 +133,9 @@ export const PublisherView: React.FC = () => {
         <p className="text-xs leading-5 text-slate-500">Use the manuscript editor and print a review draft to PDF through your browser. This is a text-based proof, not a fully typeset or illustrated textbook. Add citations as you write and maintain a permissions record for every third-party asset.</p>
         <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
       </section>
-      <section className="space-y-4">
-        <div className="rounded border border-slate-200 bg-white p-4">
-          <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Cover and back-page preview</h2></div>
+      <section className="space-y-5 xl:sticky xl:top-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><div><h2 className="font-bold text-slate-900">Cover and back-page preview</h2><p className="mt-1 text-xs text-slate-500">Live layout preview · front and back covers</p></div></div>
           <div id="publisher-print-document" className="space-y-5">
           <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
             <article className="publisher-cover-front flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
@@ -167,7 +177,7 @@ export const PublisherView: React.FC = () => {
           <p className="mt-3 text-[10px] text-slate-500">Draft proof only. No image, ISBN, barcode, endorsement or publication approval is fabricated.</p>
         </div>
         <div className="rounded border border-slate-200 bg-white p-4">
-          <div className="flex items-center gap-2"><ClipboardCheck className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Mandatory publication gates</h2></div>
+          <div className="flex items-center gap-2"><ClipboardCheck className="text-[#009EDB]"/><div><h2 className="font-bold text-slate-900">Publication quality gates</h2><p className="mt-1 text-xs text-slate-500">Ten required checks before a work can be considered for release.</p></div></div>
           <p className="my-2 text-xs leading-5 text-slate-600">Each gate requires a tick and a written evidence note. This is still a self-reported record, not independent verification or legal clearance.</p>
           <div className="space-y-3">{checks.map((item,i)=><div key={item} className="rounded border border-slate-200 p-3">
             <label className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-slate-700"><input type="checkbox" checked={approvedChecks[i]} onChange={e=>mark(i,e.target.checked)} className="mt-1 accent-[#009EDB]"/><span className="font-semibold">{item}</span></label>
@@ -178,11 +188,11 @@ export const PublisherView: React.FC = () => {
           <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-xs font-bold">
             {passed ? <><CheckCircle2 className="text-green-700"/> All gates have notes; independent human approval and source verification are still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter((v,i)=>v && evidenceNotes[i].trim().length>=12).length}/{checks.length} gates evidenced.</>}
           </div>
-          <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#009EDB] px-4 py-3 text-sm font-bold text-white hover:bg-sky-700"><Printer size={16}/> Print draft / Save as PDF</button>
+          <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#009EDB] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-[#009EDB] focus:ring-offset-2"><Printer size={16}/> Print draft / Save as PDF</button>
           {notice && <p role="status" className="mt-3 text-xs text-slate-600">{notice}</p>}
         </div>
       </section>
     </div>
-    <div className="rounded border border-amber-300 bg-amber-50 p-4 text-xs leading-5 text-amber-950"><strong>Current limitation:</strong> This is a local draft workspace. Secure multi-user storage, reviewer signatures, automated rights clearance, ISBN assignment and public release are not implemented.</div>
+    <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-5 text-amber-950"><strong>Current limitation:</strong> This is a local draft workspace. Secure multi-user storage, reviewer signatures, automated rights clearance, ISBN assignment and public release are not implemented.</div>
   </div>;
 };
