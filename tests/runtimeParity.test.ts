@@ -84,13 +84,13 @@ test('consolidated admin and AI dispatchers preserve endpoint method guards', as
 
 test('learner account registration collects only minimum account details and does not grant financial aid', async () => {
   const source = await readFile(new URL('../src/components/LearnerAccessModal.tsx', import.meta.url), 'utf8');
-  assert.match(source, /authClient\\.signUp\\.email/);
-  assert.match(source, /authClient\\.signIn\\.email/);
-  assert.match(source, /name: name\\.trim\\(\\)/);
-  assert.match(source, /email: normalizedEmail/);
-  assert.match(source, /privacyAccepted/);
+  assert.ok(source.includes('authClient.signUp.email'));
+  assert.ok(source.includes('authClient.signIn.email'));
+  assert.ok(source.includes('name: name.trim()'));
+  assert.ok(source.includes('email: normalizedEmail'));
+  assert.ok(source.includes('privacyAccepted'));
   assert.doesNotMatch(source, /National ID|Passport number|Financial category|<select/i);
-  assert.match(source, /does not automatically enrol you in a paid course, approve financial assistance or issue a certificate/i);
+  assert.ok(source.includes('does not automatically enrol you in a paid course, approve financial assistance or issue a certificate'));
 });
 
 
