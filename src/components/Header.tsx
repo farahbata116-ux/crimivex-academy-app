@@ -23,7 +23,8 @@ import {
   Sun,
   Moon,
   Smartphone,
-  Monitor
+  Monitor,
+  Bot
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -70,6 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
+    { id: 'tinyfish-dashboard', label: 'CRIMIVEX TinyFish', icon: <Bot className="w-4 h-4" />, badge: 'Technology' },
     { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
   ];
 
