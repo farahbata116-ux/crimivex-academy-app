@@ -27,6 +27,8 @@ const getGenAI = () => {
   });
 };
 
+import { tinyfishRouter } from "./tinyfish";
+
 // --- API Endpoints ---
 
 // Health Check
@@ -223,6 +225,8 @@ Provide an authoritative, detailed educational answer with:
     res.status(500).json({ error: err.message || "Failed to get response from AI Professor." });
   }
 });
+
+app.use("/api/tinyfish", tinyfishRouter);
 
 // Start Server & Vite Integration
 async function startServer() {
