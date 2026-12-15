@@ -1,17 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Image as ImageIcon, Printer, ShieldCheck } from 'lucide-react';
 
+const documentTypes = ["Memo / Internal Memorandum","Official Letter / Correspondence","Policy / Standard Operating Procedure","Report / Research Report","Textbook","Handbook / Field Guide","Literature Book / Creative Writing","Academic Essay / Literature Review","Research Proposal","Project Proposal / Business Plan","Training Manual / Course Module","Workbook / Student Study Guide","Case Study / Case File (fictional or anonymised)","Newsletter / Magazine","Speech / Presentation Script","Public Notice / Announcement","Certificate / Award Text","Other Document"];
+
 type BookDetails = {
   title: string; subtitle: string; subject: string; author: string; edition: string; year: string;
   description: string; audience: string; outcomes: string; biography: string; language: string; manuscript: string;
 };
 const initialBook: BookDetails = {
-  title: 'Textbook title', subtitle: 'A clear academic subtitle describing the subject',
+  title: 'Document title', subtitle: 'A clear subtitle describing the document purpose',
   subject: 'FORENSIC SCIENCE', author: 'Farah Abdi Hassan', edition: 'First edition', year: String(new Date().getFullYear()),
-  description: 'Describe the subject, scope, educational purpose and limits of this textbook.',
-  audience: 'Students and independent learners studying the subject.',
+  description: 'Describe the purpose, scope, intended use and limits of this document.',
+  audience: 'Intended readers, recipients or users of this document.',
   outcomes: 'Explain core principles and terminology\nAnalyse relevant examples and case studies\nApply ethical and evidence-based reasoning',
-  biography: "Farah Abdi Hassan is a Kenyan independent criminology and forensic science researcher, educational content developer, and founder of CRIMIVEX Academy, an independent educational initiative focused on forensic science and criminal investigation. His research interests include criminology, criminal justice, criminal investigation, forensic science, digital forensics, crime prevention, cybersecurity, cybercrime, threat intelligence, fraud detection, open-source intelligence (OSINT), and evidence analysis. He develops accessible, structured educational resources that promote critical thinking, ethical investigation, evidence-based learning, and responsible use of emerging technologies. His academic background includes studies in Criminology and Criminal Justice, alongside additional professional learning in digital forensics, cybersecurity, and related fields. He communicates in English, Kiswahili, Somali, and Arabic.", language: 'English', manuscript: '# Textbook manuscript\n\n## Module overview\nDescribe the scope, prerequisites and relevance.\n\n## Learning outcomes\nList measurable outcomes.\n\n## Key concepts and definitions\nExplain terms accurately and cite authoritative sources.\n\n## Teaching content\nDevelop the topic in a logical sequence with examples.\n\n## Applied example / fictional case study\nUse fictional or properly anonymised examples. State limitations.\n\n## Figures and tables register\nList each figure/table, creator, source and reuse licence.\n\n## Knowledge check\nWrite questions and explain the rationale for correct answers.\n\n## Further reading and references\nUse a consistent citation style and verify every source.'
+  biography: "Farah Abdi Hassan is a Kenyan independent criminology and forensic science researcher, educational content developer, and founder of CRIMIVEX Academy, an independent educational initiative focused on forensic science and criminal investigation. His research interests include criminology, criminal justice, criminal investigation, forensic science, digital forensics, crime prevention, cybersecurity, cybercrime, threat intelligence, fraud detection, open-source intelligence (OSINT), and evidence analysis. He develops accessible, structured educational resources that promote critical thinking, ethical investigation, evidence-based learning, and responsible use of emerging technologies. His academic background includes studies in Criminology and Criminal Justice, alongside additional professional learning in digital forensics, cybersecurity, and related fields. He communicates in English, Kiswahili, Somali, and Arabic.", language: 'English', manuscript: '# Document manuscript\n\n## Module overview\nDescribe the scope, prerequisites and relevance.\n\n## Learning outcomes\nList measurable outcomes.\n\n## Key concepts and definitions\nExplain terms accurately and cite authoritative sources.\n\n## Teaching content\nDevelop the topic in a logical sequence with examples.\n\n## Applied example / fictional case study\nUse fictional or properly anonymised examples. State limitations.\n\n## Figures and tables register\nList each figure/table, creator, source and reuse licence.\n\n## Knowledge check\nWrite questions and explain the rationale for correct answers.\n\n## Further reading and references\nUse a consistent citation style and verify every source.'
 };
 const checks = [
   'Author identities, roles and permissions confirmed',
@@ -27,6 +29,8 @@ const checks = [
 ];
 
 export const PublisherView: React.FC = () => {
+  const [documentType, setDocumentType] = useState<string>(() => { try { return localStorage.getItem('crimivex-publisher-type-v1') || 'Textbook'; } catch { return 'Textbook'; } });
+  const changeDocumentType = (value: string) => { setDocumentType(value); try { localStorage.setItem('crimivex-publisher-type-v1', value); } catch { /* storage may be unavailable */ } };
   const [authenticated, setAuthenticated] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
@@ -114,7 +118,7 @@ export const PublisherView: React.FC = () => {
         <span className="rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-3 py-1.5 text-[10px] font-bold tracking-wide text-[#F5D978]">EDITORIAL WORKSPACE</span>
       </div>
       <div className="relative mt-6 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
-        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Current document</p><p className="mt-1 text-sm font-semibold">Textbook manuscript</p></div>
+        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Current document</p><p className="mt-1 text-sm font-semibold">{documentType}</p></div>
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Working status</p><p className="mt-1 text-sm font-semibold text-[#F5D978]">Draft · Not approved</p></div>
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Draft storage</p><p className="mt-1 text-sm font-semibold">This browser only</p></div>
       </div>
@@ -122,16 +126,17 @@ export const PublisherView: React.FC = () => {
     </header>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
       <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><div><h2 className="text-lg font-bold text-slate-900">Textbook details</h2><p className="mt-1 text-xs text-slate-500">Build the title page, book description and structured learning content.</p></div></div>
+        <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><div><h2 className="text-lg font-bold text-slate-900">Document workspace</h2><p className="mt-1 text-xs text-slate-500">Create CRIMIVEX-branded professional documents, publications and manuscripts.</p></div></div>
+        <label className="block space-y-1.5"><span className="text-xs font-bold uppercase tracking-wider text-slate-600">Document type</span><select value={documentType} onChange={e=>changeDocumentType(e.target.value)} className="w-full border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none">{documentTypes.map(type=><option key={type} value={type}>{type}</option>)}</select></label>
         <div className="grid gap-4 sm:grid-cols-2">
           {field('Main title','title')}{field('Subtitle','subtitle')}{field('Subject / series','subject')}{field('Author(s)','author')}{field('Edition','edition')}{field('Publication year','year')}{field('Language','language')}
         </div>
-        {field('About this textbook','description',true)}
+        {field('About this document','description',true)}
         {field('Intended audience','audience',true)}
         {field('Learning outcomes (one per line)','outcomes',true)}
         {field('Author biography (verified only)','biography',true)}
-        {field('Textbook manuscript (structured draft)','manuscript',true)}
-        <p className="text-xs leading-5 text-slate-500">Use the manuscript editor and print a review draft to PDF through your browser. This is a text-based proof, not a fully typeset or illustrated textbook. Add citations as you write and maintain a permissions record for every third-party asset.</p>
+        {field('Document content / manuscript (structured draft)','manuscript',true)}
+        <p className="text-xs leading-5 text-slate-500">Use the manuscript editor and print a review draft to PDF through your browser. This is a text-based proof, not a fully typeset or illustrated final publication. Add citations as you write and maintain a permissions record for every third-party asset.</p>
         <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
       </section>
       <section className="space-y-5 xl:sticky xl:top-4">
@@ -149,7 +154,7 @@ export const PublisherView: React.FC = () => {
               <p className="mt-1 text-[9px] text-[#D4AF37]">{book.edition} • {book.year}</p>
             </article>
             <article className="publisher-cover-back flex min-h-[340px] flex-col border border-slate-200 bg-[#F3F4F6] p-4 text-slate-800">
-              <h3 className="text-sm font-black text-[#142D43]">ABOUT THIS TEXTBOOK</h3>
+              <h3 className="text-sm font-black text-[#142D43]">ABOUT THIS DOCUMENT</h3>
               <p className="mt-2 text-[10px] leading-4">{book.description}</p>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHAT YOU WILL LEARN</h4>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[9px] leading-4">{book.outcomes.split('\n').filter(Boolean).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
@@ -161,7 +166,7 @@ export const PublisherView: React.FC = () => {
           <section className="publisher-print-manuscript hidden border border-slate-300 bg-white p-6 text-slate-900">
             <div className="mb-5 border-b-2 border-[#009EDB] pb-3">
               <p className="text-xs font-black tracking-widest text-[#009EDB]">CRIMIVEX PUBLISHER • REVIEW DRAFT</p>
-              <h1 className="mt-2 text-2xl font-black">{book.title || 'Untitled textbook'}</h1>
+              <h1 className="mt-2 text-2xl font-black">{book.title || 'Untitled document'}</h1>
               <p className="mt-1 text-sm">{book.subtitle}</p>
               <p className="mt-2 text-xs">Author: {book.author || 'Not supplied'} • {book.edition} • {book.year} • {book.language}</p>
             </div>
