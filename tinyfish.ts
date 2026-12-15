@@ -30,7 +30,19 @@ tinyfishRouter.get("/status", (_req, res) => {
   });
 });
 
-tinyfishRouter.post("/runs", async (req, res) => {
+// Per-IP guardrail against accidental/public credit consumption; not a replacement for login authorization.
+const runStarts = new Map<string, number[]>();
+const startRunLimiter = (req: any, res: any, next: any) => {
+  const now = Date.now();
+  const key = String(req.ip || req.socket?.remoteAddress || "unknown");
+  const recent = (runStarts.get(key) || []).filter((stamp) => now - stamp < 60 * 60 * 1000);
+  if (recent.length >= 5) return res.status(429).json({ error: "This network has reached the hourly automation limit. Try again later." });
+  recent.push(now);
+  runStarts.set(key, recent);
+  next();
+};
+
+tinyfishRouter.post("/runs", startRunLimiter, async (req, res) => {
   const apiKey = getApiKey();
   if (!apiKey) return res.status(503).json({
     error: "TinyFish is not configured. Add TINYFISH_API_KEY to server-side environment secrets."
