@@ -319,14 +319,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       </div>
 
                       {/* PDF Download Handout Button */}
-                      <button 
-                        onClick={() => alert(`Downloading PDF Handout: ${activeLesson.title}.pdf`)}
-                        className="bg-zinc-900 border border-white/20 hover:border-red-600 text-zinc-200 hover:text-white text-xs font-mono font-bold uppercase px-4 py-2 flex items-center space-x-2 transition"
-                      >
-                        <FileText className="w-4 h-4 text-red-500" />
-                        <span>DOWNLOAD PDF MATERIAL</span>
-                        <Download className="w-3.5 h-3.5 text-zinc-400" />
-                      </button>
+                      <div className="bg-zinc-900 border border-amber-500/40 text-amber-200 text-xs font-mono font-bold uppercase px-4 py-2 flex items-center space-x-2" role="status" aria-live="polite">
+                        <FileText className="w-4 h-4 text-amber-400" />
+                        <span>Illustrated textbook PDF — publication pending</span>
+                      </div>
                     </div>
 
                     {/* PDF Document Preview Box */}
@@ -336,12 +332,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           PDF
                         </div>
                         <div>
-                          <span className="text-white font-bold block">{activeLesson.title} - Official Handout.pdf</span>
-                          <span className="text-zinc-500 text-[10px] uppercase">Format: Vector PDF Notes • 2.4 MB • Text-Only Reading</span>
+                          <span className="text-white font-bold block">{activeLesson.title} — study notes preview</span>
+                          <span className="text-zinc-500 text-[10px] uppercase">Current format: on-screen text notes. A finished illustrated PDF is not available yet.</span>
                         </div>
                       </div>
-                      <span className="text-emerald-400 font-bold text-[10px] uppercase bg-emerald-950/60 border border-emerald-600/30 px-2 py-1">
-                        VERIFIED ACADEMY HANDOUT
+                      <span className="text-amber-300 font-bold text-[10px] uppercase bg-amber-950/40 border border-amber-600/30 px-2 py-1">
+                        TEXT NOTES — NOT A PUBLISHED PDF
                       </span>
                     </div>
                   </div>
