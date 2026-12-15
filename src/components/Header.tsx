@@ -18,6 +18,7 @@ import {
   UserCheck,
   UserCog,
   BookOpen,
+  FileText,
   Newspaper,
   Lock,
   Sun,
@@ -71,6 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
     { id: 'tinyfish-dashboard', label: 'CRIMIVEX TinyFish', icon: <Bot className="w-4 h-4" />, badge: 'Technology' },
+    { id: 'publisher', label: 'CRIMIVEX Publisher', icon: <FileText className="w-4 h-4" />, badge: 'Editorial' },
     { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
   ];
 
@@ -239,7 +241,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Navigation Tabs Bar */}
       <div className="bg-white px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
-          {tabs.map((tab) => {
+          {tabs.filter(tab => tab.id !== 'publisher' || userRole === 'instructor' || userRole === 'admin').map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
