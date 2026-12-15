@@ -82,12 +82,15 @@ test('consolidated admin and AI dispatchers preserve endpoint method guards', as
 });
 
 
-test('learner access UI does not collect new-registration or financial-category data while sign-up is paused', async () => {
+test('learner account registration collects minimum details and does not grant financial aid', async () => {
   const source = await readFile(new URL('../src/components/LearnerAccessModal.tsx', import.meta.url), 'utf8');
-  assert.match(source, /New learner registration is temporarily paused/i);
-  assert.match(source, /authClient\.signIn\.email/);
-  assert.doesNotMatch(source, /authClient\.signUp/);
-  assert.doesNotMatch(source, /Financial category|Create learner account|<select/i);
+  assert.ok(source.includes('authClient.signUp.email'));
+  assert.ok(source.includes('authClient.signIn.email'));
+  assert.ok(source.includes('name: name.trim()'));
+  assert.ok(source.includes('email: normalizedEmail'));
+  assert.ok(source.includes('privacyAccepted'));
+  assert.doesNotMatch(source, /name=["'](?:nationalId|passportNumber|financialCategory)["']|Financial category|<select/i);
+  assert.ok(source.includes('does not automatically enrol you in a paid course, approve financial assistance or issue a certificate'));
 });
 
 
@@ -104,7 +107,7 @@ test('authenticated learner endpoints reject anonymous requests without caching 
     };
     await handler({ method: 'GET', headers: {} }, response);
     assert.equal(response.statusCode, 401);
-    assert.equal(response.headers['Cache-Control'], 'no-store');
+    assert.match(response.headers['Cache-Control'] || '', /no-store/);
     assert.equal(response.headers['X-Content-Type-Options'], 'nosniff');
   }
 });
