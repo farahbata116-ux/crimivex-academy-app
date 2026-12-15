@@ -1,0 +1,113 @@
+import React, { useMemo, useState } from 'react';
+import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Image as ImageIcon, Printer, ShieldCheck } from 'lucide-react';
+
+type BookDetails = {
+  title: string; subtitle: string; subject: string; author: string; edition: string; year: string;
+  description: string; audience: string; outcomes: string; biography: string; language: string;
+};
+const initialBook: BookDetails = {
+  title: 'Textbook title', subtitle: 'A clear academic subtitle describing the subject',
+  subject: 'FORENSIC SCIENCE', author: '', edition: 'First edition', year: String(new Date().getFullYear()),
+  description: 'Describe the subject, scope, educational purpose and limits of this textbook.',
+  audience: 'Students and independent learners studying the subject.',
+  outcomes: 'Explain core principles and terminology\nAnalyse relevant examples and case studies\nApply ethical and evidence-based reasoning',
+  biography: 'Add a short, verified author biography and accurate contributor role.', language: 'English'
+};
+const checks = [
+  'Author identities, roles and permissions confirmed',
+  'Originality and plagiarism review completed',
+  'Academic accuracy, learning outcomes and editorial review passed',
+  'All citations and references verified',
+  'Copyright and licences cleared for every asset',
+  'Privacy, consent, anonymisation and metadata review passed',
+  'Applicable legal and regulatory review completed',
+  'Images, accessibility and layout reviewed',
+  'Assessment integrity and answer-key access checked',
+  'Final proof inspected; edition and publication record completed'
+];
+
+export const PublisherView: React.FC = () => {
+  const [book, setBook] = useState<BookDetails>(() => {
+    try { const saved = localStorage.getItem('crimivex-publisher-draft-v1'); return saved ? { ...initialBook, ...JSON.parse(saved) } : initialBook; }
+    catch { return initialBook; }
+  });
+  const [approvedChecks, setApprovedChecks] = useState<boolean[]>(checks.map(() => false));
+  const [notice, setNotice] = useState('');
+  const passed = useMemo(() => approvedChecks.every(Boolean), [approvedChecks]);
+  const update = (key: keyof BookDetails, value: string) => {
+    const next = { ...book, [key]: value }; setBook(next);
+    try { localStorage.setItem('crimivex-publisher-draft-v1', JSON.stringify(next)); } catch { /* local storage may be unavailable */ }
+  };
+  const mark = (index: number, value: boolean) => setApprovedChecks(prev => prev.map((item, i) => i === index ? value : item));
+  const field = (label: string, key: keyof BookDetails, multiline = false) => (
+    <label className="block space-y-1.5">
+      <span className="text-xs font-bold uppercase tracking-wider text-slate-600">{label}</span>
+      {multiline ? <textarea value={book[key]} onChange={e => update(key, e.target.value)} rows={4} className="w-full border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none" /> :
+      <input value={book[key]} onChange={e => update(key, e.target.value)} className="w-full border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none" />}
+    </label>
+  );
+  const printProof = () => {
+    if (!passed) { setNotice('Publication is blocked. Complete and verify every applicable review gate first.'); return; }
+    setNotice('Print dialog opened. Choose Save as PDF. This creates a cover proof, not a public release.');
+    window.print();
+  };
+
+  return <div className="space-y-7">
+    <header className="rounded-sm bg-[#172B3D] p-5 text-white sm:p-7">
+      <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center border border-[#D4AF37] text-[#D4AF37]"><BookOpen /></div>
+        <div><p className="text-[10px] font-black tracking-[.2em] text-[#D4AF37]">CRIMIVEX TECHNOLOGY • PUBLISHING</p><h1 className="text-2xl font-black sm:text-3xl">CRIMIVEX Publisher</h1></div>
+      </div>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Prepare textbook covers, back pages and publication review records. Drafts are saved in this browser only.</p>
+    </header>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.85fr)]">
+      <section className="space-y-4 rounded border border-slate-200 bg-white p-4 sm:p-5">
+        <div className="flex items-center gap-2"><FileText className="text-[#009EDB]"/><h2 className="text-lg font-bold text-slate-900">Textbook details</h2></div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field('Main title','title')}{field('Subtitle','subtitle')}{field('Subject / series','subject')}{field('Author(s)','author')}{field('Edition','edition')}{field('Publication year','year')}{field('Language','language')}
+        </div>
+        {field('About this textbook','description',true)}
+        {field('Intended audience','audience',true)}
+        {field('Learning outcomes (one per line)','outcomes',true)}
+        {field('Author biography (verified only)','biography',true)}
+        <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
+      </section>
+      <section className="space-y-4">
+        <div className="rounded border border-slate-200 bg-white p-4">
+          <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Cover and back-page preview</h2></div>
+          <div className="grid grid-cols-2 gap-3">
+            <article className="flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
+              <div className="border-b border-[#D4AF37] pb-2 text-[10px] font-black tracking-widest">CRIMIVEX <span className="text-[#D4AF37]">PUBLISHER</span></div>
+              <p className="mt-5 text-[9px] font-bold tracking-widest text-[#D4AF37]">{book.subject || 'ACADEMIC TEXTBOOK'}</p>
+              <h3 className="mt-2 break-words text-xl font-black leading-tight">{book.title}</h3>
+              <p className="mt-2 text-xs text-slate-200">{book.subtitle}</p>
+              <div className="my-5 grid flex-1 place-items-center border border-dashed border-slate-500 bg-slate-800/50 p-3 text-center text-[10px] text-slate-300">Insert a rights-cleared subject image</div>
+              <p className="text-xs font-bold">{book.author || 'Author name'}</p>
+              <p className="mt-1 text-[9px] text-[#D4AF37]">{book.edition} • {book.year}</p>
+            </article>
+            <article className="flex min-h-[340px] flex-col border border-slate-200 bg-[#F3F4F6] p-4 text-slate-800">
+              <h3 className="text-sm font-black text-[#142D43]">ABOUT THIS TEXTBOOK</h3>
+              <p className="mt-2 text-[10px] leading-4">{book.description}</p>
+              <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHAT YOU WILL LEARN</h4>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[9px] leading-4">{book.outcomes.split('\n').filter(Boolean).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
+              <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHO THIS BOOK IS FOR</h4><p className="mt-1 text-[9px] leading-4">{book.audience}</p>
+              <h4 className="mt-4 text-[10px] font-black text-[#142D43]">ABOUT THE AUTHOR</h4><p className="mt-1 text-[9px] leading-4">{book.biography}</p>
+              <div className="mt-auto border-t border-[#D4AF37] pt-2 text-[9px] font-black text-[#142D43]">CRIMIVEX PUBLISHER</div>
+            </article>
+          </div>
+          <p className="mt-3 text-[10px] text-slate-500">Concept preview. No image, ISBN, barcode or endorsement is fabricated.</p>
+        </div>
+        <div className="rounded border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2"><ClipboardCheck className="text-[#009EDB]"/><h2 className="font-bold text-slate-900">Mandatory publication gates</h2></div>
+          <p className="my-2 text-xs leading-5 text-slate-600">Mark a gate only after the check has actually been completed. These checkboxes are a self-reported checklist, not independent verification.</p>
+          <div className="space-y-2">{checks.map((item,i)=><label key={item} className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-slate-700"><input type="checkbox" checked={approvedChecks[i]} onChange={e=>mark(i,e.target.checked)} className="mt-1 accent-[#009EDB]"/><span>{item}</span></label>)}</div>
+          <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-xs font-bold">
+            {passed ? <><CheckCircle2 className="text-green-700"/> Checklist marked complete; human approval still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter(Boolean).length}/{checks.length} gates marked.</>}
+          </div>
+          <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#009EDB] px-4 py-3 text-sm font-bold text-white hover:bg-sky-700"><Printer size={16}/> Print / Save cover proof</button>
+          {notice && <p role="status" className="mt-3 text-xs text-slate-600">{notice}</p>}
+        </div>
+      </section>
+    </div>
+    <div className="rounded border border-amber-300 bg-amber-50 p-4 text-xs leading-5 text-amber-950"><strong>Current limitation:</strong> This is a local draft workspace. Secure multi-user storage, reviewer signatures, automated rights clearance, ISBN assignment and public release are not implemented.</div>
+  </div>;
+};
