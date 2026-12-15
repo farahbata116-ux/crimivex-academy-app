@@ -3,6 +3,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { verify as verifyAdmin, sign as signAdmin, session as readAdminSession } from "./api/_lib/admin";
 
 dotenv.config();
 
@@ -30,6 +31,32 @@ const getGenAI = () => {
 import { tinyfishRouter } from "./tinyfish";
 
 app.use("/api/tinyfish", tinyfishRouter);
+
+// Administrator session routes used by the AI Studio Express server and local preview.
+app.get("/api/admin/session", (req, res) => {
+  res.setHeader("Cache-Control", "no-store, private");
+  return res.status(200).json({ authenticated: Boolean(readAdminSession(req.headers.cookie || "")) });
+});
+
+app.post("/api/admin/login", async (req, res) => {
+  const { email = "", password = "" } = req.body || {};
+  try {
+    if (typeof email !== "string" || typeof password !== "string" || !await verifyAdmin(email, password)) {
+      return res.status(401).json({ error: "Invalid administrator credentials" });
+    }
+    const token = signAdmin(email.toLowerCase().trim());
+    res.setHeader("Set-Cookie", "crimivex_admin=" + token + "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800");
+    return res.status(200).json({ authenticated: true });
+  } catch (error) {
+    console.error("Administrator sign-in error:", error);
+    return res.status(500).json({ error: "Sign-in unavailable. Check administrator server configuration." });
+  }
+});
+
+app.post("/api/admin/logout", (_req, res) => {
+  res.setHeader("Set-Cookie", "crimivex_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0");
+  return res.status(200).json({ loggedOut: true });
+});
 
 // --- API Endpoints ---
 
