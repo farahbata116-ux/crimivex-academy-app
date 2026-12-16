@@ -31,7 +31,7 @@ Platform Features
 
 Website
 
-"Visit CRIMIVEX Academy" (https://crimivex-academy-website-upgrade.vercel.app/)
+"Visit CRIMIVEX Academy" (https://crimivex-academy-app-hsdq.vercel.app/)
 
 Project Documentation
 
