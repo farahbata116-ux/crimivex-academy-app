@@ -60,7 +60,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
     const verifyUrl = `${window.location.origin}?tab=verify-cert&id=${certificate.certId}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(verifyUrl);
-      alert(`Official Certificate Verification Link copied to clipboard:\n${verifyUrl}`);
+      alert(`Certificate registry status link copied to clipboard:\n${verifyUrl}`);
     } else {
       alert(`Certificate Verification ID: ${certificate.certId}`);
     }
@@ -124,7 +124,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           {/* Student & Course Details Body */}
           <div className="text-center space-y-4 py-4 bg-zinc-950/70 border border-slate-800 p-6">
             <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">
-              THIS CERTIFICATE IS OFFICIALLY PRESENTED TO
+              UNREGISTERED DRAFT RECORD FOR
             </span>
 
             <h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tight border-b-2 border-cyan-400 inline-block pb-1 px-4">
@@ -132,7 +132,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </h3>
 
             <p className="text-xs font-mono text-slate-300 uppercase tracking-widest max-w-lg mx-auto pt-2">
-              FOR SUCCESSFUL COMPLETION OF ALL ACADEMIC LECTURE READINGS, QUIZZES, AND ASSIGNMENT ASSESSMENTS FOR
+              DRAFT COURSE REFERENCE — COMPLETION HAS NOT BEEN VERIFIED FOR
             </p>
 
             <h4 className="text-lg md:text-2xl font-black text-cyan-300 uppercase tracking-wide max-w-2xl mx-auto leading-tight">
@@ -156,7 +156,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             </div>
             <div>
               <span className="text-slate-400 text-[9px] block uppercase">STATUS</span>
-              <span className="text-emerald-400 font-bold uppercase">{certificate.status}</span>
+              <span className={`font-bold uppercase ${certificate.status === 'Unregistered' ? 'text-amber-300' : certificate.status === 'Valid' ? 'text-emerald-400' : 'text-red-400'}`}>{certificate.status}</span>
             </div>
           </div>
 
