@@ -1,0 +1,51 @@
+name: CRIMIVEX Deploy quality gate
+
+on:
+  pull_request:
+    paths:
+      - 'products/crimivex-deploy/**'
+      - '.github/workflows/crimivex-deploy.yml'
+  push:
+    branches:
+      - product/crimivex-deploy-control-plane
+    paths:
+      - 'products/crimivex-deploy/**'
+      - '.github/workflows/crimivex-deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crimivex-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check products/crimivex-deploy/app.js
+          node --check products/crimivex-deploy/api/server.mjs
+          node --check products/crimivex-deploy/api/auth.mjs
+          node --check products/crimivex-deploy/api/store.mjs
+          node --check products/crimivex-deploy/api/build-policy.mjs
+      - name: Run dashboard smoke tests
+        run: node --test products/crimivex-deploy/tests/*.test.mjs
+      - name: Run backend security tests
+        run: node --test products/crimivex-deploy/api/*.test.mjs
+      - name: Validate container build definition
+        run: |
+          docker build --check -f products/crimivex-deploy/Dockerfile products/crimivex-deploy
+      - name: Verify server deployment assets
+        run: |
+          test -s products/crimivex-deploy/Dockerfile
+          test -s products/crimivex-deploy/compose.yaml
+          test -s products/crimivex-deploy/.env.example
+          test -s products/crimivex-deploy/SERVER-FOUNDATION.md
+          test -s products/crimivex-deploy/api/WORKER_SECURITY.md
+          test -s products/crimivex-deploy/database/002_build_pipeline.sql
