@@ -7,7 +7,6 @@ import {
   Share2, 
   CheckCircle2, 
   X, 
-  QrCode,
   ExternalLink
 } from 'lucide-react';
 import { CertificateRecord } from '../types';
@@ -45,7 +44,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
       modulesCompleted: certificate.modulesCompleted,
       verificationHash: certificate.verificationHash,
       status: certificate.status,
-      legalDisclaimer: "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+      legalDisclaimer: certificate.status === 'Unregistered' ? "UNREGISTERED DRAFT ONLY. This document is not an issued or verified certificate and does not establish course completion." : "Certificate of Completion issued by CRIMIVEX Academy. This certificate does not represent a government-accredited degree or diploma."
     };
     
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(certJson, null, 2));
@@ -75,7 +74,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
         <div className="flex items-center justify-between border-b border-cyan-500/30 pb-4">
           <div className="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest">
             <ShieldCheck className="w-4 h-4" />
-            <span>OFFICIAL CRIMIVEX ACADEMY CREDENTIAL DOCUMENT</span>
+            <span>CRIMIVEX ACADEMY CERTIFICATE RECORD</span>
           </div>
 
           <button
@@ -148,7 +147,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               <span className="text-white font-bold">{certificate.courseCode}</span>
             </div>
             <div>
-              <span className="text-slate-400 text-[9px] block uppercase">DATE ISSUED</span>
+              <span className="text-slate-400 text-[9px] block uppercase">DRAFT CREATED</span>
               <span className="text-white font-bold">{certificate.issueDate}</span>
             </div>
             <div>
@@ -166,15 +165,10 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             
             {/* Left: Cryptographic Hash & QR Link */}
             <div className="space-y-2 max-w-xs text-left">
-              <span className="text-slate-400 text-[9px] uppercase block font-bold">VERIFICATION QR & HASH</span>
-              <div className="flex items-center space-x-3 bg-black p-2 border border-slate-800">
-                <div className="w-12 h-12 bg-white p-1 shrink-0 flex items-center justify-center">
-                  <QrCode className="w-10 h-10 text-black" />
-                </div>
-                <div className="text-[9px] text-slate-300 font-mono break-all leading-tight">
-                  <span className="text-cyan-400 font-bold block mb-0.5">SHA-256 HASH:</span>
-                  {certificate.verificationHash.slice(0, 32)}...
-                </div>
+              <span className="text-slate-400 text-[9px] uppercase block font-bold">REGISTRY STATUS</span>
+              <div className="bg-black p-3 border border-amber-500/40 text-amber-300 text-[10px] font-bold leading-relaxed">
+                {certificate.status === 'Unregistered' ? 'UNREGISTERED DRAFT — NOT VERIFIED' : certificate.status.toUpperCase()}
+                <p className="text-slate-400 font-normal mt-1">No live certificate registry or QR verification is connected.</p>
               </div>
             </div>
 
@@ -199,7 +193,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           <div className="pt-4 border-t border-slate-800 text-[9px] font-mono text-slate-400 text-center uppercase tracking-wider space-y-1 leading-normal">
             <p className="font-bold text-slate-300">LEGAL NOTICE & CERTIFICATION MANDATE:</p>
             <p className="max-w-2xl mx-auto text-slate-400">
-              "Certificate of Completion issued by CRIMIVEX Academy. This certificate confirms successful completion of professional training and does not represent a government-accredited degree or diploma unless formally recognized by the relevant authority."
+              {certificate.status === 'Unregistered' ? 'UNREGISTERED DRAFT ONLY. Not evidence of course completion, issuance, accreditation, or verification.' : 'Certificate of Completion issued by CRIMIVEX Academy. This is not a government-accredited degree or diploma.'}
             </p>
           </div>
         </div>
@@ -215,7 +209,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <ExternalLink className="w-4 h-4" />
-              <span>TEST IN PUBLIC REGISTRY</span>
+              <span>CHECK REGISTRY STATUS</span>
             </button>
           )}
 
@@ -233,7 +227,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-slate-200 px-4 py-2.5 flex items-center space-x-2 font-bold uppercase transition"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>DOWNLOAD JSON RECEIPT</span>
+              <span>DOWNLOAD DRAFT JSON</span>
             </button>
 
             <button
