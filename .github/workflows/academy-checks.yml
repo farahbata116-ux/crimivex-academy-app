@@ -5,6 +5,7 @@ on:
     branches:
       - audit/founder-access-publications
       - integration/quality-review-on-backend
+      - fix/vercel-api-runtime-isolation
   pull_request:
     branches:
       - main
