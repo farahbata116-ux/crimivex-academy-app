@@ -123,6 +123,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   const handleToggleCertStatus = (certId: string) => {
     setCertificates(prev => prev.map(c => {
       if (c.certId === certId) {
+        if (c.status === 'Unregistered') return c;
         const nextStatus = c.status === 'Valid' ? 'Revoked' : 'Valid';
         return { ...c, status: nextStatus };
       }
@@ -141,12 +142,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       courseCode: newCertCourse,
       courseTitle: newCertCourseTitle,
       issueDate: new Date().toISOString().split('T')[0],
-      grade: 'Distinction (Score: 95%)',
-      modulesCompleted: 10,
-      verificationHash: `hash-${Math.random().toString(36).substring(2)}${Date.now()}`,
+      grade: 'Not assessed',
+      modulesCompleted: 0,
+      verificationHash: 'NOT_REGISTERED',
       instructorName: 'Farah Abdi Hassan',
       instructorTitle: 'Founder & Lead Instructor',
-      status: 'Valid'
+      status: 'Unregistered'
     };
     setCertificates([newCert, ...certificates]);
     setNewCertStudent('');
@@ -987,10 +988,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Award className="w-5 h-5 text-cyan-400" />
-                <span>OFFICIAL CERTIFICATE GENERATION & VERIFICATION LEDGER</span>
+                <span>CERTIFICATE DRAFTS & LOCAL RECORDS</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Issue, track, validate, or revoke official CRIMIVEX Academy certificates with unique document identification serials.
+                Create local certificate drafts. They are not stored in a secure registry and cannot be represented as issued or verified credentials.
               </p>
             </div>
 
@@ -1069,7 +1070,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
                 >
                   <Award className="w-4 h-4" />
-                  <span>GENERATE & ISSUE VERIFIED CERTIFICATE</span>
+                  <span>CREATE UNREGISTERED DRAFT</span>
                 </button>
               </div>
             </form>
@@ -1084,7 +1085,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <th className="p-4">Student Name</th>
                   <th className="p-4">Badge #</th>
                   <th className="p-4">Course Title</th>
-                  <th className="p-4">Issue Date</th>
+                  <th className="p-4">Draft Created</th>
                   <th className="p-4">Grade</th>
                   <th className="p-4">Status</th>
                   <th className="p-4 text-right">Actions</th>
@@ -1101,25 +1102,26 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <td className="p-4 text-emerald-400 font-bold">{c.grade}</td>
                     <td className="p-4">
                       {c.status === 'Valid' ? (
-                        <span className="bg-emerald-950 text-emerald-400 border border-emerald-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">
-                          VALID
-                        </span>
+                        <span className="bg-emerald-950 text-emerald-400 border border-emerald-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">VALID</span>
+                      ) : c.status === 'Revoked' ? (
+                        <span className="bg-red-950 text-red-400 border border-red-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">REVOKED</span>
                       ) : (
-                        <span className="bg-red-950 text-red-400 border border-red-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">
-                          REVOKED
-                        </span>
+                        <span className="bg-amber-950 text-amber-300 border border-amber-600/30 px-2 py-0.5 text-[10px] uppercase font-bold">UNREGISTERED DRAFT</span>
                       )}
                     </td>
                     <td className="p-4 text-right">
                       <button
+                        disabled={c.status === 'Unregistered'}
                         onClick={() => handleToggleCertStatus(c.certId)}
                         className={`px-3 py-1 text-[10px] font-bold border uppercase transition ${
-                          c.status === 'Valid'
-                            ? 'bg-red-950 text-red-400 border-red-700 hover:bg-red-900'
-                            : 'bg-emerald-950 text-emerald-400 border-emerald-700 hover:bg-emerald-900'
+                          c.status === 'Unregistered'
+                            ? 'bg-zinc-900 text-zinc-500 border-zinc-700 cursor-not-allowed'
+                            : c.status === 'Valid'
+                              ? 'bg-red-950 text-red-400 border-red-700 hover:bg-red-900'
+                              : 'bg-emerald-950 text-emerald-400 border-emerald-700 hover:bg-emerald-900'
                         }`}
                       >
-                        {c.status === 'Valid' ? 'REVOKE CERT' : 'REINSTATE'}
+                        {c.status === 'Unregistered' ? 'REGISTRY REQUIRED' : c.status === 'Valid' ? 'REVOKE CERT' : 'REINSTATE'}
                       </button>
                     </td>
                   </tr>
