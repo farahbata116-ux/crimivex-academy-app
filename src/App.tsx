@@ -54,9 +54,9 @@ export default function App() {
     let active = true;
     const syncRole = async () => {
       try {
-        const sessionResult = await authClient.getSession({});
+        const sessionResult = await authClient.getSession({ query: {} });
         if (!sessionResult.data?.user) { if (active) setUserRole('student'); return; }
-        const tokenResult = await authClient.token({});
+        const tokenResult = await authClient.token({ query: {} });
         const token = tokenResult.data?.token;
         if (!token) { if (active) setUserRole('student'); return; }
         const response = await fetch('/api/academy/me', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
