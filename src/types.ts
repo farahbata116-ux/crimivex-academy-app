@@ -1,4 +1,4 @@
-export type UserRole = 'student' | 'instructor' | 'admin';
+export type UserRole = 'student' | 'instructor' | 'examiner' | 'lab_technician' | 'administrator';
 
 export interface AdmissionApplication {
   id: string;
@@ -48,6 +48,7 @@ export interface CertificateRecord {
 
 export type AcademyTab = 
   | 'home'
+  | 'account-access'
   | 'courses' 
   | 'about'
   | 'admission-aid'
