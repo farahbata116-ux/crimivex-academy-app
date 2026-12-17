@@ -2,7 +2,7 @@ name: CRIMIVEX Academy and Publisher CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/crimivex-publisher-cloud-suite]
   pull_request:
     branches: [main]
   workflow_dispatch:
