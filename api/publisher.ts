@@ -56,7 +56,7 @@ export default async function handler(req: any, res: any) {
       const title = clean(body.title,300), author = clean(body.author_name,200);
       if (!title || !author) return sendError(res,400,'Title and author are required.');
       const type = allowedTypes.has(clean(body.document_type,120)) ? clean(body.document_type,120) : 'Other Document';
-      const year = /^\\d{4}$/.test(clean(body.year,4)) ? clean(body.year,4) : '';
+      const year = /^\d{4}$/.test(clean(body.year,4)) ? clean(body.year,4) : '';
       const outcomes = Array.isArray(body.learning_outcomes) ? body.learning_outcomes.slice(0,100).map((v: unknown)=>clean(v,1000)).filter(Boolean) : [];
       const rows = await sql\`INSERT INTO public.publisher_publications(owner_user_id,title,subtitle,document_type,subject,author_name,edition,publication_year,language,description,audience,learning_outcomes,author_biography,manuscript_markdown,status,metadata)
       VALUES ((SELECT id FROM neon_auth."user" WHERE lower(email)=lower(\${actor.email}) LIMIT 1),\${title},\${clean(body.subtitle,500)},\${type},\${clean(body.subject,200)},\${author},\${clean(body.edition,100)},NULLIF(\${year},'')::integer,\${clean(body.language,80)||'English'},\${clean(body.description,12000)},\${clean(body.audience,8000)},\${JSON.stringify(outcomes)}::jsonb,\${clean(body.biography,12000)},\${clean(body.manuscript,2000000)},'draft',jsonb_build_object('saved_by',\${actor.email}))
