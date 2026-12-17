@@ -13,8 +13,8 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, private");
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+  if (req.method !== "POST" && req.method !== "GET") {
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
   if (!process.env.DATABASE_URL || !process.env.NEON_AUTH_JWKS_URL) {
@@ -29,14 +29,16 @@ export default async function handler(req: any, res: any) {
   const newRole = typeof body.role === "string" ? body.role.trim() : "";
   const reason = typeof body.reason === "string" ? body.reason.trim() : "";
 
-  if (!UUID_PATTERN.test(targetUserId)) {
-    return res.status(400).json({ error: "A valid target user ID is required" });
-  }
-  if (!ALLOWED_ROLES.has(newRole)) {
-    return res.status(400).json({ error: "Select one of the five recognised Academy roles" });
-  }
-  if (reason.length < 4 || reason.length > 500) {
-    return res.status(400).json({ error: "Provide a role-change reason between 4 and 500 characters" });
+  if (req.method === "POST") {
+    if (!UUID_PATTERN.test(targetUserId)) {
+      return res.status(400).json({ error: "A valid target user ID is required" });
+    }
+    if (!ALLOWED_ROLES.has(newRole)) {
+      return res.status(400).json({ error: "Select one of the five recognised Academy roles" });
+    }
+    if (reason.length < 4 || reason.length > 500) {
+      return res.status(400).json({ error: "Provide a role-change reason between 4 and 500 characters" });
+    }
   }
 
   try {
@@ -50,7 +52,19 @@ export default async function handler(req: any, res: any) {
     );
     const actorProfile = actorRows[0];
     if (!actorProfile || actorProfile.account_status !== "active" || actorProfile.role !== "administrator") {
-      return res.status(403).json({ error: "Only an active Academy administrator can assign roles" });
+      return res.status(403).json({ error: "Only an active Academy administrator can manage roles" });
+    }
+
+    if (req.method === "GET") {
+      const profiles = await sql.query(
+        `SELECT profile.user_id, profile.display_name, auth_user.email,
+                profile.role, profile.badge_number, profile.account_status, profile.created_at
+         FROM public.academy_profiles AS profile
+         JOIN neon_auth."user" AS auth_user ON auth_user.id = profile.user_id
+         ORDER BY profile.created_at DESC
+         LIMIT 200`
+      );
+      return res.status(200).json({ profiles });
     }
 
     const rows = await sql.query(
