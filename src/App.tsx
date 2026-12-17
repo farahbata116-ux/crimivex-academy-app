@@ -43,6 +43,7 @@ import { LawfulNoticeBanner } from './components/LawfulNoticeBanner';
 import { TinyFishDashboard } from './components/TinyFishDashboard';
 import { PublisherView } from './components/PublisherView';
 import { PublicationsView } from './components/PublicationsView';
+import { RoleManagementPanel } from './components/RoleManagementPanel';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 
 export default function App() {
