@@ -120,3 +120,52 @@ DROP TRIGGER IF EXISTS academy_audit_log_no_mutation ON public.academy_audit_log
 CREATE TRIGGER academy_audit_log_no_mutation
 BEFORE UPDATE OR DELETE ON public.academy_audit_log
 FOR EACH ROW EXECUTE FUNCTION public.crimivex_reject_ledger_mutation();
+
+-- Role changes are recorded separately so privileged access changes remain auditable.
+CREATE TABLE IF NOT EXISTS public.academy_role_audit (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  target_user_id uuid NOT NULL REFERENCES neon_auth."user"(id) ON DELETE CASCADE,
+  actor_user_id uuid REFERENCES neon_auth."user"(id) ON DELETE SET NULL,
+  previous_role text,
+  new_role text NOT NULL
+    CHECK (new_role IN ('student','instructor','examiner','lab_technician','administrator')),
+  reason text NOT NULL DEFAULT 'Role updated',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS academy_role_audit_target_idx
+  ON public.academy_role_audit(target_user_id, created_at DESC);
+
+CREATE OR REPLACE FUNCTION public.crimivex_audit_academy_role_change()
+RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+  actor_id uuid;
+  change_reason text;
+BEGIN
+  IF OLD.role IS DISTINCT FROM NEW.role THEN
+    actor_id := NULLIF(current_setting('crimivex.actor_user_id', true), '')::uuid;
+    change_reason := COALESCE(
+      NULLIF(current_setting('crimivex.role_change_reason', true), ''),
+      'Role updated'
+    );
+    INSERT INTO public.academy_role_audit
+      (target_user_id, actor_user_id, previous_role, new_role, reason)
+    VALUES
+      (NEW.user_id, actor_id, OLD.role, NEW.role, change_reason);
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS academy_profile_role_audit ON public.academy_profiles;
+CREATE TRIGGER academy_profile_role_audit
+AFTER UPDATE OF role ON public.academy_profiles
+FOR EACH ROW
+WHEN (OLD.role IS DISTINCT FROM NEW.role)
+EXECUTE FUNCTION public.crimivex_audit_academy_role_change();
+
+DROP TRIGGER IF EXISTS academy_role_audit_no_mutation ON public.academy_role_audit;
+CREATE TRIGGER academy_role_audit_no_mutation
+BEFORE UPDATE OR DELETE ON public.academy_role_audit
+FOR EACH ROW EXECUTE FUNCTION public.crimivex_reject_ledger_mutation();
+
