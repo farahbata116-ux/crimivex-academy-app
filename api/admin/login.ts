@@ -1,4 +1,4 @@
-import {verify,sign} from '../_lib/admin';
+import {verify,sign} from '../_lib/admin.js';
 export default async function handler(req:any,res:any){
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
  const {email='',password=''}=req.body||{};
