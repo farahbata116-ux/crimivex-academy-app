@@ -26,6 +26,20 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'POST') {
       const body = req.body || {};
       const action = clean(body.action,40);
+      if (action === 'chapter-save') {
+        const publicationId = clean(body.id,80);
+        const chapterNumber = Number(body.chapter_number);
+        const chapterTitle = clean(body.chapter_title,300);
+        const chapterContent = clean(body.chapter_content,500000);
+        if (!publicationId || !Number.isInteger(chapterNumber) || chapterNumber < 1 || chapterNumber > 500 || !chapterTitle) return sendError(res,400,'A valid publication, chapter number and chapter title are required.');
+        const saved = await sql`INSERT INTO public.publisher_chapters(publication_id,chapter_number,title,content_markdown,sort_order)
+          SELECT id,${chapterNumber},${chapterTitle},${chapterContent},${chapterNumber} FROM public.publisher_publications WHERE id::text=${publicationId}
+          ON CONFLICT(publication_id,chapter_number) DO UPDATE SET title=EXCLUDED.title,content_markdown=EXCLUDED.content_markdown,sort_order=EXCLUDED.sort_order,updated_at=now()
+          RETURNING id,publication_id,chapter_number,title,content_markdown,sort_order,updated_at`;
+        if (!saved.length) return sendError(res,404,'Publication not found.');
+        await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (${publicationId}::uuid,${actor.email},'chapter_saved',jsonb_build_object('chapter_number',${chapterNumber},'chapter_title',${chapterTitle}))`;
+        return res.status(200).json({chapter:saved[0]});
+      }
       if (action === 'review') {
         const id = clean(body.id,80), decision = clean(body.decision,40), comments = clean(body.comments,8000);
         if (!id || !['comment','revision_requested','approved','rejected'].includes(decision) || comments.length < 3) return sendError(res,400,'A publication, valid review decision and reviewer comments are required.');
