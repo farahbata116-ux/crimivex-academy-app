@@ -21,9 +21,9 @@ const ConnectedAccountAccessView: React.FC = () => {
   const [message, setMessage] = useState("");
 
   const loadProfile = async () => {
-    const sessionResult = await client.getSession();
+    const sessionResult = await client.getSession({});
     if (!sessionResult.data?.user) { setProfile(null); return; }
-    const tokenResult = await client.token();
+    const tokenResult = await client.token({});
     const token = tokenResult.data?.token;
     if (!token) throw new Error("Your session token could not be retrieved. Please sign in again.");
     const response = await fetch("/api/academy/me", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
@@ -52,7 +52,7 @@ const ConnectedAccountAccessView: React.FC = () => {
 
   const signOut = async () => {
     setBusy(true); setMessage("");
-    try { await client.signOut(); setProfile(null); window.dispatchEvent(new Event("crimivex-auth-updated")); setMessage("You have signed out."); }
+    try { await client.signOut({}); setProfile(null); window.dispatchEvent(new Event("crimivex-auth-updated")); setMessage("You have signed out."); }
     catch { setMessage("Sign-out could not be completed. Please retry."); }
     finally { setBusy(false); }
   };
