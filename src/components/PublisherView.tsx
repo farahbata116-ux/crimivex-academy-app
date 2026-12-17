@@ -118,6 +118,27 @@ export const PublisherView: React.FC = () => {
   type ChapterDraft = { chapter_number: number; title: string; content_markdown: string };
   const [chapterDrafts, setChapterDrafts] = useState<ChapterDraft[]>([]);
   const [savingChapter, setSavingChapter] = useState<number | null>(null);
+  const [reviewDecision, setReviewDecision] = useState<'comment'|'revision_requested'|'approved'|'rejected'>('comment');
+  const [reviewComments, setReviewComments] = useState('');
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewRecords, setReviewRecords] = useState<any[]>([]);
+  const submitEditorialReview = async () => {
+    if (!activeCloudId) { setCloudError('Save this publication to the private cloud before submitting a review.'); return; }
+    setReviewSubmitting(true); setCloudError('');
+    try {
+      const qualityGates = checks.map((label,i)=>({label,checked:approvedChecks[i],note:evidenceNotes[i]}));
+      const response=await fetch('/api/publisher',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'review',id:activeCloudId,decision:reviewDecision,comments:reviewComments,qualityGates})});
+      const data=await response.json(); if(!response.ok) throw new Error(data.error||'Review submission failed.');
+      setReviewComments('');
+      const opened=await fetch('/api/publisher?id='+encodeURIComponent(activeCloudId),{credentials:'same-origin'});
+      const openedData=await opened.json();
+      if(opened.ok) setReviewRecords(Array.isArray(openedData.publication?.reviews)?openedData.publication.reviews:[]);
+      setNotice('Editorial review decision recorded in the publication audit trail.');
+      await refreshCloudLibrary();
+    } catch(error) { setCloudError(error instanceof Error?error.message:'Review submission failed.'); }
+    finally { setReviewSubmitting(false); }
+  };
+
   const addChapterDraft = () => setChapterDrafts(prev=>[...prev,{chapter_number:prev.length ? Math.max(...prev.map(c=>c.chapter_number))+1 : 1,title:'New chapter',content_markdown:''}]);
   const updateChapterDraft = (number:number,key:'title'|'content_markdown',value:string) => setChapterDrafts(prev=>prev.map(ch=>ch.chapter_number===number?{...ch,[key]:value}:ch));
   const saveChapterDraft = async (chapter:ChapterDraft) => {
@@ -206,6 +227,7 @@ export const PublisherView: React.FC = () => {
       changeDocumentType(p.document_type || 'Textbook');
       setActiveCloudId(p.id);
       setChapterDrafts(Array.isArray(p.chapters) ? p.chapters.map((ch:any)=>({chapter_number:Number(ch.chapter_number),title:ch.title||'',content_markdown:ch.content_markdown||''})) : []);
+      setReviewRecords(Array.isArray(p.reviews)?p.reviews:[]);
       const assetResponse = await fetch('/api/publisher-assets?publicationId=' + encodeURIComponent(p.id), {credentials:'same-origin'});
       const assetData = await assetResponse.json();
       if (assetResponse.ok && Array.isArray(assetData.assets)) {
@@ -493,6 +515,14 @@ export const PublisherView: React.FC = () => {
           </div>)}</div>
           <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-xs font-bold">
             {passed ? <><CheckCircle2 className="text-green-700"/> All gates have notes; independent human approval and source verification are still required.</> : <><ShieldCheck className="text-amber-600"/> Publication blocked: {approvedChecks.filter((v,i)=>v && evidenceNotes[i].trim().length>=12).length}/{checks.length} gates evidenced.</>}
+          </div>
+          <div className="mt-5 border-t border-slate-200 pt-4">
+            <h3 className="text-sm font-bold text-slate-900">Editorial review record</h3>
+            <p className="mt-1 text-[11px] leading-5 text-slate-500">Review decisions are saved to the cloud audit trail. Approval is rejected unless all ten quality gates contain evidence notes.</p>
+            <select value={reviewDecision} onChange={e=>setReviewDecision(e.target.value as any)} className="mt-3 w-full border border-slate-300 bg-white p-2 text-xs text-slate-900"><option value="comment">Reviewer comment</option><option value="revision_requested">Request revisions</option><option value="approved">Approve after evidence review</option><option value="rejected">Reject / do not publish</option></select>
+            <textarea value={reviewComments} onChange={e=>setReviewComments(e.target.value)} rows={3} placeholder="Record the editorial findings, corrections and supporting rationale…" className="mt-2 w-full border border-slate-300 p-2 text-xs text-slate-900"/>
+            <button type="button" disabled={reviewSubmitting || !activeCloudId || reviewComments.trim().length<3} onClick={()=>void submitEditorialReview()} className="mt-2 w-full rounded border border-[#009EDB] px-3 py-2.5 text-xs font-bold text-[#007EAF] disabled:opacity-50">{reviewSubmitting?'Recording review…':'Save editorial decision'}</button>
+            {reviewRecords.length>0 && <div className="mt-3 space-y-2">{reviewRecords.map((review:any)=><article key={review.id} className="rounded border border-slate-200 p-2"><p className="text-[10px] font-bold uppercase text-[#007EAF]">{review.decision} · {review.reviewer_name}</p><p className="mt-1 whitespace-pre-wrap text-xs text-slate-700">{review.comments}</p><p className="mt-1 text-[10px] text-slate-400">{new Date(review.created_at).toLocaleString()}</p></article>)}</div>}
           </div>
           <button onClick={printProof} className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#009EDB] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-[#009EDB] focus:ring-offset-2"><Printer size={16}/> Print draft / Save as PDF</button>
           {notice && <p role="status" className="mt-3 text-xs text-slate-600">{notice}</p>}
