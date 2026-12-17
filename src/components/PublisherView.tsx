@@ -245,6 +245,64 @@ export const PublisherView: React.FC = () => {
     downloadFile(safeFilename(book.title) + '.md', content, 'text/markdown;charset=utf-8');
     setNotice('Markdown manuscript exported. This file is a working draft, not a publication approval.');
   };
+
+  const escapeXml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  const exportDocx = async () => {
+    try {
+      const { Document, Packer, Paragraph, HeadingLevel } = await import('docx');
+      const paragraphs = [
+        new Paragraph({ text: book.title, heading: HeadingLevel.TITLE }),
+        new Paragraph({ text: book.subtitle, heading: HeadingLevel.SUBTITLE }),
+        new Paragraph({ text: 'Author: ' + book.author + ' · ' + book.edition + ' · ' + book.year }),
+        new Paragraph({ text: 'DRAFT — NOT APPROVED FOR PUBLICATION', heading: HeadingLevel.HEADING_2 }),
+        new Paragraph({ text: 'About this document', heading: HeadingLevel.HEADING_1 }),
+        ...book.description.split(/\\r?\\n/).filter(Boolean).map(text => new Paragraph({ text })),
+        new Paragraph({ text: 'Intended audience', heading: HeadingLevel.HEADING_1 }),
+        ...book.audience.split(/\\r?\\n/).filter(Boolean).map(text => new Paragraph({ text })),
+        new Paragraph({ text: 'Learning outcomes', heading: HeadingLevel.HEADING_1 }),
+        ...book.outcomes.split(/\\r?\\n/).filter(Boolean).map(text => new Paragraph({ text, bullet: { level: 0 } })),
+        new Paragraph({ text: 'About the author', heading: HeadingLevel.HEADING_1 }),
+        new Paragraph({ text: book.biography }),
+        new Paragraph({ text: 'Manuscript', heading: HeadingLevel.HEADING_1 }),
+        ...book.manuscript.split(/\\r?\\n/).map(line => {
+          const heading = line.match(/^(#{1,3})\\s+(.+)$/);
+          return heading ? new Paragraph({ text: heading[2], heading: heading[1].length === 1 ? HeadingLevel.HEADING_1 : heading[1].length === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3 }) : new Paragraph({ text: line });
+        }),
+        new Paragraph({ text: 'CRIMIVEX Publisher · Educational working draft. Verify facts, sources, licences and permissions before release.' })
+      ];
+      const doc = new Document({ sections: [{ children: paragraphs }] });
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a'); link.href = url; link.download = safeFilename(book.title) + '.docx'; link.click(); URL.revokeObjectURL(url);
+      setNotice('DOCX working manuscript exported.');
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'DOCX export failed.'); }
+  };
+  const exportEpub = async () => {
+    try {
+      const JSZip = (await import('jszip')).default;
+      const zip = new JSZip();
+      const identifier = 'urn:uuid:' + (globalThis.crypto?.randomUUID?.() || String(Date.now()));
+      const title = escapeXml(book.title || 'Untitled document');
+      const subtitle = escapeXml(book.subtitle || '');
+      const author = escapeXml(book.author || 'Author not supplied');
+      const content = book.manuscript.split(/\\r?\\n/).map(line => {
+        const heading = line.match(/^(#{1,3})\\s+(.+)$/);
+        if (heading) return '<h' + heading[1].length + '>' + escapeXml(heading[2]) + '</h' + heading[1].length + '>';
+        if (/^[-*]\\s+/.test(line)) return '<p class="bullet">• ' + escapeXml(line.replace(/^[-*]\\s+/,'')) + '</p>';
+        return line.trim() ? '<p>' + escapeXml(line) + '</p>' : '';
+      }).join('\\n');
+      zip.file('mimetype','application/epub+zip',{compression:'STORE'});
+      zip.file('META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+      zip.file('OEBPS/content.opf','<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">' + identifier + '</dc:identifier><dc:title>' + title + '</dc:title><dc:creator>' + author + '</dc:creator><dc:language>' + escapeXml(book.language || 'en') + '</dc:language><meta property="dcterms:modified">' + new Date().toISOString().replace(/\\.\\d{3}Z$/,'Z') + '</meta><meta property="title-type">main</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/><item id="style" href="styles.css" media-type="text/css"/></manifest><spine><itemref idref="chapter"/></spine></package>');
+      zip.file('OEBPS/nav.xhtml','<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol><li><a href="chapter.xhtml">' + title + '</a></li></ol></nav></body></html>');
+      zip.file('OEBPS/chapter.xhtml','<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><title>' + title + '</title><link rel="stylesheet" type="text/css" href="styles.css"/></head><body><h1>' + title + '</h1><p class="subtitle">' + subtitle + '</p><p class="author">' + author + '</p><p class="draft">DRAFT — NOT APPROVED FOR PUBLICATION</p><h2>About this document</h2><p>' + escapeXml(book.description) + '</p><h2>Intended audience</h2><p>' + escapeXml(book.audience) + '</p><h2>Learning outcomes</h2>' + book.outcomes.split(/\\r?\\n/).filter(Boolean).map(x=>'<p>• '+escapeXml(x)+'</p>').join('') + '<h2>About the author</h2><p>' + escapeXml(book.biography) + '</p><h2>Manuscript</h2>' + content + '<hr/><p>CRIMIVEX Publisher · Educational working draft. Verify all sources, licences and permissions before release.</p></body></html>');
+      zip.file('OEBPS/styles.css','body{font-family:serif;line-height:1.5;margin:5%;}h1,h2,h3{font-family:sans-serif;} .subtitle,.author{text-align:center;} .draft{font-weight:bold;color:#8a4b08;}');
+      const blob = await zip.generateAsync({type:'blob',mimeType:'application/epub+zip'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a'); link.href = url; link.download = safeFilename(book.title) + '.epub'; link.click(); URL.revokeObjectURL(url);
+      setNotice('EPUB draft exported. Review the file in an EPUB reader before distribution.');
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'EPUB export failed.'); }
+  };
   const exportBackup = () => {
     const backup = { schema: 'crimivex-publisher-backup-v1', exportedAt: new Date().toISOString(), documentType, book, library, approvedChecks, evidenceNotes };
     downloadFile('crimivex-publisher-backup-' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
@@ -321,6 +379,9 @@ export const PublisherView: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={saveToLibrary} className="rounded-lg bg-[#009EDB] px-4 py-2.5 text-xs font-bold text-white">Save current document to Library</button>
             <button type="button" onClick={exportMarkdown} className="rounded-lg border border-[#009EDB] px-4 py-2.5 text-xs font-bold text-[#007EAF]">Export Markdown</button>
+            <button type="button" onClick={exportDocx} className="rounded-lg border border-[#009EDB] px-3 py-2.5 text-xs font-bold text-[#007EAF]">Export DOCX</button>
+            <button type="button" onClick={exportEpub} className="rounded-lg border border-[#009EDB] px-3 py-2.5 text-xs font-bold text-[#007EAF]">Export EPUB</button>
+
             <button type="button" onClick={exportBackup} className="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700">Export full backup</button>
           </div>
         </div>
