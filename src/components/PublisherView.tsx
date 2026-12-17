@@ -127,6 +127,37 @@ export const PublisherView: React.FC = () => {
       <input value={book[key]} onChange={e => update(key, e.target.value)} className="w-full border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none" />}
     </label>
   );
+  const downloadFile = (filename: string, content: string, mime: string) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = filename; link.click();
+    URL.revokeObjectURL(url);
+  };
+  const safeFilename = (value: string) => (value || 'crimivex-document').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'crimivex-document';
+  const exportMarkdown = () => {
+    const content = [
+      '# ' + book.title, book.subtitle, '',
+      '**Document type:** ' + documentType,
+      '**Author(s):** ' + book.author,
+      '**Edition:** ' + book.edition,
+      '**Year:** ' + book.year,
+      '**Language:** ' + book.language, '',
+      '## About this document', book.description, '',
+      '## Intended audience', book.audience, '',
+      '## Learning outcomes', ...book.outcomes.split('\\n').map(x => '- ' + x), '',
+      '## Author biography', book.biography, '',
+      '## Manuscript', book.manuscript, '',
+      '---', 'CRIMIVEX Publisher · Unapproved working draft. Verify sources, rights and permissions before publication.'
+    ].join('\\n');
+    downloadFile(safeFilename(book.title) + '.md', content, 'text/markdown;charset=utf-8');
+    setNotice('Markdown manuscript exported. This file is a working draft, not a publication approval.');
+  };
+  const exportBackup = () => {
+    const backup = { schema: 'crimivex-publisher-backup-v1', exportedAt: new Date().toISOString(), documentType, book, library, approvedChecks, evidenceNotes };
+    downloadFile('crimivex-publisher-backup-' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+    setNotice('Publisher backup exported to this device. Keep it in a secure location; it may contain unpublished manuscripts.');
+  };
   const printProof = () => {
     setNotice(passed
       ? 'Print dialog opened. Save as PDF to create a review proof. Checklist notes are self-reported and do not constitute publication approval.'
@@ -178,7 +209,11 @@ export const PublisherView: React.FC = () => {
       <section className="rounded-2xl border border-[#D4AF37]/60 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><p className="text-[10px] font-black tracking-[.18em] text-[#009EDB]">CRIMIVEX PUBLISHER</p><h2 className="text-lg font-black text-slate-900">Document Library</h2><p className="mt-1 text-xs text-slate-500">Organise and retrieve saved manuscripts and working documents.</p></div>
-          <button type="button" onClick={saveToLibrary} className="rounded-lg bg-[#009EDB] px-4 py-2.5 text-xs font-bold text-white">Save current document to Library</button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={saveToLibrary} className="rounded-lg bg-[#009EDB] px-4 py-2.5 text-xs font-bold text-white">Save current document to Library</button>
+            <button type="button" onClick={exportMarkdown} className="rounded-lg border border-[#009EDB] px-4 py-2.5 text-xs font-bold text-[#007EAF]">Export Markdown</button>
+            <button type="button" onClick={exportBackup} className="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700">Export full backup</button>
+          </div>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
           <input aria-label="Search library" value={librarySearch} onChange={e=>setLibrarySearch(e.target.value)} placeholder="Search by title, type or author…" className="w-full border border-slate-300 p-3 text-sm text-slate-900 focus:border-[#009EDB] focus:outline-none"/>
@@ -192,6 +227,7 @@ export const PublisherView: React.FC = () => {
           </article>)}
         </div>
         <p className="mt-3 text-[10px] leading-4 text-amber-800">Storage notice: this first Library version stores drafts in this browser only. It is not cloud-synchronised, backed up, or shared across devices or users. Do not store confidential or sensitive records here.</p>
+        <p className="mt-2 text-[10px] leading-4 text-slate-500">Export Markdown for editing in other writing tools, or export a JSON backup containing your current manuscript, saved browser-library items and review notes. Exported backups are not encrypted.</p>
       </section>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
       <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
