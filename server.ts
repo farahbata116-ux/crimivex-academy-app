@@ -4,11 +4,14 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { verify as verifyAdmin, sign as signAdmin, session as readAdminSession } from "./api/_lib/admin";
+import { technologyRouter, crimiflareMiddleware } from "./api/_lib/technology";
 
 dotenv.config();
 
 const app = express();
 app.use(express.json({ limit: "10mb" }));
+app.use(crimiflareMiddleware);
+app.use("/api/technology", technologyRouter);
 
 const PORT = 3000;
 
