@@ -256,7 +256,7 @@ export const PublisherView: React.FC = () => {
       '## Intended audience', book.audience, '',
       '## Learning outcomes', ...book.outcomes.split('\\n').map(x => '- ' + x), '',
       '## Author biography', book.biography, '',
-      '## Manuscript', book.manuscript, '',
+      '## Manuscript', book.manuscript, '', ...chapterDrafts.flatMap(ch => ['## Chapter ' + ch.chapter_number + ': ' + ch.title, ch.content_markdown, '']),
       '---', 'CRIMIVEX Publisher · Unapproved working draft. Verify sources, rights and permissions before publication.'
     ].join('\n');
     downloadFile(safeFilename(book.title) + '.md', content, 'text/markdown;charset=utf-8');
@@ -285,6 +285,7 @@ export const PublisherView: React.FC = () => {
           const heading = line.match(/^(#{1,3})\s+(.+)$/);
           return heading ? new Paragraph({ text: heading[2], heading: heading[1].length === 1 ? HeadingLevel.HEADING_1 : heading[1].length === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3 }) : new Paragraph({ text: line });
         }),
+        ...chapterDrafts.flatMap(ch => [new Paragraph({text:'Chapter ' + ch.chapter_number + ': ' + ch.title,heading:HeadingLevel.HEADING_1}), ...ch.content_markdown.split(/\r?\n/).map(line=>new Paragraph({text:line}))]),
         new Paragraph({ text: 'CRIMIVEX Publisher · Educational working draft. Verify facts, sources, licences and permissions before release.' })
       ];
       const doc = new Document({ sections: [{ children: paragraphs }] });
@@ -307,7 +308,7 @@ export const PublisherView: React.FC = () => {
         if (heading) return '<h' + heading[1].length + '>' + escapeXml(heading[2]) + '</h' + heading[1].length + '>';
         if (/^[-*]\s+/.test(line)) return '<p class="bullet">• ' + escapeXml(line.replace(/^[-*]\s+/,'')) + '</p>';
         return line.trim() ? '<p>' + escapeXml(line) + '</p>' : '';
-      }).join('\n');
+      }).join('\n') + chapterDrafts.map(ch => '<h1>Chapter ' + ch.chapter_number + ': ' + escapeXml(ch.title) + '</h1>' + ch.content_markdown.split(/\r?\n/).map(line=>line.trim()?'<p>'+escapeXml(line)+'</p>':'').join('')).join('');
       zip.file('mimetype','application/epub+zip',{compression:'STORE'});
       zip.file('META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
       zip.file('OEBPS/content.opf','<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">' + identifier + '</dc:identifier><dc:title>' + title + '</dc:title><dc:creator>' + author + '</dc:creator><dc:language>' + escapeXml(book.language || 'en') + '</dc:language><meta property="dcterms:modified">' + new Date().toISOString().replace(/\.\d{3}Z$/,'Z') + '</meta><meta property="title-type">main</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/><item id="style" href="styles.css" media-type="text/css"/></manifest><spine><itemref idref="chapter"/></spine></package>');
