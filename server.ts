@@ -5,6 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { verify as verifyAdmin, sign as signAdmin, session as readAdminSession } from "./api/_lib/admin";
 import sponsorshipHandler from "./api/sponsorship";
+import academyMeHandler from "./api/academy/me";
 
 dotenv.config();
 
@@ -62,6 +63,7 @@ app.post("/api/admin/logout", (_req, res) => {
 // The registration modal uses this route in both AI Studio/Express and hosted runtimes.
 // This records a sponsorship application only; it does not create an authenticated student account.
 app.post("/api/sponsorship", (req, res) => sponsorshipHandler(req, res));
+app.get("/api/academy/me", (req, res) => academyMeHandler(req, res));
 
 // --- API Endpoints ---
 
