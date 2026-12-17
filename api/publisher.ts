@@ -43,6 +43,10 @@ export default async function handler(req: any, res: any) {
       if (action === 'review') {
         const id = clean(body.id,80), decision = clean(body.decision,40), comments = clean(body.comments,8000);
         if (!id || !['comment','revision_requested','approved','rejected'].includes(decision) || comments.length < 3) return sendError(res,400,'A publication, valid review decision and reviewer comments are required.');
+        if (decision === 'approved') {
+          const gates = Array.isArray(body.qualityGates) ? body.qualityGates : [];
+          if (gates.length !== 10 || !gates.every((gate: any) => gate && gate.checked === true && typeof gate.note === 'string' && gate.note.trim().length >= 12)) return sendError(res,400,'Approval requires all ten quality gates and evidence notes of at least 12 characters.');
+        }
         if (decision === 'approved' || decision === 'rejected') {
           const status = decision === 'approved' ? 'approved' : 'revision_requested';
           const updated = await sql\`UPDATE public.publisher_publications SET status=\${status}, updated_at=now() WHERE id::text=\${id} RETURNING id\`;
