@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { session } from './_lib/admin.js';
+import { session } from '../lib/crimivex-admin.js';
 
 const allowedTypes = new Set(['Memo / Internal Memorandum','Official Letter / Correspondence','Policy / Standard Operating Procedure','Report / Research Report','Textbook','Handbook / Field Guide','Literature Book / Creative Writing','Academic Essay / Literature Review','Research Proposal','Project Proposal / Business Plan','Training Manual / Course Module','Workbook / Student Study Guide','Case Study / Case File (fictional or anonymised)','Newsletter / Magazine','Speech / Presentation Script','Public Notice / Announcement','Certificate / Award Text','Other Document']);
 const clean = (value: unknown, max = 200000) => typeof value === 'string' ? value.trim().slice(0,max) : '';
