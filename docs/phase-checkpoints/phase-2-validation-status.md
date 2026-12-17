@@ -21,9 +21,10 @@ Date: 2026-12-17
 - The Phase 2 migration file was NOT re-applied because the existing branch already has the matching schema and triggers. No branch was deleted, reset, or repurposed; no production data was changed.
 
 ## Not yet verified / blockers
-- Browser end-to-end sign-up, sign-in, sign-out, session restoration, JWT verification, and protected profile access have not yet been exercised.
-- Vercel environment-variable metadata could not be retrieved because the connected Vercel API returned 403 Forbidden; no secret values were requested or exposed. The required `DATABASE_URL`, `NEON_AUTH_JWKS_URL`, and browser-side `VITE_NEON_AUTH_URL` therefore remain unverified for the target preview.
-- No fresh preview deployment for the Phase 2 head commit is confirmed.
+- Browser end-to-end sign-up, sign-in, sign-out, session restoration, and protected profile access have not yet been exercised.
+- Vercel preview environment metadata is now verified for Git branch `crimivex-phase2-lms-foundation-2026-12-17`: `DATABASE_URL` (encrypted, non-empty metadata), `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and `VITE_NEON_AUTH_URL` are configured as branch-scoped preview variables. Secret values were not read.
+- The public `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and `VITE_NEON_AUTH_URL` values match the Neon Auth service provisioned for `preview/integration/quality-review-on-backend`. The JWKS endpoint was fetched successfully and returned an EdDSA/Ed25519 public signing key.
+- A fresh preview deployment for the Phase 2 head commit is not yet available. The existing project deployment card returned no deployment for this branch. A direct preview deployment request was refused by the team's Vercel free-tier API deployment quota (more than 100 deployments; retry after 24 hours). No production deployment was attempted.
 - Role checks in the current UI are navigation/render guards. Backend authorization for all staff-only actions still needs a separate security review.
 - Course enrolment, lesson progress, assessment persistence, and certificate workflows have only had schema-level transactional validation, not full application acceptance testing.
 - The existing branch is an integration preview branch, not a newly created dedicated Phase 2 branch. It was used only for inspection and a rolled-back synthetic test.
@@ -33,8 +34,7 @@ Date: 2026-12-17
 Do not merge or release until browser authentication and protected API tests pass, target preview environment variables are verified, and the application-level student workflows are tested. Do not apply changes to the production/default database as a shortcut.
 
 ## Next actions
-1. Verify the three required Vercel environment-variable names and branch mapping using an authorized Vercel project connection; never expose secret values.
-2. Confirm the preview deployment uses the Phase 2 branch and the matching Neon Auth base/JWKS URLs.
-3. Run signup, sign-in, sign-out, session reload, and unauthenticated/protected API tests with a synthetic test account.
-4. Run application-level enrolment, progress, assessment, and certificate acceptance tests.
-5. Complete the backend role/permission review, then request approval before merging.
+1. Wait until the Vercel free-tier deployment quota resets, then deploy the exact Phase 2 branch/commit as a preview; do not change plan or billing settings automatically.
+2. Run browser signup, sign-in, sign-out, session reload, and unauthenticated/protected API tests with a synthetic test account.
+3. Run application-level enrolment, progress, assessment, and certificate acceptance tests.
+4. Complete the backend role/permission review, then request approval before merging.
