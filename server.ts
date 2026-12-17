@@ -4,6 +4,7 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { verify as verifyAdmin, sign as signAdmin, session as readAdminSession } from "./api/_lib/admin";
+import sponsorshipHandler from "./api/sponsorship";
 
 dotenv.config();
 
@@ -57,6 +58,10 @@ app.post("/api/admin/logout", (_req, res) => {
   res.setHeader("Set-Cookie", "crimivex_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0");
   return res.status(200).json({ loggedOut: true });
 });
+
+// The registration modal uses this route in both AI Studio/Express and hosted runtimes.
+// This records a sponsorship application only; it does not create an authenticated student account.
+app.post("/api/sponsorship", (req, res) => sponsorshipHandler(req, res));
 
 // --- API Endpoints ---
 
