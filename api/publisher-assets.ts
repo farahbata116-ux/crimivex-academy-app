@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 import { S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { session } from './_lib/admin';
+import { session } from './_lib/admin.js';
 
 const allowedTypes = new Set(['cover_front','cover_spine','cover_back','interior_image','figure','table','attachment']);
 const allowedMime = new Set(['image/jpeg','image/png','image/webp','application/pdf']);
