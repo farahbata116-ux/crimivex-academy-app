@@ -25,9 +25,10 @@ export default async function handler(req: any, res: any) {
   res.setHeader('Cache-Control','no-store, private');
   const actor = session(req.headers.cookie || '');
   if (!actor) return error(res,401,'Publisher administrator sign-in required.');
-  if (!process.env.DATABASE_URL) return error(res,503,'Publisher database is not configured.');
-  const sql = neon(process.env.DATABASE_URL);
+  const connection = process.env.CRIMIVEX_PUBLISHER_DATABASE_URL || process.env.DATABASE_URL;
+  if (!connection) return error(res,503,'Publisher database is not configured.');
   try {
+    const sql = neon(connection);
     const { client, bucket } = storage();
     if (req.method === 'POST') {
       const body = req.body || {}, action = clean(body.action,30);
