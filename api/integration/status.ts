@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { session as readAdminSession } from "../../_lib/admin";
+import { session as readAdminSession } from "../_lib/admin";
 
 /**
  * Founder-only, read-only integration probe.
