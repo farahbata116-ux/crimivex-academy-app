@@ -114,6 +114,26 @@ export const PublisherView: React.FC = () => {
   const [cloudSaving, setCloudSaving] = useState(false);
   const [cloudError, setCloudError] = useState('');
   const [activeCloudId, setActiveCloudId] = useState<string | null>(null);
+  const [coverAssets, setCoverAssets] = useState<Record<string,{url:string;name:string}>>({});
+  const [assetUploading, setAssetUploading] = useState('');
+  const uploadPublisherAsset = async (file: File | undefined, assetType: string) => {
+    if (!file || !activeCloudId) { setCloudError('Save this publication to the private cloud before uploading cover artwork.'); return; }
+    setAssetUploading(assetType); setCloudError('');
+    try {
+      const presign = await fetch('/api/publisher-assets', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'upload-url',publicationId:activeCloudId,filename:file.name,contentType:file.type,byteSize:file.size,assetType}) });
+      const signed = await presign.json();
+      if (!presign.ok) throw new Error(signed.error || 'Could not prepare secure upload.');
+      const uploaded = await fetch(signed.uploadUrl,{method:'PUT',headers:{'Content-Type':file.type},body:file});
+      if (!uploaded.ok) throw new Error('Private storage upload failed.');
+      const recorded = await fetch('/api/publisher-assets',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'record',publicationId:activeCloudId,objectKey:signed.objectKey,filename:file.name,contentType:file.type,assetType,altText:assetType.replaceAll('_',' ')})});
+      const result = await recorded.json();
+      if (!recorded.ok) throw new Error(result.error || 'Could not save asset record.');
+      setCoverAssets(prev=>({...prev,[assetType]:{url:result.downloadUrl,name:file.name}}));
+      setNotice('Private cover asset uploaded and recorded.');
+    } catch (error) { setCloudError(error instanceof Error ? error.message : 'Asset upload failed.'); }
+    finally { setAssetUploading(''); }
+  };
+
   const refreshCloudLibrary = async () => {
     setCloudLoading(true); setCloudError('');
     try {
@@ -169,6 +189,13 @@ export const PublisherView: React.FC = () => {
       });
       changeDocumentType(p.document_type || 'Textbook');
       setActiveCloudId(p.id);
+      const assetResponse = await fetch('/api/publisher-assets?publicationId=' + encodeURIComponent(p.id), {credentials:'same-origin'});
+      const assetData = await assetResponse.json();
+      if (assetResponse.ok && Array.isArray(assetData.assets)) {
+        const mapped: Record<string,{url:string;name:string}> = {};
+        for (const asset of assetData.assets) if (asset.downloadUrl && ['cover_front','cover_spine','cover_back'].includes(asset.asset_type)) mapped[asset.asset_type] = {url:asset.downloadUrl,name:asset.original_filename};
+        setCoverAssets(mapped);
+      }
       setNotice('Opened cloud publication. Continue editing and save changes to update this record.');
     } catch (error) { setCloudError(error instanceof Error ? error.message : 'Could not open publication.'); }
   };
@@ -329,6 +356,9 @@ export const PublisherView: React.FC = () => {
       <section className="space-y-5 xl:sticky xl:top-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-3 flex items-center gap-2"><ImageIcon className="text-[#009EDB]"/><div><h2 className="font-bold text-slate-900">Cover and back-page preview</h2><p className="mt-1 text-xs text-slate-500">Live layout preview · front and back covers</p></div></div>
+          <div className="mb-4 grid gap-3 sm:grid-cols-3">
+            {([{key:'cover_front',label:'Front cover'},{key:'cover_spine',label:'Spine artwork'},{key:'cover_back',label:'Back cover'}] as const).map(item=><label key={item.key} className="block rounded border border-slate-200 p-3 text-xs font-bold text-slate-700">{item.label}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={!activeCloudId || !!assetUploading} onChange={e=>void uploadPublisherAsset(e.currentTarget.files?.[0],item.key)} className="mt-2 block w-full text-[10px] font-normal"/>{assetUploading===item.key && <span className="mt-1 block text-[#007EAF]">Uploading…</span>}{coverAssets[item.key] && <span className="mt-1 block truncate text-[10px] text-green-700">Saved: {coverAssets[item.key].name}</span>}</label>)}
+          </div>
           <div id="publisher-print-document" className="space-y-5">
           <div id="publisher-print-proof" className="grid grid-cols-2 gap-3">
             <article className="publisher-cover-front flex min-h-[340px] flex-col bg-[#142D43] p-4 text-white shadow-sm">
@@ -336,12 +366,12 @@ export const PublisherView: React.FC = () => {
               <p className="mt-5 text-[9px] font-bold tracking-widest text-[#D4AF37]">{book.subject || 'ACADEMIC TEXTBOOK'}</p>
               <h3 className="mt-2 break-words text-xl font-black leading-tight">{book.title}</h3>
               <p className="mt-2 text-xs text-slate-200">{book.subtitle}</p>
-              <div className="my-5 grid flex-1 place-items-center border border-dashed border-slate-500 bg-slate-800/50 p-3 text-center text-[10px] text-slate-300">Insert a rights-cleared subject image</div>
+              <div className="my-5 grid flex-1 place-items-center overflow-hidden border border-dashed border-slate-500 bg-slate-800/50 p-2 text-center text-[10px] text-slate-300">{coverAssets.cover_front ? <img src={coverAssets.cover_front.url} alt="Uploaded front cover" className="max-h-48 w-full object-contain"/> : 'Upload rights-cleared front cover artwork above'}</div>
               <p className="text-xs font-bold">{book.author || 'Author name'}</p>
               <p className="mt-1 text-[9px] text-[#D4AF37]">{book.edition} • {book.year}</p>
             </article>
             <article className="publisher-cover-back flex min-h-[340px] flex-col border border-slate-200 bg-[#F3F4F6] p-4 text-slate-800">
-              <h3 className="text-sm font-black text-[#142D43]">ABOUT THIS DOCUMENT</h3>
+              {coverAssets.cover_back && <img src={coverAssets.cover_back.url} alt="Uploaded back cover artwork" className="mb-3 max-h-36 w-full object-contain"/>}<h3 className="text-sm font-black text-[#142D43]">ABOUT THIS DOCUMENT</h3>
               <p className="mt-2 text-[10px] leading-4">{book.description}</p>
               <h4 className="mt-4 text-[10px] font-black text-[#142D43]">WHAT YOU WILL LEARN</h4>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-[9px] leading-4">{book.outcomes.split('\n').filter(Boolean).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
