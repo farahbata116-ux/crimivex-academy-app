@@ -60,6 +60,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const tabs: { id: AcademyTab; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: 'App Home', icon: <Shield className="w-4 h-4" /> },
+    { id: 'account-access', label: 'Student Account', icon: <UserCog className="w-4 h-4" /> },
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
     { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />, badge: '100% Free Support' },
@@ -94,37 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
         <div className="flex items-center space-x-1.5 text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
-          {/* Quick Role Switcher */}
-          <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
-            <button
-              onClick={() => {
-                setUserRole?.('student');
-                setActiveTab('cadet-dossier');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-600 hover:text-slate-900'}`}
-            >
-              LEARNER
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('instructor');
-                setActiveTab('instructor-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-slate-900'}`}
-            >
-              INSTRUCTOR
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('admin');
-                setActiveTab('admin-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              ADMIN
-            </button>
-          </div>
-          <span className="opacity-40">|</span>
+          <button onClick={() => setActiveTab('account-access')} className="px-3 py-1.5 bg-[#009EDB] text-white text-[10px] font-black uppercase tracking-wider">Account</button>
           <span className="hidden sm:inline text-slate-600">CADET #{cadet.badgeNumber}</span>
         </div>
       </div>
@@ -262,7 +233,11 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Navigation Tabs Bar */}
       <div className="bg-white px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
-          {tabs.filter(tab => tab.id !== 'publisher' || userRole === 'instructor' || userRole === 'admin').map((tab) => {
+          {tabs.filter(tab => {
+            if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
+            if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard') return userRole === 'administrator';
+            return true;
+          }).map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
