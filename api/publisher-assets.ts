@@ -33,7 +33,7 @@ export default async function handler(req: any, res: any) {
       const body = req.body || {}, action = clean(body.action,30);
       const publicationId = clean(body.publicationId,80);
       if (!publicationId) return error(res,400,'Publication ID is required.');
-      const exists = await sql\`SELECT id FROM public.publisher_publications WHERE id::text=\${publicationId} LIMIT 1\`;
+      const exists = await sql`SELECT id FROM public.publisher_publications WHERE id::text=\${publicationId} LIMIT 1`;
       if (!exists.length) return error(res,404,'Publication not found.');
       if (action === 'upload-url') {
         const filename = clean(body.filename,180).replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'') || 'publication-asset';
@@ -54,9 +54,9 @@ export default async function handler(req: any, res: any) {
         const head = await client.send(new HeadObjectCommand({ Bucket:bucket,Key:key }));
         const size = Number(head.ContentLength || 0);
         if (size < 1 || size > 15 * 1024 * 1024 || head.ContentType !== contentType) return error(res,400,'Uploaded asset failed file validation.');
-        const rows = await sql\`INSERT INTO public.publisher_assets(publication_id,asset_type,object_key,original_filename,content_type,byte_size,alt_text) VALUES (\${publicationId}::uuid,\${assetType},\${key},\${filename},\${contentType},\${size},\${altText}) RETURNING id,asset_type,original_filename,content_type,byte_size,created_at\`;
+        const rows = await sql`INSERT INTO public.publisher_assets(publication_id,asset_type,object_key,original_filename,content_type,byte_size,alt_text) VALUES (\${publicationId}::uuid,\${assetType},\${key},\${filename},\${contentType},\${size},\${altText}) RETURNING id,asset_type,original_filename,content_type,byte_size,created_at`;
         const downloadUrl = await getSignedUrl(client,new GetObjectCommand({Bucket:bucket,Key:key}),{expiresIn:3600});
-        await sql\`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${publicationId}::uuid,\${actor.email},'asset_uploaded',jsonb_build_object('asset_type',\${assetType},'filename',\${filename}))\`;
+        await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${publicationId}::uuid,\${actor.email},'asset_uploaded',jsonb_build_object('asset_type',\${assetType},'filename',\${filename}))`;
         return res.status(201).json({ asset:rows[0], downloadUrl });
       }
       return error(res,400,'Unknown asset action.');
@@ -64,16 +64,16 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'GET') {
       const id = clean(req.query?.id,80);
       if (id) {
-        const rows = await sql\`SELECT id,publication_id,asset_type,object_key,original_filename,content_type,byte_size,alt_text,created_at FROM public.publisher_assets WHERE id::text=\${id} LIMIT 1\`;
+        const rows = await sql`SELECT id,publication_id,asset_type,object_key,original_filename,content_type,byte_size,alt_text,created_at FROM public.publisher_assets WHERE id::text=\${id} LIMIT 1`;
         if (!rows.length) return error(res,404,'Asset not found.');
         const downloadUrl = await getSignedUrl(client,new GetObjectCommand({Bucket:bucket,Key:rows[0].object_key}),{expiresIn:3600});
         return res.status(200).json({asset:rows[0],downloadUrl});
       }
       const publicationId = clean(req.query?.publicationId,80);
       if (!publicationId) return error(res,400,'Publication ID is required.');
-      const rows = await sql\`SELECT id,asset_type,original_filename,content_type,byte_size,alt_text,created_at FROM public.publisher_assets WHERE publication_id::text=\${publicationId} ORDER BY created_at DESC\`;
+      const rows = await sql`SELECT id,asset_type,original_filename,content_type,byte_size,alt_text,created_at FROM public.publisher_assets WHERE publication_id::text=\${publicationId} ORDER BY created_at DESC`;
       const assets = await Promise.all(rows.map(async (item:any) => {
-        const keyRows = await sql\`SELECT object_key FROM public.publisher_assets WHERE id=\${item.id}::uuid LIMIT 1\`;
+        const keyRows = await sql`SELECT object_key FROM public.publisher_assets WHERE id=\${item.id}::uuid LIMIT 1`;
         const downloadUrl = keyRows.length ? await getSignedUrl(client,new GetObjectCommand({Bucket:bucket,Key:keyRows[0].object_key}),{expiresIn:3600}) : null;
         return {...item,downloadUrl};
       }));
