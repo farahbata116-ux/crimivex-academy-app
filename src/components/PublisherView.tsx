@@ -291,7 +291,7 @@ export const PublisherView: React.FC = () => {
       const { Document, Packer, Paragraph, HeadingLevel } = await import('docx');
       const paragraphs = [
         new Paragraph({ text: book.title, heading: HeadingLevel.TITLE }),
-        new Paragraph({ text: book.subtitle, heading: HeadingLevel.SUBTITLE }),
+        new Paragraph({ text: book.subtitle, heading: HeadingLevel.HEADING_2 }),
         new Paragraph({ text: 'Author: ' + book.author + ' · ' + book.edition + ' · ' + book.year }),
         new Paragraph({ text: 'DRAFT — NOT APPROVED FOR PUBLICATION', heading: HeadingLevel.HEADING_2 }),
         new Paragraph({ text: 'About this document', heading: HeadingLevel.HEADING_1 }),
