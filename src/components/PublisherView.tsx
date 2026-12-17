@@ -108,6 +108,71 @@ export const PublisherView: React.FC = () => {
     catch { return checks.map(() => ''); }
   });
   const [notice, setNotice] = useState('');
+  type CloudPublication = { id: string; title: string; subtitle: string; document_type: string; author_name: string; status: string; updated_at: string };
+  const [cloudPublications, setCloudPublications] = useState<CloudPublication[]>([]);
+  const [cloudLoading, setCloudLoading] = useState(false);
+  const [cloudSaving, setCloudSaving] = useState(false);
+  const [cloudError, setCloudError] = useState('');
+  const [activeCloudId, setActiveCloudId] = useState<string | null>(null);
+  const refreshCloudLibrary = async () => {
+    setCloudLoading(true); setCloudError('');
+    try {
+      const response = await fetch('/api/publisher', { credentials: 'same-origin' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Cloud library unavailable.');
+      setCloudPublications(Array.isArray(data.publications) ? data.publications : []);
+    } catch (error) {
+      setCloudError(error instanceof Error ? error.message : 'Cloud library unavailable.');
+    } finally { setCloudLoading(false); }
+  };
+  useEffect(() => { if (authenticated) void refreshCloudLibrary(); }, [authenticated]);
+  const saveToCloud = async () => {
+    setCloudSaving(true); setCloudError('');
+    try {
+      const payload = {
+        id: activeCloudId,
+        title: book.title, subtitle: book.subtitle, document_type: documentType,
+        subject: book.subject, author_name: book.author, edition: book.edition,
+        year: book.year, language: book.language, description: book.description,
+        audience: book.audience, learning_outcomes: book.outcomes.split('\\n').filter(Boolean),
+        biography: book.biography, manuscript: book.manuscript
+      };
+      const response = await fetch('/api/publisher', {
+        method: activeCloudId ? 'PATCH' : 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not save to cloud.');
+      setActiveCloudId(data.publication.id);
+      setNotice('Saved securely to the CRIMIVEX Publisher private cloud library.');
+      await refreshCloudLibrary();
+    } catch (error) {
+      setCloudError(error instanceof Error ? error.message : 'Cloud save failed.');
+    } finally { setCloudSaving(false); }
+  };
+  const openCloudPublication = async (id: string) => {
+    setCloudError('');
+    try {
+      const response = await fetch('/api/publisher?id=' + encodeURIComponent(id), { credentials: 'same-origin' });
+      const data = await response.json();
+      if (!response.ok || !data.publication) throw new Error(data.error || 'Could not open publication.');
+      const p = data.publication;
+      setBook({
+        title: p.title || '', subtitle: p.subtitle || '', subject: p.subject || '',
+        author: p.author_name || '', edition: p.edition || '', year: p.publication_year ? String(p.publication_year) : '',
+        description: p.description || '', audience: p.audience || '',
+        outcomes: Array.isArray(p.learning_outcomes) ? p.learning_outcomes.join('\\n') : '',
+        biography: p.author_biography || '', language: p.language || 'English',
+        manuscript: p.manuscript_markdown || ''
+      });
+      changeDocumentType(p.document_type || 'Textbook');
+      setActiveCloudId(p.id);
+      setNotice('Opened cloud publication. Continue editing and save changes to update this record.');
+    } catch (error) { setCloudError(error instanceof Error ? error.message : 'Could not open publication.'); }
+  };
+
   const passed = useMemo(() => approvedChecks.every(Boolean) && evidenceNotes.every(note => note.trim().length >= 12), [approvedChecks, evidenceNotes]);
   const update = (key: keyof BookDetails, value: string) => {
     const next = { ...book, [key]: value }; setBook(next);
@@ -192,7 +257,7 @@ export const PublisherView: React.FC = () => {
       <div className="relative mt-6 grid gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Current document</p><p className="mt-1 text-sm font-semibold">{documentType}</p></div>
         <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Working status</p><p className="mt-1 text-sm font-semibold text-[#F5D978]">Draft · Not approved</p></div>
-        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Draft storage</p><p className="mt-1 text-sm font-semibold">This browser only</p></div>
+        <div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-slate-400">Draft storage</p><p className="mt-1 text-sm font-semibold">Private cloud preview + browser recovery</p></div>
       </div>
       <div className="relative mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-slate-200"><span className="font-bold text-[#F5D978]">FREE PUBLIC ACCESS</span><a className="underline decoration-[#D4AF37] underline-offset-4" href="https://crimivex-academy-app-hsdq.vercel.app" target="_blank" rel="noreferrer">CRIMIVEX Academy website</a><a className="underline underline-offset-4" href="mailto:crimivextech116@gmail.com">crimivextech116@gmail.com</a><a className="underline underline-offset-4" href="tel:0724252422">0724252422</a><a className="underline underline-offset-4" href="tel:0141885747">0141885747</a></div>
     </header>
@@ -203,6 +268,23 @@ export const PublisherView: React.FC = () => {
           {knownBookProjects.map(project=><article key={project.id} className="rounded-lg border border-slate-200 p-3">
             <div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><p className="text-sm font-bold text-slate-900">{project.title}</p><p className="mt-1 text-xs text-slate-600">{project.subtitle}</p><p className="mt-1 text-[10px] font-bold text-[#007EAF]">{project.type}</p></div><button type="button" onClick={()=>openBookProject(project)} className="shrink-0 rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Open workspace</button></div>
             <p className="mt-2 text-[11px] font-semibold text-amber-800">{project.status}</p><p className="mt-1 text-[11px] leading-5 text-slate-500">{project.evidence}</p>
+          </article>)}
+        </div>
+      </section>
+      <section className="rounded-2xl border border-[#009EDB]/40 bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><p className="text-[10px] font-black tracking-[.18em] text-[#009EDB]">PRIVATE CLOUD LIBRARY</p><h2 className="text-lg font-black text-slate-900">CRIMIVEX Publications Workspace</h2><p className="mt-1 text-xs text-slate-500">Private preview database · administrator-only access · audit trail.</p></div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={saveToCloud} disabled={cloudSaving} className="rounded-lg bg-[#009EDB] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">{cloudSaving ? 'Saving…' : activeCloudId ? 'Update cloud publication' : 'Save to private cloud'}</button>
+            <button type="button" onClick={refreshCloudLibrary} disabled={cloudLoading} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700">{cloudLoading ? 'Refreshing…' : 'Refresh cloud library'}</button>
+          </div>
+        </div>
+        {activeCloudId && <p className="mt-2 text-[11px] text-slate-600">Editing cloud record: {activeCloudId}</p>}
+        {cloudError && <p role="alert" className="mt-2 rounded border border-red-200 bg-red-50 p-2 text-xs text-red-800">{cloudError}</p>}
+        <div className="mt-4 space-y-2">
+          {cloudPublications.length === 0 ? <p className="rounded border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">{cloudLoading ? 'Loading private cloud library…' : 'No cloud publications saved yet. Create a document and use Save to private cloud.'}</p> : cloudPublications.map(item=><article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
+            <div className="min-w-0"><p className="break-words text-sm font-bold text-slate-900">{item.title}</p><p className="mt-1 text-[11px] text-slate-500">{item.document_type} · {item.author_name} · Updated {new Date(item.updated_at).toLocaleString()}</p><p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#007EAF]">{item.status.replace('_',' ')}</p></div>
+            <button type="button" onClick={()=>openCloudPublication(item.id)} className="rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Open cloud record</button>
           </article>)}
         </div>
       </section>
@@ -226,7 +308,7 @@ export const PublisherView: React.FC = () => {
             <div className="flex shrink-0 gap-2"><button type="button" onClick={()=>openLibraryRecord(item)} className="rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Open</button><button type="button" onClick={()=>deleteLibraryRecord(item.id)} className="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete</button></div>
           </article>)}
         </div>
-        <p className="mt-3 text-[10px] leading-4 text-amber-800">Storage notice: this first Library version stores drafts in this browser only. It is not cloud-synchronised, backed up, or shared across devices or users. Do not store confidential or sensitive records here.</p>
+        <p className="mt-3 text-[10px] leading-4 text-amber-800">Browser Library is local recovery only. Use the private cloud library above for authenticated preview records. Do not store confidential case details or sensitive personal data.</p>
         <p className="mt-2 text-[10px] leading-4 text-slate-500">Export Markdown for editing in other writing tools, or export a JSON backup containing your current manuscript, saved browser-library items and review notes. Exported backups are not encrypted.</p>
       </section>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]">
@@ -304,6 +386,6 @@ export const PublisherView: React.FC = () => {
         </div>
       </section>
     </div>
-    <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-5 text-amber-950"><strong>Current limitation:</strong> This is a local draft workspace. Secure multi-user storage, reviewer signatures, automated rights clearance, ISBN assignment and public release are not implemented.</div>
+    <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-5 text-amber-950"><strong>Publication controls:</strong> Private cloud manuscript records, audit events and reviewer decision records are enabled in the isolated preview environment. Cover uploads, production-ready typesetting, reviewer identity verification, ISBN assignment and public distribution still require separate implementation and verification.</div>
   </div>;
 };
