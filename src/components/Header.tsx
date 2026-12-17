@@ -95,37 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
         <div className="flex items-center space-x-1.5 text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
-          {/* Quick Role Switcher */}
-          <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
-            <button
-              onClick={() => {
-                setUserRole?.('student');
-                setActiveTab('cadet-dossier');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-600 hover:text-slate-900'}`}
-            >
-              LEARNER
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('instructor');
-                setActiveTab('instructor-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-slate-900'}`}
-            >
-              INSTRUCTOR
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('admin');
-                setActiveTab('admin-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              ADMIN
-            </button>
-          </div>
-          <span className="opacity-40">|</span>
+          <button onClick={() => setActiveTab('account-access')} className="px-3 py-1.5 bg-[#009EDB] text-white text-[10px] font-black uppercase tracking-wider">Account</button>
           <span className="hidden sm:inline text-slate-600">CADET #{cadet.badgeNumber}</span>
         </div>
       </div>
