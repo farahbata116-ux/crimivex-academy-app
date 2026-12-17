@@ -18,14 +18,15 @@ Date: 2026-12-17
 - Neon Auth is provisioned on this branch. Email/password sign-up is enabled; trusted origins include the Academy's known preview domains.
 - A transaction-scoped synthetic validation inserted a temporary test user, profile, course, enrolment, lesson progress, assessment, certificate, ledger entry, and audit entry; it verified relational inserts and append-only guards, then deliberately rolled back the entire test.
 - Follow-up counts confirmed zero rows remained in all tested Academy LMS tables and `neon_auth.user`. No test accounts or records were retained.
-- The Phase 2 migration file was NOT re-applied because the existing branch already has the matching schema and triggers. No branch was deleted, reset, or repurposed; no production data was changed.
+- The Phase 2 migration file was NOT re-applied because the existing branch already has the matching LMS schema and triggers. The migration now also defines an append-only `academy_role_audit` table and profile-role-change trigger. Its DDL/trigger behavior was tested inside a rollback-only transaction on the integration preview branch; a synthetic role change produced the expected audit entry and update/delete protection worked. The transaction rolled back, and follow-up checks confirmed the role-audit table and synthetic records were not left behind.
+- No branch was deleted, reset, or repurposed; no production data was changed.
 
 ## Not yet verified / blockers
 - Browser end-to-end sign-up, sign-in, sign-out, session restoration, and protected profile access have not yet been exercised.
 - Vercel preview environment metadata is now verified for Git branch `crimivex-phase2-lms-foundation-2026-12-17`: `DATABASE_URL` (encrypted, non-empty metadata), `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and `VITE_NEON_AUTH_URL` are configured as branch-scoped preview variables. Secret values were not read.
 - The public `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and `VITE_NEON_AUTH_URL` values match the Neon Auth service provisioned for `preview/integration/quality-review-on-backend`. The JWKS endpoint was fetched successfully and returned an EdDSA/Ed25519 public signing key.
 - A fresh preview deployment for the Phase 2 head commit is not yet available. The existing project deployment card returned no deployment for this branch. A direct preview deployment request was refused by the team's Vercel free-tier API deployment quota (more than 100 deployments; retry after 24 hours). No production deployment was attempted.
-- Role checks in the current UI are navigation/render guards. Backend authorization for all staff-only actions still needs a separate security review.
+- The five role values are represented in the profile schema and application type. The migration now audits profile role changes, but there is not yet a verified administrator-only role-management API. Examiner and lab-technician workflows also need dedicated application views. Backend authorization for all staff-only actions still needs a separate security review.
 - Course enrolment, lesson progress, assessment persistence, and certificate workflows have only had schema-level transactional validation, not full application acceptance testing.
 - The existing branch is an integration preview branch, not a newly created dedicated Phase 2 branch. It was used only for inspection and a rolled-back synthetic test.
 
