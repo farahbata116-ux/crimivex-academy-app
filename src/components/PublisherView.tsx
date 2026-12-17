@@ -115,6 +115,22 @@ export const PublisherView: React.FC = () => {
   const [cloudError, setCloudError] = useState('');
   const [activeCloudId, setActiveCloudId] = useState<string | null>(null);
   const [coverAssets, setCoverAssets] = useState<Record<string,{url:string;name:string}>>({});
+  type ChapterDraft = { chapter_number: number; title: string; content_markdown: string };
+  const [chapterDrafts, setChapterDrafts] = useState<ChapterDraft[]>([]);
+  const [savingChapter, setSavingChapter] = useState<number | null>(null);
+  const addChapterDraft = () => setChapterDrafts(prev=>[...prev,{chapter_number:prev.length ? Math.max(...prev.map(c=>c.chapter_number))+1 : 1,title:'New chapter',content_markdown:''}]);
+  const updateChapterDraft = (number:number,key:'title'|'content_markdown',value:string) => setChapterDrafts(prev=>prev.map(ch=>ch.chapter_number===number?{...ch,[key]:value}:ch));
+  const saveChapterDraft = async (chapter:ChapterDraft) => {
+    if (!activeCloudId) { setCloudError('Save this publication to the private cloud before saving chapters.'); return; }
+    setSavingChapter(chapter.chapter_number); setCloudError('');
+    try {
+      const response=await fetch('/api/publisher',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'chapter-save',id:activeCloudId,chapter_number:chapter.chapter_number,chapter_title:chapter.title,chapter_content:chapter.content_markdown})});
+      const data=await response.json(); if(!response.ok) throw new Error(data.error||'Chapter save failed.');
+      setNotice('Chapter '+chapter.chapter_number+' saved to the private cloud library.');
+    } catch(error) { setCloudError(error instanceof Error?error.message:'Chapter save failed.'); }
+    finally { setSavingChapter(null); }
+  };
+
   const [assetUploading, setAssetUploading] = useState('');
   const uploadPublisherAsset = async (file: File | undefined, assetType: string) => {
     if (!file || !activeCloudId) { setCloudError('Save this publication to the private cloud before uploading cover artwork.'); return; }
@@ -189,6 +205,7 @@ export const PublisherView: React.FC = () => {
       });
       changeDocumentType(p.document_type || 'Textbook');
       setActiveCloudId(p.id);
+      setChapterDrafts(Array.isArray(p.chapters) ? p.chapters.map((ch:any)=>({chapter_number:Number(ch.chapter_number),title:ch.title||'',content_markdown:ch.content_markdown||''})) : []);
       const assetResponse = await fetch('/api/publisher-assets?publicationId=' + encodeURIComponent(p.id), {credentials:'same-origin'});
       const assetData = await assetResponse.json();
       if (assetResponse.ok && Array.isArray(assetData.assets)) {
@@ -410,6 +427,10 @@ export const PublisherView: React.FC = () => {
         {field('Intended audience','audience',true)}
         {field('Learning outcomes (one per line)','outcomes',true)}
         {field('Author biography (verified only)','biography',true)}
+        <section className="rounded-lg border border-[#D4AF37]/60 bg-slate-50 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-bold text-slate-900">Book and chapter structure</h3><p className="mt-1 text-[11px] text-slate-500">Create and save numbered chapters to the private cloud publication record.</p></div><button type="button" onClick={addChapterDraft} className="rounded border border-[#009EDB] px-3 py-2 text-xs font-bold text-[#007EAF]">Add chapter</button></div>
+          {chapterDrafts.length===0 ? <p className="mt-3 text-xs text-slate-500">No separate chapters yet. You can continue using the manuscript editor or add structured chapters.</p> : <div className="mt-3 space-y-3">{chapterDrafts.map(ch=><article key={ch.chapter_number} className="rounded border border-slate-200 bg-white p-3"><p className="mb-2 text-[10px] font-black uppercase tracking-wider text-[#007EAF]">Chapter {ch.chapter_number}</p><input value={ch.title} onChange={e=>updateChapterDraft(ch.chapter_number,'title',e.target.value)} aria-label={'Chapter '+ch.chapter_number+' title'} className="w-full border border-slate-300 p-2 text-sm text-slate-900"/><textarea value={ch.content_markdown} onChange={e=>updateChapterDraft(ch.chapter_number,'content_markdown',e.target.value)} rows={6} aria-label={'Chapter '+ch.chapter_number+' content'} placeholder="Write the chapter content in Markdown…" className="mt-2 w-full border border-slate-300 p-2 text-sm text-slate-900"/><button type="button" disabled={savingChapter===ch.chapter_number} onClick={()=>void saveChapterDraft(ch)} className="mt-2 rounded bg-[#009EDB] px-3 py-2 text-xs font-bold text-white disabled:opacity-60">{savingChapter===ch.chapter_number?'Saving…':'Save chapter to cloud'}</button></article>)}</div>}
+        </section>
         {field('Document content / manuscript (structured draft)','manuscript',true)}
         <p className="text-xs leading-5 text-slate-500">Use the manuscript editor and print a review draft to PDF through your browser. This is a text-based proof, not a fully typeset or illustrated final publication. Add citations as you write and maintain a permissions record for every third-party asset.</p>
         <p className="text-xs text-slate-500">Do not enter confidential case details or sensitive personal information.</p>
