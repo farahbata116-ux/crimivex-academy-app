@@ -9,10 +9,10 @@ export default async function handler(req: any, res: any) {
   res.setHeader('Cache-Control','no-store, private');
   const actor = session(req.headers.cookie || '');
   if (!actor) return sendError(res,401,'Publisher administrator sign-in required.');
-  const connection = process.env.DATABASE_URL;
+  const connection = process.env.CRIMIVEX_PUBLISHER_DATABASE_URL || process.env.DATABASE_URL;
   if (!connection) return sendError(res,503,'Publisher database is not configured for this deployment.');
-  const sql = neon(connection);
   try {
+    const sql = neon(connection);
     if (req.method === 'GET') {
       const id = clean(req.query?.id,80);
       if (id) {
