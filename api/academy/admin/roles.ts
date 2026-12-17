@@ -1,0 +1,76 @@
+import { neon } from "@neondatabase/serverless";
+import { getAcademyAuthUser } from "../../_lib/auth";
+
+const ALLOWED_ROLES = new Set([
+  "student",
+  "instructor",
+  "examiner",
+  "lab_technician",
+  "administrator",
+]);
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export default async function handler(req: any, res: any) {
+  res.setHeader("Cache-Control", "no-store, private");
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+  if (!process.env.DATABASE_URL || !process.env.NEON_AUTH_JWKS_URL) {
+    return res.status(503).json({ error: "Academy role management is not configured" });
+  }
+
+  const actor = await getAcademyAuthUser(req);
+  if (!actor) return res.status(401).json({ error: "Sign in with an authorised Academy account" });
+
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const targetUserId = typeof body.targetUserId === "string" ? body.targetUserId.trim() : "";
+  const newRole = typeof body.role === "string" ? body.role.trim() : "";
+  const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+
+  if (!UUID_PATTERN.test(targetUserId)) {
+    return res.status(400).json({ error: "A valid target user ID is required" });
+  }
+  if (!ALLOWED_ROLES.has(newRole)) {
+    return res.status(400).json({ error: "Select one of the five recognised Academy roles" });
+  }
+  if (reason.length < 4 || reason.length > 500) {
+    return res.status(400).json({ error: "Provide a role-change reason between 4 and 500 characters" });
+  }
+
+  try {
+    const sql = neon(process.env.DATABASE_URL);
+    const actorRows = await sql.query(
+      `SELECT role, account_status
+       FROM public.academy_profiles
+       WHERE user_id = $1
+       LIMIT 1`,
+      [actor.id]
+    );
+    const actorProfile = actorRows[0];
+    if (!actorProfile || actorProfile.account_status !== "active" || actorProfile.role !== "administrator") {
+      return res.status(403).json({ error: "Only an active Academy administrator can assign roles" });
+    }
+
+    const rows = await sql.query(
+      `WITH role_change_context AS MATERIALIZED (
+         SELECT
+           set_config('crimivex.actor_user_id', $1, true) AS actor_id,
+           set_config('crimivex.role_change_reason', $2, true) AS change_reason
+       )
+       UPDATE public.academy_profiles AS profile
+       SET role = $3, updated_at = now()
+       FROM role_change_context
+       WHERE profile.user_id = $4
+       RETURNING profile.user_id, profile.display_name, profile.role, profile.account_status`,
+      [actor.id, reason, newRole, targetUserId]
+    );
+
+    if (!rows[0]) return res.status(404).json({ error: "The target Academy profile was not found" });
+    return res.status(200).json({ profile: rows[0] });
+  } catch (error) {
+    console.error("Academy role assignment failed:", error);
+    return res.status(503).json({ error: "Role assignment is temporarily unavailable" });
+  }
+}
