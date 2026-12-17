@@ -60,6 +60,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const tabs: { id: AcademyTab; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'home', label: 'App Home', icon: <Shield className="w-4 h-4" /> },
+    { id: 'account-access', label: 'Student Account', icon: <UserCog className="w-4 h-4" /> },
     { id: 'courses', label: 'Training Programs', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'about', label: 'About & Founder', icon: <Info className="w-4 h-4" /> },
     { id: 'admission-aid', label: 'Admission & Support', icon: <CreditCard className="w-4 h-4" />, badge: '100% Free Support' },
@@ -262,7 +263,11 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Navigation Tabs Bar */}
       <div className="bg-white px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
-          {tabs.filter(tab => tab.id !== 'publisher' || userRole === 'instructor' || userRole === 'admin').map((tab) => {
+          {tabs.filter(tab => {
+            if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
+            if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard') return userRole === 'administrator';
+            return true;
+          }).map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
