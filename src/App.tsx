@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
@@ -15,6 +15,8 @@ import {
   UPCOMING_WORKSHOPS 
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
+import { AccountAccessView } from './components/AccountAccessView';
+import { authClient } from './lib/authClient';
 import { CoursesView } from './components/CoursesView';
 import { ForensicLabView } from './components/ForensicLabView';
 import { ColdCasesView } from './components/ColdCasesView';
@@ -46,6 +48,29 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
   const [userRole, setUserRole] = useState<UserRole>('student');
+
+  useEffect(() => {
+    if (!authClient) return;
+    let active = true;
+    const syncRole = async () => {
+      try {
+        const sessionResult = await authClient.getSession();
+        if (!sessionResult.data?.user) { if (active) setUserRole('student'); return; }
+        const tokenResult = await authClient.token();
+        const token = tokenResult.data?.token;
+        if (!token) { if (active) setUserRole('student'); return; }
+        const response = await fetch('/api/academy/me', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+        if (!response.ok) { if (active) setUserRole('student'); return; }
+        const body = await response.json();
+        if (active && body.profile?.role) setUserRole(body.profile.role as UserRole);
+      } catch {
+        if (active) setUserRole('student');
+      }
+    };
+    void syncRole();
+    window.addEventListener('crimivex-auth-updated', syncRole);
+    return () => { active = false; window.removeEventListener('crimivex-auth-updated', syncRole); };
+  }, []);
   const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
@@ -296,6 +321,8 @@ export default function App() {
 
         {/* Primary Main Content Area */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {activeTab === 'account-access' && <AccountAccessView />}
+
           {activeTab === 'home' && (
             <PublicHomepageView
               courses={courses}
@@ -363,22 +390,22 @@ export default function App() {
             <CadetDossierView cadet={cadet} badges={CADET_BADGES} />
           )}
 
-          {activeTab === 'instructor-dashboard' && (
+          {activeTab === 'instructor-dashboard' && (userRole === 'instructor' || userRole === 'administrator') && (
             <InstructorDashboardView
               courses={courses}
               onAddCourse={(newC) => setCourses([newC, ...courses])}
             />
           )}
 
-          {activeTab === 'tinyfish-dashboard' && <TinyFishDashboard />}
+          {activeTab === 'tinyfish-dashboard' && userRole === 'administrator' && <TinyFishDashboard />}
 
           {activeTab === 'publications' && <PublicationsView />}
 
-          {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'admin') && <PublisherView />}
+          {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'administrator') && <PublisherView />}
 
-          {activeTab === 'publisher' && userRole === 'student' && <div className='rounded border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
+          {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
-          {activeTab === 'admin-dashboard' && (
+          {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
             <SponsorshipAdminView />
           )}
 
