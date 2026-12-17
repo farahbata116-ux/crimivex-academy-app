@@ -16,11 +16,11 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'GET') {
       const id = clean(req.query?.id,80);
       if (id) {
-        const rows = await sql\`SELECT p.*, COALESCE((SELECT json_agg(c ORDER BY c.sort_order, c.chapter_number) FROM public.publisher_chapters c WHERE c.publication_id=p.id),'[]'::json) AS chapters, COALESCE((SELECT json_agg(r ORDER BY r.created_at DESC) FROM public.publisher_reviews r WHERE r.publication_id=p.id),'[]'::json) AS reviews FROM public.publisher_publications p WHERE p.id::text=\${id} LIMIT 1\`;
+        const rows = await sql`SELECT p.*, COALESCE((SELECT json_agg(c ORDER BY c.sort_order, c.chapter_number) FROM public.publisher_chapters c WHERE c.publication_id=p.id),'[]'::json) AS chapters, COALESCE((SELECT json_agg(r ORDER BY r.created_at DESC) FROM public.publisher_reviews r WHERE r.publication_id=p.id),'[]'::json) AS reviews FROM public.publisher_publications p WHERE p.id::text=\${id} LIMIT 1`;
         if (!rows.length) return sendError(res,404,'Publication not found.');
         return res.status(200).json({ publication: rows[0] });
       }
-      const rows = await sql\`SELECT id,title,subtitle,document_type,author_name,status,publication_year,updated_at,created_at FROM public.publisher_publications WHERE status <> 'archived' ORDER BY updated_at DESC LIMIT 200\`;
+      const rows = await sql`SELECT id,title,subtitle,document_type,author_name,status,publication_year,updated_at,created_at FROM public.publisher_publications WHERE status <> 'archived' ORDER BY updated_at DESC LIMIT 200`;
       return res.status(200).json({ publications: rows });
     }
     if (req.method === 'POST') {
@@ -49,12 +49,12 @@ export default async function handler(req: any, res: any) {
         }
         if (decision === 'approved' || decision === 'rejected') {
           const status = decision === 'approved' ? 'approved' : 'revision_requested';
-          const updated = await sql\`UPDATE public.publisher_publications SET status=\${status}, updated_at=now() WHERE id::text=\${id} RETURNING id\`;
+          const updated = await sql`UPDATE public.publisher_publications SET status=\${status}, updated_at=now() WHERE id::text=\${id} RETURNING id`;
           if (!updated.length) return sendError(res,404,'Publication not found.');
         }
-        const review = await sql\`INSERT INTO public.publisher_reviews(publication_id,reviewer_name,decision,comments) SELECT id,\${actor.email},\${decision},\${comments} FROM public.publisher_publications WHERE id::text=\${id} RETURNING id,created_at\`;
+        const review = await sql`INSERT INTO public.publisher_reviews(publication_id,reviewer_name,decision,comments) SELECT id,\${actor.email},\${decision},\${comments} FROM public.publisher_publications WHERE id::text=\${id} RETURNING id,created_at`;
         if (!review.length) return sendError(res,404,'Publication not found.');
-        await sql\`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) SELECT id,\${actor.email},'editorial_review',jsonb_build_object('decision',\${decision},'review_id',\${review[0].id}) FROM public.publisher_publications WHERE id::text=\${id}\`;
+        await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) SELECT id,\${actor.email},'editorial_review',jsonb_build_object('decision',\${decision},'review_id',\${review[0].id}) FROM public.publisher_publications WHERE id::text=\${id}`;
         return res.status(201).json({ review: review[0] });
       }
       const title = clean(body.title,300), author = clean(body.author_name,200);
@@ -62,10 +62,10 @@ export default async function handler(req: any, res: any) {
       const type = allowedTypes.has(clean(body.document_type,120)) ? clean(body.document_type,120) : 'Other Document';
       const year = /^\d{4}$/.test(clean(body.year,4)) ? clean(body.year,4) : '';
       const outcomes = Array.isArray(body.learning_outcomes) ? body.learning_outcomes.slice(0,100).map((v: unknown)=>clean(v,1000)).filter(Boolean) : [];
-      const rows = await sql\`INSERT INTO public.publisher_publications(owner_user_id,title,subtitle,document_type,subject,author_name,edition,publication_year,language,description,audience,learning_outcomes,author_biography,manuscript_markdown,status,metadata)
+      const rows = await sql`INSERT INTO public.publisher_publications(owner_user_id,title,subtitle,document_type,subject,author_name,edition,publication_year,language,description,audience,learning_outcomes,author_biography,manuscript_markdown,status,metadata)
       VALUES (NULL,\${title},\${clean(body.subtitle,500)},\${type},\${clean(body.subject,200)},\${author},\${clean(body.edition,100)},NULLIF(\${year},'')::integer,\${clean(body.language,80)||'English'},\${clean(body.description,12000)},\${clean(body.audience,8000)},\${JSON.stringify(outcomes)}::jsonb,\${clean(body.biography,12000)},\${clean(body.manuscript,2000000)},'draft',jsonb_build_object('saved_by',\${actor.email}))
-      RETURNING id,title,subtitle,document_type,author_name,status,updated_at\`;
-      await sql\`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'created',jsonb_build_object('source','publisher_workspace'))\`;
+      RETURNING id,title,subtitle,document_type,author_name,status,updated_at`;
+      await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'created',jsonb_build_object('source','publisher_workspace'))`;
       return res.status(201).json({ publication: rows[0] });
     }
     if (req.method === 'PATCH') {
@@ -76,17 +76,17 @@ export default async function handler(req: any, res: any) {
       const type = allowedTypes.has(clean(body.document_type,120)) ? clean(body.document_type,120) : 'Other Document';
       const year = /^\d{4}$/.test(clean(body.year,4)) ? clean(body.year,4) : '';
       const outcomes = Array.isArray(body.learning_outcomes) ? body.learning_outcomes.slice(0,100).map((v: unknown)=>clean(v,1000)).filter(Boolean) : [];
-      const rows = await sql\`UPDATE public.publisher_publications SET title=\${title},subtitle=\${clean(body.subtitle,500)},document_type=\${type},subject=\${clean(body.subject,200)},author_name=\${author},edition=\${clean(body.edition,100)},publication_year=NULLIF(\${year},'')::integer,language=\${clean(body.language,80)||'English'},description=\${clean(body.description,12000)},audience=\${clean(body.audience,8000)},learning_outcomes=\${JSON.stringify(outcomes)}::jsonb,author_biography=\${clean(body.biography,12000)},manuscript_markdown=\${clean(body.manuscript,2000000)},updated_at=now() WHERE id::text=\${id} RETURNING id,title,status,updated_at\`;
+      const rows = await sql`UPDATE public.publisher_publications SET title=\${title},subtitle=\${clean(body.subtitle,500)},document_type=\${type},subject=\${clean(body.subject,200)},author_name=\${author},edition=\${clean(body.edition,100)},publication_year=NULLIF(\${year},'')::integer,language=\${clean(body.language,80)||'English'},description=\${clean(body.description,12000)},audience=\${clean(body.audience,8000)},learning_outcomes=\${JSON.stringify(outcomes)}::jsonb,author_biography=\${clean(body.biography,12000)},manuscript_markdown=\${clean(body.manuscript,2000000)},updated_at=now() WHERE id::text=\${id} RETURNING id,title,status,updated_at`;
       if (!rows.length) return sendError(res,404,'Publication not found.');
-      await sql\`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'updated',jsonb_build_object('source','publisher_workspace'))\`;
+      await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'updated',jsonb_build_object('source','publisher_workspace'))`;
       return res.status(200).json({ publication: rows[0] });
     }
     if (req.method === 'DELETE') {
       const id = clean(req.body?.id || req.query?.id,80);
       if (!id) return sendError(res,400,'Publication ID is required.');
-      const rows = await sql\`UPDATE public.publisher_publications SET status='archived',updated_at=now() WHERE id::text=\${id} RETURNING id,status\`;
+      const rows = await sql`UPDATE public.publisher_publications SET status='archived',updated_at=now() WHERE id::text=\${id} RETURNING id,status`;
       if (!rows.length) return sendError(res,404,'Publication not found.');
-      await sql\`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'archived','{}'::jsonb)\`;
+      await sql`INSERT INTO public.publisher_audit_events(publication_id,actor_label,action,details) VALUES (\${rows[0].id},\${actor.email},'archived','{}'::jsonb)`;
       return res.status(200).json({ publication: rows[0] });
     }
     res.setHeader('Allow','GET, POST, PATCH, DELETE');
