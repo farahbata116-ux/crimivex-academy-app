@@ -23,10 +23,10 @@ The free web-service tier can spin down after inactivity and wake on the next re
 
 ## Required before enabling authenticated users
 
-1. Provision a dedicated CRIMIVEX Deploy PostgreSQL database. Never use the CRIMIVEX Academy production database or its preview branches.
+1. Provision a dedicated CRIMIVEX Deploy PostgreSQL database. Never use the CRIMIVEX Academy production database or its preview branches. The runtime database role must be a dedicated least-privilege role that does not own the protected tables and does not have SUPERUSER or BYPASSRLS; otherwise PostgreSQL row-level security can be bypassed.
 2. Configure a trusted identity provider that issues UUID subject identifiers compatible with the current schema, or revise the schema to the provider's actual user-ID type.
 3. Set server-only variables `CRIMIVEX_DEPLOY_DATABASE_URL`, `CRIMIVEX_AUTH_ISSUER`, `CRIMIVEX_AUTH_AUDIENCE`, and `CRIMIVEX_AUTH_JWKS_URL` in the hosting provider's secret settings.
-4. Apply SQL migrations only to the dedicated Deploy database after review and RLS testing.
+4. Apply SQL migrations only to the dedicated Deploy database after review and RLS testing. The API sets the verified UUID subject as a transaction-local request.jwt.claim.sub before each tenant query; test that context with the actual non-owner runtime role before enabling users.
 5. Add backups, monitoring and an HTTPS/domain verification runbook.
 
 ## Current limits
