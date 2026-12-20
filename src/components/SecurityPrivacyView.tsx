@@ -245,7 +245,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                     <span className="bg-emerald-950 px-2 py-0.5 text-[10px] uppercase border border-emerald-500/40">STUDENT ACQUISITION</span>
                   </div>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
-                    Access to enrolled training programs, forensic lab simulators, knowledge assessments, and verifiable completion certificates.
+                    Access to enrolled learning content, forensic simulations and assessments. Public certificate verification is not currently connected.
                   </p>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
             <div className="bg-[#111111] border border-slate-800 p-6 space-y-4 font-mono text-xs">
               <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Lock className="w-5 h-5 text-cyan-400" />
-                <span>PASSWORD RESET & PROTECTION</span>
+                <span>PASSWORD RESET — DEMONSTRATION</span>
               </h2>
 
               <p className="text-slate-300 text-[11px] leading-relaxed">
