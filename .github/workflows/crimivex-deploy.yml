@@ -34,6 +34,8 @@ jobs:
           node --check products/crimivex-deploy/api/auth.mjs
           node --check products/crimivex-deploy/api/store.mjs
           node --check products/crimivex-deploy/api/build-policy.mjs
+      - name: Install isolated API runtime dependencies for integration tests
+        run: npm install --prefix products/crimivex-deploy/api --omit=dev --ignore-scripts --no-audit --no-fund
       - name: Run dashboard smoke tests
         run: node --test products/crimivex-deploy/tests/*.test.mjs
       - name: Run backend security tests
