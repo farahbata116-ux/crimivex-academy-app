@@ -128,9 +128,9 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
           </div>
 
           <div className="bg-zinc-950 p-4 border border-cyan-500/30 font-mono text-xs text-right">
-            <span className="text-slate-400 text-[10px] uppercase block">SECURITY PROTOCOL</span>
-            <span className="text-cyan-400 font-bold block">CRYPTOGRAPHIC SHA-256</span>
-            <span className="text-emerald-400 text-[10px] block">BACKUP ENGINE: ACTIVE</span>
+            <span className="text-slate-400 text-[10px] uppercase block">SECURITY STATUS</span>
+            <span className="text-cyan-400 font-bold block">FEATURES UNDER VALIDATION</span>
+            <span className="text-amber-300 text-[10px] block">BACKUP: LOCAL PREVIEW ONLY</span>
           </div>
         </div>
 
@@ -215,14 +215,14 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
             <div className="bg-[#111111] border border-slate-800 p-6 space-y-4 font-mono text-xs md:col-span-2">
               <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Shield className="w-5 h-5 text-cyan-400" />
-                <span>ROLE-BASED ACCESS CONTROL (RBAC) ARCHITECTURE</span>
+                <span>PLANNED ROLE & ACCESS MODEL</span>
               </h2>
 
               <div className="space-y-4">
                 <div className="bg-zinc-950 p-4 border border-cyan-500/40 space-y-2">
                   <div className="flex justify-between items-center text-cyan-400 font-bold">
                     <span>ROLE 1: ADMINISTRATOR</span>
-                    <span className="bg-cyan-950 px-2 py-0.5 text-[10px] uppercase border border-cyan-500/40">FULL CONTROL</span>
+                    <span className="bg-cyan-950 px-2 py-0.5 text-[10px] uppercase border border-cyan-500/40">PLANNED ADMIN ROLE</span>
                   </div>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
                     System configuration, user management, financial aid approvals, database snapshots, and platform security policies.
@@ -259,16 +259,16 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
               </h2>
 
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                All accounts enforce strong password policy (Min 8 characters, 1 uppercase, 1 symbol, 1 numeric digit) with hashed SHA-256 storage.
+                This password-reset panel is a demonstration only. Live reset emails are not connected. Passwords must be handled by the configured authentication service using an appropriate password-hashing method; SHA-256 alone is not suitable for password storage.
               </p>
 
               {resetSent ? (
                 <div className="bg-emerald-950 border border-emerald-500 p-3 text-emerald-400 text-[11px] font-bold">
-                  ✓ Secure password reset link dispatched to learner email address.
+                  Demonstration complete. No password-reset email was sent.
                 </div>
               ) : (
                 <form onSubmit={handlePasswordReset} className="space-y-3 pt-2">
-                  <label className="text-slate-400 text-[10px] uppercase block">TRIGGER PASSWORD RESET</label>
+                  <label className="text-slate-400 text-[10px] uppercase block">SIMULATE PASSWORD RESET</label>
                   <input
                     type="email"
                     required
@@ -309,14 +309,14 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
               <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
                 <strong className="text-white block">1. Personal Information Security</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Learner names, national identification uploads, disability verification documents, and contact details are stored in encrypted databases.
+                  Do not submit national IDs, disability records, passwords, or other sensitive documents through this preview. Secure intake, storage encryption and access controls must be verified before such documents are collected.
                 </p>
               </div>
 
               <div className="bg-zinc-950 p-4 border border-slate-800 space-y-2">
                 <strong className="text-white block">2. Training Fee & Payment Protection</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
-                  Transaction numbers (M-Pesa / Bank transfers) are validated securely without exposing full account credentials to third parties.
+                  Payment references may be reviewed for administration. Never share an M-Pesa PIN, password, one-time code, or full bank credentials. No live payment-processor validation is claimed by this preview.
                 </p>
               </div>
             </div>
@@ -326,7 +326,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
           <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
             <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
               <Sliders className="w-5 h-5 text-cyan-400" />
-              <span>LEARNER CONSENT MANAGEMENT DASHBOARD</span>
+              <span>CONSENT PREFERENCES — LOCAL PREVIEW</span>
             </h2>
 
             <form onSubmit={handleSavePrivacyConsent} className="space-y-4">
@@ -359,7 +359,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
               <div className="flex items-center justify-between p-3 bg-zinc-950 border border-slate-800">
                 <div>
                   <strong className="text-white block">Employer Verification Directory Listing</strong>
-                  <span className="text-slate-400 text-[10px]">Allow verified law enforcement & cyber security employers to confirm certificate authenticity.</span>
+                  <span className="text-slate-400 text-[10px]">A public employer-verification directory is not connected. Certificate authenticity cannot currently be checked through this preview.</span>
                 </div>
                 <input
                   type="checkbox"
@@ -374,10 +374,10 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                   type="submit"
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-6 py-2 text-xs"
                 >
-                  SAVE PRIVACY PREFERENCES
+                  PREVIEW PREFERENCE STATE
                 </button>
                 {savedConsent && (
-                  <span className="text-emerald-400 text-xs font-bold">✓ Preferences Updated</span>
+                  <span className="text-emerald-400 text-xs font-bold">Preview updated in this session only; not saved or transmitted.</span>
                 )}
               </div>
             </form>
@@ -450,7 +450,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                   <span>AUDIT LOGGING & SECURITY EVENT MONITORING</span>
                 </h2>
                 <p className="text-slate-400 text-[11px] mt-0.5">
-                  Real-time security audit trail tracking login activity, account creation, enrollments, assessment submissions, cert generation, payments, and admin operations.
+                  Audit-log interface preview. Live event collection for logins, enrolments, assessments, certificates, payments and administrator actions is not connected.
                 </p>
               </div>
 
@@ -550,8 +550,8 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
 
             <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
               <span className="text-slate-500 text-[10px] uppercase block">CONCURRENT LEARNERS</span>
-              <span className="text-cyan-400 font-black text-3xl">10,000+</span>
-              <p className="text-slate-400 text-[11px]">Scalable architecture built for expansion</p>
+              <span className="text-cyan-400 font-black text-3xl">Not tested</span>
+              <p className="text-slate-400 text-[11px]">No production load test has been completed; concurrent-user capacity is not guaranteed.</p>
             </div>
           </div>
         </div>
@@ -567,7 +567,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
           <span className="text-slate-400 text-[11px]">Official Contact: <strong>farahbata116@gmail.com</strong></span>
         </div>
         <p className="text-[11px] leading-relaxed text-slate-400 pt-1">
-          CRIMIVEX Academy is an independent online professional training platform. All technical security protocols, user authorization layers, and certificate verification ledgers are managed under the direction of Founder & Lead Facilitator <strong>Farah Abdi Hassan</strong>.
+          CRIMIVEX Academy is an independent online professional training platform. Security controls, user authorization and certificate-verification features are being implemented and tested. This preview does not establish that every control or registry is active. The project is led by Founder & Lead Facilitator <strong>Farah Abdi Hassan</strong>.
         </p>
       </div>
 
