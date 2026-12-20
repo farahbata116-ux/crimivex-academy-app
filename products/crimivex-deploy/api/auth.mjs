@@ -18,6 +18,10 @@ function getJwks() {
   return jwks;
 }
 
+export function isUuidSubject(value) {
+  return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
 export async function requirePrincipal(req, res, next) {
   try {
     const missing = required.filter((key) => !process.env[key]);
@@ -32,8 +36,8 @@ export async function requirePrincipal(req, res, next) {
       audience: process.env.CRIMIVEX_AUTH_AUDIENCE,
       algorithms: ['RS256', 'ES256', 'EdDSA'],
     });
-    if (typeof payload.sub !== 'string' || !payload.sub) {
-      return res.status(401).json({ error: 'Session subject is missing.' });
+    if (!isUuidSubject(payload.sub)) {
+      return res.status(401).json({ error: 'Session subject must be a valid UUID.' });
     }
     req.principal = { userId: payload.sub, claims: payload };
     next();
