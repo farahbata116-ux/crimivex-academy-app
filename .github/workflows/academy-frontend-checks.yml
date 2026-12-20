@@ -1,0 +1,46 @@
+name: CRIMIVEX Academy frontend checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/academy-claims.test.mjs'
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - '.github/workflows/academy-frontend-checks.yml'
+  push:
+    branches:
+      - fix/academy-honest-security-and-credentials
+    paths:
+      - 'src/**'
+      - 'scripts/academy-claims.test.mjs'
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - '.github/workflows/academy-frontend-checks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript validation
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Public-claims regression tests
+        run: node --test scripts/academy-claims.test.mjs
