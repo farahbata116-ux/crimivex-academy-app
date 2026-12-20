@@ -222,7 +222,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-[#E5E7EB] p-4 border border-[#E5E7EB] space-y-2 font-mono text-xs">
             <div className="text-yellow-400 font-bold flex items-center space-x-2">
               <Award className="w-4 h-4" />
-              <span>VERIFIABLE CREDENTIALS</span>
+              <span>COURSE COMPLETION RECORDS</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
               Certificate records are being developed. A live public QR or employer-verification registry is not currently connected.
