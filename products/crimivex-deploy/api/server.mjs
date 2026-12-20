@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requirePrincipal } from './auth.mjs';
 import { createProject, listProjects } from './store.mjs';
+import { neon } from '@neondatabase/serverless';
 
 const app = express();
 const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -11,18 +12,41 @@ app.use(express.json({ limit: '32kb', strict: true }));
 
 app.get('/livez', (_req, res) => res.status(200).json({ service: 'CRIMIVEX Deploy', status: 'alive' }));
 
-app.get('/health', (_req, res) => {
-  const configured = Boolean(
-    process.env.CRIMIVEX_DEPLOY_DATABASE_URL &&
+app.get('/health', async (_req, res) => {
+  const databaseUrl = process.env.CRIMIVEX_DEPLOY_DATABASE_URL;
+  const authConfigured = Boolean(
     process.env.CRIMIVEX_AUTH_ISSUER &&
     process.env.CRIMIVEX_AUTH_AUDIENCE &&
     process.env.CRIMIVEX_AUTH_JWKS_URL
   );
-  res.status(configured ? 200 : 503).json({
-    service: 'CRIMIVEX Deploy API',
-    status: configured ? 'configured' : 'setup_required',
-    hosting: 'not_enabled',
-  });
+  if (!databaseUrl || !authConfigured) {
+    return res.status(503).json({
+      service: 'CRIMIVEX Deploy API',
+      status: 'setup_required',
+      database: databaseUrl ? 'not_checked' : 'not_configured',
+      authentication: authConfigured ? 'configured' : 'not_configured',
+      hosting: 'not_enabled',
+    });
+  }
+  try {
+    const sql = neon(databaseUrl);
+    await sql.query('SELECT 1 AS health_check');
+    return res.status(200).json({
+      service: 'CRIMIVEX Deploy API',
+      status: 'ready',
+      database: 'connected',
+      authentication: 'configured',
+      hosting: 'not_enabled',
+    });
+  } catch {
+    return res.status(503).json({
+      service: 'CRIMIVEX Deploy API',
+      status: 'degraded',
+      database: 'unavailable',
+      authentication: 'configured',
+      hosting: 'not_enabled',
+    });
+  }
 });
 
 app.use('/v1', requirePrincipal);
