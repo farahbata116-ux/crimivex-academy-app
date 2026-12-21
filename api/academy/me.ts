@@ -34,7 +34,7 @@ export default async function handler(req: any, res: any) {
        ),
        role_context AS MATERIALIZED (
          SELECT
-           set_config('crimivex.actor_user_id', $1, true) AS actor_id,
+           set_config('crimivex.actor_user_id', $1::text, true) AS actor_id,
            set_config('crimivex.role_change_reason', 'Verified founder email bootstrap', true) AS reason
        ),
        upserted AS (
