@@ -275,7 +275,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
 
                 <div className="bg-[#E5E7EB] p-3 border border-[#E5E7EB] font-mono text-xs space-y-1">
                   <div className="flex justify-between text-slate-600 text-[11px]">
-                    <span>Modules: <strong>{course.totalModules || 10} Modules</strong></span>
+                    <span>Modules: <strong>{course.modules.length} published / {course.totalModules} planned</strong></span>
                     <span>Level: <strong>{course.level}</strong></span>
                   </div>
                   <div className="flex justify-between text-slate-600 text-[11px]">
@@ -284,6 +284,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
                     Completion record: subject to Academy requirements; public verification unavailable
+                  </div>
+                  <div className="text-[10px] font-bold uppercase text-amber-700">
+                    {course.modules.length === 0 ? 'Content in development — enrolment not open' : 'Learning materials published'}
                   </div>
                 </div>
               </div>
@@ -298,18 +301,26 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <button
-                    onClick={() => onSelectCourseEnroll(course)}
-                    className="bg-[#009EDB] hover:bg-[#009EDB] text-black font-black uppercase px-4 py-2 text-xs transition"
-                  >
-                    ENROLL NOW
-                  </button>
-                  <button
-                    onClick={() => onSelectCourseAid(course)}
-                    className="bg-[#E5E7EB] border border-[#E5E7EB] hover:border-[#009EDB] text-[#009EDB] font-bold uppercase px-3 py-2 text-xs transition"
-                  >
-                    APPLY AID
-                  </button>
+                  {course.modules.length > 0 ? (
+                    <>
+                      <button
+                        onClick={() => onSelectCourseEnroll(course)}
+                        className="bg-[#009EDB] hover:bg-[#009EDB] text-black font-black uppercase px-4 py-2 text-xs transition"
+                      >
+                        ENROLL NOW
+                      </button>
+                      <button
+                        onClick={() => onSelectCourseAid(course)}
+                        className="bg-[#E5E7EB] border border-[#E5E7EB] hover:border-[#009EDB] text-[#009EDB] font-bold uppercase px-3 py-2 text-xs transition"
+                      >
+                        APPLY AID
+                      </button>
+                    </>
+                  ) : (
+                    <span className="text-[10px] font-black uppercase tracking-wide text-amber-700 border border-amber-500/40 px-3 py-2">
+                      CONTENT IN DEVELOPMENT
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
