@@ -26,6 +26,11 @@ const roleApi = await readFile(new URL('../api/academy/admin/roles.ts', import.m
 const lmsMigration = await readFile(new URL('../db/migrations/20261217_academy_lms_foundation.sql', import.meta.url), 'utf8');
 const academyTypes = await readFile(new URL('../src/types.ts', import.meta.url), 'utf8');
 const academyApp = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const forensicLabs = await readFile(new URL('../src/components/ForensicLabView.tsx', import.meta.url), 'utf8');
+const supplementaryLabs = await readFile(new URL('../src/components/SupplementaryForensicLabs.tsx', import.meta.url), 'utf8');
+const virtualLabMigration = await readFile(new URL('../db/migrations/20261221_virtual_lab_catalog.sql', import.meta.url), 'utf8');
+const labApi = await readFile(new URL('../api/academy/labs.ts', import.meta.url), 'utf8');
+const expressServer = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 const renderBlueprint = await readFile(new URL('../render.yaml', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
@@ -63,7 +68,7 @@ test('security page does not claim unverified backups, encryption, recovery or u
 
 
 test('forensic labs clearly identify synthetic training outputs and avoid false identification claims', () => {
-  assert.match(labs, /All outputs are educational simulations, not forensic findings or legal evidence/);
+  assert.match(labs, /All outputs are educational exercises, not forensic findings or legal evidence/);
   assert.match(labs, /not an identification or probability statement/);
   assert.match(labs, /No STR interpretation, source attribution or match probability is calculated/);
   assert.match(labs, /not a firearm identification or source-attribution conclusion/);
@@ -181,4 +186,21 @@ test('Render fallback keeps both AI and administrator signing secrets external',
   assert.match(renderBlueprint, /key: VITE_NEON_AUTH_URL\n\s+sync: false/);
   assert.match(renderBlueprint, /key: CRIMIVEX_ADMIN_PASSWORD_HASH\n\s+sync: false/);
   assert.doesNotMatch(renderBlueprint, /postgresql:\/\/|AIza[A-Za-z0-9_-]{20,}/);
+});
+
+
+test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
+  const ids = ['fingerprint','dna','ballistics','hexdump','bloodstain','document','trace','toxicology','photography','mobile','osint','hash'];
+  for (const id of ids) {
+    assert.match(forensicLabs, new RegExp(`id: '${id}'`));
+    assert.match(virtualLabMigration, new RegExp(`\\('${id}'`));
+  }
+  assert.match(forensicLabs, /SupplementaryForensicLabPanel/);
+  assert.match(forensicLabs, /CRIMIBASE CATALOGUE CONNECTED/);
+  assert.match(supplementaryLabs, /crypto\.subtle\.digest\([\"']SHA-256[\"']/);
+  assert.match(supplementaryLabs, /Do not enter real case evidence/);
+  assert.match(virtualLabMigration, /CREATE TABLE IF NOT EXISTS public\.virtual_lab_catalog/);
+  assert.match(labApi, /lab_status = 'published'/);
+  assert.match(expressServer, /api\/academy\/labs/);
+  assert.doesNotMatch(forensicLabs, /STEGANOGRAPHY DETECTED|high-velocity perpendicular impact/);
 });

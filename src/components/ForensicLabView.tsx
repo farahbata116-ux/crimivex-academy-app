@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   Fingerprint, 
   Dna, 
@@ -10,11 +10,34 @@ import {
   RefreshCw, 
   Search,
   Sparkles,
-  Info
+  Info,
+  FileText,
+  Microscope,
+  FlaskConical,
+  Camera,
+  Smartphone,
+  Network,
+  ShieldCheck
 } from 'lucide-react';
+import { SupplementaryForensicLabPanel, SupplementaryLabId } from './SupplementaryForensicLabs';
 
 export const ForensicLabView: React.FC = () => {
-  const [activeTool, setActiveTool] = useState<'fingerprint' | 'dna' | 'ballistics' | 'hexdump' | 'bloodstain'>('fingerprint');
+  const [activeTool, setActiveTool] = useState<'fingerprint' | 'dna' | 'ballistics' | 'hexdump' | 'bloodstain' | SupplementaryLabId>('fingerprint');
+  const gelTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [catalogueStatus, setCatalogueStatus] = useState<'loading' | 'connected' | 'unavailable'>('loading');
+  const [publishedLabCount, setPublishedLabCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/academy/labs', { cache: 'no-store' })
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok || !Array.isArray(body.labs)) throw new Error('Lab catalogue unavailable');
+        if (!cancelled) { setPublishedLabCount(body.labs.length); setCatalogueStatus('connected'); }
+      })
+      .catch(() => { if (!cancelled) setCatalogueStatus('unavailable'); });
+    return () => { cancelled = true; if (gelTimerRef.current) clearInterval(gelTimerRef.current); };
+  }, []);
 
   // Tool 1: Fingerprint Minutiae State
   const [selectedSuspectPrint, setSelectedSuspectPrint] = useState<number>(1);
@@ -63,10 +86,12 @@ export const ForensicLabView: React.FC = () => {
   const runGelElectrophoresis = () => {
     setGelRunning(true);
     setGelProgress(0);
-    const interval = setInterval(() => {
+    if (gelTimerRef.current) clearInterval(gelTimerRef.current);
+    gelTimerRef.current = setInterval(() => {
       setGelProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
+        if (prev >= 90) {
+          if (gelTimerRef.current) clearInterval(gelTimerRef.current);
+          gelTimerRef.current = null;
           setGelRunning(false);
           return 100;
         }
@@ -96,25 +121,36 @@ export const ForensicLabView: React.FC = () => {
             SYNTHETIC FORENSIC LEARNING SIMULATIONS
           </h1>
           <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-light">
-            Explore synthetic latent-print patterns, simulated DNA band separation, illustrative striation comparisons, file-header inspection and bloodstain geometry. All outputs are educational simulations, not forensic findings or legal evidence.
+            Explore 12 synthetic learning simulations covering trace, biological, digital and scene-documentation topics. All outputs are educational exercises, not forensic findings or legal evidence.
           </p>
         </div>
       </div>
 
+      <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+        {catalogueStatus === 'connected' ? `CRIMIBASE CATALOGUE CONNECTED • ${publishedLabCount} PUBLISHED SIMULATIONS` : catalogueStatus === 'loading' ? 'CHECKING CRIMIBASE LAB CATALOGUE…' : 'LOCAL SIMULATIONS AVAILABLE • DATABASE CATALOGUE NOT CONFIRMED'}
+      </div>
+
       {/* Lab Selector Tabs */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
         {[
           { id: 'fingerprint', name: 'LATENT PRINT MINUTIAE', icon: <Fingerprint className="w-4 h-4" /> },
           { id: 'dna', name: 'DNA ELECTROPHORESIS', icon: <Dna className="w-4 h-4" /> },
           { id: 'ballistics', name: 'BALLISTICS STRIATION', icon: <Target className="w-4 h-4" /> },
           { id: 'hexdump', name: 'CYBER HEX HEADER', icon: <Binary className="w-4 h-4" /> },
-          { id: 'bloodstain', name: 'BLOODSTAIN DYNAMICS', icon: <Activity className="w-4 h-4" /> },
+          { id: 'bloodstain', name: 'BLOODSTAIN GEOMETRY', icon: <Activity className="w-4 h-4" /> },
+          { id: 'document', name: 'DOCUMENT EXAMINATION', icon: <FileText className="w-4 h-4" /> },
+          { id: 'trace', name: 'TRACE EVIDENCE', icon: <Microscope className="w-4 h-4" /> },
+          { id: 'toxicology', name: 'TOXICOLOGY REPORT', icon: <FlaskConical className="w-4 h-4" /> },
+          { id: 'photography', name: 'SCENE PHOTOGRAPHY', icon: <Camera className="w-4 h-4" /> },
+          { id: 'mobile', name: 'MOBILE MANIFEST', icon: <Smartphone className="w-4 h-4" /> },
+          { id: 'osint', name: 'OSINT LINK ANALYSIS', icon: <Network className="w-4 h-4" /> },
+          { id: 'hash', name: 'SHA-256 INTEGRITY', icon: <ShieldCheck className="w-4 h-4" /> },
         ].map((t) => {
           const isActive = activeTool === t.id;
           return (
             <button
               key={t.id}
-              onClick={() => setActiveTool(t.id as any)}
+              onClick={() => setActiveTool(t.id as typeof activeTool)}
               className={`p-4 border text-xs font-black uppercase tracking-wider flex flex-col items-center space-y-2 transition duration-200 ${
                 isActive
                   ? 'bg-[#009EDB] border-[#009EDB] text-white shadow-lg'
@@ -290,7 +326,7 @@ export const ForensicLabView: React.FC = () => {
               <div className="text-[11px] text-slate-400 space-y-1 bg-slate-900 p-3 rounded-lg border border-slate-800">
                 <p>• Buffer: 1x TAE Solution (pH 8.3)</p>
                 <p>• Agarose Matrix: 1.5% Concentration</p>
-                <p>• Stain: Ethidium Bromide (UV Fluorescent)</p>
+                <p>• Visualization dye: simulated only (no chemical handling)</p>
               </div>
 
               <button
@@ -479,7 +515,7 @@ export const ForensicLabView: React.FC = () => {
               <span>Cyber Hex Dump & File Signature Inspector</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Detect spoofed file extensions, hidden malware payloads, and steganography at offset 0x00.
+              Compare a file's leading signature bytes with its claimed extension. Header bytes alone do not establish file safety or malware status.
             </p>
           </div>
 
@@ -550,10 +586,10 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">00000000:</span> FF D8 FF E0 00 10 4A 46 49 46 00 01 01 01 00 60 | ......JFIF.....`
                   </div>
                   <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg text-slate-300">
-                    <span className="text-amber-400">000003F0:</span> 41 45 53 5F 4B 45 59 3A 20 30 78 39 39 46 46 32 | AES_KEY: 0x99FF2
+                    <span className="text-amber-400">000003F0:</span> 54 52 41 49 4E 49 4E 47 5F 4E 4F 54 45 3A 20 30 | TRAINING_NOTE: 0
                   </div>
                   <div className="p-3 bg-amber-950/60 border border-amber-500/50 rounded-xl text-amber-200 text-xs">
-                    🔍 STEGANOGRAPHY DETECTED: Embedded AES Encryption Key string hidden in trailing JPEG EXIF metadata segment.
+                    TRAINING NOTE: a synthetic text string appears in this displayed byte excerpt. This panel does not perform steganography detection or recover encryption keys.
                   </div>
                 </div>
               )}
@@ -571,7 +607,7 @@ export const ForensicLabView: React.FC = () => {
               <span>Bloodstain Pattern Angle of Impact Calculator</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Calculate the angle of impact (α) using Balthazard's trigonometric ratio: sin(α) = Width / Length.
+              Calculate an illustrative stain ellipse angle using sin(α) = Width / Length. Measurement quality and stain distortion affect interpretation.
             </p>
           </div>
 
@@ -640,11 +676,15 @@ export const ForensicLabView: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-slate-400 mt-4 text-center">
-                An impact angle of {impactAngleDeg}° indicates a {Number(impactAngleDeg) > 60 ? 'high-velocity perpendicular impact' : 'glancing low-angle spatter trajectory'}.
+                The calculated ellipse angle is {impactAngleDeg}°. This ratio alone does not establish impact velocity, direction, number of events or source.
               </p>
             </div>
           </div>
         </div>
+      )}
+
+      {(activeTool === 'document' || activeTool === 'trace' || activeTool === 'toxicology' || activeTool === 'photography' || activeTool === 'mobile' || activeTool === 'osint' || activeTool === 'hash') && (
+        <SupplementaryForensicLabPanel labId={activeTool as SupplementaryLabId} />
       )}
 
     </div>
