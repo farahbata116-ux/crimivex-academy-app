@@ -26,6 +26,7 @@ const roleApi = await readFile(new URL('../api/academy/admin/roles.ts', import.m
 const lmsMigration = await readFile(new URL('../db/migrations/20261217_academy_lms_foundation.sql', import.meta.url), 'utf8');
 const academyTypes = await readFile(new URL('../src/types.ts', import.meta.url), 'utf8');
 const academyApp = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const renderBlueprint = await readFile(new URL('../render.yaml', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -164,4 +165,20 @@ test('Academy accounts use verified authentication and five server-assigned role
   assert.match(academyApp, /account-access/);
   assert.match(academyApp, /window.location.pathname === '\/register'/);
   assert.doesNotMatch(header, /Quick Role Switcher|setUserRole|CADET #|XP/);
+});
+
+
+test('Render fallback keeps both AI and administrator signing secrets external', () => {
+  assert.match(renderBlueprint, /plan: free/);
+  assert.match(renderBlueprint, /npm run build/);
+  assert.match(renderBlueprint, /npm start/);
+  assert.match(renderBlueprint, /healthCheckPath: \/api\/health/);
+  assert.match(renderBlueprint, /key: DATABASE_URL\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: SESSION_SECRET\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: CRIMIVEX_SESSION_SECRET\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: GEMINI_API_KEY\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: NEON_AUTH_JWKS_URL\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: VITE_NEON_AUTH_URL\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: CRIMIVEX_ADMIN_PASSWORD_HASH\n\s+sync: false/);
+  assert.doesNotMatch(renderBlueprint, /postgresql:\/\/|AIza[A-Za-z0-9_-]{20,}/);
 });
