@@ -8,6 +8,13 @@ const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', imp
 const registration = await readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8');
 const coursesView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
 const aiView = await readFile(new URL('../src/components/CrimivexAIView.tsx', import.meta.url), 'utf8');
+const aiHelper = await readFile(new URL('../api/_lib/ai.ts', import.meta.url), 'utf8');
+const aiMigration = await readFile(new URL('../db/migrations/20261221_ai_rate_limits.sql', import.meta.url), 'utf8');
+const aiInterrogate = await readFile(new URL('../api/ai/interrogate-suspect.ts', import.meta.url), 'utf8');
+const aiTutor = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
+const aiGenerate = await readFile(new URL('../api/ai/generate-case.ts', import.meta.url), 'utf8');
+const aiAnalyze = await readFile(new URL('../api/ai/analyze-case.ts', import.meta.url), 'utf8');
+const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 const coldCases = await readFile(new URL('../src/components/ColdCasesView.tsx', import.meta.url), 'utf8');
 const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
@@ -75,6 +82,7 @@ test('courses without published modules are not presented as open for enrolment'
 
 test('AI learning interface does not claim lie detection or impersonate the founder', () => {
   assert.match(aiView, /TRAINING SAFEGUARDS/);
+  assert.match(aiView, /VERITAS AI — CRIMIVEX LEARNING ASSISTANT/);
   assert.match(aiView, /not expert findings, forensic reports, legal advice, or lie detection/);
   assert.doesNotMatch(aiView, /deceptionScore|Deception Prob|Micro-expression|OFFICIAL FORENSIC EVALUATION REPORT|INSTRUCTOR FARAH ABDI HASSAN'S LECTURE/);
 });
@@ -88,4 +96,26 @@ test('Academy primary screens use the official blue, gold and yellow palette', (
   assert.match(homepage, /#009EDB/);
   assert.match(aiView, /#009EDB/);
   assert.match(aiView, /#D4AF37/);
+});
+
+
+test('AI learning routes are deployed, rate-limited and use the current safe model', () => {
+  assert.match(aiHelper, /GEMINI_API_KEY/);
+  assert.match(aiHelper, /MAX_REQUESTS/);
+  assert.match(aiHelper, /DATABASE_URL/);
+  assert.match(aiHelper, /SESSION_SECRET/);
+  assert.match(aiHelper, /createHmac/);
+  assert.match(aiMigration, /CREATE TABLE IF NOT EXISTS public\.ai_rate_limits/);
+  assert.match(aiHelper, /429/);
+  assert.match(aiHelper, /gemini-3\.8-flash/);
+  assert.match(aiInterrogate, /Fictional role-play only/);
+  assert.doesNotMatch(aiInterrogate, /deceptionScore|microExpression|stressLevel/);
+  assert.match(aiGenerate, /wholly fictional, non-operational/);
+  assert.match(aiAnalyze, /Analyze ONLY this fictional educational scenario/);
+  assert.match(aiTutor, /not Farah Abdi Hassan/);
+  assert.ok(server.includes('app.post("/api/ai/tutor"'));
+  assert.ok(server.includes('app.post("/api/ai-chat"'));
+  assert.match(header, /VERITAS AI/);
+  assert.ok(header.includes('Gemini 3.8'));
+  assert.ok(!header.includes('Gemini 3.6'));
 });

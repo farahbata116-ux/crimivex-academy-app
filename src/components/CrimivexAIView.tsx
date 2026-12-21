@@ -167,7 +167,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#009EDB] animate-pulse" />
             <span className="text-xs font-mono font-black uppercase tracking-widest text-[#D4AF37]">
-              CRIMIVEX AI LEARNING ASSISTANT
+              VERITAS AI — CRIMIVEX LEARNING ASSISTANT
             </span>
             <span className="px-2 py-0.5 bg-black text-zinc-300 font-mono text-[9px] uppercase border border-white/10 font-bold">
               EDUCATIONAL TRAINING TOOL

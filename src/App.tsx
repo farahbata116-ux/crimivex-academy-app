@@ -225,7 +225,7 @@ export default function App() {
           coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
         };
         setCases((prev) => [newCase, ...prev]);
-        showToast(`✨ Gemini Generated New Training Case: ${newCase.title}`);
+        showToast(`✨ VERITAS AI generated a new training case: ${newCase.title}`);
       } else {
         showToast(`Error generating case: ${data.error || 'Server error'}`);
       }
