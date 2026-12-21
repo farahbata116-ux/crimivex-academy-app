@@ -121,7 +121,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               className="bg-[#009EDB] hover:bg-[#009EDB] text-black font-mono font-black text-xs md:text-sm uppercase tracking-wider px-8 py-4 shadow-[0_0_20px_rgba(0,229,255,0.4)] transition flex items-center space-x-2"
             >
               <Users className="w-5 h-5" />
-              <span>CREATE ACCOUNT / ENROLL</span>
+              <span>SUBMIT APPLICATION</span>
             </button>
 
             <button
@@ -151,7 +151,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span className="text-[#009EDB] font-bold text-base">Farah Abdi Hassan</span>
             </div>
             <div>
-              <span className="text-slate-600 text-[10px] block uppercase">CERTIFICATE VERIFICATION</span>
+              <span className="text-slate-600 text-[10px] block uppercase">CERTIFICATE STATUS</span>
               <span className="text-amber-700 font-black text-base">Public Verification Not Connected</span>
             </div>
             <div>
