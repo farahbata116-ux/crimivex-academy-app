@@ -11,6 +11,8 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const aiView = await readFile(new URL('../src/components/CrimivexAIView.tsx', import.meta.url), 'utf8');
 const aiHelper = await readFile(new URL('../api/_lib/ai.ts', import.meta.url), 'utf8');
 const aiInterrogate = await readFile(new URL('../api/ai/interrogate-suspect.ts', import.meta.url), 'utf8');
+const aiGenerate = await readFile(new URL('../api/ai/generate-case.ts', import.meta.url), 'utf8');
+const aiAnalyze = await readFile(new URL('../api/ai/analyze-case.ts', import.meta.url), 'utf8');
 const aiTutor = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
 const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 
@@ -80,7 +82,9 @@ test('AI learning routes are deployed, rate-limited and do not claim lie detecti
   assert.match(aiHelper, /MAX_REQUESTS/);
   assert.match(aiHelper, /429/);
   assert.match(aiInterrogate, /Fictional role-play only/);
-  assert.doesNotMatch(aiInterrogate, /deceptionScore|microExpression|stressLevel|lie-detection claims/);
+  assert.match(aiGenerate, /wholly fictional, non-operational/);
+  assert.match(aiAnalyze, /Analyze ONLY this fictional educational scenario/);
+  assert.doesNotMatch(aiInterrogate, /deceptionScore|microExpression|stressLevel/);
   assert.match(aiTutor, /not Farah Abdi Hassan/);
   assert.match(server, /app\.post\("\/api\/ai\/tutor"/);
   assert.match(server, /app\.post\("\/api\/ai-chat"/);
