@@ -197,7 +197,7 @@ test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
   }
   assert.match(forensicLabs, /SupplementaryForensicLabPanel/);
   assert.match(forensicLabs, /CRIMIBASE CATALOGUE CONNECTED/);
-  assert.match(supplementaryLabs, /crypto\.subtle\.digest\('SHA-256'/);
+  assert.match(supplementaryLabs, /crypto\.subtle\.digest\([\"']SHA-256[\"']/);
   assert.match(supplementaryLabs, /Do not enter real case evidence/);
   assert.match(virtualLabMigration, /CREATE TABLE IF NOT EXISTS public\.virtual_lab_catalog/);
   assert.match(labApi, /lab_status = 'published'/);
