@@ -199,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Streak */}
             <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-slate-800">
-              <Flame className="w-4 h-4 text-red-600 fill-red-600" />
+              <Flame className="w-4 h-4 text-[#009EDB] fill-[#009EDB]" />
               <span className="font-black">{cadet.streakDays}D</span>
               <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">STREAK</span>
             </div>

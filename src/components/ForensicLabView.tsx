@@ -87,8 +87,8 @@ export const ForensicLabView: React.FC = () => {
       <div className="bg-zinc-900 border border-white/10 p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-            <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#009EDB] animate-pulse" />
+            <span className="text-xs font-mono font-black uppercase tracking-widest text-[#D4AF37]">
               CRIMIVEX VIRTUAL FORENSIC LEARNING LABS
             </span>
           </div>
@@ -117,7 +117,7 @@ export const ForensicLabView: React.FC = () => {
               onClick={() => setActiveTool(t.id as any)}
               className={`p-4 border text-xs font-black uppercase tracking-wider flex flex-col items-center space-y-2 transition duration-200 ${
                 isActive
-                  ? 'bg-red-600 border-red-600 text-white shadow-lg'
+                  ? 'bg-[#009EDB] border-[#009EDB] text-white shadow-lg'
                   : 'bg-zinc-900 border-white/10 text-zinc-400 hover:bg-zinc-800 hover:text-white'
               }`}
             >

@@ -8,6 +8,8 @@ const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', imp
 const registration = await readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8');
 const coursesView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
 const aiView = await readFile(new URL('../src/components/CrimivexAIView.tsx', import.meta.url), 'utf8');
+const coldCases = await readFile(new URL('../src/components/ColdCasesView.tsx', import.meta.url), 'utf8');
+const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -75,4 +77,15 @@ test('AI learning interface does not claim lie detection or impersonate the foun
   assert.match(aiView, /TRAINING SAFEGUARDS/);
   assert.match(aiView, /not expert findings, forensic reports, legal advice, or lie detection/);
   assert.doesNotMatch(aiView, /deceptionScore|Deception Prob|Micro-expression|OFFICIAL FORENSIC EVALUATION REPORT|INSTRUCTOR FARAH ABDI HASSAN'S LECTURE/);
+});
+
+
+test('Academy primary screens use the official blue, gold and yellow palette', () => {
+  for (const view of [homepage, coursesView, labs, coldCases, aiView, header]) {
+    assert.doesNotMatch(view, /red-(?:500|600)/);
+  }
+  assert.match(coldCases, /#FFD700/);
+  assert.match(homepage, /#009EDB/);
+  assert.match(aiView, /#009EDB/);
+  assert.match(aiView, /#D4AF37/);
 });

@@ -165,8 +165,8 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
       <div className="bg-zinc-900 border border-white/10 p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-            <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#009EDB] animate-pulse" />
+            <span className="text-xs font-mono font-black uppercase tracking-widest text-[#D4AF37]">
               CRIMIVEX AI LEARNING ASSISTANT
             </span>
             <span className="px-2 py-0.5 bg-black text-zinc-300 font-mono text-[9px] uppercase border border-white/10 font-bold">
@@ -196,7 +196,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               onClick={() => setActiveMode(m.id as any)}
               className={`flex-1 w-full py-3 text-xs font-black uppercase tracking-wider flex items-center justify-center space-x-2 transition ${
                 isActive
-                  ? 'bg-red-600 border-red-600 text-white shadow-lg'
+                  ? 'bg-[#009EDB] border-[#009EDB] text-white shadow-lg'
                   : 'bg-black text-zinc-400 hover:text-white hover:bg-zinc-800 border border-white/10'
               }`}
             >
@@ -215,12 +215,12 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             {/* Header */}
             <div className="bg-black p-4 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-red-600 border border-red-500 flex items-center justify-center font-black text-white text-xs uppercase tracking-wider">
+                <div className="w-10 h-10 bg-[#009EDB] border border-[#D4AF37] flex items-center justify-center font-black text-white text-xs uppercase tracking-wider">
                   SUSPECT
                 </div>
                 <div>
                   <h3 className="text-sm font-black uppercase text-white tracking-wider">{suspectName}</h3>
-                  <p className="text-xs text-red-500 font-mono font-bold uppercase">{suspectRole}</p>
+                  <p className="text-xs text-[#D4AF37] font-mono font-bold uppercase">{suspectRole}</p>
                 </div>
               </div>
               <span className="text-[10px] font-mono font-black px-2.5 py-1 bg-zinc-800 border border-white/10 text-zinc-300 uppercase tracking-widest">
@@ -239,18 +239,18 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 >
                   <div className={`w-8 h-8 flex items-center justify-center text-xs font-black ${
                     msg.sender === 'cadet'
-                      ? 'bg-red-600 text-white'
+                      ? 'bg-[#009EDB] text-white'
                       : 'bg-zinc-800 text-zinc-200 border border-white/10'
                   }`}>
-                    {msg.sender === 'cadet' ? <User className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4 text-red-500" />}
+                    {msg.sender === 'cadet' ? <User className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4 text-[#D4AF37]" />}
                   </div>
 
                   <div className={`max-w-md p-4 text-xs space-y-1 ${
                     msg.sender === 'cadet'
-                      ? 'bg-red-600/20 text-white border border-red-600/40'
+                      ? 'bg-[#009EDB]/20 text-white border border-[#009EDB]/40'
                       : 'bg-zinc-900 text-zinc-200 border border-white/10'
                   }`}>
-                    <p className="font-black text-[10px] uppercase font-mono text-red-500 tracking-widest">
+                    <p className="font-black text-[10px] uppercase font-mono text-[#D4AF37] tracking-widest">
                       {msg.sender === 'cadet' ? 'INVESTIGATOR' : suspectName}
                     </p>
                     <p className="leading-relaxed font-light">{msg.text}</p>
@@ -259,7 +259,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               ))}
 
               {isInterrogating && (
-                <div className="flex items-center space-x-2 text-xs text-red-500 font-mono font-bold uppercase tracking-widest animate-pulse">
+                <div className="flex items-center space-x-2 text-xs text-[#D4AF37] font-mono font-bold uppercase tracking-widest animate-pulse">
                   <Bot className="w-4 h-4" />
                   <span>Suspect is formulating response...</span>
                 </div>
@@ -274,12 +274,12 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
                 value={cadetQuestion}
                 onChange={(e) => setCadetQuestion(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendInterrogation()}
-                className="flex-1 bg-zinc-900 border border-white/10 px-4 py-3 text-xs text-white placeholder-zinc-500 font-mono uppercase focus:outline-none focus:border-red-600"
+                className="flex-1 bg-zinc-900 border border-white/10 px-4 py-3 text-xs text-white placeholder-zinc-500 font-mono uppercase focus:outline-none focus:border-[#009EDB]"
               />
               <button
                 onClick={handleSendInterrogation}
                 disabled={isInterrogating || !cadetQuestion.trim()}
-                className="px-6 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-1.5 disabled:opacity-50"
+                className="px-6 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition flex items-center space-x-1.5 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">ASK</span>
@@ -309,7 +309,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         <div className="bg-zinc-900 border border-white/10 p-6 space-y-6 shadow-2xl">
           <div className="border-b border-white/10 pb-4">
             <h3 className="text-lg font-black text-white uppercase tracking-tighter flex items-center space-x-2">
-              <FileSearch className="w-5 h-5 text-red-500" />
+              <FileSearch className="w-5 h-5 text-[#D4AF37]" />
               <span>EDUCATIONAL CASE ANALYSIS</span>
             </h3>
             <p className="text-xs text-zinc-400 font-mono uppercase">
@@ -352,7 +352,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
               <button
                 onClick={handleRunCaseAnalysis}
                 disabled={isAnalyzing}
-                className="w-full py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center justify-center space-x-2 shadow-md"
+                className="w-full py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center justify-center space-x-2 shadow-md"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isAnalyzing ? 'GENERATING EVALUATION...' : 'GENERATE EDUCATIONAL ANALYSIS REPORT'}</span>
@@ -362,7 +362,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             <div className="lg:col-span-7 bg-black border border-white/10 p-6 overflow-y-auto max-h-[500px]">
               {analysisReport ? (
                 <div className="space-y-3 font-mono text-xs leading-relaxed text-zinc-200">
-                  <h4 className="text-xs font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
+                  <h4 className="text-xs font-black text-[#D4AF37] uppercase tracking-widest border-b border-white/10 pb-2">
                     AI-ASSISTED EDUCATIONAL ANALYSIS — NOT AN OFFICIAL REPORT
                   </h4>
                   <div className="whitespace-pre-line text-zinc-300">
@@ -384,7 +384,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
         <div className="bg-zinc-900 border border-white/10 p-6 space-y-6 shadow-2xl">
           <div className="border-b border-white/10 pb-4">
             <h3 className="text-lg font-black text-white uppercase tracking-tighter flex items-center space-x-2">
-              <HelpCircle className="w-5 h-5 text-red-500" />
+              <HelpCircle className="w-5 h-5 text-[#D4AF37]" />
               <span>CRIMIVEX AI LEARNING TUTOR</span>
             </h3>
             <p className="text-xs text-zinc-400 font-mono uppercase">
@@ -417,7 +417,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
             <button
               onClick={handleAskTutor}
               disabled={isAskingTutor}
-              className="px-8 py-3 bg-red-600 hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
+              className="px-8 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition disabled:opacity-50 flex items-center space-x-2"
             >
               <Sparkles className="w-4 h-4" />
               <span>{isAskingTutor ? 'CONSULTING AI TUTOR...' : 'ASK AI TUTOR'}</span>
@@ -425,7 +425,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
             {tutorAnswer && (
               <div className="p-6 bg-black border border-white/10 text-xs space-y-3 leading-relaxed text-zinc-200 font-mono">
-                <h4 className="font-black text-red-500 uppercase tracking-widest border-b border-white/10 pb-2">
+                <h4 className="font-black text-[#D4AF37] uppercase tracking-widest border-b border-white/10 pb-2">
                   AI TUTOR RESPONSE — VERIFY IMPORTANT CLAIMS
                 </h4>
                 <div className="whitespace-pre-line text-zinc-300">

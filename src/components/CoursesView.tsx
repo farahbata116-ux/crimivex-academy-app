@@ -669,7 +669,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             <span>{course.duration}</span>
                           </span>
                           <span className="flex items-center space-x-1.5 bg-black/90 px-3 py-1 border border-white/10 text-[#009EDB]">
-                            <Star className="w-3.5 h-3.5 fill-red-500" />
+                            <Star className="w-3.5 h-3.5 fill-[#D4AF37]" />
                             <span>{course.rating}</span>
                           </span>
                         </div>
