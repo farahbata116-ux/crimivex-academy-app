@@ -17,6 +17,7 @@ const aiAnalyze = await readFile(new URL('../api/ai/analyze-case.ts', import.met
 const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 const coldCases = await readFile(new URL('../src/components/ColdCasesView.tsx', import.meta.url), 'utf8');
 const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
+const renderBlueprint = await readFile(new URL('../render.yaml', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -118,4 +119,16 @@ test('AI learning routes are deployed, rate-limited and use the current safe mod
   assert.match(header, /VERITAS AI/);
   assert.ok(header.includes('Gemini 3.8'));
   assert.ok(!header.includes('Gemini 3.6'));
+});
+
+
+test('Render fallback blueprint uses the existing Node server and preserves secret boundaries', () => {
+  assert.match(renderBlueprint, /plan: free/);
+  assert.match(renderBlueprint, /npm run build/);
+  assert.match(renderBlueprint, /npm start/);
+  assert.match(renderBlueprint, /healthCheckPath: \/api\/health/);
+  assert.match(renderBlueprint, /key: DATABASE_URL\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: SESSION_SECRET\n\s+sync: false/);
+  assert.match(renderBlueprint, /key: GEMINI_API_KEY\n\s+sync: false/);
+  assert.doesNotMatch(renderBlueprint, /postgresql:\/\/|AIza[A-Za-z0-9_-]{20,}/);
 });
