@@ -31,5 +31,7 @@ jobs:
         run: npm run lint
       - name: Founder admin auth smoke test
         run: npx tsx scripts/admin-auth-smoke.ts
+      - name: Academy auth smoke test
+        run: npx tsx scripts/academy-auth-smoke.ts
       - name: Production build
         run: npm run build
