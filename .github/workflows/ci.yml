@@ -29,5 +29,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: TypeScript validation
         run: npm run lint
+      - name: Founder admin auth smoke test
+        run: npx tsx scripts/admin-auth-smoke.ts
       - name: Production build
         run: npm run build
