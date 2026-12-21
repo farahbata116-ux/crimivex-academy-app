@@ -1,4 +1,4 @@
-export type UserRole = 'student' | 'instructor' | 'admin';
+export type UserRole = 'student' | 'instructor' | 'examiner' | 'lab_technician' | 'administrator';
 
 export interface AdmissionApplication {
   id: string;
@@ -54,6 +54,7 @@ export type AcademyTab =
   | 'success-news'
   | 'verify-cert'
   | 'contact'
+  | 'account-access'
   | 'forensic-lab' 
   | 'cold-cases' 
   | 'crimivex-ai' 
