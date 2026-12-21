@@ -14,7 +14,7 @@ const evidenceTypes = new Set(["Fingerprint", "Ballistics", "DNA Electrophoresis
 const avatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f2937'/%3E%3Ccircle cx='32' cy='23' r='12' fill='%239ca3af'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='%239ca3af'/%3E%3C/svg%3E";
 
 export default async function handler(req: any, res: any) {
-  if (!guardAiRequest(req, res)) return;
+  if (!(await guardAiRequest(req, res))) return;
   const body = req.body || {};
   const trackInput = readText(body.track, 100, "All Tracks");
   const difficultyInput = readText(body.difficulty, 40, "Intermediate");
