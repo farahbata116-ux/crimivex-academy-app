@@ -53,9 +53,9 @@ export const ForensicLabView: React.FC = () => {
 
   const handleVerifyPrint = () => {
     if (selectedSuspectPrint === 2) {
-      setPrintMatchResult('POSITIVE MATCH: 12 Minutiae Points verified against Suspect B (Victor Kroll). Probability: 99.98%.');
+      setPrintMatchResult('TRAINING SCENARIO ONLY: selected synthetic teaching features align with Reference B. This is not an identification or probability statement.');
     } else {
-      setPrintMatchResult('NO MATCH: Ridge count and minutiae patterns do not correspond to this suspect record.');
+      setPrintMatchResult('TRAINING SCENARIO ONLY: selected teaching features do not align with this synthetic reference. This is not an exclusion or identification conclusion.');
     }
   };
 
@@ -89,14 +89,14 @@ export const ForensicLabView: React.FC = () => {
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
             <span className="text-xs font-mono font-black uppercase tracking-widest text-red-500">
-              CRIMIVEX VIRTUAL FORENSIC LABORATORY V2.4
+              CRIMIVEX VIRTUAL FORENSIC LEARNING LABS
             </span>
           </div>
           <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter mt-1">
-            EVIDENCE EXAMINATION & ANALYTICAL WORKSTATION
+            SYNTHETIC FORENSIC LEARNING SIMULATIONS
           </h1>
           <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-light">
-            Analyze latent physical evidence, run genomic DNA electrophoresis, compare ballistic cartridge striations, and decode raw cyber hex payloads in real time.
+            Explore synthetic latent-print patterns, simulated DNA band separation, illustrative striation comparisons, file-header inspection and bloodstain geometry. All outputs are educational simulations, not forensic findings or legal evidence.
           </p>
         </div>
       </div>
@@ -193,14 +193,14 @@ export const ForensicLabView: React.FC = () => {
             {/* Suspect Database Comparison Area */}
             <div className="lg:col-span-6 space-y-4">
               <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">
-                Select Suspect Reference Record for Automated AFIS Check:
+                Select a synthetic reference pattern for the simulated comparison:
               </h4>
 
               <div className="space-y-2">
                 {[
-                  { id: 1, name: 'Suspect A: Sora Chen', printType: 'Accidental Loop', quality: 'High' },
-                  { id: 2, name: 'Suspect B: Victor Kroll', printType: 'Central Pocket Whorl', quality: 'Verified' },
-                  { id: 3, name: 'Suspect C: Julian Vance-Cross', printType: 'Plain Arch', quality: 'Medium' },
+                  { id: 1, name: 'Reference A: Synthetic pattern', printType: 'Accidental Loop', quality: 'High' },
+                  { id: 2, name: 'Reference B: Synthetic pattern', printType: 'Central Pocket Whorl', quality: 'Synthetic reference' },
+                  { id: 3, name: 'Reference C: Synthetic pattern', printType: 'Plain Arch', quality: 'Medium' },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -217,7 +217,7 @@ export const ForensicLabView: React.FC = () => {
                     <div>
                       <p>{s.name}</p>
                       <span className="text-[10px] text-slate-400 font-mono">
-                        Pattern: {s.printType} • AFIS Quality: {s.quality}
+                        Pattern: {s.printType} • Training reference: {s.quality}
                       </span>
                     </div>
                     {selectedSuspectPrint === s.id && (
@@ -232,7 +232,7 @@ export const ForensicLabView: React.FC = () => {
                 disabled={markedMinutiae.length < 3}
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs transition disabled:opacity-50 shadow-md"
               >
-                Run AFIS Minutiae Cross-Match Algorithm
+                Run training pattern comparison
               </button>
 
               {printMatchResult && (
@@ -241,7 +241,7 @@ export const ForensicLabView: React.FC = () => {
                     ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200'
                     : 'bg-rose-950/60 border-rose-500/50 text-rose-200'
                 }`}>
-                  <p className="font-bold">AFIS ANALYSIS REPORT:</p>
+                  <p className="font-bold">SIMULATION REPORT:</p>
                   <p>{printMatchResult}</p>
                 </div>
               )}
@@ -317,9 +317,9 @@ export const ForensicLabView: React.FC = () => {
                 <div className="grid grid-cols-4 gap-4 min-h-[260px] relative">
                   {[
                     { title: 'Lane 1: DNA Ladder', bands: [30, 70, 110, 160, 210] },
-                    { title: 'Lane 2: Crime Evidence', bands: [70, 160, 210] },
-                    { title: 'Lane 3: Suspect A', bands: [30, 110, 160] },
-                    { title: 'Lane 4: Suspect B', bands: [70, 160, 210] },
+                    { title: 'Lane 2: Synthetic sample', bands: [70, 160, 210] },
+                    { title: 'Lane 3: Reference A', bands: [30, 110, 160] },
+                    { title: 'Lane 4: Reference B', bands: [70, 160, 210] },
                   ].map((lane, lIdx) => (
                     <div key={lIdx} className="flex flex-col items-center bg-slate-950/60 rounded-lg p-2 border border-slate-800/80">
                       {/* Well Slot */}
@@ -351,7 +351,7 @@ export const ForensicLabView: React.FC = () => {
 
               {gelProgress === 100 && (
                 <div className="mt-4 p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-xs text-emerald-200 text-center font-mono">
-                  ✓ GEL COMPLETED: Lane 2 (Crime Scene DNA) matches Lane 4 (Suspect B: Victor Kroll) at 3 STR Loci. Random Match Probability: 1 in 4.2 Billion.
+                  TRAINING SIMULATION: generated bands are configured to align with a synthetic reference in this exercise. No STR interpretation, source attribution or match probability is calculated.
                 </div>
               )}
             </div>
@@ -368,7 +368,7 @@ export const ForensicLabView: React.FC = () => {
               <span>Comparison Microscope (Bullet & Shell Striation Alignment)</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Align microscopic land and groove striation marks between crime scene bullet and suspect test-fired bullet.
+              Explore illustrative land-and-groove patterns in two synthetic comparison images. This exercise does not establish firearm or ammunition source attribution.
             </p>
           </div>
 
@@ -382,7 +382,7 @@ export const ForensicLabView: React.FC = () => {
                 {/* Left side: Crime Scene Bullet */}
                 <div className="relative overflow-hidden flex items-center justify-center bg-slate-950">
                   <span className="absolute top-2 left-2 z-10 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900/90 text-amber-400 border border-amber-500/30">
-                    EVIDENCE BULLET (9mm Luger)
+                    SYNTHETIC COMPARISON SAMPLE A
                   </span>
                   <div
                     style={{ transform: `scale(${bulletZoom / 100})` }}
@@ -397,7 +397,7 @@ export const ForensicLabView: React.FC = () => {
                 {/* Right side: Suspect Test Fired Bullet */}
                 <div className="relative overflow-hidden flex items-center justify-center bg-slate-950">
                   <span className="absolute top-2 right-2 z-10 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900/90 text-slate-300 border border-slate-700">
-                    SUSPECT TEST BULLET (Glock 19)
+                    SYNTHETIC COMPARISON SAMPLE B
                   </span>
                   <div
                     style={{ transform: `rotate(${bulletRotation}deg) scale(${bulletZoom / 100})` }}
@@ -425,7 +425,7 @@ export const ForensicLabView: React.FC = () => {
 
               <div className="space-y-2">
                 <label className="text-xs text-slate-300 flex justify-between">
-                  <span>Rotate Suspect Bullet Stage:</span>
+                  <span>Rotate Reference Sample B:</span>
                   <span className="font-mono text-amber-400 font-bold">{bulletRotation}°</span>
                 </label>
                 <input
@@ -462,7 +462,7 @@ export const ForensicLabView: React.FC = () => {
 
               {bulletRotation === 0 && (
                 <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-xs text-emerald-200 font-mono">
-                  ✓ STRIATION MATCH CONFIRMED: Microscopic scratches on land and grooves match test firing from seized Glock 19 (Serial #GK-9921).
+                  TRAINING SIMULATION: selected visual features align in this synthetic exercise. This is not a firearm identification or source-attribution conclusion.
                 </div>
               )}
             </div>
@@ -486,12 +486,12 @@ export const ForensicLabView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 space-y-3">
               <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">
-                Select Recovered Forensic File Sample:
+                Select a synthetic file-header sample:
               </label>
               {[
-                { id: 'preset1', name: 'company_logo.png', magic: '4D 5A 90 00', realType: 'Disguised Executable (.EXE)' },
-                { id: 'preset2', name: 'financial_statement.pdf', magic: '25 50 44 46', realType: 'Valid PDF Document' },
-                { id: 'preset3', name: 'invoice_stego.jpg', magic: 'FF D8 FF E0', realType: 'JPEG with Hidden AES Steganography Payload' },
+                { id: 'preset1', name: 'company_logo.png', magic: '4D 5A 90 00', realType: 'MZ/PE header pattern (synthetic)' },
+                { id: 'preset2', name: 'financial_statement.pdf', magic: '25 50 44 46', realType: 'PDF header pattern (synthetic)' },
+                { id: 'preset3', name: 'invoice_stego.jpg', magic: 'FF D8 FF E0', realType: 'JPEG header pattern (synthetic; no steganography scan performed)' },
               ].map((p) => (
                 <button
                   key={p.id}
@@ -528,7 +528,7 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">00000020:</span> 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F | not be run in DO
                   </div>
                   <div className="p-3 bg-rose-950/60 border border-rose-500/50 rounded-xl text-rose-200 text-xs">
-                    ⚠ SECURITY ALERT: File extension is renamed to .PNG, but magic bytes 4D 5A (MZ) indicate a Windows PE Executable Payload!
+                    TRAINING NOTE: the MZ header is commonly associated with DOS/PE executables. Header bytes alone do not establish file contents or malware status.
                   </div>
                 </div>
               )}
@@ -539,7 +539,7 @@ export const ForensicLabView: React.FC = () => {
                     <span className="text-amber-400">00000000:</span> 25 50 44 46 2D 31 2E 37 0D 0A 25 D0 D4 C5 D8 0D | %PDF-1.7..%.....
                   </div>
                   <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-xl text-emerald-200 text-xs">
-                    ✓ VALID FORMAT: %PDF header signature verified. No anomaly detected.
+                    TRAINING SIMULATION: the leading bytes resemble a PDF header. This does not establish file integrity, benign status or file safety.
                   </div>
                 </div>
               )}
@@ -612,7 +612,7 @@ export const ForensicLabView: React.FC = () => {
               </div>
 
               <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl font-mono text-xs space-y-2">
-                <p className="text-amber-400 font-bold">TRIGONOMETRIC RESULT:</p>
+                <p className="text-amber-400 font-bold">ILLUSTRATIVE GEOMETRY RESULT:</p>
                 <p>Ratio (W/L) = {(clampedW / stainLength).toFixed(4)}</p>
                 <p className="text-base font-bold text-slate-100">
                   Impact Angle ($\alpha$) = <span className="text-amber-400">{impactAngleDeg}°</span>
