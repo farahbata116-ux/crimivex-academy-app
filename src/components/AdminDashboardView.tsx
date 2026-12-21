@@ -346,7 +346,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             }`}
           >
             <Lock className="w-4 h-4" />
-            <span>Security & Backup</span>
+            <span>Security & Local Export</span>
           </button>
         </div>
       </div>
