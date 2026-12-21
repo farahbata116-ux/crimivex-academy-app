@@ -34,11 +34,10 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 interface HeaderProps {
   activeTab: AcademyTab;
   setActiveTab: (tab: AcademyTab) => void;
-  cadet: CadetProfile;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   userRole?: UserRole;
-  setUserRole?: (role: UserRole) => void;
+  isAuthenticated?: boolean;
   themeMode?: ThemeMode;
   setThemeMode?: (theme: ThemeMode) => void;
   onOpenMobileApp?: () => void;
@@ -48,11 +47,10 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
-  cadet,
   searchQuery,
   setSearchQuery,
   userRole = 'student',
-  setUserRole,
+  isAuthenticated = false,
   themeMode = 'light',
   setThemeMode,
   onOpenMobileApp,
@@ -66,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'contact', label: 'FAQ & Support', icon: <Mail className="w-4 h-4" /> },
+    { id: 'account-access', label: 'Account Access', icon: <UserCog className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
     { id: 'cold-cases', label: 'Cold Cases', icon: <FolderGit2 className="w-4 h-4" /> },
@@ -78,8 +77,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'publisher', label: 'CRIMIVEX Publisher', icon: <FileText className="w-4 h-4" />, badge: 'Editorial' },
     { id: 'workshops', label: 'Masterclasses', icon: <Calendar className="w-4 h-4" />, badge: 'LIVE' },
   ];
-
-  const xpPercentage = Math.min(100, Math.round((cadet.xp / cadet.nextRankXp) * 100));
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#009EDB]/30 text-slate-900 shadow-md">
@@ -94,38 +91,14 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
         <div className="flex items-center space-x-1.5 text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">
-          {/* Quick Role Switcher */}
-          <div className="flex items-center bg-white border border-cyan-500/30 p-0.5 text-[10px]">
-            <button
-              onClick={() => {
-                setUserRole?.('student');
-                setActiveTab('cadet-dossier');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'student' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-600 hover:text-slate-900'}`}
-            >
-              LEARNER
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('instructor');
-                setActiveTab('instructor-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'instructor' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-slate-900'}`}
-            >
-              INSTRUCTOR
-            </button>
-            <button
-              onClick={() => {
-                setUserRole?.('admin');
-                setActiveTab('admin-dashboard');
-              }}
-              className={`px-2 py-0.5 transition ${userRole === 'admin' ? 'bg-[#009EDB] text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              ADMIN
-            </button>
-          </div>
-          <span className="opacity-40">|</span>
-          <span className="hidden sm:inline text-slate-600">CADET #{cadet.badgeNumber}</span>
+          <button
+            onClick={() => setActiveTab('account-access')}
+            className="flex items-center gap-2 border border-[#009EDB]/40 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#009EDB] hover:bg-[#E5E7EB]"
+            aria-label="Open Academy account access"
+          >
+            <UserCog className="w-4 h-4" />
+            <span>{isAuthenticated ? userRole.replaceAll('_', ' ').toUpperCase() : 'SIGN IN'}</span>
+          </button>
         </div>
       </div>
 
@@ -197,36 +170,6 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* Streak */}
-            <div className="hidden lg:flex items-center space-x-1.5 bg-zinc-900 border border-white/10 px-3 py-1.5 text-xs font-mono text-slate-800">
-              <Flame className="w-4 h-4 text-[#009EDB] fill-[#009EDB]" />
-              <span className="font-black">{cadet.streakDays}D</span>
-              <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">STREAK</span>
-            </div>
-
-            {/* Level & XP */}
-            <div 
-              onClick={() => setActiveTab('cadet-dossier')}
-              className="flex items-center space-x-3 bg-zinc-900 border border-white/10 hover:border-cyan-500 px-3.5 py-1.5 cursor-pointer transition"
-            >
-              <div className="w-8 h-8 bg-cyan-500 font-black text-black text-xs flex items-center justify-center tracking-tighter">
-                L{cadet.level}
-              </div>
-              <div className="hidden sm:block text-left">
-                <div className="flex items-center justify-between gap-3 text-[10px] font-mono font-bold uppercase tracking-wider">
-                  <span className="text-slate-800 truncate max-w-[110px]">{cadet.rank}</span>
-                  <span className="text-cyan-400">{cadet.xp} XP</span>
-                </div>
-                {/* Progress bar */}
-                <div className="w-24 bg-[#E5E7EB] h-1.5 mt-1 overflow-hidden">
-                  <div 
-                    className="bg-cyan-500 h-full transition-all duration-500" 
-                    style={{ width: `${xpPercentage}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
             {/* Public QR/share shortcut — shown to every visitor */}
             <button
               type="button"
@@ -262,7 +205,12 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Navigation Tabs Bar */}
       <div className="bg-white px-4 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
-          {tabs.filter(tab => tab.id !== 'publisher' || userRole === 'instructor' || userRole === 'admin').map((tab) => {
+          {tabs.filter((tab) => {
+            if (tab.id === 'cadet-dossier') return isAuthenticated;
+            if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
+            if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard') return userRole === 'administrator';
+            return true;
+          }).map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -270,7 +218,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2.5 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors duration-150 ${
                   isActive
-                    ? 'bg-cyan-500 text-black shadow-lg font-black'
+                    ? 'bg-[#009EDB] text-white shadow-lg font-black'
                     : 'text-zinc-400 hover:text-white hover:bg-[#E5E7EB]'
                 }`}
               >
@@ -279,8 +227,8 @@ export const Header: React.FC<HeaderProps> = ({
                 {tab.badge && (
                   <span className={`text-[9px] px-1.5 py-0.2 font-mono uppercase tracking-widest ${
                     isActive
-                      ? 'bg-black text-cyan-400'
-                      : 'bg-zinc-800 text-cyan-400 border border-cyan-500/30'
+                      ? 'bg-[#D4AF37] text-[#222222]'
+                      : 'bg-[#E5E7EB] text-[#009EDB] border border-[#009EDB]/30'
                   }`}>
                     {tab.badge}
                   </span>
