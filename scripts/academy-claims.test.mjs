@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const homepage = await readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8');
 const security = await readFile(new URL('../src/components/SecurityPrivacyView.tsx', import.meta.url), 'utf8');
+const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
   assert.doesNotMatch(homepage, /Public QR verification ledger preventing transcript fraud/i);
@@ -35,4 +36,14 @@ test('security page does not claim unverified backups, encryption, recovery or u
   assert.match(security, /No production latency benchmark has been completed/);
   assert.match(security, /No uptime SLA or availability percentage is currently published/);
   assert.doesNotMatch(security, /Every 24 Hours|AES-256 Storage Hash|99\.98%|< 15 Minute RTO|48 ms/);
+});
+
+
+test('forensic labs clearly identify synthetic training outputs and avoid false identification claims', () => {
+  assert.match(labs, /All outputs are educational simulations, not forensic findings or legal evidence/);
+  assert.match(labs, /not an identification or probability statement/);
+  assert.match(labs, /No STR interpretation, source attribution or match probability is calculated/);
+  assert.match(labs, /not a firearm identification or source-attribution conclusion/);
+  assert.match(labs, /does not establish file integrity, benign status or file safety/);
+  assert.doesNotMatch(labs, /99\.98%|1 in 4\.2 Billion|STRIATION MATCH CONFIRMED|POSITIVE MATCH:/i);
 });
