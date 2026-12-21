@@ -192,8 +192,8 @@ test('Render fallback keeps both AI and administrator signing secrets external',
 test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
   const ids = ['fingerprint','dna','ballistics','hexdump','bloodstain','document','trace','toxicology','photography','mobile','osint','hash'];
   for (const id of ids) {
-    assert.match(forensicLabs, new RegExp(`id: '\${id}'`));
-    assert.match(virtualLabMigration, new RegExp(`\\\\('\\${id}'`));
+    assert.match(forensicLabs, new RegExp(`id: '${id}'`));
+    assert.match(virtualLabMigration, new RegExp(`\\('${id}'`));
   }
   assert.match(forensicLabs, /SupplementaryForensicLabPanel/);
   assert.match(forensicLabs, /CRIMIBASE CATALOGUE CONNECTED/);
