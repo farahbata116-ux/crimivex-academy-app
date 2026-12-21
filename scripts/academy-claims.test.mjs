@@ -17,6 +17,7 @@ const aiAnalyze = await readFile(new URL('../api/ai/analyze-case.ts', import.met
 const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 const coldCases = await readFile(new URL('../src/components/ColdCasesView.tsx', import.meta.url), 'utf8');
 const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
+const adminDashboard = await readFile(new URL('../src/components/AdminDashboardView.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -118,4 +119,16 @@ test('AI learning routes are deployed, rate-limited and use the current safe mod
   assert.match(header, /VERITAS AI/);
   assert.ok(header.includes('Gemini 3.8'));
   assert.ok(!header.includes('Gemini 3.6'));
+});
+
+
+test('public application labels and admin dashboard do not fabricate enrolment, revenue, analytics or security claims', () => {
+  assert.match(homepage, /SUBMIT APPLICATION/);
+  assert.doesNotMatch(homepage, /CREATE ACCOUNT \/ ENROLL|CERTIFICATE VERIFICATION/);
+  assert.match(header, /Limited Support/);
+  assert.doesNotMatch(header, /100% Free Support/);
+  assert.match(adminDashboard, /No live enrolment, lesson-progress, assessment, completion, retention or certificate data/);
+  assert.match(adminDashboard, /Download only the records currently held in this browser session/);
+  assert.match(adminDashboard, /Not independently verified/);
+  assert.doesNotMatch(adminDashboard, /1,420 Cadets|1420|980 Cadets|650 Cadets|92\.4% Active|78% Rate|65% Rate|52% Rate|4260000|2050000|AES-256 \/ SHA-256|encrypted snapshot|EXPORT FINANCIAL AUDIT REPORT/);
 });
