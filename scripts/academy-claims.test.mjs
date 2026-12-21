@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 const homepage = await readFile(new URL('../src/components/PublicHomepageView.tsx', import.meta.url), 'utf8');
 const security = await readFile(new URL('../src/components/SecurityPrivacyView.tsx', import.meta.url), 'utf8');
 const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', import.meta.url), 'utf8');
+const registration = await readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8');
+const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
   assert.doesNotMatch(homepage, /Public QR verification ledger preventing transcript fraud/i);
@@ -46,4 +48,13 @@ test('forensic labs clearly identify synthetic training outputs and avoid false 
   assert.match(labs, /not a firearm identification or source-attribution conclusion/);
   assert.match(labs, /does not establish file integrity, benign status or file safety/);
   assert.doesNotMatch(labs, /99\.98%|1 in 4\.2 Billion|STRIATION MATCH CONFIRMED|POSITIVE MATCH:/i);
+});
+
+
+test('application form does not pretend to create a learner account or collect national IDs', () => {
+  assert.match(registration, /APPLICATION INTEREST FORM/);
+  assert.match(registration, /does not create a student account/);
+  assert.match(registration, /no student ID or badge has been issued/);
+  assert.doesNotMatch(registration, /NATIONAL ID \/ STUDENT NO\.|isRegistered:\s*true|badgeNumber:/);
+  assert.doesNotMatch(app, /handleRegister|Registration successful! Welcome to CRIMIVEX Academy/);
 });
