@@ -8,6 +8,11 @@ const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', imp
 const registration = await readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8');
 const coursesView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const aiView = await readFile(new URL('../src/components/CrimivexAIView.tsx', import.meta.url), 'utf8');
+const aiHelper = await readFile(new URL('../api/_lib/ai.ts', import.meta.url), 'utf8');
+const aiInterrogate = await readFile(new URL('../api/ai/interrogate-suspect.ts', import.meta.url), 'utf8');
+const aiTutor = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
+const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
   assert.doesNotMatch(homepage, /Public QR verification ledger preventing transcript fraud/i);
@@ -67,4 +72,19 @@ test('courses without published modules are not presented as open for enrolment'
   assert.match(homepage, /course\.modules\.length > 0/);
   assert.match(coursesView, /COURSE CONTENT IS IN DEVELOPMENT/);
   assert.match(coursesView, /CONTENT IN DEVELOPMENT — ENROLMENT NOT OPEN/);
+});
+
+
+test('AI learning routes are deployed, rate-limited and do not claim lie detection', () => {
+  assert.match(aiHelper, /GEMINI_API_KEY/);
+  assert.match(aiHelper, /MAX_REQUESTS/);
+  assert.match(aiHelper, /429/);
+  assert.match(aiInterrogate, /Fictional role-play only/);
+  assert.doesNotMatch(aiInterrogate, /deceptionScore|microExpression|stressLevel|lie-detection claims/);
+  assert.match(aiTutor, /not Farah Abdi Hassan/);
+  assert.match(server, /app\.post\("\/api\/ai\/tutor"/);
+  assert.match(server, /app\.post\("\/api\/ai-chat"/);
+  assert.doesNotMatch(aiView, /deceptionScore|Deception Prob|Micro-expression|OFFICIAL FORENSIC EVALUATION REPORT/);
+  assert.match(aiView, /TRAINING SAFEGUARDS/);
+  assert.match(aiView, /not expert findings, forensic reports, legal advice, or lie detection/);
 });
