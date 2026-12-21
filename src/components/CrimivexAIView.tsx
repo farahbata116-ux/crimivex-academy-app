@@ -6,9 +6,7 @@ import {
   Send, 
   FileSearch, 
   HelpCircle, 
-  AlertTriangle, 
   Sparkles, 
-  CheckCircle2, 
   User,
   ShieldAlert
 } from 'lucide-react';
@@ -24,10 +22,10 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
 
   // Interrogation Mode State
   const [suspectName, setSuspectName] = useState<string>(
-    initialInterrogationTarget?.suspect.name || 'Victor Kroll'
+    initialInterrogationTarget?.suspect.name || 'Alex Morgan'
   );
   const [suspectRole, setSuspectRole] = useState<string>(
-    initialInterrogationTarget?.suspect.role || 'Disgruntled Senior SysAdmin'
+    initialInterrogationTarget?.suspect.role || 'Fictional case participant'
   );
   const [caseContext, setCaseContext] = useState<string>(
     initialInterrogationTarget?.caseFile.summary || 'Fictional training scenario: a simulated account-access incident at a made-up organisation.'
@@ -46,7 +44,7 @@ export const CrimivexAIView: React.FC<CrimivexAIViewProps> = ({
   const [analysisCaseTitle, setAnalysisCaseTitle] = useState<string>('Synthetic Digital Evidence Training Scenario');
   const [analysisEvidence, setAnalysisEvidence] = useState<string>('Synthetic file-header description and fictional server log; no real device, account, or case data.');
   const [analysisSuspectQuote, setAnalysisSuspectQuote] = useState<string>('I was running routine diagnostics on the cluster.');
-  const [analysisQuestion, setAnalysisQuestion] = useState<string>('Evaluate evidence validity and recommend next 3 investigative steps.');
+  const [analysisQuestion, setAnalysisQuestion] = useState<string>('List alternative explanations, evidence limitations, and safe next learning steps.');
   const [analysisReport, setAnalysisReport] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
 
