@@ -36,3 +36,12 @@ test('security page does not claim unverified backups, encryption, recovery or u
   assert.match(security, /No uptime SLA or availability percentage is currently published/);
   assert.doesNotMatch(security, /Every 24 Hours|AES-256 Storage Hash|99\.98%|< 15 Minute RTO|48 ms/);
 });
+
+
+test('application form does not pretend to create a learner account or collect national IDs', () => {
+  assert.match(registration, /APPLICATION INTEREST FORM/);
+  assert.match(registration, /does not create a student account/);
+  assert.match(registration, /no student ID or badge has been issued/);
+  assert.doesNotMatch(registration, /NATIONAL ID \/ STUDENT NO\.|isRegistered:\s*true|badgeNumber:/);
+  assert.doesNotMatch(app, /handleRegister|Registration successful! Welcome to CRIMIVEX Academy/);
+});
