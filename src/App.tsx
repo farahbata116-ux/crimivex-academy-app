@@ -363,7 +363,7 @@ export default function App() {
 
           {activeTab === 'account-access' && <AccountAccessView />}
 
-          {activeTab === 'about' && <AboutView />
+          {activeTab === 'about' && <AboutView />}
 
           {activeTab === 'admission-aid' && (
             <AdmissionAidView
