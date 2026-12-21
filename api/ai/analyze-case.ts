@@ -1,7 +1,7 @@
 import { failAiUnavailable, getAiClient, getAiModel, guardAiRequest, readText } from "../_lib/ai";
 
 export default async function handler(req: any, res: any) {
-  if (!guardAiRequest(req, res)) return;
+  if (!(await guardAiRequest(req, res))) return;
   const body = req.body || {};
   const caseTitle = readText(body.caseTitle, 180, "Fictional training scenario");
   const suspectStatement = readText(body.suspectStatement, 1200, "No statement supplied");
