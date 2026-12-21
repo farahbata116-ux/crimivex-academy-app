@@ -68,7 +68,7 @@ test('security page does not claim unverified backups, encryption, recovery or u
 
 
 test('forensic labs clearly identify synthetic training outputs and avoid false identification claims', () => {
-  assert.match(labs, /All outputs are educational simulations, not forensic findings or legal evidence/);
+  assert.match(labs, /All outputs are educational exercises, not forensic findings or legal evidence/);
   assert.match(labs, /not an identification or probability statement/);
   assert.match(labs, /No STR interpretation, source attribution or match probability is calculated/);
   assert.match(labs, /not a firearm identification or source-attribution conclusion/);
