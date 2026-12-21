@@ -35,3 +35,7 @@ jobs:
         run: npx tsx scripts/academy-auth-smoke.ts
       - name: Production build
         run: npm run build
+      - name: CommonJS auth-helper load test
+        run: |
+          npx esbuild api/_lib/auth.ts --bundle --platform=node --format=cjs --packages=external --outfile=/tmp/crimivex-auth-smoke.cjs
+          node -e "const auth = require('/tmp/crimivex-auth-smoke.cjs'); if (typeof auth.getAcademyAuthUser !== 'function') process.exit(1)"
