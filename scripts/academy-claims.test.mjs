@@ -87,6 +87,7 @@ test('AI learning interface does not claim lie detection or impersonate the foun
 test('AI learning routes are deployed, rate-limited and do not claim lie detection', () => {
   assert.match(aiHelper, /GEMINI_API_KEY/);
   assert.match(aiHelper, /MAX_REQUESTS/);
+  assert.match(aiHelper, /gemini-3\\.8-flash/);
   assert.match(aiHelper, /429/);
   assert.match(aiInterrogate, /Fictional role-play only/);
   assert.doesNotMatch(aiInterrogate, /deceptionScore|microExpression|stressLevel/);
