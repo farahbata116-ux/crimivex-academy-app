@@ -81,6 +81,7 @@ test('courses without published modules are not presented as open for enrolment'
 
 test('AI learning interface does not claim lie detection or impersonate the founder', () => {
   assert.match(aiView, /TRAINING SAFEGUARDS/);
+  assert.match(aiView, /VERITAS AI — CRIMIVEX LEARNING ASSISTANT/);
   assert.match(aiView, /not expert findings, forensic reports, legal advice, or lie detection/);
   assert.doesNotMatch(aiView, /deceptionScore|Deception Prob|Micro-expression|OFFICIAL FORENSIC EVALUATION REPORT|INSTRUCTOR FARAH ABDI HASSAN'S LECTURE/);
 });
