@@ -1,6 +1,4 @@
-import { createRemoteJWKSet, jwtVerify } from "jose";
-
-let remoteKeys: ReturnType<typeof createRemoteJWKSet> | null = null;
+let remoteKeys: any = null;
 
 export interface AcademyAuthUser {
   id: string;
@@ -15,6 +13,8 @@ export async function getAcademyAuthUser(req: any): Promise<AcademyAuthUser | nu
   if (!match || !jwksUrl) return null;
 
   try {
+    // Dynamic import keeps the helper loadable from the Express CommonJS fallback bundle.
+    const { createRemoteJWKSet, jwtVerify } = await import("jose");
     if (!remoteKeys) remoteKeys = createRemoteJWKSet(new URL(jwksUrl));
     const { payload } = await jwtVerify(match[1], remoteKeys);
     if (typeof payload.sub !== "string" || typeof payload.email !== "string") return null;
