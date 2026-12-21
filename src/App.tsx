@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   AcademyTab, 
   Course, 
@@ -11,7 +11,6 @@ import {
   INITIAL_CADET_PROFILE, 
   ACADEMY_COURSES, 
   COLD_CASES, 
-  CADET_BADGES, 
   UPCOMING_WORKSHOPS 
 } from './data/academyData';
 import { Header, ThemeMode } from './components/Header';
@@ -19,11 +18,9 @@ import { CoursesView } from './components/CoursesView';
 import { ForensicLabView } from './components/ForensicLabView';
 import { ColdCasesView } from './components/ColdCasesView';
 import { CrimivexAIView } from './components/CrimivexAIView';
-import { CadetDossierView } from './components/CadetDossierView';
 import { WorkshopsView } from './components/WorkshopsView';
 import { UserRole } from './types';
 import { InstructorDashboardView } from './components/InstructorDashboardView';
-import { AdminDashboardView } from './components/AdminDashboardView';
 import { AboutView } from './components/AboutView';
 import { AdmissionAidView } from './components/AdmissionAidView';
 import { VerifyCertificateView } from './components/VerifyCertificateView';
@@ -42,10 +39,14 @@ import { TinyFishDashboard } from './components/TinyFishDashboard';
 import { PublisherView } from './components/PublisherView';
 import { PublicationsView } from './components/PublicationsView';
 import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
+import { AccountAccessView } from './components/AccountAccessView';
+import { RoleManagementPanel } from './components/RoleManagementPanel';
+import { authClient } from './lib/authClient';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>('home');
   const [userRole, setUserRole] = useState<UserRole>('student');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cadet, setCadet] = useState<CadetProfile>(INITIAL_CADET_PROFILE);
@@ -54,6 +55,59 @@ export default function App() {
   const [interrogationTarget, setInterrogationTarget] = useState<{ suspect: Suspect; caseFile: CaseFile } | null>(null);
   const [isGeneratingAiCase, setIsGeneratingAiCase] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const syncRole = async () => {
+      if (!authClient) {
+        if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); }
+        return;
+      }
+      try {
+        const sessionResult = await authClient.getSession({ query: {} });
+        if (cancelled) return;
+        if (!sessionResult.data?.user) {
+          setIsAuthenticated(false);
+          setUserRole('student');
+          return;
+        }
+        const tokenResult = await authClient.token({ query: {} });
+        const token = tokenResult.data?.token;
+        if (!token) {
+          setIsAuthenticated(false);
+          setUserRole('student');
+          return;
+        }
+        const response = await fetch('/api/academy/me', {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        const body = await response.json().catch(() => ({}));
+        if (cancelled) return;
+        const allowedRoles: UserRole[] = ['student', 'instructor', 'examiner', 'lab_technician', 'administrator'];
+        const role = body?.profile?.role as UserRole | undefined;
+        if (!response.ok || !role || !allowedRoles.includes(role)) {
+          setIsAuthenticated(false);
+          setUserRole('student');
+          return;
+        }
+        setUserRole(role);
+        setIsAuthenticated(true);
+      } catch {
+        if (!cancelled) {
+          setIsAuthenticated(false);
+          setUserRole('student');
+        }
+      }
+    };
+    const handleAuthUpdated = () => { void syncRole(); };
+    window.addEventListener('crimivex-auth-updated', handleAuthUpdated);
+    void syncRole();
+    return () => {
+      cancelled = true;
+      window.removeEventListener('crimivex-auth-updated', handleAuthUpdated);
+    };
+  }, []);
 
   // Modal States
   const isPromoCampaign = new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26';
@@ -268,11 +322,10 @@ export default function App() {
         <Header
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          cadet={cadet}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           userRole={userRole}
-          setUserRole={setUserRole}
+          isAuthenticated={isAuthenticated}
           themeMode={themeMode}
           setThemeMode={setThemeMode}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
@@ -308,7 +361,9 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'about' && <AboutView />}
+          {activeTab === 'account-access' && <AccountAccessView />}
+
+          {activeTab === 'about' && <AboutView />
 
           {activeTab === 'admission-aid' && (
             <AdmissionAidView
@@ -347,28 +402,33 @@ export default function App() {
             <CrimivexAIView initialInterrogationTarget={interrogationTarget} />
           )}
 
-          {activeTab === 'cadet-dossier' && (
-            <CadetDossierView cadet={cadet} badges={CADET_BADGES} />
+          {activeTab === 'cadet-dossier' && isAuthenticated && (
+            <section className="max-w-3xl mx-auto border border-[#009EDB]/30 bg-white p-6 space-y-3">
+              <h2 className="text-xl font-black text-[#009EDB]">LEARNER DASHBOARD — PROGRESS SERVICE NOT CONNECTED</h2>
+              <p className="text-sm text-slate-700">Your Academy account is authenticated. Enrolments, lesson progress, assessment attempts and certificate records are not yet connected to this dashboard, so no XP, completion or achievement totals are displayed.</p>
+            </section>
           )}
 
-          {activeTab === 'instructor-dashboard' && (
+          {activeTab === 'instructor-dashboard' && (userRole === 'instructor' || userRole === 'administrator') && (
             <InstructorDashboardView
               courses={courses}
               onAddCourse={(newC) => setCourses([newC, ...courses])}
             />
           )}
 
-          {activeTab === 'tinyfish-dashboard' && <TinyFishDashboard />}
+          {activeTab === 'tinyfish-dashboard' && userRole === 'administrator' && <TinyFishDashboard />}
 
           {activeTab === 'publications' && <PublicationsView />}
 
-          {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'admin') && <PublisherView />}
+          {activeTab === 'publisher' && (userRole === 'instructor' || userRole === 'administrator') && <PublisherView />}
 
-          {activeTab === 'publisher' && userRole === 'student' && <div className='rounded border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
+          {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
-          {activeTab === 'admin-dashboard' && (
-            <SponsorshipAdminView />
+          {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
+            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /></div>
           )}
+
+          {activeTab === 'admin-dashboard' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Administrator access is restricted to an authenticated Academy administrator.</div>}
 
           {activeTab === 'workshops' && (
             <WorkshopsView workshops={UPCOMING_WORKSHOPS} />
