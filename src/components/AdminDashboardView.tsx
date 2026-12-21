@@ -134,11 +134,11 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
   const handleIssueCertificate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCertStudent) return;
-    const certCode = `CRIM-CERT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const certCode = `DRAFT-CRIM-CERT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const newCert: CertificateRecord = {
       certId: certCode,
       studentName: newCertStudent,
-      studentBadge: newCertBadge || '8000',
+      studentBadge: newCertBadge || 'NOT ASSIGNED',
       courseCode: newCertCourse,
       courseTitle: newCertCourseTitle,
       issueDate: new Date().toISOString().split('T')[0],
@@ -209,13 +209,12 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       tagline: "Criminology • Criminal Justice • Forensic Science • Cybersecurity",
       founder: "Farah Abdi Hassan",
       contact: "farahbata116@gmail.com",
-      backupSerial: `CRIM-SYS-BACKUP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-      exportDate: new Date().toISOString(),
+            exportDate: new Date().toISOString(),
       students: studentsList,
       applications,
       certificates,
       announcements
-    }, `CRIMIVEX_Academy_System_Backup_${new Date().toISOString().split('T')[0]}`);
+    }, `CRIMIVEX_Academy_Local_Prototype_Export_${new Date().toISOString().split('T')[0]}`);
     setBackupSuccess(true);
     setTimeout(() => setBackupSuccess(false), 4000);
   };
@@ -347,7 +346,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             }`}
           >
             <Lock className="w-4 h-4" />
-            <span>Security & Backup</span>
+            <span>Security & Local Export</span>
           </button>
         </div>
       </div>
@@ -376,11 +375,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">PENDING ADMISSIONS</span>
-              <div className="text-2xl font-black text-yellow-400">
-                {applications.filter(a => a.status === 'Pending Review').length}
-              </div>
-              <span className="text-[10px] text-yellow-500/80 block font-bold">No live admissions queue connected</span>
+              <span className="text-slate-400 text-[10px] uppercase block font-bold">APPLICATION REVIEW SERVICE</span>
+              <div className="text-2xl font-black text-yellow-400">Not connected</div>
+              <span className="text-[10px] text-yellow-500/80 block font-bold">Stored submissions are not loaded here</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
@@ -390,7 +387,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">CERTIFICATES ISSUED</span>
+              <span className="text-slate-400 text-[10px] uppercase block font-bold">LOCAL CERTIFICATE DRAFTS</span>
               <div className="text-2xl font-black text-cyan-400">{certificates.length}</div>
               <span className="text-[10px] text-cyan-400/80 block font-bold">No live certificate registry connected</span>
             </div>
@@ -402,7 +399,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">ACADEMY ANNOUNCEMENTS</span>
+              <span className="text-slate-400 text-[10px] uppercase block font-bold">LOCAL ANNOUNCEMENT DRAFTS</span>
               <div className="text-2xl font-black text-cyan-400">{announcements.length}</div>
               <span className="text-[10px] text-slate-400 block font-bold">No live broadcast service connected</span>
             </div>
@@ -416,39 +413,22 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <Activity className="w-5 h-5 text-cyan-400" />
                   <span>ACADEMY SYSTEM PERFORMANCE SUMMARY</span>
                 </h3>
-                <span className="text-cyan-400 font-bold text-[10px]">REAL-TIME TELEMETRY</span>
+                <span className="text-cyan-400 font-bold text-[10px]">NOT CONNECTED</span>
               </div>
 
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
-                    <span>CRIM101 Student Completion Progress</span>
-                    <span className="text-cyan-400">78% Rate</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                {[
+                  "Student account service — not connected",
+                  "Course enrolment and progress — not connected",
+                  "Assessment results and completion — not connected",
+                  "Payment gateway and transaction ledger — not connected",
+                  "Certificate registry and public verification — not connected",
+                  "Live announcements and support — not connected"
+                ].map((item) => (
+                  <div key={item} className="border border-slate-800 bg-zinc-950 p-3 text-slate-300">
+                    {item}
                   </div>
-                  <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-cyan-500 h-full w-[78%]" />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
-                    <span>CSI101 Crime Scene Investigation Lab Enrollees</span>
-                    <span className="text-emerald-400">65% Rate</span>
-                  </div>
-                  <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-emerald-500 h-full w-[65%]" />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs text-slate-300 font-bold mb-1">
-                    <span>Cybersecurity & OSINT Bootcamp Progress</span>
-                    <span className="text-yellow-400">52% Rate</span>
-                  </div>
-                  <div className="w-full bg-zinc-900 h-2 border border-slate-800">
-                    <div className="bg-yellow-500 h-full w-[52%]" />
-                  </div>
-                </div>
+                ))}
               </div>
 
               <div className="pt-4 border-t border-slate-800 flex flex-wrap gap-3">
@@ -465,7 +445,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-zinc-900 hover:bg-slate-800 border border-slate-700 text-yellow-400 font-bold text-xs uppercase px-4 py-2 flex items-center space-x-2"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>REVIEW FINANCIAL AID QUEUE</span>
+                  <span>VIEW INTAKE STATUS</span>
                 </button>
 
                 <button
@@ -473,7 +453,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-4 py-2 flex items-center space-x-2 ml-auto"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT BACKUP SNAPSHOT</span>
+                  <span>DOWNLOAD LOCAL EXPORT</span>
                 </button>
               </div>
             </div>
@@ -482,7 +462,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
               <h3 className="text-base font-black text-white uppercase tracking-wider flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Bell className="w-5 h-5 text-cyan-400" />
-                <span>ACTIVE ANNOUNCEMENTS</span>
+                <span>LOCAL ANNOUNCEMENT DRAFTS</span>
               </h3>
 
               <div className="space-y-3">
@@ -509,10 +489,10 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Users className="w-5 h-5 text-cyan-400" />
-                <span>REGISTERED STUDENT CADETS MANAGEMENT DATABASE</span>
+                <span>LOCAL STUDENT ROSTER PROTOTYPE</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Monitor student activity, manage enrollments, edit cadet profiles, or toggle account status (Active / Suspended).
+                This is a local prototype roster. No live learner accounts are connected, and edits remain in this browser session only.
               </p>
             </div>
 
@@ -699,81 +679,18 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       {/* Tab 2: Admissions & Aid Approval */}
       {activeAdminTab === 'admissions' && (
         <div className="space-y-6 animate-fadeIn font-mono text-xs">
-          <div className="bg-[#111111] border border-white/10 p-6 space-y-2">
+          <div className="bg-[#111111] border border-yellow-500/30 p-6 space-y-3">
             <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
-              <FileText className="w-5 h-5 text-cyan-400" />
-              <span>ADMISSION APPLICATIONS & SCHOLARSHIP FINANCIAL AID REVIEW</span>
+              <FileText className="w-5 h-5 text-yellow-400" />
+              <span>APPLICATION INTAKE — REVIEW SERVICE NOT CONNECTED</span>
             </h2>
-            <p className="text-xs text-slate-300 font-mono">
-              Review applicant documentation (Orphan status letters, PWD cards, Chief verification letters) and issue 100% fee waivers.
+            <p className="text-slate-300">
+              The public application form can submit interest to the sponsorship intake endpoint, but this dashboard does not yet retrieve those stored submissions.
+              No identity documents are collected or verified here, and no admission, sponsorship award, or fee waiver can be approved from this screen.
             </p>
-          </div>
-
-          <div className="space-y-4">
-            {applications.map(app => (
-              <div key={app.id} className="bg-[#111111] border border-slate-700 p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <span className="text-xs font-mono font-bold text-cyan-400">{app.id}</span>
-                      <h3 className="text-base font-black text-white uppercase">{app.applicantName}</h3>
-                    </div>
-                    <p className="text-xs text-slate-400 font-mono">
-                      Email: {app.email} | Phone: {app.phone || 'N/A'} | ID: {app.nationalId || 'N/A'}
-                    </p>
-                  </div>
-                  <span className={`text-xs font-mono font-bold uppercase px-3 py-1 ${
-                    app.status === 'Approved' ? 'bg-emerald-950 text-emerald-400 border border-emerald-600/40' :
-                    app.status === 'Rejected' ? 'bg-red-950 text-red-400 border border-red-600/40' :
-                    'bg-yellow-950 text-yellow-400 border border-yellow-600/40'
-                  }`}>
-                    {app.status}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-                  <div>
-                    <span className="text-slate-500 text-[10px] block uppercase">APPLIED COURSE</span>
-                    <span className="text-white font-bold">{app.preferredCourseTitle}</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-500 text-[10px] block uppercase">REQUESTED FINANCIAL AID STATUS</span>
-                    <span className="text-emerald-400 font-bold">{app.financialStatus}</span>
-                  </div>
-                </div>
-
-                {app.uploadedDocuments.length > 0 && (
-                  <div className="bg-zinc-950 p-3 border border-slate-800 font-mono text-xs space-y-1">
-                    <span className="text-slate-500 text-[10px] block uppercase">ATTACHED VERIFICATION DOCUMENTS</span>
-                    {app.uploadedDocuments.map((doc, idx) => (
-                      <div key={idx} className="flex items-center space-x-2 text-cyan-400 font-bold">
-                        <FileText className="w-4 h-4" />
-                        <span>{doc}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {app.status === 'Pending Review' && (
-                  <div className="flex items-center space-x-3 pt-2">
-                    <button
-                      onClick={() => handleApproveAdmission(app.id)}
-                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold uppercase px-5 py-2.5 flex items-center space-x-2 transition"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>APPROVE ADMISSION & 100% AID WAIVER</span>
-                    </button>
-                    <button
-                      onClick={() => handleRejectAdmission(app.id)}
-                      className="bg-red-950 hover:bg-red-900 text-red-400 border border-red-600 font-mono text-xs font-bold uppercase px-4 py-2.5 flex items-center space-x-2 transition"
-                    >
-                      <XCircle className="w-4 h-4" />
-                      <span>REJECT APPLICATION</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
+            <p className="text-yellow-300 font-bold uppercase text-[10px]">
+              Administrative retrieval, review decisions and decision-audit records must be connected before applications can be processed.
+            </p>
           </div>
         </div>
       )}
@@ -781,102 +698,18 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       {/* Tab 3: Course Analytics */}
       {activeAdminTab === 'analytics' && (
         <div className="space-y-6 animate-fadeIn font-mono text-xs">
-          <div className="bg-[#111111] border border-white/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
-                <TrendingUp className="w-5 h-5 text-cyan-400" />
-                <span>COURSE ENROLLMENT & PERFORMANCE ANALYTICS</span>
-              </h2>
-              <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Comprehensive data on student completion rates, assessment averages, and course popularity metrics.
-              </p>
-            </div>
-
-            <button
-              onClick={() => {
-                const report = {
-                  academy: "CRIMIVEX Academy",
-                  exportDate: new Date().toISOString(),
-                  metrics: [
-                    { course: "CRIM101", enrolled: 1420, completionRate: "78%", avgScore: "86.4%" },
-                    { course: "CSI101", enrolled: 980, completionRate: "65%", avgScore: "82.1%" },
-                    { course: "CYBER301", enrolled: 650, completionRate: "52%", avgScore: "79.8%" }
-                  ]
-                };
-                exportDataJSON(report, `CRIMIVEX_Course_Analytics_${new Date().toISOString().split('T')[0]}`);
-              }}
-              className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-4 py-2 flex items-center space-x-2"
-            >
-              <Download className="w-4 h-4" />
-              <span>EXPORT ANALYTICS REPORT (JSON)</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">MOST POPULAR COURSE</span>
-              <div className="text-lg font-black text-white">CRIM101 – Intro to Criminology</div>
-              <div className="text-2xl font-black text-cyan-400">1,420 Cadets</div>
-              <p className="text-[10px] text-slate-400">100% Online Self-Paced Format</p>
-            </div>
-
-            <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">AVERAGE ASSESSMENT PASS RATE</span>
-              <div className="text-lg font-black text-white">Academy Quiz Average</div>
-              <div className="text-2xl font-black text-emerald-400">84.5% Score</div>
-              <p className="text-[10px] text-slate-400">Passing score benchmark: 70%+</p>
-            </div>
-
-            <div className="bg-zinc-950 border border-slate-800 p-5 space-y-3">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">STUDENT RETENTION INDEX</span>
-              <div className="text-lg font-black text-white">Weekly Active Cadets</div>
-              <div className="text-2xl font-black text-yellow-400">92.4% Active</div>
-              <p className="text-[10px] text-slate-400">Engaged in reading & quizzes</p>
-            </div>
-          </div>
-
-          {/* Breakdown Table */}
-          <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
-            <h3 className="text-base font-black text-white uppercase tracking-wider border-b border-slate-800 pb-3">
-              DETAILED COURSE ENGAGEMENT BREAKDOWN
-            </h3>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs">
-                <thead>
-                  <tr className="bg-zinc-950 text-cyan-400 uppercase text-[10px] border-b border-slate-800">
-                    <th className="p-3">COURSE CODE & TITLE</th>
-                    <th className="p-3">ENROLLED STUDENTS</th>
-                    <th className="p-3">COMPLETION RATE</th>
-                    <th className="p-3">AVG QUIZ SCORE</th>
-                    <th className="p-3">CERTIFICATES ISSUED</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800 text-slate-200">
-                  <tr className="hover:bg-zinc-900/40">
-                    <td className="p-3 font-bold text-white">CRIM101 – Introduction to Criminology</td>
-                    <td className="p-3 font-bold text-cyan-400">1,420 Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">78%</td>
-                    <td className="p-3 text-emerald-400 font-bold">86.4%</td>
-                    <td className="p-3 font-bold text-white">1,050</td>
-                  </tr>
-                  <tr className="hover:bg-zinc-900/40">
-                    <td className="p-3 font-bold text-white">CSI101 – Crime Scene Investigation</td>
-                    <td className="p-3 font-bold text-cyan-400">980 Cadets</td>
-                    <td className="p-3 text-emerald-400 font-bold">65%</td>
-                    <td className="p-3 text-emerald-400 font-bold">82.1%</td>
-                    <td className="p-3 font-bold text-white">637</td>
-                  </tr>
-                  <tr className="hover:bg-zinc-900/40">
-                    <td className="p-3 font-bold text-white">CYBER301 – Cybersecurity & Digital Forensics</td>
-                    <td className="p-3 font-bold text-cyan-400">650 Cadets</td>
-                    <td className="p-3 text-yellow-400 font-bold">52%</td>
-                    <td className="p-3 text-emerald-400 font-bold">79.8%</td>
-                    <td className="p-3 font-bold text-white">338</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div className="bg-[#111111] border border-white/10 p-6 space-y-3">
+            <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
+              <TrendingUp className="w-5 h-5 text-cyan-400" />
+              <span>ACADEMY ANALYTICS — NOT CONNECTED</span>
+            </h2>
+            <p className="text-slate-300">
+              No live enrolment, lesson-progress, assessment, completion, retention or certificate data is connected to this dashboard.
+              No performance percentages or learner totals are available to report.
+            </p>
+            <p className="text-yellow-300 font-bold uppercase text-[10px]">
+              Analytics exports are disabled until verified records are connected.
+            </p>
           </div>
         </div>
       )}
@@ -888,35 +721,16 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div>
               <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <CreditCard className="w-5 h-5 text-cyan-400" />
-                <span>TUITION & FINANCIAL MANAGEMENT DASHBOARD</span>
+                <span>FINANCIAL STATUS — NOT CONNECTED</span>
               </h2>
               <p className="text-xs text-slate-300 font-mono mt-0.5">
-                Monitor student tuition, confirm M-PESA/Bank transaction references, manage financial aid waivers, and export financial audit logs.
+                The payment gateway and transaction ledger are not connected. This prototype cannot confirm payments, approve waivers, or produce a verified financial audit.
               </p>
             </div>
 
-            <button
-              onClick={() => {
-                const financialReport = {
-                  academy: "CRIMIVEX Academy",
-                  tagline: "Criminology • Criminal Justice • Forensic Science • Cybersecurity",
-                  founder: "Farah Abdi Hassan",
-                  contact: "farahbata116@gmail.com",
-                  reportSerial: `CRIM-FIN-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-                  exportDate: new Date().toISOString(),
-                  totalRevenueKSh: 4260000,
-                  totalScholarshipsKSh: 2050000,
-                  certificateFeesKSh: 840000,
-                  unpaidBalancesKSh: 120000,
-                  verifiedTransactionsCount: 1420
-                };
-                exportDataJSON(financialReport, `CRIMIVEX_Financial_Audit_Report_${new Date().toISOString().split('T')[0]}`);
-              }}
-              className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-5 py-2.5 flex items-center space-x-2 transition shrink-0"
-            >
-              <Download className="w-4 h-4" />
-              <span>EXPORT FINANCIAL AUDIT REPORT (JSON)</span>
-            </button>
+            <div className="border border-yellow-500/40 bg-yellow-950/20 px-4 py-3 text-yellow-200 text-[10px] font-bold uppercase">
+              Financial export unavailable — no verified payment records are connected.
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -1012,7 +826,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-4 py-2 flex items-center space-x-2"
               >
                 <Download className="w-4 h-4" />
-                <span>EXPORT REGISTRY</span>
+                <span>EXPORT LOCAL DRAFTS</span>
               </button>
             </div>
           </div>
@@ -1021,7 +835,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
           <div className="bg-zinc-950 border-2 border-cyan-500/40 p-6 space-y-4">
             <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
               <Plus className="w-4 h-4 text-cyan-400" />
-              <span>ISSUE NEW ACADEMY CERTIFICATE OF COMPLETION</span>
+              <span>CREATE LOCAL CERTIFICATE DRAFT — NOT ISSUED</span>
             </h3>
             <form onSubmit={handleIssueCertificate} className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div>
@@ -1070,7 +884,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-black text-xs uppercase px-6 py-3 flex items-center space-x-2 transition"
                 >
                   <Award className="w-4 h-4" />
-                  <span>CREATE UNREGISTERED DRAFT</span>
+                  <span>SAVE LOCAL DRAFT</span>
                 </button>
               </div>
             </form>
@@ -1142,7 +956,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                 <span>SECURITY CONTROLS, ACCESS MATRIX & ANNOUNCEMENTS</span>
               </h2>
               <p className="text-slate-300 mt-1">
-                Role permissions, data encryption standards, announcement broadcasting, and system-wide JSON database backups.
+                Local announcement drafts and export controls. Live role enforcement, encryption configuration and server-side backups are not verified in this dashboard.
               </p>
             </div>
 
@@ -1150,7 +964,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-zinc-950 border border-cyan-500/30 p-6 space-y-4">
               <h3 className="text-base font-black text-white uppercase tracking-wide flex items-center space-x-2">
                 <Bell className="w-4 h-4 text-cyan-400" />
-                <span>BROADCAST NEW ACADEMY ANNOUNCEMENT</span>
+                <span>CREATE LOCAL ANNOUNCEMENT DRAFT</span>
               </h3>
 
               <form onSubmit={handleCreateAnnouncement} className="space-y-4">
@@ -1167,7 +981,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 uppercase font-bold mb-1">TARGET AUDIENCE</label>
+                    <label className="block text-slate-300 uppercase font-bold mb-1">DRAFT AUDIENCE LABEL — NOT DELIVERED</label>
                     <select
                       value={newAnnAudience}
                       onChange={(e: any) => setNewAnnAudience(e.target.value)}
@@ -1185,7 +999,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <textarea
                     required
                     rows={3}
-                    placeholder="Enter official academy broadcast message..."
+                    placeholder="Draft text only — no message will be delivered..."
                     value={newAnnContent}
                     onChange={(e) => setNewAnnContent(e.target.value)}
                     className="w-full bg-zinc-900 border border-slate-700 text-white p-2 outline-none focus:border-cyan-500"
@@ -1198,7 +1012,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-6 py-2.5 flex items-center space-x-2"
                   >
                     <Bell className="w-4 h-4" />
-                    <span>BROADCAST ANNOUNCEMENT</span>
+                    <span>SAVE LOCAL DRAFT</span>
                   </button>
                 </div>
               </form>
@@ -1208,23 +1022,23 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
               <div className="bg-zinc-950 border border-slate-800 p-6 space-y-4">
                 <h3 className="text-sm font-bold text-cyan-400 uppercase border-b border-slate-800 pb-2 flex items-center space-x-2">
                   <Database className="w-4 h-4" />
-                  <span>ACADEMY DATABASE BACKUP SNAPSHOT</span>
+                  <span>LOCAL PROTOTYPE EXPORT</span>
                 </h3>
                 <p className="text-slate-300">
-                  Export encrypted snapshot containing all cadet records, admission applications, financial aid approvals, and certificate database entries.
+                  Download only the records currently held in this browser session. This file is not encrypted, is not a server backup, and may contain local draft data only.
                 </p>
                 <button
                   onClick={handleBackupExport}
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold uppercase px-5 py-3 flex items-center space-x-2 transition"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT FULL SYSTEM BACKUP (JSON)</span>
+                  <span>DOWNLOAD LOCAL PROTOTYPE EXPORT (JSON)</span>
                 </button>
 
                 {backupSuccess && (
                   <div className="p-3 bg-emerald-950 text-emerald-400 border border-emerald-500 font-bold uppercase text-[11px] flex items-center space-x-2">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>BACKUP SNAPSHOT DOWNLOADED SUCCESSFULLY</span>
+                    <span>LOCAL EXPORT DOWNLOADED — NOT A SERVER BACKUP</span>
                   </div>
                 )}
               </div>
@@ -1244,8 +1058,8 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     <span className="text-cyan-400 font-bold">farahbata116@gmail.com</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
-                    <span>Data Encryption Standard:</span>
-                    <span className="text-emerald-400 font-bold">AES-256 / SHA-256</span>
+                    <span>Encryption status:</span>
+                    <span className="text-yellow-400 font-bold">Not independently verified</span>
                   </li>
                   <li className="flex justify-between border-b border-slate-900 pb-1">
                     <span>Institutional Status:</span>
