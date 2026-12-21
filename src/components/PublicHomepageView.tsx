@@ -137,7 +137,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               className="bg-[#E5E7EB] hover:bg-slate-900 border border-[#009EDB]/40 text-[#009EDB] font-mono font-bold text-xs uppercase tracking-wider px-5 py-4 transition flex items-center space-x-2"
             >
               <Award className="w-4 h-4" />
-              <span>VERIFY CERTIFICATE</span>
+              <span>CERTIFICATE INFORMATION</span>
             </button>
           </div>
 
@@ -152,11 +152,11 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">CERTIFICATE VERIFICATION</span>
-              <span className="text-emerald-700 font-black text-base">Secure Verification System</span>
+              <span className="text-amber-700 font-black text-base">Public Verification Not Connected</span>
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">LEARNING SUPPORT</span>
-              <span className="text-[#009EDB] font-black text-base">100% Support Program</span>
+              <span className="text-[#009EDB] font-black text-base">Support Requests Reviewed</span>
             </div>
           </div>
 
@@ -215,7 +215,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>FORENSIC LAB SIM</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Interactive physical trace analysis, latent fingerprint powder development, and OSINT digital forensics tool.
+              Guided forensic simulations use synthetic training material and are not validated forensic examinations.
             </p>
           </div>
 
@@ -283,7 +283,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
-                    Certificate: Official Digital Credential of Completion
+                    Completion record: subject to Academy requirements; public verification unavailable
                   </div>
                 </div>
               </div>
@@ -293,7 +293,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   <span className="text-slate-600 text-[10px] block uppercase">TRAINING FEE</span>
                   <span className="text-slate-900 font-black text-sm">
                     {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-[#009EDB] font-normal ml-1">(Free with Support)</span>
+                    <span className="text-[10px] text-[#009EDB] font-normal ml-1">(Assistance subject to approval)</span>
                   </span>
                 </div>
 
@@ -359,7 +359,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-slate-900 block text-sm">Interactive Forensic Science Laboratory</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Hands-on digital simulators for physical trace identification, latent fingerprint development, and cyber threat intelligence.
+                  Guided simulations use synthetic training material; outputs are educational and are not forensic findings or legal evidence.
                 </p>
               </div>
             </li>
@@ -468,13 +468,13 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>ACADEMY NEWSLETTER SUBSCRIPTION</span>
             </h4>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Subscribe to receive new course releases, forensic lab updates, and masterclass schedules directly to your inbox.
+              Newsletter sign-up is a preview. Email delivery and subscription storage are not connected.
             </p>
 
             {newsletterSubscribed ? (
               <div className="bg-emerald-950 border border-emerald-600/40 p-3 text-emerald-400 font-bold flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Thank you! You are subscribed to CRIMIVEX Academy news.</span>
+                <span>Preview only: no subscription was saved and no email was sent.</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="flex gap-2">
@@ -490,7 +490,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   type="submit"
                   className="bg-[#009EDB] hover:bg-[#009EDB] text-black font-black uppercase px-4 py-2 text-xs"
                 >
-                  SUBSCRIBE
+                  PREVIEW SIGN-UP
                 </button>
               </form>
             )}
