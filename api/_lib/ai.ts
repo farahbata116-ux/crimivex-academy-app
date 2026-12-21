@@ -51,7 +51,7 @@ export function getAiClient(): GoogleGenAI | null {
 }
 
 export function getAiModel(): string {
-  return process.env.GEMINI_MODEL || "gemini-3.6-flash";
+  return process.env.GEMINI_MODEL || "gemini-3.8-flash";
 }
 
 export function readText(value: unknown, maxLength: number, fallback = ""): string {
