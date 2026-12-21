@@ -8,6 +8,7 @@ import adminLogoutHandler from "./api/admin/logout";
 import adminSessionHandler from "./api/admin/session";
 import sponsorshipHandler from "./api/sponsorship";
 import academyMeHandler from "./api/academy/me";
+import academyLabsHandler from "./api/academy/labs";
 import academyRolesHandler from "./api/academy/admin/roles";
 import analyzeCaseHandler from "./api/ai/analyze-case";
 import generateCaseHandler from "./api/ai/generate-case";
@@ -33,6 +34,7 @@ app.get("/api/admin/applications", adminApplicationsHandler);
 app.patch("/api/admin/applications", adminApplicationsHandler);
 app.post("/api/sponsorship", sponsorshipHandler);
 app.get("/api/academy/me", academyMeHandler);
+app.get("/api/academy/labs", academyLabsHandler);
 app.get("/api/academy/admin/roles", academyRolesHandler);
 app.post("/api/academy/admin/roles", academyRolesHandler);
 
