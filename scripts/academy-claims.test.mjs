@@ -124,6 +124,9 @@ test('AI learning routes are deployed, rate-limited and use the current safe mod
 
 test('public application labels and admin dashboard do not fabricate enrolment, revenue, analytics or security claims', () => {
   assert.match(homepage, /SUBMIT APPLICATION/);
+  assert.match(homepage, /ENROLLMENT INFORMATION/);
+  assert.match(homepage, /REQUEST SUPPORT/);
+  assert.doesNotMatch(homepage, /ENROLL NOW|APPLY AID/);
   assert.doesNotMatch(homepage, /CREATE ACCOUNT \/ ENROLL|CERTIFICATE VERIFICATION/);
   assert.match(header, /Limited Support/);
   assert.doesNotMatch(header, /100% Free Support/);
