@@ -6,6 +6,7 @@ const homepage = await readFile(new URL('../src/components/PublicHomepageView.ts
 const security = await readFile(new URL('../src/components/SecurityPrivacyView.tsx', import.meta.url), 'utf8');
 const labs = await readFile(new URL('../src/components/ForensicLabView.tsx', import.meta.url), 'utf8');
 const registration = await readFile(new URL('../src/components/RegistrationModal.tsx', import.meta.url), 'utf8');
+const coursesView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -57,4 +58,13 @@ test('application form does not pretend to create a learner account or collect n
   assert.match(registration, /no student ID or badge has been issued/);
   assert.doesNotMatch(registration, /NATIONAL ID \/ STUDENT NO\.|isRegistered:\s*true|badgeNumber:/);
   assert.doesNotMatch(app, /handleRegister|Registration successful! Welcome to CRIMIVEX Academy/);
+});
+
+
+test('courses without published modules are not presented as open for enrolment', () => {
+  assert.match(homepage, /published \/ .*planned/);
+  assert.match(homepage, /Content in development — enrolment not open/);
+  assert.match(homepage, /course\.modules\.length > 0/);
+  assert.match(coursesView, /COURSE CONTENT IS IN DEVELOPMENT/);
+  assert.match(coursesView, /CONTENT IN DEVELOPMENT — ENROLMENT NOT OPEN/);
 });
