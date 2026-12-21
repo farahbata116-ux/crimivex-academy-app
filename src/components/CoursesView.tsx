@@ -224,12 +224,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               {/* Modules Accordion */}
               <div className="space-y-3 pt-2">
                 <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">
-                  SYLLABUS MODULES ({activeCourse.modules.length})
+                  PUBLISHED SYLLABUS MODULES ({activeCourse.modules.length} / {activeCourse.totalModules} PLANNED)
                 </h3>
 
                 {activeCourse.modules.length === 0 ? (
                   <div className="p-4 bg-zinc-900 border border-white/10 text-center text-zinc-400 text-xs font-mono uppercase">
-                    NO MODULES LOADED IN PREVIEW.
+                    COURSE CONTENT IS IN DEVELOPMENT. NO LESSON MODULES ARE PUBLISHED, SO ENROLMENT IS NOT OPEN.
                   </div>
                 ) : (
                   activeCourse.modules.map((mod) => (
@@ -743,13 +743,17 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                           <span>CONTINUE STUDYING SYLLABUS ({course.progressPercent || 0}%)</span>
                           <ChevronRight className="w-4 h-4" />
                         </button>
+                      ) : course.modules.length === 0 ? (
+                        <div className="w-full py-3.5 border border-amber-500/40 bg-amber-950/20 text-amber-200 text-center text-[10px] font-mono font-black uppercase tracking-widest">
+                          CONTENT IN DEVELOPMENT — ENROLMENT NOT OPEN
+                        </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <button
                             onClick={() => onEnrollClick(course)}
                             className="w-full py-3.5 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition"
                           >
-                            <span>ENROLL NOW ({isFree ? 'FREE' : '3,000 sh'})</span>
+                            <span>ENROLLMENT INFORMATION</span>
                             <ChevronRight className="w-4 h-4" />
                           </button>
 
@@ -758,7 +762,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                             className="w-full py-3.5 bg-zinc-900 border border-emerald-500/40 hover:border-emerald-500 text-emerald-400 text-xs font-mono font-black uppercase tracking-widest flex items-center justify-center space-x-1.5 transition"
                           >
                             <HeartHandshake className="w-4 h-4" />
-                            <span>FREE AID SPONSORSHIP</span>
+                            <span>REQUEST ASSISTANCE</span>
                           </button>
                         </div>
                       )}
