@@ -1,5 +1,5 @@
-import crypto from 'node:crypto';
-import bcrypt from 'bcryptjs';
+import * as crypto from 'node:crypto';
+import * as bcrypt from 'bcryptjs';
 import { promisify } from 'node:util';
 const scrypt = promisify(crypto.scrypt);
 function safeEqual(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);}
@@ -28,9 +28,18 @@ export function sign(email:string){
  const payload=Buffer.from(JSON.stringify({email,exp:Date.now()+28800000})).toString('base64url');
  return payload+'.'+crypto.createHmac('sha256',secret).update(payload).digest('base64url');
 }
-export function session(cookie=''){
- const token=cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('crimivex_admin='))?.slice(15);if(!token)return null;
- const [p,s]=token.split('.'),secret=process.env.CRIMIVEX_SESSION_SECRET;if(!p||!s||!secret)return null;
- if(!safeEqual(s,crypto.createHmac('sha256',secret).update(p).digest('base64url')))return null;
- try{const d=JSON.parse(Buffer.from(p,'base64url').toString());return d.exp>Date.now()&&d.email===(process.env.CRIMIVEX_ADMIN_EMAIL||'').toLowerCase()?d:null;}catch{return null;}
+export function session(cookie: string | string[] | undefined = '') {
+ const cookieHeader = Array.isArray(cookie) ? cookie.join(';') : typeof cookie === 'string' ? cookie : '';
+ const token = cookieHeader.split(';').map(x => x.trim()).find(x => x.startsWith('crimivex_admin='))?.slice(15);
+ if (!token) return null;
+ const [p, s] = token.split('.');
+ const secret = process.env.CRIMIVEX_SESSION_SECRET;
+ if (!p || !s || !secret) return null;
+ if (!safeEqual(s, crypto.createHmac('sha256', secret).update(p).digest('base64url'))) return null;
+ try {
+   const d = JSON.parse(Buffer.from(p, 'base64url').toString());
+   return d.exp > Date.now() && d.email === (process.env.CRIMIVEX_ADMIN_EMAIL || '').toLowerCase() ? d : null;
+ } catch {
+   return null;
+ }
 }
