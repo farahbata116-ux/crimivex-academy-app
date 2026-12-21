@@ -9,6 +9,7 @@ const registration = await readFile(new URL('../src/components/RegistrationModal
 const coursesView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
 const aiView = await readFile(new URL('../src/components/CrimivexAIView.tsx', import.meta.url), 'utf8');
 const aiHelper = await readFile(new URL('../api/_lib/ai.ts', import.meta.url), 'utf8');
+const aiMigration = await readFile(new URL('../db/migrations/20261221_ai_rate_limits.sql', import.meta.url), 'utf8');
 const aiInterrogate = await readFile(new URL('../api/ai/interrogate-suspect.ts', import.meta.url), 'utf8');
 const aiTutor = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
 const aiGenerate = await readFile(new URL('../api/ai/generate-case.ts', import.meta.url), 'utf8');
@@ -101,6 +102,10 @@ test('Academy primary screens use the official blue, gold and yellow palette', (
 test('AI learning routes are deployed, rate-limited and use the current safe model', () => {
   assert.match(aiHelper, /GEMINI_API_KEY/);
   assert.match(aiHelper, /MAX_REQUESTS/);
+  assert.match(aiHelper, /DATABASE_URL/);
+  assert.match(aiHelper, /SESSION_SECRET/);
+  assert.match(aiHelper, /createHmac/);
+  assert.match(aiMigration, /CREATE TABLE IF NOT EXISTS public\.ai_rate_limits/);
   assert.match(aiHelper, /429/);
   assert.match(aiHelper, /gemini-3\.8-flash/);
   assert.match(aiInterrogate, /Fictional role-play only/);
