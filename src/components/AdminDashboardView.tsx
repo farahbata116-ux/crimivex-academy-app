@@ -375,11 +375,9 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase block font-bold">LOCAL APPLICATION DRAFTS</span>
-              <div className="text-2xl font-black text-yellow-400">
-                {applications.filter(a => a.status === 'Pending Review').length}
-              </div>
-              <span className="text-[10px] text-yellow-500/80 block font-bold">No live admissions queue connected</span>
+              <span className="text-slate-400 text-[10px] uppercase block font-bold">APPLICATION REVIEW SERVICE</span>
+              <div className="text-2xl font-black text-yellow-400">Not connected</div>
+              <span className="text-[10px] text-yellow-500/80 block font-bold">Stored submissions are not loaded here</span>
             </div>
 
             <div className="bg-zinc-950 border border-slate-800 p-5 space-y-1">
@@ -447,7 +445,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-zinc-900 hover:bg-slate-800 border border-slate-700 text-yellow-400 font-bold text-xs uppercase px-4 py-2 flex items-center space-x-2"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>REVIEW FINANCIAL AID QUEUE</span>
+                  <span>VIEW INTAKE STATUS</span>
                 </button>
 
                 <button
@@ -455,7 +453,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase px-4 py-2 flex items-center space-x-2 ml-auto"
                 >
                   <Download className="w-4 h-4" />
-                  <span>EXPORT BACKUP SNAPSHOT</span>
+                  <span>DOWNLOAD LOCAL EXPORT</span>
                 </button>
               </div>
             </div>
@@ -464,7 +462,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
             <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
               <h3 className="text-base font-black text-white uppercase tracking-wider flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Bell className="w-5 h-5 text-cyan-400" />
-                <span>ACTIVE ANNOUNCEMENTS</span>
+                <span>LOCAL ANNOUNCEMENT DRAFTS</span>
               </h3>
 
               <div className="space-y-3">
@@ -681,81 +679,18 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
       {/* Tab 2: Admissions & Aid Approval */}
       {activeAdminTab === 'admissions' && (
         <div className="space-y-6 animate-fadeIn font-mono text-xs">
-          <div className="bg-[#111111] border border-white/10 p-6 space-y-2">
+          <div className="bg-[#111111] border border-yellow-500/30 p-6 space-y-3">
             <h2 className="text-xl font-black text-white uppercase tracking-wide flex items-center space-x-2">
-              <FileText className="w-5 h-5 text-cyan-400" />
-              <span>ADMISSION APPLICATIONS & SCHOLARSHIP FINANCIAL AID REVIEW</span>
+              <FileText className="w-5 h-5 text-yellow-400" />
+              <span>APPLICATION INTAKE — REVIEW SERVICE NOT CONNECTED</span>
             </h2>
-            <p className="text-xs text-slate-300 font-mono">
-              Review applicant documentation (Orphan status letters, PWD cards, Chief verification letters) and issue 100% fee waivers.
+            <p className="text-slate-300">
+              The public application form can submit interest to the sponsorship intake endpoint, but this dashboard does not yet retrieve those stored submissions.
+              No identity documents are collected or verified here, and no admission, sponsorship award, or fee waiver can be approved from this screen.
             </p>
-          </div>
-
-          <div className="space-y-4">
-            {applications.map(app => (
-              <div key={app.id} className="bg-[#111111] border border-slate-700 p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <span className="text-xs font-mono font-bold text-cyan-400">{app.id}</span>
-                      <h3 className="text-base font-black text-white uppercase">{app.applicantName}</h3>
-                    </div>
-                    <p className="text-xs text-slate-400 font-mono">
-                      Email: {app.email} | Phone: {app.phone || 'N/A'} | ID: {app.nationalId || 'N/A'}
-                    </p>
-                  </div>
-                  <span className={`text-xs font-mono font-bold uppercase px-3 py-1 ${
-                    app.status === 'Approved' ? 'bg-emerald-950 text-emerald-400 border border-emerald-600/40' :
-                    app.status === 'Rejected' ? 'bg-red-950 text-red-400 border border-red-600/40' :
-                    'bg-yellow-950 text-yellow-400 border border-yellow-600/40'
-                  }`}>
-                    {app.status}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-                  <div>
-                    <span className="text-slate-500 text-[10px] block uppercase">APPLIED COURSE</span>
-                    <span className="text-white font-bold">{app.preferredCourseTitle}</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-500 text-[10px] block uppercase">REQUESTED FINANCIAL AID STATUS</span>
-                    <span className="text-emerald-400 font-bold">{app.financialStatus}</span>
-                  </div>
-                </div>
-
-                {app.uploadedDocuments.length > 0 && (
-                  <div className="bg-zinc-950 p-3 border border-slate-800 font-mono text-xs space-y-1">
-                    <span className="text-slate-500 text-[10px] block uppercase">ATTACHED VERIFICATION DOCUMENTS</span>
-                    {app.uploadedDocuments.map((doc, idx) => (
-                      <div key={idx} className="flex items-center space-x-2 text-cyan-400 font-bold">
-                        <FileText className="w-4 h-4" />
-                        <span>{doc}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {app.status === 'Pending Review' && (
-                  <div className="flex items-center space-x-3 pt-2">
-                    <button
-                      onClick={() => handleApproveAdmission(app.id)}
-                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold uppercase px-5 py-2.5 flex items-center space-x-2 transition"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>APPROVE ADMISSION & 100% AID WAIVER</span>
-                    </button>
-                    <button
-                      onClick={() => handleRejectAdmission(app.id)}
-                      className="bg-red-950 hover:bg-red-900 text-red-400 border border-red-600 font-mono text-xs font-bold uppercase px-4 py-2.5 flex items-center space-x-2 transition"
-                    >
-                      <XCircle className="w-4 h-4" />
-                      <span>REJECT APPLICATION</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
+            <p className="text-yellow-300 font-bold uppercase text-[10px]">
+              Administrative retrieval, review decisions and decision-audit records must be connected before applications can be processed.
+            </p>
           </div>
         </div>
       )}
@@ -1046,7 +981,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 uppercase font-bold mb-1">TARGET AUDIENCE</label>
+                    <label className="block text-slate-300 uppercase font-bold mb-1">DRAFT AUDIENCE LABEL — NOT DELIVERED</label>
                     <select
                       value={newAnnAudience}
                       onChange={(e: any) => setNewAnnAudience(e.target.value)}
@@ -1064,7 +999,7 @@ export const AdminDashboardView: React.FC<AdminDashboardProps> = ({
                   <textarea
                     required
                     rows={3}
-                    placeholder="Enter official academy broadcast message..."
+                    placeholder="Draft text only — no message will be delivered..."
                     value={newAnnContent}
                     onChange={(e) => setNewAnnContent(e.target.value)}
                     className="w-full bg-zinc-900 border border-slate-700 text-white p-2 outline-none focus:border-cyan-500"
