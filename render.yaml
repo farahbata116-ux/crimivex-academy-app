@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: crimivex-academy
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NEON_AUTH_JWKS_URL
+        sync: false
+      - key: VITE_NEON_AUTH_URL
+        sync: false
+      - key: CRIMIVEX_ADMIN_EMAIL
+        sync: false
+      - key: CRIMIVEX_ADMIN_PASSWORD_HASH
+        sync: false
