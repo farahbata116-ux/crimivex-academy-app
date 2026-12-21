@@ -162,5 +162,6 @@ test('Academy accounts use verified authentication and five server-assigned role
   assert.match(lmsMigration, /INSERT INTO public.course_catalog/);
   assert.match(academyApp, /RoleManagementPanel/);
   assert.match(academyApp, /account-access/);
+  assert.match(academyApp, /window.location.pathname === '\/register'/);
   assert.doesNotMatch(header, /Quick Role Switcher|setUserRole|CADET #|XP/);
 });
