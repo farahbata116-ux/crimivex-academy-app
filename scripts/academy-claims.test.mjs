@@ -110,6 +110,6 @@ test('AI learning routes are deployed, rate-limited and use the current safe mod
   assert.ok(server.includes('app.post("/api/ai/tutor"'));
   assert.ok(server.includes('app.post("/api/ai-chat"'));
   assert.match(header, /VERITAS AI/);
-  assert.match(header, /Gemini 3\\.8/);
-  assert.doesNotMatch(header, /Gemini 3\\.6/);
+  assert.ok(header.includes('Gemini 3.8'));
+  assert.ok(!header.includes('Gemini 3.6'));
 });
