@@ -184,7 +184,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         </div>
 
         <p className="text-xs md:text-sm text-slate-600 font-mono leading-relaxed">
-          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced academic modules, interactive crime scene investigation laboratories, cold case analysis tasks, and verifiable completion credentials.
+          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced learning modules, forensic learning simulations, and course-completion activities. Public certificate verification is not yet connected.
         </p>
 
         {/* 4 Pillars */}
@@ -222,10 +222,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-[#E5E7EB] p-4 border border-[#E5E7EB] space-y-2 font-mono text-xs">
             <div className="text-yellow-400 font-bold flex items-center space-x-2">
               <Award className="w-4 h-4" />
-              <span>VERIFIABLE CREDENTIALS</span>
+              <span>COURSE COMPLETION RECORDS</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Public QR verification ledger preventing transcript fraud with unique document identification codes.
+              Certificate records are being developed. A live public QR or employer-verification registry is not currently connected.
             </p>
           </div>
         </div>
@@ -379,9 +379,9 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-slate-900 block text-sm">Verifiable Digital Certificates</strong>
+                <strong className="text-slate-900 block text-sm">Course Completion Records</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Every graduate receives an official CRIMIVEX certificate of completion featuring cryptographic hashes for instant employer verification.
+                  Eligible learners may receive a CRIMIVEX certificate of completion under the Academy's published requirements. Public QR and employer verification are not currently available.
                 </p>
               </div>
             </li>
