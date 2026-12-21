@@ -70,16 +70,6 @@ export default function App() {
     }, 4500);
   };
 
-  // Handle Cadet Registration
-  const handleRegister = (updatedProfile: Partial<CadetProfile>) => {
-    setCadet((prev) => ({
-      ...prev,
-      ...updatedProfile,
-      uploadedVerificationDocs: prev.uploadedVerificationDocs,
-    }));
-    showToast('🎓 Registration successful! Welcome to CRIMIVEX Academy.');
-  };
-
   // Handle Course Enrollment Confirmation
   const handleConfirmEnrollment = (courseId: string, withCertificate: boolean, isFreeAid: boolean) => {
     setCourses((prev) =>
@@ -253,8 +243,6 @@ export default function App() {
         <RegistrationModal
           isOpen={isRegistrationOpen}
           onClose={() => setIsRegistrationOpen(false)}
-          cadet={cadet}
-          onRegister={handleRegister}
         />
       </div>
     );
@@ -392,8 +380,6 @@ export default function App() {
       <RegistrationModal
         isOpen={isRegistrationOpen}
         onClose={() => setIsRegistrationOpen(false)}
-        cadet={cadet}
-        onRegister={handleRegister}
       />
 
       <EnrollmentCheckoutModal
