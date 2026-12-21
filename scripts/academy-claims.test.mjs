@@ -133,7 +133,7 @@ test('public application labels and admin dashboard do not fabricate enrolment, 
   assert.match(adminDashboard, /No live enrolment, lesson-progress, assessment, completion, retention or certificate data/);
   assert.match(adminDashboard, /Download only the records currently held in this browser session/);
   assert.match(adminDashboard, /Not independently verified/);
-  assert.match(adminDashboard, /No admission, sponsorship award, or fee waiver can be approved from this screen/);
+  assert.match(adminDashboard, /no admission, sponsorship award, or fee waiver can be approved from this screen/i);
   assert.doesNotMatch(adminDashboard, /APPROVE ADMISSION|100% AID WAIVER|EXPORT BACKUP SNAPSHOT|ACTIVE ANNOUNCEMENTS/);
   assert.doesNotMatch(adminDashboard, /1,420 Cadets|1420|980 Cadets|650 Cadets|92\.4% Active|78% Rate|65% Rate|52% Rate|4260000|2050000|AES-256 \/ SHA-256|encrypted snapshot|EXPORT FINANCIAL AUDIT REPORT/);
 });
