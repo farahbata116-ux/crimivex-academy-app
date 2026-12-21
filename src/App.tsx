@@ -44,7 +44,7 @@ import { RoleManagementPanel } from './components/RoleManagementPanel';
 import { authClient } from './lib/authClient';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<AcademyTab>('home');
+  const [activeTab, setActiveTab] = useState<AcademyTab>(() => window.location.pathname === '/register' ? 'account-access' : 'home');
   const [userRole, setUserRole] = useState<UserRole>('student');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [themeMode, setThemeMode] = useState<ThemeMode>('light');
