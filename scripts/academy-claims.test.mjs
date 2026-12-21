@@ -18,6 +18,14 @@ const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
 const coldCases = await readFile(new URL('../src/components/ColdCasesView.tsx', import.meta.url), 'utf8');
 const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
 const adminDashboard = await readFile(new URL('../src/components/AdminDashboardView.tsx', import.meta.url), 'utf8');
+const accountView = await readFile(new URL('../src/components/AccountAccessView.tsx', import.meta.url), 'utf8');
+const rolePanel = await readFile(new URL('../src/components/RoleManagementPanel.tsx', import.meta.url), 'utf8');
+const authHelper = await readFile(new URL('../api/_lib/auth.ts', import.meta.url), 'utf8');
+const academyMe = await readFile(new URL('../api/academy/me.ts', import.meta.url), 'utf8');
+const roleApi = await readFile(new URL('../api/academy/admin/roles.ts', import.meta.url), 'utf8');
+const lmsMigration = await readFile(new URL('../db/migrations/20261217_academy_lms_foundation.sql', import.meta.url), 'utf8');
+const academyTypes = await readFile(new URL('../src/types.ts', import.meta.url), 'utf8');
+const academyApp = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('homepage does not claim an active public certificate verification ledger', () => {
@@ -136,4 +144,23 @@ test('public application labels and admin dashboard do not fabricate enrolment, 
   assert.match(adminDashboard, /no admission, sponsorship award, or fee waiver can be approved from this screen/i);
   assert.doesNotMatch(adminDashboard, /APPROVE ADMISSION|100% AID WAIVER|EXPORT BACKUP SNAPSHOT|ACTIVE ANNOUNCEMENTS/);
   assert.doesNotMatch(adminDashboard, /1,420 Cadets|1420|980 Cadets|650 Cadets|92\.4% Active|78% Rate|65% Rate|52% Rate|4260000|2050000|AES-256 \/ SHA-256|encrypted snapshot|EXPORT FINANCIAL AUDIT REPORT/);
+});
+
+
+test('Academy accounts use verified authentication and five server-assigned roles', () => {
+  assert.match(academyTypes, /'student' \| 'instructor' \| 'examiner' \| 'lab_technician' \| 'administrator'/);
+  assert.match(authHelper, /jwtVerify/);
+  assert.match(academyMe, /emailVerified/);
+  assert.match(academyMe, /CRIMIVEX_ADMIN_EMAIL/);
+  assert.match(academyMe, /Verified founder email bootstrap/);
+  assert.match(roleApi, /ALLOWED_ROLES/);
+  assert.match(roleApi, /last active administrator/i);
+  assert.match(accountView, /Staff roles are assigned by an authorised administrator/);
+  assert.match(rolePanel, /lab_technician/);
+  assert.match(lmsMigration, /CREATE TABLE IF NOT EXISTS public.academy_profiles/);
+  assert.match(lmsMigration, /CREATE TABLE IF NOT EXISTS public.course_catalog/);
+  assert.match(lmsMigration, /INSERT INTO public.course_catalog/);
+  assert.match(academyApp, /RoleManagementPanel/);
+  assert.match(academyApp, /account-access/);
+  assert.doesNotMatch(header, /Quick Role Switcher|setUserRole|CADET #|XP/);
 });
