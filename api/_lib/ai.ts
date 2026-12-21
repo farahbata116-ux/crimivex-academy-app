@@ -1,13 +1,30 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
+import { neon } from "@neondatabase/serverless";
 import { GoogleGenAI } from "@google/genai";
 
 let client: GoogleGenAI | null = null;
 let configuredKey: string | null = null;
-const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-const WINDOW_MS = 5 * 60 * 1000;
+let sqlClient: ReturnType<typeof neon> | null = null;
+let configuredDatabaseUrl: string | null = null;
+let lastCleanupAt = 0;
+const WINDOW_SECONDS = 5 * 60;
 const MAX_REQUESTS = 12;
 
-export function guardAiRequest(req: any, res: any): boolean {
+function getSqlClient() {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) return null;
+  if (!sqlClient || configuredDatabaseUrl !== databaseUrl) {
+    sqlClient = neon(databaseUrl);
+    configuredDatabaseUrl = databaseUrl;
+  }
+  return sqlClient;
+}
+
+/**
+ * Shared, database-backed rate limit across serverless instances.
+ * Only an HMAC of the client IP is stored; the raw address is never persisted.
+ */
+export async function guardAiRequest(req: any, res: any): Promise<boolean> {
   res.setHeader("Cache-Control", "no-store, private");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -15,29 +32,59 @@ export function guardAiRequest(req: any, res: any): boolean {
     return false;
   }
 
-  const forwarded = req.headers?.["x-forwarded-for"];
-  const rawIp = (typeof forwarded === "string" ? forwarded.split(",")[0] : "") ||
-    req.headers?.["x-real-ip"] || req.socket?.remoteAddress || "unknown";
-  const key = createHash("sha256").update(String(rawIp)).digest("hex");
-  const now = Date.now();
-
-  for (const [bucketKey, bucket] of rateBuckets) {
-    if (bucket.resetAt <= now) rateBuckets.delete(bucketKey);
-  }
-
-  const bucket = rateBuckets.get(key);
-  if (bucket && bucket.resetAt > now && bucket.count >= MAX_REQUESTS) {
-    res.setHeader("Retry-After", String(Math.ceil((bucket.resetAt - now) / 1000)));
-    res.status(429).json({ error: "AI request limit reached. Please wait a few minutes and try again." });
+  const databaseUrl = process.env.DATABASE_URL;
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!databaseUrl || !sessionSecret) {
+    res.status(503).json({ error: "AI request protection is not configured on this deployment." });
     return false;
   }
 
-  if (!bucket || bucket.resetAt <= now) {
-    rateBuckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
-  } else {
-    bucket.count += 1;
+  const forwarded = req.headers?.["x-forwarded-for"];
+  const rawIp = (typeof forwarded === "string" ? forwarded.split(",")[0] : "") ||
+    req.headers?.["x-real-ip"] || req.socket?.remoteAddress || "unknown";
+  const keyHash = createHmac("sha256", sessionSecret).update(String(rawIp)).digest("hex");
+  const sql = getSqlClient();
+  if (!sql) {
+    res.status(503).json({ error: "AI request protection is not available. Please retry later." });
+    return false;
   }
-  return true;
+
+  try {
+    const rows = await sql`
+      INSERT INTO public.ai_rate_limits (key_hash, window_started_at, request_count, updated_at)
+      VALUES (${keyHash}, now(), 1, now())
+      ON CONFLICT (key_hash) DO UPDATE SET
+        request_count = CASE
+          WHEN public.ai_rate_limits.window_started_at <= now() - interval '5 minutes' THEN 1
+          ELSE public.ai_rate_limits.request_count + 1
+        END,
+        window_started_at = CASE
+          WHEN public.ai_rate_limits.window_started_at <= now() - interval '5 minutes' THEN now()
+          ELSE public.ai_rate_limits.window_started_at
+        END,
+        updated_at = now()
+      RETURNING request_count,
+        GREATEST(1, CEIL(EXTRACT(EPOCH FROM (window_started_at + interval '5 minutes' - now()))))::int AS retry_after
+    `;
+
+    const requestCount = Number(rows[0]?.request_count ?? 0);
+    if (requestCount > MAX_REQUESTS) {
+      res.setHeader("Retry-After", String(Number(rows[0]?.retry_after ?? WINDOW_SECONDS)));
+      res.status(429).json({ error: "AI request limit reached. Please wait a few minutes and try again." });
+      return false;
+    }
+
+    // Opportunistic cleanup keeps the shared limiter table bounded.
+    if (Date.now() - lastCleanupAt > 60 * 60 * 1000) {
+      await sql`DELETE FROM public.ai_rate_limits WHERE updated_at < now() - interval '1 day'`;
+      lastCleanupAt = Date.now();
+    }
+    return true;
+  } catch {
+    // Fail closed: never expose a paid AI endpoint without shared rate limiting.
+    res.status(503).json({ error: "AI request protection is temporarily unavailable. Please retry later." });
+    return false;
+  }
 }
 
 export function getAiClient(): GoogleGenAI | null {
