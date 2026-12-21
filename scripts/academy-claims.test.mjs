@@ -18,3 +18,21 @@ test('security preview does not claim unsupported active controls', () => {
   assert.match(security, /No password-reset email was sent/i);
   assert.match(security, /not saved or transmitted/i);
 });
+
+
+test('homepage labels certificate verification, support, labs and newsletter honestly', () => {
+  assert.match(homepage, /Public Verification Not Connected/);
+  assert.match(homepage, /Support Requests Reviewed/);
+  assert.doesNotMatch(homepage, /Secure Verification System|100% Support Program|Official Digital Credential of Completion|Free with Support/);
+  assert.match(homepage, /not validated forensic examinations/);
+  assert.match(homepage, /no subscription was saved and no email was sent/);
+});
+
+test('security page does not claim unverified backups, encryption, recovery or uptime', () => {
+  assert.match(security, /Not configured or verified/);
+  assert.match(security, /Not independently verified/);
+  assert.match(security, /Not established/);
+  assert.match(security, /No production latency benchmark has been completed/);
+  assert.match(security, /No uptime SLA or availability percentage is currently published/);
+  assert.doesNotMatch(security, /Every 24 Hours|AES-256 Storage Hash|99\.98%|< 15 Minute RTO|48 ms/);
+});

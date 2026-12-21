@@ -63,7 +63,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
       );
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `CRIMIVEX-BACKUP-${Date.now()}.json`);
+      downloadAnchor.setAttribute("download", `CRIMIVEX-LOCAL-PREVIEW-EXPORT-${Date.now()}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -120,7 +120,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
               <span>TECHNICAL INFRASTRUCTURE & SECURITY GOVERNANCE</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-              SECURITY, PRIVACY & BACKUP SYSTEM
+              SECURITY & PRIVACY STATUS
             </h1>
             <p className="text-cyan-400 font-mono text-xs uppercase tracking-wider font-bold mt-1">
               Criminology • Criminal Justice • Forensic Science • Cybersecurity
@@ -169,7 +169,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
             }`}
           >
             <Database className="w-3.5 h-3.5" />
-            <span>3. SYSTEM BACKUP & RECOVERY</span>
+            <span>3. LOCAL EXPORT PREVIEW</span>
           </button>
 
           <button
@@ -298,7 +298,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
           <div className="bg-[#111111] border border-slate-800 p-6 space-y-4">
             <h2 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-slate-800 pb-3">
               <FileCheck className="w-5 h-5 text-cyan-400" />
-              <span>OFFICIAL DATA PRIVACY POLICY</span>
+              <span>PRIVACY NOTICE — PREVIEW</span>
             </h2>
 
             <p className="text-slate-300 leading-relaxed text-[11px]">
@@ -393,10 +393,10 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
               <div>
                 <span className="text-cyan-400 text-xs font-bold uppercase tracking-widest block">
-                  SYSTEM BACKUP & RECOVERY ENGINE
+                  LOCAL EXPORT & RECOVERY PREVIEW
                 </span>
                 <h2 className="text-xl font-black text-white uppercase">
-                  DATABASE SNAPSHOT & DISASTER RECOVERY
+                  LOCAL DATA EXPORT — NOT A SERVER BACKUP
                 </h2>
               </div>
 
@@ -407,7 +407,7 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                   className="bg-cyan-500 hover:bg-cyan-400 text-black font-black uppercase px-5 py-3 text-xs flex items-center space-x-2 transition disabled:opacity-50"
                 >
                   {isExporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                  <span>{isExporting ? 'EXPORTING...' : 'DOWNLOAD BACKUP SNAPSHOT (JSON)'}</span>
+                  <span>{isExporting ? 'EXPORTING...' : 'DOWNLOAD LOCAL PREVIEW EXPORT (JSON)'}</span>
                 </button>
 
                 <button
@@ -416,23 +416,23 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
                   className="bg-zinc-900 border border-slate-700 hover:border-cyan-500 text-cyan-400 font-bold uppercase px-5 py-3 text-xs flex items-center space-x-2 transition disabled:opacity-50"
                 >
                   {isRestoring ? <RefreshCw className="w-4 h-4 animate-spin" /> : <HardDrive className="w-4 h-4" />}
-                  <span>{isRestoring ? 'RESTORING...' : 'RESTORE FROM SNAPSHOT'}</span>
+                  <span>{isRestoring ? 'RESTORING...' : 'RESTORE PREVIEW (DEMONSTRATION)'}</span>
                 </button>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">AUTOMATIC BACKUP CYCLE</span>
-                <span className="text-white font-bold">Every 24 Hours (00:00 UTC)</span>
+                <span className="text-slate-500 text-[10px] uppercase block">AUTOMATIC BACKUP STATUS</span>
+                <span className="text-white font-bold">Not configured or verified</span>
               </div>
               <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">ENCRYPTION STANDARD</span>
-                <span className="text-cyan-400 font-bold">AES-256 Storage Hash</span>
+                <span className="text-slate-500 text-[10px] uppercase block">ENCRYPTION STATUS</span>
+                <span className="text-cyan-400 font-bold">Not independently verified</span>
               </div>
               <div className="bg-[#111111] p-4 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase block">DISASTER RECOVERY SLA</span>
-                <span className="text-emerald-400 font-bold">&lt; 15 Minute RTO</span>
+                <span className="text-slate-500 text-[10px] uppercase block">RECOVERY TARGET</span>
+                <span className="text-emerald-400 font-bold">Not established</span>
               </div>
             </div>
           </div>
@@ -538,14 +538,14 @@ export const SecurityPrivacyView: React.FC<SecurityPrivacyViewProps> = ({ cadet,
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
               <span className="text-slate-500 text-[10px] uppercase block">SYSTEM LATENCY</span>
-              <span className="text-cyan-400 font-black text-3xl">48 ms</span>
-              <p className="text-slate-400 text-[11px]">Optimized for low-bandwidth mobile networks</p>
+              <span className="text-cyan-400 font-black text-3xl">Not measured</span>
+              <p className="text-slate-400 text-[11px]">No production latency benchmark has been completed.</p>
             </div>
 
             <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
               <span className="text-slate-500 text-[10px] uppercase block">PLATFORM UPTIME SLA</span>
-              <span className="text-emerald-400 font-black text-3xl">99.98%</span>
-              <p className="text-slate-400 text-[11px]">High-availability Cloud Edge deployment</p>
+              <span className="text-emerald-400 font-black text-3xl">No SLA</span>
+              <p className="text-slate-400 text-[11px]">No uptime SLA or availability percentage is currently published.</p>
             </div>
 
             <div className="bg-[#111111] p-6 border border-slate-800 space-y-2">
