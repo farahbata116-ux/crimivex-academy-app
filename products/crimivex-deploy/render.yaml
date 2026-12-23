@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: crimivex-server
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /livez
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CRIMIVEX_DEPLOY_API_PORT
+        value: "4310"
