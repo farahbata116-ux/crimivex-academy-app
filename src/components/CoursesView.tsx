@@ -54,7 +54,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
-  const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
   const [readingSize, setReadingSize] = useState<'standard' | 'large'>('standard');
 
   const categories: CourseTrackCategory[] = [
@@ -229,13 +228,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     />
                   </div>
 
-                  <button
-                    onClick={() => setShowCertificateModal(true)}
-                    className="w-full py-2 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-[11px] uppercase tracking-widest transition flex items-center justify-center space-x-2"
-                  >
-                    <Printer className="w-4 h-4" />
-                    <span>CLAIM / VIEW CERTIFICATE</span>
-                  </button>
+                  <div className="rounded border border-[#D4AF37]/60 bg-[#FFFBE6] p-3 text-xs leading-relaxed text-slate-700" role="status">
+                    <strong className="block text-slate-900">Certificate issuance is not yet enabled.</strong>
+                    A certificate can be issued only after server-verified enrolment, completed lessons and the required final assessment. This learning preview is not an official credential.
+                  </div>
                 </div>
               )}
 
@@ -818,53 +814,6 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
         </div>
       )}
 
-      {/* Official Certificate Printable Preview Modal */}
-      {showCertificateModal && activeCourse && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border-2 border-[#009EDB] max-w-2xl w-full p-8 space-y-6 text-center shadow-2xl relative">
-            <button
-              onClick={() => setShowCertificateModal(false)}
-              className="absolute top-4 right-4 text-zinc-400 hover:text-white text-xs font-mono font-black uppercase"
-            >
-              ✕ CLOSE
-            </button>
-
-            {/* Certificate Canvas */}
-            <div className="border-4 border-double border-[#009EDB] p-8 bg-black space-y-4">
-              <span className="text-xs font-mono font-black uppercase tracking-widest text-[#009EDB]">
-                OFFICIAL VERIFIED ACADEMIC CREDENTIAL
-              </span>
-              <h2 className="text-2xl font-black font-sans text-white uppercase tracking-tighter">
-                CRIMIVEX ACADEMY OF FORENSIC SCIENCES
-              </h2>
-              <p className="text-xs text-zinc-400 italic">This official certificate is awarded to</p>
-              <h3 className="text-2xl font-black text-[#009EDB] border-b-2 border-[#009EDB] pb-2 inline-block px-8 uppercase tracking-wider">
-                {cadet.name}
-              </h3>
-              <p className="text-xs text-zinc-300 font-mono max-w-lg mx-auto leading-relaxed">
-                For successfully completing all requirements, lectures, and examination modules for the mini-course:
-                <br />
-                <strong className="text-white text-sm block mt-1 uppercase">{activeCourse.title}</strong>
-              </p>
-
-              <div className="flex justify-between items-center pt-6 text-[10px] font-mono text-zinc-400 border-t border-white/10 uppercase">
-                <span>ISSUED: AUGUST 2026</span>
-                <span className="font-black text-[#009EDB]">CADET ID #{cadet.badgeNumber}</span>
-                <span>FARAH ABDI HASSAN, FOUNDER & INSTRUCTOR</span>
-              </div>
-            </div>
-
-            <div className="flex justify-center space-x-3">
-              <button
-                onClick={() => window.print()}
-                className="px-8 py-3 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest transition"
-              >
-                PRINT / DOWNLOAD CERTIFICATE (PDF)
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
