@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, FileText, PlayCircle, Clock3, Download, MessageCircle, Subtitles } from 'lucide-react';
 import { Lesson } from '../types';
 
@@ -69,6 +69,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
     return () => { active = false; };
   }, [courseId, lesson.id]);
   const learningLesson = { ...lesson, ...(remoteResource || {}) };
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activePage, setActivePage] = useState<number | null>(null);
   const [activeChapter, setActiveChapter] = useState<number | null>(null);
   const video = useMemo(() => resolveVideo(learningLesson.videoUrl), [learningLesson.videoUrl]);
@@ -122,7 +123,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
           {video ? (
             <div className="aspect-video overflow-hidden rounded-lg border border-white/15 bg-black">
               {video.kind === 'file' ? (
-                <video controls playsInline preload="metadata" className="h-full w-full" src={video.src}>
+                <video ref={videoRef} controls playsInline preload="metadata" className="h-full w-full" src={video.src}>
                   Your browser does not support the video element.
                 </video>
               ) : (
@@ -149,13 +150,13 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
           <h3 className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Video chapters ↔ PDF pages</h3>
           <div className="grid gap-2 sm:grid-cols-2">
             {chapters.map((chapter, index) => (
-              <button key={`${chapter.title}-${index}`} type="button" onClick={() => { setActiveChapter(index); if (chapter.pdfPage) setActivePage(chapter.pdfPage); }} className={`flex items-center justify-between gap-3 rounded border px-3 py-2 text-left text-xs transition ${activeChapter === index ? 'border-[#009EDB] bg-[#009EDB]/15 text-white' : 'border-white/10 bg-slate-900 text-slate-200 hover:border-[#009EDB]/60'}`}>
+              <button key={`${chapter.title}-${index}`} type="button" onClick={() => { setActiveChapter(index); if (chapter.pdfPage) setActivePage(chapter.pdfPage); if (video.kind === 'file' && videoRef.current) { videoRef.current.currentTime = chapter.timestampSeconds; void videoRef.current.play(); } }} className={`flex items-center justify-between gap-3 rounded border px-3 py-2 text-left text-xs transition ${activeChapter === index ? 'border-[#009EDB] bg-[#009EDB]/15 text-white' : 'border-white/10 bg-slate-900 text-slate-200 hover:border-[#009EDB]/60'}`}>
                 <span>{chapter.title}{chapter.pdfPage ? <span className="block text-[10px] text-slate-400">PDF page {chapter.pdfPage}</span> : null}</span>
                 <span className="shrink-0 font-mono text-[#7DD3FC]">{formatTime(chapter.timestampSeconds)}</span>
               </button>
             ))}
           </div>
-          <p className="text-[10px] text-slate-400">Chapter selection highlights the linked PDF page. Timestamp seeking is available on direct video files; embedded platforms may require their own chapter controls.</p>
+          <p className="text-[10px] text-slate-400">Selecting a chapter opens its linked PDF page and seeks direct video files to the matching timestamp. Embedded platforms may require their own chapter controls.</p>
         </div>
       )}
 
