@@ -118,6 +118,8 @@ export default function App() {
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
   const [selectedCourseForFinancialAid, setSelectedCourseForFinancialAid] = useState<Course | null>(null);
+  const [admissionCourseId, setAdmissionCourseId] = useState<string | undefined>(undefined);
+  const [admissionPathway, setAdmissionPathway] = useState<'standard' | 'financial_aid' | 'disability_support'>('standard');
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -344,8 +346,8 @@ export default function App() {
               courses={courses}
               onNavigateTab={setActiveTab}
               onOpenRegister={() => setIsRegistrationOpen(true)}
-              onSelectCourseEnroll={(course) => setSelectedCourseForEnrollment(course)}
-              onSelectCourseAid={(course) => setSelectedCourseForFinancialAid(course)}
+              onSelectCourseEnroll={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
+              onSelectCourseAid={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
             />
           )}
 
@@ -356,14 +358,14 @@ export default function App() {
               setSearchQuery={setSearchQuery}
               cadet={cadet}
               onCompleteLesson={handleCompleteLesson}
-              onEnrollClick={(course) => setSelectedCourseForEnrollment(course)}
-              onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
+              onEnrollClick={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
+              onFinancialAidClick={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
               setActiveTab={setActiveTab}
             />
           )}
 
-          {activeTab === 'account-access' && <AccountAccessView />}
+          {activeTab === 'account-access' && <AccountAccessView initialCourseId={admissionCourseId} initialPathway={admissionPathway} />}
 
           {activeTab === 'about' && <AboutView />}
 
@@ -371,8 +373,8 @@ export default function App() {
             <AdmissionAidView
               cadet={cadet}
               courses={courses}
-              onOpenFinancialAid={(course) => setSelectedCourseForFinancialAid(course)}
-              onOpenEnrollment={(course) => setSelectedCourseForEnrollment(course)}
+              onOpenFinancialAid={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
+              onOpenEnrollment={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
             />
           )}
