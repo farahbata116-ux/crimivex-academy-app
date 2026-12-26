@@ -155,13 +155,11 @@
 .academy-learning .text-zinc-400,.academy-learning .text-zinc-500 { color:#64748B !important; }
 .academy-learning .border-white\/10,.academy-learning .border-white\/5 { border-color:#E5E7EB !important; }
 .academy-learning .bg-zinc-800 { background:#F1F5F9 !important; }
-.academy-learning .hover\\:bg-zinc-800:hover { background:#E5E7EB !important; }
 .academy-learning .bg-black\/60 { background:#F8FAFC !important; }
 .academy-learning .bg-black\/90 { background:#F1F5F9 !important; }
 .academy-learning .bg-gradient-to-t { background-image:linear-gradient(to top,rgba(255,255,255,.94),rgba(255,255,255,.2),transparent) !important; }
 .academy-learning .shadow-xl,.academy-learning .shadow-2xl { box-shadow:0 8px 24px rgba(15,23,42,.07) !important; }
 .academy-learning input,.academy-learning select { color:#222222 !important; background:#FFFFFF !important; border-color:#CBD5E1 !important; }
-.academy-learning .text-\\[\\#009EDB\\] { color:#009EDB !important; }
 @media (max-width:850px) { .academy-pathways-grid { grid-template-columns:1fr; } .academy-pathway-card { min-height:unset; } }
 
 
