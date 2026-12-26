@@ -93,7 +93,13 @@ export default async function handler(req: any, res: any) {
          JOIN public.course_units cu ON cu.unit_id = m.unit_id
          JOIN public.course_catalog c ON c.course_id = cu.course_id
          WHERE s.status IN ('submitted','under_review')
-         ORDER BY s.submitted_at ASC LIMIT 200`
+           AND ($1 = 'administrator' OR EXISTS (
+             SELECT 1 FROM public.academy_course_staff cs
+             WHERE cs.user_id = $2 AND cs.course_id = cu.course_id
+               AND cs.staff_role = $1 AND cs.is_active = true
+           ))
+         ORDER BY s.submitted_at ASC LIMIT 200`,
+        [profile.role, user.id]
       );
       return res.status(200).json({ queue });
     }
@@ -132,10 +138,23 @@ export default async function handler(req: any, res: any) {
         return res.status(400).json({ error: "Provide a submission, valid score and written feedback" });
       }
       const existing = await sql.query(
-        "SELECT submission_id, max_score, status FROM public.course_assessment_submissions WHERE submission_id = $1 LIMIT 1",
+        `SELECT s.submission_id, s.max_score, s.status, cu.course_id
+         FROM public.course_assessment_submissions s
+         JOIN public.student_enrollments e ON e.enrollment_id = s.enrollment_id
+         JOIN public.course_assessments a ON a.assessment_id = s.assessment_id
+         JOIN public.course_modules m ON m.module_id = COALESCE(a.module_id, (SELECT module_id FROM public.course_lessons WHERE lesson_id = a.lesson_id))
+         JOIN public.course_units cu ON cu.unit_id = m.unit_id
+         WHERE s.submission_id = $1 LIMIT 1`,
         [submissionId]
       );
       if (!existing[0]) return res.status(404).json({ error: "Submission not found" });
+      if (profile.role !== "administrator") {
+        const assignments = await sql.query(
+          "SELECT 1 FROM public.academy_course_staff WHERE user_id = $1 AND course_id = $2 AND staff_role = $3 AND is_active = true LIMIT 1",
+          [user.id, existing[0].course_id, profile.role]
+        );
+        if (!assignments[0]) return res.status(403).json({ error: "You are not assigned to review this course" });
+      }
       if (score < 0 || score > Number(existing[0].max_score)) {
         return res.status(400).json({ error: "Score must be between zero and the assessment maximum" });
       }
