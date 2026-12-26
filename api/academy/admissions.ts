@@ -42,7 +42,10 @@ export default async function handler(req: any, res: any) {
          ORDER BY a.submitted_at DESC LIMIT 50`,
         [user.id]
       );
-      return res.status(200).json({ applications });
+      const courses = await sql.query(
+        "SELECT course_id, title FROM public.course_catalog WHERE course_status = 'published' ORDER BY title"
+      );
+      return res.status(200).json({ applications, courses });
     }
 
     const body = req.body && typeof req.body === "object" ? req.body : {};
