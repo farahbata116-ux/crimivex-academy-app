@@ -14,6 +14,7 @@ import analyzeCaseHandler from "./api/ai/analyze-case";
 import generateCaseHandler from "./api/ai/generate-case";
 import interrogateSuspectHandler from "./api/ai/interrogate-suspect";
 import tutorHandler from "./api/ai/tutor";
+import healthHandler from "./api/health";
 
 dotenv.config();
 
@@ -38,12 +39,8 @@ app.get("/api/academy/labs", academyLabsHandler);
 app.get("/api/academy/admin/roles", academyRolesHandler);
 app.post("/api/academy/admin/roles", academyRolesHandler);
 
-// --- API Endpoints ---
-
-// Health Check
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", academy: "Crimivex Academy of Forensic Sciences", version: "2.4.0" });
-});
+// One shared health handler for Render and Vercel. ?deep=1 performs a read-only SELECT 1.
+app.get("/api/health", healthHandler);
 
 // Shared AI endpoints: same validated handlers run locally and on Vercel.
 app.post("/api/ai/analyze-case", analyzeCaseHandler);
