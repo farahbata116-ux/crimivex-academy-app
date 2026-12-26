@@ -26,6 +26,7 @@ import { AdmissionAidView } from './components/AdmissionAidView';
 import { VerifyCertificateView } from './components/VerifyCertificateView';
 import { ContactView } from './components/ContactView';
 import { FaqSection } from './components/FaqSection';
+import { AcademyDictionaryView } from './components/AcademyDictionaryView';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
@@ -394,6 +395,8 @@ export default function App() {
           {activeTab === 'verify-cert' && <VerifyCertificateView />}
 
           {activeTab === 'faq' && <FaqSection />}
+
+          {activeTab === 'dictionary' && <AcademyDictionaryView />}
 
           {activeTab === 'contact' && <ContactView />}
 
