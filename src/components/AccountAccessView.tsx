@@ -9,9 +9,9 @@ type AcademicRecord = {
   certificates: any[];
 };
 type AdmissionPathway = "standard" | "financial_aid" | "disability_support";
-interface AccountAccessViewProps { initialCourseId?: string; initialPathway?: AdmissionPathway; }
+interface AccountAccessViewProps { initialCourseId?: string; initialPathway?: AdmissionPathway; initialCampaignCode?: string; }
 
-export const AccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
+export const AccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway, initialCampaignCode }) => {
   if (!authClient) {
     return <section className="max-w-2xl mx-auto bg-white border border-[#009EDB]/30 p-6 space-y-3"><h1 className="text-2xl font-black text-[#009EDB]">Academy account access</h1><p className="text-sm text-slate-700">Account access is not configured in this preview. Public course information remains available.</p></section>;
   }
@@ -80,7 +80,7 @@ const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialC
             {profile.badge_number && <p className="text-xs text-slate-600">Badge: {profile.badge_number}</p>}
           </div>
           <AcademicRecordPanel record={academicRecord} />
-          <AdmissionApplicationsPanel initialCourseId={initialCourseId} initialPathway={initialPathway} />
+          <AdmissionApplicationsPanel initialCourseId={initialCourseId} initialPathway={initialPathway} initialCampaignCode={initialCampaignCode} />
           <button onClick={signOut} disabled={busy} className="px-5 py-3 bg-[#009EDB] text-white font-bold text-sm disabled:opacity-50">{busy ? "Please wait…" : "Sign out"}</button>
         </div>
       ) : (
@@ -108,6 +108,8 @@ type AdmissionApplication = {
   status: string;
   payment_status: string;
   aid_award_type?: string;
+  campaign_code?: string | null;
+  campaign_award_slot?: number | null;
   approved_tuition_fee_kes?: number | null;
   approved_certificate_fee_kes?: number | null;
   submitted_at: string;
@@ -161,13 +163,14 @@ const AcademicRecordPanel: React.FC<{ record: AcademicRecord | null }> = ({ reco
   </section>
 );
 
-const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
+const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway, initialCampaignCode }) => {
   const [courses, setCourses] = useState<AdmissionCourse[]>([]);
   const [applications, setApplications] = useState<AdmissionApplication[]>([]);
   const [courseId, setCourseId] = useState(initialCourseId || "");
   const [pathway, setPathway] = useState<AdmissionApplication["pathway"]>(initialPathway || "standard");
   const [authority, setAuthority] = useState("");
   const [letterReference, setLetterReference] = useState("");
+  const [campaignCode, setCampaignCode] = useState(initialCampaignCode || "");
   const [statement, setStatement] = useState("");
   const [accommodation, setAccommodation] = useState("");
   const [consent, setConsent] = useState(false);
@@ -208,7 +211,7 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           courseId, pathway, supportingAuthority: authority,
-          supportingLetterReference: letterReference,
+          supportingLetterReference: letterReference, campaignCode,
           applicantStatement: statement, accommodationRequest: accommodation,
           applicantConsent: consent,
         }),
@@ -216,7 +219,7 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Your application could not be submitted.");
       setMessage(body.message || "Your application has been received.");
-      setAuthority(""); setLetterReference(""); setStatement(""); setAccommodation(""); setConsent(false);
+      setAuthority(""); setLetterReference(""); setCampaignCode(""); setStatement(""); setAccommodation(""); setConsent(false);
       await loadApplications();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Your application could not be submitted.");
@@ -251,7 +254,7 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
           </select>
         </label>
         <label className="block text-sm font-semibold text-slate-700">Registration pathway
-          <select value={pathway} onChange={e => { setPathway(e.target.value as AdmissionApplication["pathway"]); setAuthority(""); setLetterReference(""); setAccommodation(""); }} className="mt-1 w-full border border-slate-300 bg-white p-3 text-slate-900">
+          <select value={pathway} onChange={e => { setPathway(e.target.value as AdmissionApplication["pathway"]); setAuthority(""); setLetterReference(""); setAccommodation(""); if (e.target.value !== "financial_aid") setCampaignCode(""); else if (initialCampaignCode) setCampaignCode(initialCampaignCode); }} className="mt-1 w-full border border-slate-300 bg-white p-3 text-slate-900">
             <option value="standard">Standard registration — paid</option>
             <option value="financial_aid">Financial aid / sponsorship — review required</option>
             <option value="disability_support">Disability support — confidential review</option>
@@ -270,6 +273,10 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
             <label className="block text-sm font-semibold text-slate-700">Letter reference / identifying details
               <input required minLength={4} maxLength={160} value={letterReference} onChange={e => setLetterReference(e.target.value)} className="mt-1 w-full border border-slate-300 p-3 text-slate-900" placeholder="Enter the letter reference"/>
             </label>
+            <label className="block text-sm font-semibold text-slate-700">Campaign code (optional)
+              <input value={campaignCode} onChange={e => setCampaignCode(e.target.value.toUpperCase().slice(0,20))} maxLength={20} className="mt-1 w-full border border-slate-300 bg-white p-3 text-slate-900" placeholder="CRIMIDEC26"/>
+            </label>
+            {campaignCode === "CRIMIDEC26" && <p className="text-xs text-slate-600">This campaign has a maximum of 10 awards. Entering the code does not guarantee a place; an administrator must approve and allocate an available slot.</p>}
             <p className="text-xs text-slate-600">This form records the letter details only. Secure document upload is not enabled yet; do not paste identity numbers or sensitive documents here. The Academy may request the letter through a secure channel.</p>
           </div>
         )}
@@ -306,6 +313,7 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
               <p className="text-sm font-bold text-[#009EDB]">{applicationStatusLabels[app.status] || app.status}</p>
               {app.pathway === "standard" && <p className="text-xs text-slate-500">Payment: {app.payment_status.replaceAll("_", " ")}</p>}
               {app.pathway === "financial_aid" && app.status === "approved" && <p className="text-xs text-slate-600">{app.aid_award_type === "partial" ? `Partial support · Tuition KSh ${app.approved_tuition_fee_kes} · Certificate KSh ${app.approved_certificate_fee_kes}` : "Full financial support approved"}</p>}
+              {app.campaign_code === "CRIMIDEC26" && <p className="text-xs text-[#D4AF37]">{app.campaign_award_slot ? `CRIMIDEC26 award place #${app.campaign_award_slot} allocated` : "CRIMIDEC26 place not yet allocated"}</p>}
               {app.pathway === "disability_support" && app.status === "approved" && <p className="text-xs text-slate-600">Free study and certification approved</p>}
             </div>
           </div>
