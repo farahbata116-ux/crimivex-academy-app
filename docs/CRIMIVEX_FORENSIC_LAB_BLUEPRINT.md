@@ -95,3 +95,38 @@ Use a balanced mix of male and female adult virtual presenters with realistic, p
 
 ### Current implementation boundary
 The frontend contains instructor role/appearance briefs and responsive media slots for all 12 labs. The visual placeholders are not finished apparatus photographs, finished AI instructor portraits or published lesson videos. Do not mark a laboratory as media-complete until the actual licensed/generated asset files, captions, transcripts and technical reviews are present and tested in production.
+
+
+## Mandatory instrument image, questioning and reporting workflow
+
+Every apparatus item listed in a laboratory must have its own visual learning record, not merely a shared generic equipment picture. For each item publish, when available and verified: a full-instrument photograph, close-up detail, useful alternate angles, an unlabelled student-identification image, and a labelled component diagram. A photograph must represent the correct instrument type; exact make/model details are shown only when verified. Where no reviewed image exists, display an explicit “image required” status rather than a misleading placeholder or invented equipment image.
+
+Each instrument workbook asks the learner to:
+1. Identify and label the instrument and its visible parts.
+2. Explain each part's function and the scientific principle.
+3. Explain why, when and in which discipline it is selected.
+4. Describe the learning workflow, setup and calibration concepts where applicable.
+5. State measurements, units, resolution and uncertainty where relevant.
+6. Describe PPE, safe handling, contamination risks and maintenance.
+7. Identify limitations, common errors and alternative explanations.
+8. Record the supplied simulated result/output and distinguish raw observation from interpretation.
+9. Write comments and a reasoned conclusion, including uncertainty and scope.
+
+### Standard forensic notebook and report format
+
+Every practical report should provide structured fields for:
+- Learner, lab, practical, fictional case/exhibit ID, date/time and version.
+- Question/objective and scope of examination.
+- Materials/apparatus, verified instrument identifier where applicable, method and safety controls.
+- Conditions: indoor/outdoor, day/night, lighting, weather/visibility and time zone where relevant.
+- Observations: what was directly seen or measured, with units, scale/reference point and instrument resolution where relevant.
+- Results/output: faithfully transcribed values, units, images or synthetic instrument output; preserve supplied precision.
+- Interpretation: what the observations may support and what they do not establish.
+- Alternative explanations, quality concerns, contamination risks and limitations.
+- Comments/reviewer notes, conclusion, author/date and examiner feedback.
+
+“Diagnosis” is not a universal forensic report heading. Use it only in an appropriate medical/pathology or other discipline-specific educational context, and make clear that students are interpreting fictional teaching material, not diagnosing a real person or determining cause of death independently. Elsewhere use “interpretation”, “assessment” or “conclusion”. In all disciplines, separate observation, result, interpretation and conclusion.
+
+### Assessment and feedback
+
+Assess image recognition, component labelling, function, scientific reasoning, method selection, safety, measurements, result transcription, interpretation and report quality. Feedback must identify what is correct, what is missing or inaccurate, why it matters, how to correct it and whether resubmission is required. A quiz score alone does not establish practical competence. Do not call a session, instrument record or result an official diagnosis or professional finding.
