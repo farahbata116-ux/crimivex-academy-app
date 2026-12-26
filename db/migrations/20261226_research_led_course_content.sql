@@ -291,3 +291,16 @@ VALUES
    'published')
 ON CONFLICT (assessment_id) DO NOTHING;
 
+
+-- Course-level staff assignment limits instructor/examiner access to authorised courses.
+CREATE TABLE IF NOT EXISTS public.academy_course_staff (
+  user_id uuid NOT NULL REFERENCES public.academy_profiles(user_id) ON DELETE RESTRICT,
+  course_id text NOT NULL REFERENCES public.course_catalog(course_id) ON DELETE RESTRICT,
+  staff_role text NOT NULL CHECK (staff_role IN ('instructor','examiner','lab_technician')),
+  is_active boolean NOT NULL DEFAULT true,
+  assigned_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  assigned_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, course_id, staff_role)
+);
+CREATE INDEX IF NOT EXISTS academy_course_staff_course_idx
+  ON public.academy_course_staff(course_id, staff_role, is_active);
