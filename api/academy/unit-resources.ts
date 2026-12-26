@@ -47,6 +47,15 @@ export default async function handler(req: any, res: any) {
       return res.status(403).json({ error: "Only active Academy instructors or administrators can manage unit resources" });
     }
 
+    const existingRows = await sql.query(
+      `SELECT resource_status FROM public.academy_unit_resources
+       WHERE course_id = $1 AND lesson_id = $2 LIMIT 1`,
+      [courseId, lessonId]
+    );
+    if (existingRows[0]?.resource_status === "published" && profile.role !== "administrator") {
+      return res.status(403).json({ error: "Only an administrator can replace or withdraw already-published unit media" });
+    }
+
     const body = req.body || {};
     const pdfUrl = body.pdfUrl ? safeUrl(body.pdfUrl) : null;
     const videoUrl = body.videoUrl ? safeUrl(body.videoUrl) : null;
