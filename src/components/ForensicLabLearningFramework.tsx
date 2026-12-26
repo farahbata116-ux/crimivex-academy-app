@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Microscope, Ruler, ShieldCheck, ClipboardList, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 const labs = [
 { id:'fingerprints', name:'Fingerprint Examination', purpose:'Study friction-ridge patterns, impressions, documentation and cautious comparison.', tools:['Magnifier / loupe','Metric scale and photo scale','Print image viewer','Evidence labels','Comparison workstation'], measures:['Image scale and dimensions','Ridge-feature location and orientation','Image quality and distortion'], conditions:'Record surface, lighting, moisture context and image quality. Distinguish daylight from artificial illumination.', practicals:[['Practical 1 — Identify patterns and apparatus','Label the parts of a magnifier and identify basic fingerprint pattern vocabulary.','Submit an annotated apparatus sheet and pattern glossary.'],['Practical 2 — Document synthetic impressions','Describe two fictional impressions, record supplied scale information and note quality limitations.','Submit a feature observation worksheet.'],['Practical 3 — Independent comparison note','Compare a new synthetic impression with fictional references. Separate observations from interpretation.','Submit a cautious comparison report with limitations.']]},
