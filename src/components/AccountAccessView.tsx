@@ -98,6 +98,9 @@ type AdmissionApplication = {
   pathway: "standard" | "financial_aid" | "disability_support";
   status: string;
   payment_status: string;
+  aid_award_type?: string;
+  approved_tuition_fee_kes?: number | null;
+  approved_certificate_fee_kes?: number | null;
   submitted_at: string;
 };
 
@@ -258,7 +261,12 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
         {applications.length === 0 ? <p className="text-sm text-slate-500">No admission applications have been submitted from this account.</p> : applications.map(app => (
           <div key={app.application_id} className="flex flex-col gap-1 border border-[#E5E7EB] p-3 sm:flex-row sm:items-center sm:justify-between">
             <div><p className="text-sm font-semibold text-slate-900">{app.course_title}</p><p className="text-xs text-slate-500">{pathwayLabels[app.pathway]} · {new Date(app.submitted_at).toLocaleDateString()}</p></div>
-            <div className="text-left sm:text-right"><p className="text-sm font-bold text-[#009EDB]">{applicationStatusLabels[app.status] || app.status}</p>{app.pathway === "standard" && <p className="text-xs text-slate-500">Payment: {app.payment_status.replaceAll("_", " ")}</p>}</div>
+            <div className="text-left sm:text-right">
+              <p className="text-sm font-bold text-[#009EDB]">{applicationStatusLabels[app.status] || app.status}</p>
+              {app.pathway === "standard" && <p className="text-xs text-slate-500">Payment: {app.payment_status.replaceAll("_", " ")}</p>}
+              {app.pathway === "financial_aid" && app.status === "approved" && <p className="text-xs text-slate-600">{app.aid_award_type === "partial" ? `Partial support · Tuition KSh ${app.approved_tuition_fee_kes} · Certificate KSh ${app.approved_certificate_fee_kes}` : "Full financial support approved"}</p>}
+              {app.pathway === "disability_support" && app.status === "approved" && <p className="text-xs text-slate-600">Free study and certification approved</p>}
+            </div>
           </div>
         ))}
       </div>
