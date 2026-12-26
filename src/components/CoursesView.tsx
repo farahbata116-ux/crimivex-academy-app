@@ -331,7 +331,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       {activeLesson.readTime && <span className="rounded border border-slate-200 px-2 py-1">Reading: {activeLesson.readTime}</span>}
                     </div>
                   </section>
-                  <TutorUnitResources lesson={activeLesson} courseTitle={activeCourse.title} />
+                  <TutorUnitResources lesson={activeLesson} courseTitle={activeCourse.title} courseId={activeCourse.id} />
 
                   {/* Key Concepts Tags */}
                   {activeLesson.keyConcepts && (
