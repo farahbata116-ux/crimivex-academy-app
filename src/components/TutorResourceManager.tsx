@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { BookOpen, FileText, Film, Save, Send, ShieldCheck } from "lucide-react";
 import { authClient } from "../lib/authClient";
 import { Course } from "../types";
@@ -22,6 +22,32 @@ export const TutorResourceManager: React.FC<{ courses: Course[] }> = ({ courses 
   const [mediaRightsConfirmed, setMediaRightsConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (!selected) return;
+    let active = true;
+    const params = new URLSearchParams({ courseId: selected.courseId, lessonId: selected.lessonId });
+    fetch(`/api/academy/unit-resources?${params.toString()}`, { cache: "no-store" })
+      .then(async response => response.ok ? response.json() : null)
+      .then(body => {
+        if (!active) return;
+        const resource = body?.resource;
+        setPdfUrl(resource?.pdf_url || "");
+        setPdfVersion(resource?.pdf_version || "");
+        setVideoUrl(resource?.video_url || "");
+        setVideoTitle(resource?.video_title || "");
+        setTutorName(resource?.tutor_name || "");
+        setTutorTitle(resource?.tutor_title || "");
+        setTranscript(resource?.transcript || "");
+        setChapters(JSON.stringify(resource?.video_chapters || [], null, 2));
+        setTutorVerified(false);
+        setScientificReviewConfirmed(false);
+        setMediaRightsConfirmed(false);
+        setMessage(resource ? "Published resource loaded. Only an administrator can replace published material." : "");
+      })
+      .catch(() => { if (active) setMessage("Could not load the existing resource record. You can still prepare a draft."); });
+    return () => { active = false; };
+  }, [selected?.courseId, selected?.lessonId]);
 
   const getToken = async () => {
     if (!authClient) throw new Error("Academy sign-in is not configured.");
