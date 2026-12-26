@@ -109,8 +109,17 @@ export interface Lesson {
   duration: string;
   type: 'lecture' | 'case_analysis' | 'lab_sim' | 'quiz';
   description: string;
+  /** Published tutor recording URL; leave empty until a real recording is approved. */
+  videoUrl?: string;
   videoUrlPlaceholder?: string;
   videoTitle?: string;
+  /** Official, versioned unit PDF URL. */
+  pdfUrl?: string;
+  pdfVersion?: string;
+  tutorName?: string;
+  tutorTitle?: string;
+  transcript?: string;
+  videoChapters?: { title: string; timestampSeconds: number; pdfPage?: number }[];
   readTime?: string;
   contentMarkdown?: string;
   keyConcepts: string[];
