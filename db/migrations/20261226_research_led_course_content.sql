@@ -205,3 +205,89 @@ CREATE TABLE IF NOT EXISTS public.course_assessment_audit (
 );
 CREATE INDEX IF NOT EXISTS course_assessment_audit_submission_idx
   ON public.course_assessment_audit(submission_id, created_at DESC);
+
+-- Publish the first CRIM101 lesson with two verified official references and one server-marked
+-- knowledge check plus one written assignment. The remaining syllabus stays in editorial draft
+-- until each lesson is authored and its own sources are verified.
+INSERT INTO public.course_units
+  (unit_id, course_id, title, description, learning_outcomes, sort_order, content_status)
+VALUES
+  ('CRIM101-UNIT-01','CRIM-101','Unit 1 — Foundations of Criminology and Legal Frameworks',
+   'Core concepts, theories, legal principles and the institutions of criminal justice.',
+   '["Distinguish criminology, criminal law, criminalistics and criminal justice","Apply legality, due process and presumption-of-innocence principles"]'::jsonb,
+   1,'published')
+ON CONFLICT (unit_id) DO NOTHING;
+
+INSERT INTO public.course_modules
+  (module_id, unit_id, title, description, learning_outcomes, sort_order, content_status)
+VALUES
+  ('mod-101-1','CRIM101-UNIT-01','Module 1: Foundations of Criminology & Legal Frameworks',
+   'Define crime, deviance and the structural pillars of criminal justice.',
+   '["Define criminology and distinguish related disciplines","Explain the basic criminal justice pathway"]'::jsonb,
+   1,'published')
+ON CONFLICT (module_id) DO NOTHING;
+
+INSERT INTO public.course_lessons
+  (lesson_id, module_id, title, lesson_type, content_markdown, learning_outcomes, key_terms,
+   summary, estimated_minutes, sort_order, content_status)
+VALUES
+  ('les-101-1','mod-101-1','1.1 What is Criminology & The Criminal Justice System',
+   'lecture',
+   'This lesson introduces criminology as an evidence-informed, interdisciplinary field. It distinguishes explanations of crime from legal decisions about individual responsibility and provides a foundation for studying criminal justice in Kenya and comparatively. Learners must distinguish an allegation, suspect, charge, evidence and judicial finding; apply legality and fairness; and test alternative explanations in fictional casework.',
+   '["Define criminology and distinguish it from criminal law, criminalistics and criminal justice","Explain crime as a legal category and social phenomenon","Outline principal criminal justice institutions and stages","Distinguish an allegation, suspect, charge, evidence and judicial finding","Apply legality, fairness and presumption of innocence to a fictional case"]'::jsonb,
+   '["Criminology","Actus Reus","Mens Rea","Due Process","Presumption of Innocence"]'::jsonb,
+   'Criminology studies crime, victimisation and social responses. It is distinct from criminal law and forensic science. An allegation, suspect or charge is not proof of guilt; investigations must be lawful, evidence-led, fair and attentive to alternative explanations.',
+   75,1,'draft')
+ON CONFLICT (lesson_id) DO NOTHING;
+
+INSERT INTO public.lesson_references
+  (lesson_id, source_type, citation_text, source_url, publication_date, accessed_at, verification_status, sort_order)
+SELECT 'les-101-1','primary_law',
+       'Republic of Kenya. (2010). Constitution of Kenya, 2010. Official parliamentary publication.',
+       'https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf',
+       DATE '2010-08-27', DATE '2026-12-26','verified',1
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.lesson_references WHERE lesson_id='les-101-1'
+    AND source_url='https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf'
+);
+
+INSERT INTO public.lesson_references
+  (lesson_id, source_type, citation_text, source_url, publication_date, accessed_at, verification_status, sort_order)
+SELECT 'les-101-1','official_source',
+       'United Nations General Assembly. (1948). Universal Declaration of Human Rights, Resolution 217 A (III).',
+       'https://www.un.org/about-us/universal-declaration-of-human-rights',
+       DATE '1948-12-10', DATE '2026-12-26','verified',2
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.lesson_references WHERE lesson_id='les-101-1'
+    AND source_url='https://www.un.org/about-us/universal-declaration-of-human-rights'
+);
+
+UPDATE public.course_lessons SET content_status='published', published_at=COALESCE(published_at,now())
+WHERE lesson_id='les-101-1' AND content_status='draft';
+
+INSERT INTO public.course_assessments
+  (assessment_id, lesson_id, title, assessment_type, instructions, pass_mark_percent,
+   total_marks, rubric, question_bank, content_status)
+VALUES
+  ('CRIM101-KC-01','les-101-1','Lesson 1.1 Knowledge Check','knowledge_check',
+   'Answer all questions. A score of 80% is required to pass this knowledge check.',
+   80,100,
+   '[]'::jsonb,
+   '[
+     {"id":"crim101-kc-q1","question":"Which statement best describes criminology?","options":["The study of fingerprints only","The systematic study of crime, victimisation and social responses","The process of deciding guilt before trial","A synonym for criminal law"],"correctIndex":1,"points":50,"explanation":"Criminology is an interdisciplinary study of crime, victimisation and social responses; it is not limited to forensic techniques or legal rules."},
+     {"id":"crim101-kc-q2","question":"A person formally charged with an offence should be described as:","options":["Convicted","Guilty","Accused","Sentenced"],"correctIndex":2,"points":50,"explanation":"A charge is a formal accusation, not a judicial finding of guilt."}
+   ]'::jsonb,
+   'published'),
+  ('CRIM101-AS-01','les-101-1','Lesson 1.1 Applied Case Analysis','assignment',
+   'Write a 300–500 word analysis of the fictional shop scenario in the lesson. Identify two competing hypotheses, distinguish known facts from assumptions, propose lawful lines of inquiry and explain how fairness should guide evidence collection.',
+   80,100,
+   '[
+     {"criterion":"Accurate distinction between fact and inference","marks":25},
+     {"criterion":"Two plausible competing hypotheses","marks":20},
+     {"criterion":"Lawful and proportionate lines of inquiry","marks":25},
+     {"criterion":"Fairness, alternative explanations and clear writing","marks":30}
+   ]'::jsonb,
+   '[]'::jsonb,
+   'published')
+ON CONFLICT (assessment_id) DO NOTHING;
+
