@@ -33,8 +33,9 @@ export default async function handler(req: any, res: any) {
     if (req.method === "GET") {
       const applications = await sql.query(
         `SELECT a.application_id, a.course_id, c.title AS course_title, a.pathway,
-                a.status, a.payment_status, a.supporting_authority,
-                a.supporting_letter_reference, a.applicant_statement,
+                a.status, a.payment_status, a.aid_award_type,
+                a.approved_tuition_fee_kes, a.approved_certificate_fee_kes,
+                a.supporting_authority, a.supporting_letter_reference, a.applicant_statement,
                 a.accommodation_request, a.review_note, a.submitted_at, a.updated_at
          FROM public.academy_admission_applications a
          JOIN public.course_catalog c ON c.course_id = a.course_id
