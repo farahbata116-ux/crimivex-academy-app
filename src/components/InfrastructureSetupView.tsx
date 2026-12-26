@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowUpRight, CircleAlert, Plus, RefreshCw, Save, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CircleAlert, Plus, RefreshCw, Save, ShieldCheck } from "lucide-react";
 import { CredentialVaultPanel } from "./CredentialVaultPanel";
 type Item={id:string;service_name:string;provider:string;category:string;service_url:string|null;project_name:string|null;setup_status:string;setup_notes:string|null;next_action:string|null;last_verified_at:string|null};
 const cats=[["accounts","Accounts"],["email","Business email"],["domain_dns","Domains & DNS"],["https_ssl","HTTPS & SSL"],["hosting","Hosting"],["github","GitHub"],["database","Databases"],["storage","Storage"],["api_integration","APIs & integrations"],["monitoring","Monitoring"],["other","Other"]];
