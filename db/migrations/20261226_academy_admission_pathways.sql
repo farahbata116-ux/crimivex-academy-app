@@ -1,0 +1,63 @@
+-- CRIMIVEX Academy: account-linked admission pathways.
+-- Additive only: preserves existing sponsorship and enrolment records.
+CREATE TABLE IF NOT EXISTS public.academy_admission_applications (
+  application_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.academy_profiles(user_id) ON DELETE RESTRICT,
+  course_id text NOT NULL REFERENCES public.course_catalog(course_id) ON DELETE RESTRICT,
+  pathway text NOT NULL CHECK (pathway IN ('standard','financial_aid','disability_support')),
+  status text NOT NULL DEFAULT 'submitted'
+    CHECK (status IN ('submitted','under_review','more_information_required','approved','declined','waitlisted','withdrawn')),
+  payment_status text NOT NULL DEFAULT 'not_required'
+    CHECK (payment_status IN ('not_required','unpaid','pending_verification','verified','refunded')),
+  supporting_authority text,
+  supporting_letter_reference text,
+  applicant_statement text,
+  accommodation_request text,
+  review_note text,
+  reviewed_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  reviewed_at timestamptz,
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (
+    (pathway = 'standard' AND payment_status IN ('unpaid','pending_verification','verified','refunded'))
+    OR (pathway IN ('financial_aid','disability_support') AND payment_status = 'not_required')
+  ),
+  CHECK (supporting_authority IS NULL OR length(supporting_authority) <= 120),
+  CHECK (supporting_letter_reference IS NULL OR length(supporting_letter_reference) <= 160),
+  CHECK (applicant_statement IS NULL OR length(applicant_statement) <= 3000),
+  CHECK (accommodation_request IS NULL OR length(accommodation_request) <= 1500),
+  CHECK (review_note IS NULL OR length(review_note) <= 2000)
+);
+
+CREATE INDEX IF NOT EXISTS academy_admissions_user_idx
+  ON public.academy_admission_applications(user_id, submitted_at DESC);
+CREATE INDEX IF NOT EXISTS academy_admissions_review_idx
+  ON public.academy_admission_applications(status, submitted_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS academy_admissions_one_open_per_course_idx
+  ON public.academy_admission_applications(user_id, course_id)
+  WHERE status IN ('submitted','under_review','more_information_required','waitlisted');
+
+CREATE TABLE IF NOT EXISTS public.academy_admission_audit (
+  audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  application_id uuid NOT NULL REFERENCES public.academy_admission_applications(application_id) ON DELETE RESTRICT,
+  actor_user_id uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  actor_type text NOT NULL CHECK (actor_type IN ('applicant','administrator','system')),
+  action text NOT NULL,
+  previous_status text,
+  new_status text,
+  note text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS academy_admission_audit_app_idx
+  ON public.academy_admission_audit(application_id, created_at DESC);
+
+CREATE OR REPLACE FUNCTION public.crimivex_reject_admission_audit_mutation()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'CRIMIVEX admission audit records are append-only';
+END;
+$$;
+DROP TRIGGER IF EXISTS academy_admission_audit_no_mutation ON public.academy_admission_audit;
+CREATE TRIGGER academy_admission_audit_no_mutation
+BEFORE UPDATE OR DELETE ON public.academy_admission_audit
+FOR EACH ROW EXECUTE FUNCTION public.crimivex_reject_admission_audit_mutation();
