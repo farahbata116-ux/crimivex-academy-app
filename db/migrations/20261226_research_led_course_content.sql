@@ -304,3 +304,13 @@ CREATE TABLE IF NOT EXISTS public.academy_course_staff (
 );
 CREATE INDEX IF NOT EXISTS academy_course_staff_course_idx
   ON public.academy_course_staff(course_id, staff_role, is_active);
+
+CREATE TABLE IF NOT EXISTS public.academy_course_staff_audit (
+  audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  actor_user_id uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  staff_user_id uuid NOT NULL REFERENCES public.academy_profiles(user_id) ON DELETE RESTRICT,
+  course_id text NOT NULL REFERENCES public.course_catalog(course_id) ON DELETE RESTRICT,
+  staff_role text NOT NULL CHECK (staff_role IN ('instructor','examiner','lab_technician')),
+  action text NOT NULL CHECK (action IN ('assigned','deactivated')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
