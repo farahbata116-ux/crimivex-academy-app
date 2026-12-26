@@ -14,5 +14,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Run CRIMIWATCH
         env:
-          CRIMIVEX_HEALTHCHECK_URL: ${{ secrets.CRIMIVEX_HEALTHCHECK_URL }}
+          CRIMIVEX_HEALTHCHECK_URL: ${{ secrets.CRIMIVEX_HEALTHCHECK_URL || 'https://crimivex-academy.onrender.com' }}
         run: node scripts/crimiwatch-healthcheck.mjs
