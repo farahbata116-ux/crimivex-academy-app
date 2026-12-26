@@ -134,19 +134,6 @@ export default async function handler(req: any, res: any) {
       );
     }
 
-    const updatedRows = await sql.query(
-      `UPDATE public.academy_admission_applications
-       SET status = $2, review_note = NULLIF($3, ''), reviewed_by = $4,
-           aid_award_type = $5, approved_tuition_fee_kes = $6,
-           approved_certificate_fee_kes = $7,
-           reviewed_at = now(), updated_at = now()
-       WHERE application_id = $1
-       RETURNING application_id, user_id, course_id, pathway, status, payment_status,
-                 aid_award_type, approved_tuition_fee_kes, approved_certificate_fee_kes, reviewed_at`,
-      [id, nextStatus, note, actor.user_id, awardType, approvedTuitionFee, approvedCertificateFee]
-    );
-    const updated = updatedRows[0];
-
     let campaignAwardSlot: number | null = null;
     if (awardCampaign) {
       if (nextStatus !== "approved" || current.pathway !== "financial_aid" || current.campaign_code !== "CRIMIDEC26") {
@@ -170,6 +157,21 @@ export default async function handler(req: any, res: any) {
       if (!slots.length) return res.status(409).json({ error: "All ten CRIMIDEC26 campaign places are awarded or this application already has a place" });
       campaignAwardSlot = Number(slots[0].slot_number);
     }
+
+    const updatedRows = await sql.query(
+      `UPDATE public.academy_admission_applications
+       SET status = $2, review_note = NULLIF($3, ''), reviewed_by = $4,
+           aid_award_type = $5, approved_tuition_fee_kes = $6,
+           approved_certificate_fee_kes = $7,
+           reviewed_at = now(), updated_at = now()
+       WHERE application_id = $1
+       RETURNING application_id, user_id, course_id, pathway, status, payment_status,
+                 aid_award_type, approved_tuition_fee_kes, approved_certificate_fee_kes, reviewed_at`,
+      [id, nextStatus, note, actor.user_id, awardType, approvedTuitionFee, approvedCertificateFee]
+    );
+    const updated = updatedRows[0];
+
+
 
     if (nextStatus === "approved") {
       const enrollmentType = current.pathway === "financial_aid" ? "financial_aid"
