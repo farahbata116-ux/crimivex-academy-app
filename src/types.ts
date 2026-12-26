@@ -65,7 +65,8 @@ export type AcademyTab =
   | 'tinyfish-dashboard'
   | 'publisher'
   | 'publications'
-  | 'security-privacy';
+  | 'security-privacy'
+  | 'faq';
 
 export type CourseTrackCategory = 
   | 'All Tracks'
