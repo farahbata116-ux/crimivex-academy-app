@@ -8,6 +8,9 @@ type Admission = {
   pathway: "standard" | "financial_aid" | "disability_support";
   status: string;
   payment_status: string;
+  aid_award_type?: string;
+  approved_tuition_fee_kes?: number | null;
+  approved_certificate_fee_kes?: number | null;
   supporting_authority?: string | null;
   supporting_letter_reference?: string | null;
   applicant_statement?: string | null;
@@ -26,6 +29,9 @@ export const AdmissionAdminView: React.FC = () => {
   const [applications, setApplications] = useState<Admission[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [receipts, setReceipts] = useState<Record<string, string>>({});
+  const [aidTypes, setAidTypes] = useState<Record<string, string>>({});
+  const [aidTuition, setAidTuition] = useState<Record<string, string>>({});
+  const [aidCertificate, setAidCertificate] = useState<Record<string, string>>({});
   const [decisions, setDecisions] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
@@ -45,6 +51,7 @@ export const AdmissionAdminView: React.FC = () => {
     const status = decisions[app.application_id] || "under_review";
     const receiptReference = receipts[app.application_id] || "";
     const verifyPayment = app.pathway === "standard" && status === "approved";
+    const aidAwardType = aidTypes[app.application_id] || "full";
     if (verifyPayment && receiptReference.trim().length < 4) {
       setBusyId(""); setError("Enter the verified receipt reference before approving a standard application."); return;
     }
@@ -56,7 +63,9 @@ export const AdmissionAdminView: React.FC = () => {
         body: JSON.stringify({
           applicationId: app.application_id, status,
           note: notes[app.application_id] || "",
-          verifyPayment, receiptReference,
+          verifyPayment, receiptReference, aidAwardType,
+          approvedTuitionFeeKes: aidTuition[app.application_id],
+          approvedCertificateFeeKes: aidCertificate[app.application_id],
         }),
       });
       const body = await response.json();
@@ -111,6 +120,27 @@ export const AdmissionAdminView: React.FC = () => {
                     {app.pathway === "standard" && <label className="block text-xs font-semibold text-slate-700">Verified receipt reference (required for approval)
                       <input value={receipts[app.application_id] || ""} onChange={e => setReceipts(old => ({...old,[app.application_id]:e.target.value}))} maxLength={160} className="mt-1 w-full border border-slate-300 p-2.5 text-sm text-slate-900" placeholder="Enter confirmed receipt reference"/>
                     </label>}
+                    {app.pathway === "financial_aid" && (
+                      <div className="border border-[#D4AF37] bg-[#FFD700]/10 p-3 space-y-2">
+                        <label className="block text-xs font-semibold text-slate-700">Financial-aid award
+                          <select value={aidTypes[app.application_id] || "full"} onChange={e => setAidTypes(old => ({...old,[app.application_id]:e.target.value}))} className="mt-1 w-full border border-slate-300 bg-white p-2.5 text-sm text-slate-900">
+                            <option value="full">Full support — KSh 0 tuition and certificate</option>
+                            <option value="partial">Partial support — set payable balance</option>
+                          </select>
+                        </label>
+                        {(aidTypes[app.application_id] || "full") === "partial" && (
+                          <div className="grid grid-cols-2 gap-2">
+                            <label className="block text-xs font-semibold text-slate-700">Tuition payable (KSh)
+                              <input type="number" min="0" step="1" value={aidTuition[app.application_id] || ""} onChange={e => setAidTuition(old => ({...old,[app.application_id]:e.target.value}))} className="mt-1 w-full border border-slate-300 p-2.5 text-sm text-slate-900"/>
+                            </label>
+                            <label className="block text-xs font-semibold text-slate-700">Certificate payable (KSh)
+                              <input type="number" min="0" step="1" value={aidCertificate[app.application_id] || ""} onChange={e => setAidCertificate(old => ({...old,[app.application_id]:e.target.value}))} className="mt-1 w-full border border-slate-300 p-2.5 text-sm text-slate-900"/>
+                            </label>
+                          </div>
+                        )}
+                        <p className="text-[11px] text-slate-600">The payable amounts are checked against the course fee schedule before approval.</p>
+                      </div>
+                    )}
                     <label className="block text-xs font-semibold text-slate-700 md:col-span-2">Review note
                       <textarea value={notes[app.application_id] || ""} onChange={e => setNotes(old => ({...old,[app.application_id]:e.target.value}))} maxLength={2000} rows={2} className="mt-1 w-full border border-slate-300 p-2.5 text-sm text-slate-900" placeholder="Record the decision basis or information required."/>
                     </label>
