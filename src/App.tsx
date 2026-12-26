@@ -56,6 +56,7 @@ export default function App() {
   const [cases, setCases] = useState<CaseFile[]>(COLD_CASES);
   const [interrogationTarget, setInterrogationTarget] = useState<{ suspect: Suspect; caseFile: CaseFile } | null>(null);
   const [isGeneratingAiCase, setIsGeneratingAiCase] = useState<boolean>(false);
+  const [veritasInitialContext, setVeritasInitialContext] = useState<any>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -373,6 +374,7 @@ export default function App() {
               onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
               setActiveTab={setActiveTab}
+              onOpenVeritasContext={(context) => { setVeritasInitialContext(context); setActiveTab('crimivex-ai'); }}
             />
           )}
 
@@ -418,7 +420,7 @@ export default function App() {
           )}
 
           {activeTab === 'crimivex-ai' && (
-            <VeritasAIWorkspace initialInterrogationTarget={interrogationTarget} />
+            <VeritasAIWorkspace initialInterrogationTarget={interrogationTarget} initialContext={veritasInitialContext} />
           )}
 
           {activeTab === 'cadet-dossier' && isAuthenticated && (
