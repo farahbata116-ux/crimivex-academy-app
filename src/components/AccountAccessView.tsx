@@ -147,7 +147,9 @@ const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialC
     if (!response.ok) throw new Error(body.error || "Could not load your admission records.");
     setApplications(body.applications || []);
     setCourses(body.courses || []);
-    if (!courseId && body.courses?.[0]?.course_id) setCourseId(body.courses[0].course_id);
+    if (body.courses?.length && !body.courses.some((course: AdmissionCourse) => course.course_id === courseId)) {
+      setCourseId(body.courses[0].course_id);
+    }
   };
 
   useEffect(() => { void loadApplications().catch(e => setError(e.message || "Admission records are unavailable.")); }, []);
