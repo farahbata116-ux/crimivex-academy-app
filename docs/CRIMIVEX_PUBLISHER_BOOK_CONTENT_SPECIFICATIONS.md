@@ -180,3 +180,109 @@ Include research questions, literature searching, source hierarchies, critical a
 A book is not ready for publication until its manuscript is complete; subject-matter review is recorded; educational review is complete; legal, safety and rights issues are resolved; references and image permissions are verified; all exercises and answer keys are checked; final layout is proofread; actual PDF/print proof is inspected page by page; metadata is complete; ISBN is obtained where applicable; publisher release approval is recorded; and distribution/legal-deposit actions are scheduled or completed as required.
 
 A catalogue entry, repository draft or deployed website page is not proof of publication. No book may claim peer review, accreditation, approval, global recognition or professional endorsement without verifiable evidence.
+
+
+## 14. Mandatory alignment of textbooks, lessons, videos, tutors and assessments
+
+The approved publication and curriculum are the single source of truth for Academy teaching. Videos, live/recorded tutor instruction, lesson pages, demonstrations, practical exercises, quizzes, assignments, feedback and certificates must map to the same controlled curriculum version. No media item or tutor may introduce a conflicting procedure, definition, measurement convention, safety rule or assessment requirement.
+
+### 14.1 Curriculum alignment record
+
+Create one alignment record for every chapter, module and practical. It must identify:
+- curriculum ID, course/laboratory, book title, edition and version;
+- chapter, section and page/figure references where available;
+- lesson/module ID and learning outcome IDs;
+- key terms, scientific principles and required prior knowledge;
+- video ID, title, duration, language, presenter, captions and transcript;
+- tutor/instructor guide and approved teaching notes;
+- equipment and apparatus IDs, image/diagram IDs and source records;
+- practical exercise ID, fictional case/exhibit ID and expected submission;
+- quiz/assignment IDs, answer rationale, marking rubric and pass rule;
+- safety, ethics, privacy and professional-boundary notes;
+- reviewer, approval status, effective date and change history.
+
+Maintain a traceability matrix so every learning outcome is taught, demonstrated or explained, practised where appropriate, and assessed. Every assessed outcome must have a taught learning resource and a published criterion. Avoid testing content that learners were never taught.
+
+### 14.2 Video production standard
+
+Every teaching video must:
+1. State the course, laboratory, chapter/section, level and learning outcomes.
+2. Use the same approved terminology and definitions as the current book edition.
+3. Teach one clear topic or procedure segment with a logical introduction, explanation, demonstration and recap.
+4. Show the actual relevant apparatus clearly, with labels matching the Instrument Atlas. If an image is illustrative or AI-generated, label it visibly and do not pretend it is a real instrument or real case.
+5. Explain the scientific principle before showing a practical demonstration.
+6. State relevant units, measurement conventions, environmental conditions and uncertainty where applicable.
+7. Demonstrate only safe, lawful, competence-appropriate educational simulations. Never encourage handling real case evidence or unsupervised hazardous materials.
+8. Distinguish observation from interpretation and explain limitations and alternative explanations.
+9. Use only fictional/synthetic exhibits and clearly identify them as such.
+10. Include accurate captions, a transcript, readable on-screen text, accessible contrast and a descriptive title.
+11. Cite sources and identify image/video rights in the production record.
+12. End with a recap and a link/reference to the matching book section, lesson and learner activity.
+
+Videos must have a script, storyboard or teaching outline approved before recording and a factual review after editing. Record presenter identity and relevant expertise accurately. Do not fabricate credentials or imply a tutor is a practising specialist without verification. A video is not approved merely because it has been uploaded.
+
+### 14.3 Tutor and instructor uniformity
+
+All tutors must teach from the current approved lesson plan, book edition, tutor guide, terminology list, visual assets and assessment rubric. Tutor resources must include:
+- lesson objectives and prerequisite knowledge;
+- a chapter/section reading assignment;
+- key definitions and concepts that must be taught consistently;
+- teaching sequence and suggested timing;
+- approved diagrams, apparatus plates and video references;
+- demonstration notes and safety checks;
+- questions to check understanding and common misconceptions;
+- guidance for explaining uncertainty, limitations and alternative interpretations;
+- inclusive teaching and accessible alternatives;
+- practical instructions, submission requirements and rubric;
+- feedback and remediation guidance;
+- boundaries on what the simulation does not qualify a learner to do.
+
+Tutors may add examples or explain concepts in their own words, but may not change scientific facts, safety requirements, pass criteria or approved practical steps without formal curriculum review. Record and escalate suspected errors rather than improvising a new standard. Tutors must not promise grades, certificates, professional competence or external recognition.
+
+### 14.4 One consistent learner sequence
+
+For each topic, align resources to this sequence where appropriate:
+
+**Read the book section → view the lesson explanation → watch the matching video → identify the apparatus and labelled parts → complete a guided knowledge check → perform the fictional/simulated exercise → record observations and measurements → draw/annotate where required → submit a report → receive rubric-based feedback → revise and complete the assessment.**
+
+A topic may use a shorter sequence if its learning outcomes do not require a practical exercise. Do not force an artificial practical into every subject.
+
+### 14.5 Assessment alignment and quality assurance
+
+- Questions must map to stated learning outcomes and book sections.
+- Answer keys must explain why an answer is correct and why plausible alternatives are incorrect.
+- Practical rubrics must assess the taught criteria, not hidden expectations.
+- A configured pass threshold (including the Academy's 80% threshold where applicable) must be consistent across the course specification, LMS, tutor guide and learner-facing instructions.
+- Tutors and examiners must use the same rubric version; moderation must record material differences.
+- Formative AI feedback must not be represented as a human examiner decision or proof of professional competence.
+- Recheck all affected lessons, videos, quizzes and tutor guides whenever a book correction changes a scientific explanation, safety instruction, apparatus detail or assessment criterion.
+
+### 14.6 Version control and change management
+
+Assign a controlled version to every book, course module, video script, final video, tutor guide, practical and assessment. Keep a master curriculum register with status: planned, draft, under review, approved, published, superseded or withdrawn.
+
+When a book edition changes:
+1. identify all linked lessons, videos, tutor guides, diagrams, practicals and assessments;
+2. complete an impact assessment;
+3. update and review affected resources;
+4. retire or clearly mark obsolete media and documents;
+5. notify enrolled learners and tutors when the change affects learning or assessment;
+6. retain prior versions and the reason/date for the change.
+
+Never silently edit an approved resource in a way that changes the meaning of an assessment or scientific instruction.
+
+### 14.7 Release checklist for each course unit
+
+A unit is ready for learners only when:
+- the relevant book section is approved for teaching;
+- lesson text and learning outcomes match the book;
+- each video is fact-checked, accessible and linked to the correct section;
+- tutor notes and demonstrations use the same approved version;
+- apparatus images and labels match the equipment library;
+- practical tasks, fictional exhibits and report templates are complete;
+- quiz answers and assessment rubrics are validated;
+- safety, rights and references are checked;
+- the complete learner journey has been tested on the live platform;
+- a named academic/editorial owner has signed the release record.
+
+If the book is still a draft, all linked teaching materials must also be labelled draft or provisional and must not be marketed as a fully approved textbook-based course.
