@@ -32,7 +32,7 @@ export default async function handler(req: any, res: any) {
       const applications = await sql.query(
         `SELECT a.application_id, a.user_id, p.display_name, u.email,
                 a.course_id, c.title AS course_title, a.pathway, a.status,
-                a.payment_status, a.aid_award_type, a.approved_tuition_fee_kes,
+                a.payment_status, a.aid_award_type, a.campaign_code, a.approved_tuition_fee_kes,
                 a.approved_certificate_fee_kes, a.supporting_authority, a.supporting_letter_reference,
                 a.applicant_statement, a.accommodation_request, a.review_note,
                 a.submitted_at, a.updated_at, a.reviewed_at
@@ -52,6 +52,7 @@ export default async function handler(req: any, res: any) {
     const verifyPayment = body.verifyPayment === true;
     const receiptReference = typeof body.receiptReference === "string" ? body.receiptReference.trim() : "";
     const requestedAwardType = typeof body.aidAwardType === "string" ? body.aidAwardType.trim() : "";
+    const awardCampaign = body.awardCampaign === true;
     if (!id || !STATUSES.has(nextStatus) || note.length > 2000) {
       return res.status(400).json({ error: "Provide an application, valid review decision and a note of no more than 2,000 characters" });
     }
@@ -61,7 +62,7 @@ export default async function handler(req: any, res: any) {
 
     const currentRows = await sql.query(
 `SELECT application_id, user_id, course_id, pathway, status, payment_status,
-              aid_award_type, approved_tuition_fee_kes, approved_certificate_fee_kes
+              aid_award_type, campaign_code, approved_tuition_fee_kes, approved_certificate_fee_kes
        FROM public.academy_admission_applications
        WHERE application_id = $1 LIMIT 1`,
       [id]
@@ -146,6 +147,30 @@ export default async function handler(req: any, res: any) {
     );
     const updated = updatedRows[0];
 
+    let campaignAwardSlot: number | null = null;
+    if (awardCampaign) {
+      if (nextStatus !== "approved" || current.pathway !== "financial_aid" || current.campaign_code !== "CRIMIDEC26") {
+        return res.status(400).json({ error: "Only an approved CRIMIDEC26 financial-aid application can receive a campaign place" });
+      }
+      const slots = await sql.query(
+        `WITH free AS (
+           SELECT n FROM generate_series(1,10) n
+           WHERE NOT EXISTS (
+             SELECT 1 FROM public.academy_campaign_awards
+             WHERE campaign_code = 'CRIMIDEC26' AND slot_number = n
+           )
+           ORDER BY n LIMIT 1
+         )
+         INSERT INTO public.academy_campaign_awards(slot_number, application_id, campaign_code, awarded_by)
+         SELECT n, $1, 'CRIMIDEC26', $2 FROM free
+         ON CONFLICT DO NOTHING
+         RETURNING slot_number`,
+        [id, actor.user_id]
+      );
+      if (!slots.length) return res.status(409).json({ error: "All ten CRIMIDEC26 campaign places are awarded or this application already has a place" });
+      campaignAwardSlot = Number(slots[0].slot_number);
+    }
+
     if (nextStatus === "approved") {
       const enrollmentType = current.pathway === "financial_aid" ? "financial_aid"
         : current.pathway === "disability_support" ? "sponsored" : "standard";
@@ -169,7 +194,7 @@ export default async function handler(req: any, res: any) {
        VALUES ($1, $2, 'administrator', 'review_decision', $3, $4, NULLIF($5, ''))`,
       [id, actor.user_id, current.status, nextStatus, note]
     );
-    return res.status(200).json({ application: updated, enrollmentActivated: nextStatus === "approved" });
+    return res.status(200).json({ application: updated, enrollmentActivated: nextStatus === "approved", campaignAwardSlot });
   } catch (error) {
     console.error("Academy admission review failed:", error);
     return res.status(503).json({ error: "Admission review service is temporarily unavailable" });
