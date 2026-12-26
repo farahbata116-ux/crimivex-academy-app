@@ -33,6 +33,7 @@ import { PromoCampaignLanding } from './components/PromoCampaignLanding';
 import { SponsorshipAdminView } from './components/SponsorshipAdminView';
 import { AdmissionAdminView } from './components/AdmissionAdminView';
 import { AssessmentReviewView } from './components/AssessmentReviewView';
+import { CourseStaffAdminView } from './components/CourseStaffAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
@@ -438,7 +439,7 @@ export default function App() {
           {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
           {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
-            <div className="space-y-8"><AdmissionAdminView /><AssessmentReviewView /><SponsorshipAdminView /><RoleManagementPanel /></div>
+            <div className="space-y-8"><AdmissionAdminView /><AssessmentReviewView /><CourseStaffAdminView /><SponsorshipAdminView /><RoleManagementPanel /></div>
           )}
 
           {activeTab === 'admin-dashboard' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Administrator access is restricted to an authenticated Academy administrator.</div>}
