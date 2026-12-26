@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { getAcademyAuthUser } from "../_lib/auth";
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
 const CATEGORIES=["registration","application","account_access","course_enrolment","financial_aid","payment","certificate","technical_error","other"];
 const STATUSES=["open","under_review","waiting_for_student","resolved","closed"];
