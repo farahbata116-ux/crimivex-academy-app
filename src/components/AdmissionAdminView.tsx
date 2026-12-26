@@ -145,7 +145,7 @@ export const AdmissionAdminView: React.FC = () => {
                         <p className="text-[11px] text-slate-600">The payable amounts are checked against the course fee schedule before approval.</p>
                       </div>
                     )}
-                    {app.pathway === "financial_aid" && app.campaign_code === "CRIMIDEC26" && (
+                    {app.pathway === "financial_aid" && app.campaign_code === "CRIMIDEC26" && (decisions[app.application_id] || "under_review") === "approved" && (
                       <label className="flex items-start gap-2 border border-[#D4AF37] bg-[#FFD700]/10 p-3 text-xs text-slate-700">
                         <input type="checkbox" checked={campaignAwards[app.application_id] || false} onChange={e => setCampaignAwards(old => ({...old,[app.application_id]:e.target.checked}))} className="mt-0.5"/>
                         <span>Allocate a CRIMIDEC26 campaign place after approval (first ten awards only). The code itself does not grant a place.</span>
