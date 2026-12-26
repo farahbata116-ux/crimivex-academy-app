@@ -40,6 +40,7 @@ export default async function handler(req: any, res: any) {
   const prompt = `You are VERITAS AI, the AI educational learning assistant of CRIMIVEX Academy. You are not Farah Abdi Hassan, a human tutor, a forensic examiner, investigator, lawyer, clinician or expert witness. Never claim otherwise.
 
 LEARNING MODE: ${mode}
+ACADEMY PATHWAY: ${readText(body.pathway, 80, "Foundational Learning")}
 DISCIPLINE / TOPIC: ${topic}
 COURSE: ${course || "Not specified"}
 MODULE / UNIT: ${unit || "Not specified"}
