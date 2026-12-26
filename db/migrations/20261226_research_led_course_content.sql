@@ -168,3 +168,40 @@ DROP TRIGGER IF EXISTS course_lessons_publication_guard ON public.course_lessons
 CREATE TRIGGER course_lessons_publication_guard
 BEFORE UPDATE OF content_status ON public.course_lessons
 FOR EACH ROW EXECUTE FUNCTION public.crimivex_guard_lesson_publication();
+
+-- Learner assignment/practical submissions and controlled grading history.
+CREATE TABLE IF NOT EXISTS public.course_assessment_submissions (
+  submission_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  enrollment_id uuid NOT NULL REFERENCES public.student_enrollments(enrollment_id) ON DELETE RESTRICT,
+  assessment_id text NOT NULL REFERENCES public.course_assessments(assessment_id) ON DELETE RESTRICT,
+  submission_text text NOT NULL,
+  attachments jsonb NOT NULL DEFAULT '[]'::jsonb,
+  status text NOT NULL DEFAULT 'submitted'
+    CHECK (status IN ('submitted','under_review','graded','returned')),
+  score numeric(8,2),
+  max_score numeric(8,2) NOT NULL CHECK (max_score > 0),
+  feedback text,
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  reviewed_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  reviewed_at timestamptz,
+  CHECK (length(submission_text) BETWEEN 1 AND 20000),
+  CHECK (score IS NULL OR (score >= 0 AND score <= max_score)),
+  CHECK (feedback IS NULL OR length(feedback) <= 5000)
+);
+CREATE INDEX IF NOT EXISTS course_assessment_submissions_enrollment_idx
+  ON public.course_assessment_submissions(enrollment_id, submitted_at DESC);
+CREATE INDEX IF NOT EXISTS course_assessment_submissions_review_idx
+  ON public.course_assessment_submissions(status, submitted_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.course_assessment_audit (
+  audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  submission_id uuid REFERENCES public.course_assessment_submissions(submission_id) ON DELETE RESTRICT,
+  attempt_id uuid REFERENCES public.assessment_attempts(attempt_id) ON DELETE RESTRICT,
+  actor_user_id uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  action text NOT NULL,
+  details jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (submission_id IS NOT NULL OR attempt_id IS NOT NULL)
+);
+CREATE INDEX IF NOT EXISTS course_assessment_audit_submission_idx
+  ON public.course_assessment_audit(submission_id, created_at DESC);
