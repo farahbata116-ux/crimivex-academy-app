@@ -224,7 +224,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               {/* Modules Accordion */}
               <div className="space-y-3 pt-2">
                 <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">
-                  PUBLISHED SYLLABUS MODULES ({activeCourse.modules.length} / {activeCourse.totalModules} PLANNED)
+                  COURSE UNITS & PUBLISHED MODULES ({activeCourse.modules.length} / {activeCourse.totalModules} PLANNED)
                 </h3>
 
                 {activeCourse.modules.length === 0 ? (
@@ -234,6 +234,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 ) : (
                   activeCourse.modules.map((mod) => (
                     <div key={mod.id} className="bg-zinc-900 border border-white/10 overflow-hidden">
+                      {activeCourse.units?.find(unit => unit.modules[0]?.id === mod.id) && (
+                        <div className="px-3 py-3 bg-[#E5E7EB] border-b border-[#D4AF37]">
+                          <p className="text-[10px] font-black uppercase tracking-widest text-[#009EDB]">{activeCourse.units.find(unit => unit.modules[0]?.id === mod.id)?.title}</p>
+                          <p className="mt-1 text-[11px] text-[#222222]">{activeCourse.units.find(unit => unit.modules[0]?.id === mod.id)?.description}</p>
+                        </div>
+                      )}
                       <div className="p-3 bg-black border-b border-white/10 flex items-center justify-between">
                         <span className="text-xs font-black uppercase tracking-wider text-white">
                           {mod.title}
