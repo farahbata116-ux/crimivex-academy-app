@@ -156,6 +156,12 @@ export default async function handler(req: any, res: any) {
       );
       if (!slots.length) return res.status(409).json({ error: "All ten CRIMIDEC26 campaign places are awarded or this application already has a place" });
       campaignAwardSlot = Number(slots[0].slot_number);
+      await sql.query(
+        `INSERT INTO public.academy_admission_audit
+          (application_id, actor_user_id, actor_type, action, note)
+         VALUES ($1, $2, 'administrator', 'campaign_award_allocated', $3)`,
+        [id, actor.user_id, "CRIMIDEC26 slot " + campaignAwardSlot]
+      );
     }
 
     const updatedRows = await sql.query(
