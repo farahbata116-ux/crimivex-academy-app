@@ -137,6 +137,7 @@ export interface CourseUnit {
 
 export interface LessonActivity {
   id: string;
+  assessmentId?: string;
   title: string;
   activityType: 'knowledge_check' | 'quiz' | 'assignment' | 'practical' | 'case_report' | 'final_exam';
   instructions: string;
