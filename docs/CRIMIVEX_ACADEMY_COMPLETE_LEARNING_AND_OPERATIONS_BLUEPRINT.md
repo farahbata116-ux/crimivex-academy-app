@@ -377,3 +377,76 @@ The governing chain is:
 **Approved textbook → aligned lesson → reviewed video → prepared tutor → safe practical → fair assessment → useful feedback → learner improvement → verified achievement.**
 
 CRIMIVEX Academy should be ambitious in its educational quality and conservative in its public claims. Recognition must be earned and evidenced.
+
+## 17. Tutor-led unit video and PDF teaching system
+
+### 17.1 One unit, one coordinated learning package
+
+Every published unit must be delivered as a coordinated learning package, not as a collection of unrelated links. The package contains:
+- The official unit PDF, with a visible title, course/unit code, edition, version and publication date.
+- A tutor-led video lesson explicitly mapped to that exact PDF edition and its sections/pages.
+- A transcript, accurate captions and a concise lesson outline.
+- Learning outcomes and key vocabulary.
+- Tutor-selected diagrams, photographs, demonstrations or worked examples.
+- A short knowledge check and a related assignment or practical activity where appropriate.
+- References and further reading.
+- A clear route to ask the tutor a question.
+
+The PDF remains the authoritative reading resource; the video teaches, interprets and demonstrates the PDF. Neither should silently contradict the other.
+
+### 17.2 Tutor video teaching standard
+
+The tutor must teach the actual unit content, not merely welcome the learner or read slides. A normal unit video should:
+1. Introduce the unit, its purpose and learning outcomes.
+2. Explain the key concepts in beginner-friendly language before progressing to specialist terminology.
+3. Refer visibly to the matching PDF pages, headings, figures and tables.
+4. Explain definitions, scientific principles, processes, examples and limitations.
+5. Demonstrate relevant apparatus, diagrams, calculations or safe simulated workflows where appropriate.
+6. Explain common misconceptions, safety, ethics and what the method cannot establish.
+7. Pause for guided questions or a worked example.
+8. Summarise the unit and identify what the learner should be able to explain or do.
+9. Direct the learner to the relevant quiz, assignment, discussion or practical.
+
+Tutor identity, qualifications and professional experience must be accurately represented and verified before publication. Do not fabricate a tutor, credentials, institutional affiliation, recorded lesson or video URL. Where a tutor video is not yet available, display “Tutor video coming soon” or an equivalent honest status and provide the PDF and any approved alternative learning support.
+
+### 17.3 PDF/video synchronisation and navigation
+
+Each video must be linked to a specific PDF version and have a section/page timestamp map. The learner should be able to:
+- Open the PDF and video from the same unit page.
+- View the PDF beside the video on wide screens, and switch between them on mobile.
+- Jump from a video chapter marker to the corresponding PDF page/section.
+- Jump from a PDF section to the relevant video timestamp.
+- See the current PDF edition and the video edition it is aligned with.
+- Download or read the PDF where permissions allow.
+- Use captions, transcript and playback speed controls.
+- Resume learning where supported, with a clear save/progress status.
+
+Do not imply that a video is synchronised to a PDF unless its page/section references have been checked against that exact edition. When a PDF is revised, flag linked videos for review; never silently pair a new PDF with a potentially outdated recording.
+
+### 17.4 Unit page layout
+
+The unit page should present, in this order:
+1. Unit title, course pathway, level, outcomes and estimated study time.
+2. “Read the unit PDF” with edition/version and document viewer.
+3. “Learn with your tutor” with the tutor video, tutor identity and lesson duration.
+4. Video chapter markers linked to PDF pages/sections.
+5. Transcript and captions.
+6. Key terms, figures, worked examples and references.
+7. “Check your understanding” quiz with explanations.
+8. Assignment, discussion or practical activity.
+9. Tutor Q&A and feedback route.
+10. Completion checklist and next-unit navigation.
+
+### 17.5 Video production and quality assurance
+
+For each recording maintain a production record: unit ID, PDF edition, script/lesson outline, tutor identity and credential checks, source references, media rights, recording date, captions/transcript, scientific review, accessibility review, edit/version, publication approval and review date. Subject-matter review must check scientific accuracy, terminology, safety, legal/ethical boundaries and consistency with the PDF. Captions and transcript must be checked against the final edited recording.
+
+Use CRIMIVEX Academy visual identity for educational overlays and retain the distinct CRIMIVEX Technology identity only for infrastructure/system attribution where appropriate. Videos should be mobile-friendly, compressed without making diagrams or labels unreadable, and offer low-bandwidth alternatives such as downloadable PDFs, transcripts and audio where feasible.
+
+### 17.6 Learner progress and tutor interaction
+
+Track, subject to transparent privacy controls, unit PDF access/completion, video progress, quiz attempts, assignment submission and tutor feedback. Do not treat a PDF download or video play as proof of understanding. Completion rules must be explicit and consistent. Provide a “Ask the tutor about this page/timestamp” action that carries the unit, PDF page/section and video timestamp into the question. Tutors should be able to answer in context and link answers to approved references.
+
+### 17.7 Release gate
+
+A unit is not marked fully taught or complete until its PDF is approved, the matching tutor video is published or an explicitly approved alternative is provided, the PDF/video mapping is verified, captions/transcript are checked, assessments work, references are present, mobile/accessibility checks pass and a learner journey test succeeds. Keep statuses honest: Planned, Scripted, Recorded, In review, Approved, Published, Needs update. Never display a placeholder as a published tutor video.
