@@ -174,3 +174,32 @@ CRIMIVEX Academy is an independent educational initiative. It is not an accredit
 ## 11. Review and maintenance
 
 Review this programme at least annually and whenever relevant Kenyan law, authority procedures, curriculum requirements, professional guidance or scientific standards change. Confirm application windows and submission requirements directly with the relevant authority before each application. This roadmap is an internal development standard, not legal advice or an approval decision.
+
+
+## 12. Verified KICD September 2026 call — operational requirements
+
+The official KICD September 2026 Complementary Print Curriculum Support Materials submission document was checked on 26 December 2026. It states:
+- Submissions are accepted from publishers legally incorporated and registered in Kenya; a foreign publisher must provide certified agency/representation authority through its local representative.
+- The supporting envelope includes a covering letter, evidence of registration/incorporation, proof of operational premises and a detailed profile of each submitted material. The detailed profile includes category, title, actual author/contributor/editor/producer names, publisher, publication year and page extent, among other specified information.
+- Each book title is submitted in six copies. Separate submissions are required for each education level when seeking evaluation at more than one level.
+- Materials must be finished products, relevant to curriculum needs and Kenyan education policy, and suitable for the chosen category. Evaluation is against the relevant category and curriculum criteria.
+- The call includes defined curriculum areas and material categories, including General Reference Materials and Materials on Contemporary & Emerging Issues. Inclusion of a category does not guarantee that a forensic science title fits it.
+- The appropriate non-refundable evaluation fee must accompany each material proposal.
+- The timetable states written confirmation of intended materials by 10 February 2027 and final submission by 12:00 p.m. on 6 April 2027.
+
+Primary source: KICD, *Complementary Print Curriculum Support Materials Submission, Evaluation and Approval Guidelines, 2026 Edition*, September 2026. Official access: https://kicd.ac.ke/our-services/material-evalution/ and the submission document linked there. Checked 26 December 2026.
+
+**Decision for CRIMIVEX:** Do not assume the proposed Introduction to Forensic Science textbook is eligible. First send KICD a written enquiry describing its exact target audience, educational purpose, proposed category and whether it is intended as a general reference resource or curriculum-support material. Ask for written confirmation of category eligibility and publisher requirements. Do not incur submission fees or print six copies before that clarification and publisher eligibility are established.
+
+## 13. TVETA institutional route — important premises and ODeL distinction
+
+TVETA's current institution application guidance describes a private institution route involving a Letter of No Objection, business registration, TVET MIS application, payment, inspection and a licensing decision. TVETA separately lists an application for accreditation as an Open Distance eLearning (ODeL) centre. The current published application guidance must be read with applicable regulations and any requirements communicated by TVETA; do not assume a wholly online delivery model removes institutional or programme obligations.
+
+The published 2015 TVET Regulations list premises-related evidence among institution registration requirements, including a public health report, ownership or lease evidence and premises/infrastructure information. These requirements make it especially important not to assume that a home-based or online-only model qualifies automatically. Obtain written guidance from TVETA on the correct classification and requirements before applying or describing the Academy as a TVET institution.
+
+Official sources:
+- TVETA institution application: https://tveta.go.ke/services/accreditation/institution-application
+- TVETA trainer application and requirements: https://tveta.go.ke/services/accreditation/trainer-application
+- TVET Regulations: https://www.tveta.go.ke/wp-content/uploads/2023/06/Technical_and_Vocational_Education_and_Training_Act_Regulations__2015.pdf
+
+Checked 26 December 2026. This is a planning note, not legal advice or an eligibility determination.
