@@ -33,7 +33,7 @@ export default async function handler(req: any, res: any) {
     if (req.method === "GET") {
       const applications = await sql.query(
         `SELECT a.application_id, a.course_id, c.title AS course_title, a.pathway,
-                a.status, a.payment_status, a.aid_award_type,
+                a.status, a.payment_status, a.aid_award_type, a.campaign_code,
                 a.approved_tuition_fee_kes, a.approved_certificate_fee_kes,
                 a.supporting_authority, a.supporting_letter_reference, a.applicant_statement,
                 a.accommodation_request, a.review_note, a.submitted_at, a.updated_at
@@ -56,6 +56,7 @@ export default async function handler(req: any, res: any) {
     const letterReference = typeof body.supportingLetterReference === "string" ? body.supportingLetterReference.trim() : "";
     const statement = typeof body.applicantStatement === "string" ? body.applicantStatement.trim() : "";
     const accommodation = typeof body.accommodationRequest === "string" ? body.accommodationRequest.trim() : "";
+    const campaignCode = typeof body.campaignCode === "string" ? body.campaignCode.trim().toUpperCase() : "";
 
     if (!courseId || courseId.length > 40 || !PATHWAYS.has(pathway) || body.applicantConsent !== true) {
       return res.status(400).json({ error: "Select a course and pathway and confirm the application declaration" });
@@ -65,6 +66,9 @@ export default async function handler(req: any, res: any) {
     }
     if (pathway !== "financial_aid" && (authority || letterReference)) {
       return res.status(400).json({ error: "Supporting-authority details are only required for financial-aid applications" });
+    }
+    if (campaignCode && (campaignCode !== "CRIMIDEC26" || pathway !== "financial_aid")) {
+      return res.status(400).json({ error: "The campaign code is valid only for a financial-aid application" });
     }
     if (statement.length > 3000 || accommodation.length > 1500 || letterReference.length > 160) {
       return res.status(400).json({ error: "One or more application fields exceed the permitted length" });
@@ -82,13 +86,13 @@ export default async function handler(req: any, res: any) {
     const rows = await sql.query(
       `INSERT INTO public.academy_admission_applications
         (user_id, course_id, pathway, payment_status, supporting_authority,
-         supporting_letter_reference, applicant_statement, accommodation_request)
+         supporting_letter_reference, applicant_statement, accommodation_request, campaign_code)
        VALUES ($1, $2, $3, $4, NULLIF($5, ''), NULLIF($6, ''),
-               NULLIF($7, ''), NULLIF($8, ''))
-       RETURNING application_id, course_id, pathway, status, payment_status, submitted_at`,
+               NULLIF($7, ''), NULLIF($8, ''), NULLIF($9, ''))
+       RETURNING application_id, course_id, pathway, status, payment_status, campaign_code, submitted_at`,
       [user.id, courseId, pathway, pathway === "standard" ? "unpaid" : "not_required",
        pathway === "financial_aid" ? authority : "", pathway === "financial_aid" ? letterReference : "",
-       statement, pathway === "disability_support" ? accommodation : ""]
+       statement, pathway === "disability_support" ? accommodation : "", campaignCode]
     );
     const application = rows[0];
     await sql.query(
