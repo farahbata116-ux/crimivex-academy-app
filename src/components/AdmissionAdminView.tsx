@@ -10,6 +10,7 @@ type Admission = {
   payment_status: string;
   aid_award_type?: string;
   campaign_code?: string | null;
+  campaign_award_slot?: number | null;
   approved_tuition_fee_kes?: number | null;
   approved_certificate_fee_kes?: number | null;
   supporting_authority?: string | null;
@@ -105,7 +106,7 @@ export const AdmissionAdminView: React.FC = () => {
                   </div>
                   <span className="text-xs text-slate-600">Payment: {app.payment_status.replaceAll("_", " ")}</span>
                 </div>
-                {app.campaign_code && <p className="text-xs font-bold text-[#D4AF37]">Campaign code: {app.campaign_code} · maximum 10 awards · approval and slot allocation are separate decisions.</p>}
+                {app.campaign_code && <p className="text-xs font-bold text-[#D4AF37]">Campaign code: {app.campaign_code} · {app.campaign_award_slot ? `Award place #${app.campaign_award_slot} allocated` : "No campaign place allocated"} · maximum 10 awards.</p>}
                 {app.supporting_authority && <p className="text-sm text-slate-700"><strong>Authority:</strong> {app.supporting_authority} · <strong>Letter reference:</strong> {app.supporting_letter_reference}</p>}
                 {app.applicant_statement && <p className="text-sm text-slate-700 whitespace-pre-wrap"><strong>Applicant statement:</strong> {app.applicant_statement}</p>}
                 {app.accommodation_request && <div className="border border-[#D4AF37] bg-[#FFD700]/10 p-3"><p className="text-xs font-bold text-slate-900">Confidential learning accommodation request</p><p className="text-sm text-slate-700 whitespace-pre-wrap">{app.accommodation_request}</p></div>}
@@ -145,7 +146,7 @@ export const AdmissionAdminView: React.FC = () => {
                         <p className="text-[11px] text-slate-600">The payable amounts are checked against the course fee schedule before approval.</p>
                       </div>
                     )}
-                    {app.pathway === "financial_aid" && app.campaign_code === "CRIMIDEC26" && (decisions[app.application_id] || "under_review") === "approved" && (
+                    {app.pathway === "financial_aid" && app.campaign_code === "CRIMIDEC26" && !app.campaign_award_slot && (decisions[app.application_id] || "under_review") === "approved" && (
                       <label className="flex items-start gap-2 border border-[#D4AF37] bg-[#FFD700]/10 p-3 text-xs text-slate-700">
                         <input type="checkbox" checked={campaignAwards[app.application_id] || false} onChange={e => setCampaignAwards(old => ({...old,[app.application_id]:e.target.checked}))} className="mt-0.5"/>
                         <span>Allocate a CRIMIDEC26 campaign place after approval (first ten awards only). The code itself does not grant a place.</span>
