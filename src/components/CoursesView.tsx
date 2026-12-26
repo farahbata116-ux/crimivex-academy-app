@@ -131,8 +131,24 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      
+    <div className="academy-learning space-y-6">
+      {!activeCourse && (
+        <section className="academy-learning-hero space-y-5">
+          <div className="academy-learning-hero-copy">
+            <div className="text-xs font-black uppercase tracking-[.18em] text-[#009EDB]">CRIMIVEX ACADEMY • DIGITAL LEARNING</div>
+            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mt-2">Learn through knowledge, practical work and research.</h1>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed mt-3 max-w-3xl">Explore structured criminology, criminal justice and forensic science courses. Each published lesson should connect clear learning outcomes with substantive study notes, practical activities, assessment and credible references.</p>
+            <div className="flex flex-wrap gap-2 mt-4"><span className="academy-meta-pill">Course catalogue</span><span className="academy-meta-pill">Structured modules</span><span className="academy-meta-pill">Knowledge checks</span><span className="academy-meta-pill">Research resources</span></div>
+          </div>
+          <div className="academy-pathways-grid">
+            <article className="academy-pathway-card"><span className="academy-pathway-number">01 • PATHWAY</span><h2>Foundational learning</h2><p>Course outcomes, modules, units, detailed lessons, key definitions, diagrams, reading materials and knowledge checks.</p><span className="academy-pathway-link">STUDY THE FOUNDATIONS</span></article>
+            <article className="academy-pathway-card academy-pathway-practical"><span className="academy-pathway-number">02 • PATHWAY</span><h2>Practical forensic training</h2><p>Fictional case studies, virtual laboratory exercises, demonstrations, evidence documentation and practical assessment rubrics.</p><span className="academy-pathway-link">APPLY YOUR KNOWLEDGE</span></article>
+            <article className="academy-pathway-card academy-pathway-research"><span className="academy-pathway-number">03 • PATHWAY</span><h2>Professional &amp; research development</h2><p>Critical analysis, research methods, academic writing, assignments, feedback and final assessment.</p><span className="academy-pathway-link">DEVELOP RESEARCH SKILLS</span></article>
+          </div>
+          <div className="academy-learning-note"><strong>Learning integrity:</strong> Video and downloadable resources are shown only when real assets are available. Practical case files and laboratory activities are fictional educational simulations.</div>
+        </section>
+      )}
+
       {/* If Course Syllabus & Interactive Reader View is active */}
       {activeCourse ? (
         <div className="bg-zinc-900 border border-white/10 rounded-none overflow-hidden shadow-2xl">
