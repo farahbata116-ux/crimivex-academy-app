@@ -26,7 +26,8 @@ import {
   Moon,
   Smartphone,
   Monitor,
-  HelpCircle
+  HelpCircle,
+  BookA
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -64,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'success-news', label: 'Success & News', icon: <Newspaper className="w-4 h-4" /> },
     { id: 'verify-cert', label: 'Verify Certificate', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'faq', label: 'Frequently Asked Questions', icon: <HelpCircle className="w-4 h-4" /> },
+    { id: 'dictionary', label: 'Dictionary & Glossary', icon: <BookA className="w-4 h-4" /> },
     { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4" /> },
     { id: 'account-access', label: 'Account Access', icon: <UserCog className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
