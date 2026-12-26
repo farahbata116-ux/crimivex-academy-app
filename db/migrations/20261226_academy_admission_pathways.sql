@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS public.academy_admission_applications (
     CHECK (payment_status IN ('not_required','unpaid','pending_verification','verified','refunded')),
   aid_award_type text NOT NULL DEFAULT 'none'
     CHECK (aid_award_type IN ('none','full','partial')),
+  campaign_code text CHECK (campaign_code IS NULL OR campaign_code = 'CRIMIDEC26'),
   approved_tuition_fee_kes integer CHECK (approved_tuition_fee_kes IS NULL OR approved_tuition_fee_kes >= 0),
   approved_certificate_fee_kes integer CHECK (approved_certificate_fee_kes IS NULL OR approved_certificate_fee_kes >= 0),
   supporting_authority text,
@@ -70,3 +71,15 @@ DROP TRIGGER IF EXISTS academy_admission_audit_no_mutation ON public.academy_adm
 CREATE TRIGGER academy_admission_audit_no_mutation
 BEFORE UPDATE OR DELETE ON public.academy_admission_audit
 FOR EACH ROW EXECUTE FUNCTION public.crimivex_reject_admission_audit_mutation();
+
+-- CRIMIDEC26 campaign award cap is enforced independently of application submission.
+CREATE TABLE IF NOT EXISTS public.academy_campaign_awards (
+  campaign_code text NOT NULL CHECK (campaign_code = 'CRIMIDEC26'),
+  slot_number integer NOT NULL CHECK (slot_number BETWEEN 1 AND 10),
+  application_id uuid NOT NULL UNIQUE REFERENCES public.academy_admission_applications(application_id) ON DELETE RESTRICT,
+  awarded_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  awarded_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (campaign_code, slot_number)
+);
+CREATE INDEX IF NOT EXISTS academy_campaign_awards_app_idx
+  ON public.academy_campaign_awards(application_id);
