@@ -49,6 +49,28 @@ export default async function handler(req: any, res: any) {
       return res.status(403).json({ error: "An active Academy profile is required" });
     }
 
+    if (req.method === "GET" && req.query?.queue === "1") {
+      if (!["instructor", "examiner", "administrator"].includes(profile.role)) {
+        return res.status(403).json({ error: "Academic staff access is required" });
+      }
+      const queue = await sql.query(
+        `SELECT s.submission_id, s.submission_text, s.status, s.max_score, s.submitted_at,
+                a.title AS assessment_title, a.assessment_type, c.title AS course_title,
+                p.display_name AS student_name, u.email
+         FROM public.course_assessment_submissions s
+         JOIN public.student_enrollments e ON e.enrollment_id = s.enrollment_id
+         JOIN public.academy_profiles p ON p.user_id = e.user_id
+         JOIN neon_auth."user" u ON u.id = e.user_id
+         JOIN public.course_assessments a ON a.assessment_id = s.assessment_id
+         JOIN public.course_modules m ON m.module_id = COALESCE(a.module_id, (SELECT module_id FROM public.course_lessons WHERE lesson_id = a.lesson_id))
+         JOIN public.course_units cu ON cu.unit_id = m.unit_id
+         JOIN public.course_catalog c ON c.course_id = cu.course_id
+         WHERE s.status IN ('submitted','under_review')
+         ORDER BY s.submitted_at ASC LIMIT 200`
+      );
+      return res.status(200).json({ queue });
+    }
+
     if (req.method === "GET") {
       const attempts = await sql.query(
         `SELECT aa.attempt_id, aa.assessment_id, ca.title, ca.assessment_type,
