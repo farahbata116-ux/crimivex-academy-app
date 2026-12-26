@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, BrainCircuit, FlaskConical, GraduationCap, MessageCircle, Microscope, Search, Send, ShieldAlert, Sparkles, SquarePen, ClipboardList, RotateCcw } from 'lucide-react';
 import { CrimivexAIView } from './CrimivexAIView';
 
@@ -15,9 +15,12 @@ const modes: { id: Mode; label: string; description: string; icon: React.ReactNo
   { id: 'simulations', label: 'Simulation tools', description: 'Open the existing fictional case and interview training tools.', icon: <Microscope className="w-4 h-4" />, prompt: 'Open simulation tools' },
 ];
 
-export const VeritasAIWorkspace: React.FC<{ initialInterrogationTarget?: any }> = ({ initialInterrogationTarget }) => {
+type VeritasInitialContext = { courseId: string; courseTitle: string; lessonId: string; lessonTitle: string; moduleTitle?: string; lessonContent?: string; keyConcepts?: string[] } | null;
+
+export const VeritasAIWorkspace: React.FC<{ initialInterrogationTarget?: any; initialContext?: VeritasInitialContext }> = ({ initialInterrogationTarget, initialContext }) => {
   const [mode, setMode] = useState<Mode>('explain');
   const [topic, setTopic] = useState('Introduction to Forensic Science');
+  const [pathway, setPathway] = useState('Foundational Learning');
   const [course, setCourse] = useState('');
   const [unit, setUnit] = useState('');
   const [level, setLevel] = useState('Beginner');
@@ -26,6 +29,29 @@ export const VeritasAIWorkspace: React.FC<{ initialInterrogationTarget?: any }> 
   const [messages, setMessages] = useState<Message[]>([]);
   const [busy, setBusy] = useState(false);
   const active = useMemo(() => modes.find(item => item.id === mode)!, [mode]);
+
+  useEffect(() => {
+    if (!initialContext) return;
+    setMode('lesson');
+    setTopic(initialContext.courseTitle);
+    setCourse(initialContext.courseTitle);
+    setUnit([initialContext.moduleTitle, initialContext.lessonTitle].filter(Boolean).join(' — '));
+    setContext([initialContext.lessonContent || '', initialContext.keyConcepts?.length ? 'Key concepts: ' + initialContext.keyConcepts.join(', ') : ''].filter(Boolean).join('\n\n'));
+    setMessages([]);
+    let active = true;
+    const params = new URLSearchParams({ courseId: initialContext.courseId, lessonId: initialContext.lessonId });
+    fetch('/api/academy/unit-resources?' + params.toString(), { cache: 'no-store' })
+      .then(async response => response.ok ? response.json() : null)
+      .then(data => {
+        const resource = data?.resource;
+        if (!active || !resource) return;
+        const transcript = typeof resource.transcript === 'string' ? resource.transcript.slice(0, 5000) : '';
+        const mediaNotes = [resource.video_title ? 'Published tutor video: ' + resource.video_title : '', resource.pdf_version ? 'Published PDF edition: ' + resource.pdf_version : ''].filter(Boolean).join('\n');
+        if (transcript || mediaNotes) setContext(current => [current, mediaNotes, transcript ? 'Published tutor transcript extract:\n' + transcript : ''].filter(Boolean).join('\n\n').slice(0, 5000));
+      })
+      .catch(() => { /* The lesson's authored notes remain available if media resources cannot be loaded. */ });
+    return () => { active = false; };
+  }, [initialContext]);
 
   const submit = async () => {
     const text = question.trim();
@@ -39,7 +65,7 @@ export const VeritasAIWorkspace: React.FC<{ initialInterrogationTarget?: any }> 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mode, topic, course, unit, level, learningContext: context,
+          mode, pathway, topic, course, unit, level, learningContext: context,
           question: text,
           history: messages.slice(-8).map(message => ({ role: message.role, content: message.content })),
         }),
@@ -87,6 +113,8 @@ export const VeritasAIWorkspace: React.FC<{ initialInterrogationTarget?: any }> 
         <div className="border border-slate-200 bg-white p-5">
           <h2 className="flex items-center gap-2 text-sm font-black text-slate-900"><GraduationCap className="h-4 w-4 text-[#009EDB]" /> LEARNING CONTEXT</h2>
           <p className="mt-1 text-xs leading-5 text-slate-500">Add the course and unit so the response can be framed around the material you are studying.</p>
+          <label className="mt-4 block text-xs font-bold text-slate-700">Academy pathway</label>
+          <select value={pathway} onChange={event => setPathway(event.target.value)} className="mt-1 w-full border border-slate-300 bg-white p-3 text-sm text-slate-900"><option>Foundational Learning</option><option>Practical Forensic Training</option><option>Professional &amp; Research Development</option></select>
           <label className="mt-4 block text-xs font-bold text-slate-700">Topic / discipline</label>
           <input value={topic} onChange={event => setTopic(event.target.value)} maxLength={140} className="mt-1 w-full border border-slate-300 p-3 text-sm text-slate-900" />
           <label className="mt-3 block text-xs font-bold text-slate-700">Course (optional)</label>
