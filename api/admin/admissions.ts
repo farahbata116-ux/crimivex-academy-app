@@ -32,7 +32,8 @@ export default async function handler(req: any, res: any) {
       const applications = await sql.query(
         `SELECT a.application_id, a.user_id, p.display_name, u.email,
                 a.course_id, c.title AS course_title, a.pathway, a.status,
-                a.payment_status, a.supporting_authority, a.supporting_letter_reference,
+                a.payment_status, a.aid_award_type, a.approved_tuition_fee_kes,
+                a.approved_certificate_fee_kes, a.supporting_authority, a.supporting_letter_reference,
                 a.applicant_statement, a.accommodation_request, a.review_note,
                 a.submitted_at, a.updated_at, a.reviewed_at
          FROM public.academy_admission_applications a
@@ -50,6 +51,7 @@ export default async function handler(req: any, res: any) {
     const note = typeof body.note === "string" ? body.note.trim() : "";
     const verifyPayment = body.verifyPayment === true;
     const receiptReference = typeof body.receiptReference === "string" ? body.receiptReference.trim() : "";
+    const requestedAwardType = typeof body.aidAwardType === "string" ? body.aidAwardType.trim() : "";
     if (!id || !STATUSES.has(nextStatus) || note.length > 2000) {
       return res.status(400).json({ error: "Provide an application, valid review decision and a note of no more than 2,000 characters" });
     }
@@ -58,7 +60,8 @@ export default async function handler(req: any, res: any) {
     }
 
     const currentRows = await sql.query(
-      `SELECT application_id, user_id, course_id, pathway, status, payment_status
+`SELECT application_id, user_id, course_id, pathway, status, payment_status,
+              aid_award_type, approved_tuition_fee_kes, approved_certificate_fee_kes
        FROM public.academy_admission_applications
        WHERE application_id = $1 LIMIT 1`,
       [id]
@@ -71,6 +74,47 @@ export default async function handler(req: any, res: any) {
     if (nextStatus === "approved" && current.pathway === "standard" &&
         current.payment_status !== "verified" && !verifyPayment) {
       return res.status(409).json({ error: "Standard admission cannot be approved until payment is verified against a receipt" });
+    }
+
+    let approvedTuitionFee = current.approved_tuition_fee_kes;
+    let approvedCertificateFee = current.approved_certificate_fee_kes;
+    let awardType = current.aid_award_type || "none";
+    if (nextStatus === "approved") {
+      const feeRows = await sql.query(
+        "SELECT tuition_fee_kes, certificate_fee_kes FROM public.course_catalog WHERE course_id = $1 LIMIT 1",
+        [current.course_id]
+      );
+      if (!feeRows[0]) return res.status(404).json({ error: "Course fee schedule was not found" });
+      const baseTuition = Number(feeRows[0].tuition_fee_kes);
+      const baseCertificate = Number(feeRows[0].certificate_fee_kes);
+      if (current.pathway === "standard") {
+        awardType = "none";
+        approvedTuitionFee = baseTuition;
+        approvedCertificateFee = baseCertificate;
+      } else if (current.pathway === "disability_support") {
+        awardType = "full";
+        approvedTuitionFee = 0;
+        approvedCertificateFee = 0;
+      } else {
+        if (!["full", "partial"].includes(requestedAwardType)) {
+          return res.status(400).json({ error: "Select full or partial financial-aid support before approving this application" });
+        }
+        awardType = requestedAwardType;
+        if (awardType === "full") {
+          approvedTuitionFee = 0;
+          approvedCertificateFee = 0;
+        } else {
+          const tuition = Number(body.approvedTuitionFeeKes);
+          const certificate = Number(body.approvedCertificateFeeKes);
+          if (!Number.isInteger(tuition) || !Number.isInteger(certificate) ||
+              tuition < 0 || tuition > baseTuition || certificate < 0 || certificate > baseCertificate ||
+              (tuition === baseTuition && certificate === baseCertificate)) {
+            return res.status(400).json({ error: "Partial aid must specify valid reduced tuition and certificate fees within the published course fees" });
+          }
+          approvedTuitionFee = tuition;
+          approvedCertificateFee = certificate;
+        }
+      }
     }
 
     if (verifyPayment) {
@@ -92,30 +136,30 @@ export default async function handler(req: any, res: any) {
     const updatedRows = await sql.query(
       `UPDATE public.academy_admission_applications
        SET status = $2, review_note = NULLIF($3, ''), reviewed_by = $4,
+           aid_award_type = $5, approved_tuition_fee_kes = $6,
+           approved_certificate_fee_kes = $7,
            reviewed_at = now(), updated_at = now()
        WHERE application_id = $1
-       RETURNING application_id, user_id, course_id, pathway, status, payment_status, reviewed_at`,
-      [id, nextStatus, note, actor.user_id]
+       RETURNING application_id, user_id, course_id, pathway, status, payment_status,
+                 aid_award_type, approved_tuition_fee_kes, approved_certificate_fee_kes, reviewed_at`,
+      [id, nextStatus, note, actor.user_id, awardType, approvedTuitionFee, approvedCertificateFee]
     );
     const updated = updatedRows[0];
 
     if (nextStatus === "approved") {
       const enrollmentType = current.pathway === "financial_aid" ? "financial_aid"
         : current.pathway === "disability_support" ? "sponsored" : "standard";
-      const isFunded = current.pathway !== "standard";
       await sql.query(
         `INSERT INTO public.student_enrollments
           (user_id, course_id, enrollment_status, enrollment_type, tuition_fee_kes, certificate_fee_kes)
-         SELECT $1, c.course_id, 'active', $3,
-                CASE WHEN $4 THEN 0 ELSE c.tuition_fee_kes END,
-                CASE WHEN $4 THEN 0 ELSE c.certificate_fee_kes END
-         FROM public.course_catalog c WHERE c.course_id = $2
+         VALUES ($1, $2, 'active', $3, $4, $5)
          ON CONFLICT (user_id, course_id) DO UPDATE
            SET enrollment_status = 'active',
                enrollment_type = EXCLUDED.enrollment_type,
                tuition_fee_kes = EXCLUDED.tuition_fee_kes,
-               certificate_fee_kes = EXCLUDED.certificate_fee_kes`,
-        [current.user_id, current.course_id, enrollmentType, isFunded]
+               certificate_fee_kes = EXCLUDED.certificate_fee_kes
+         WHERE public.student_enrollments.enrollment_status <> 'completed'`,
+        [current.user_id, current.course_id, enrollmentType, approvedTuitionFee, approvedCertificateFee]
       );
     }
 
