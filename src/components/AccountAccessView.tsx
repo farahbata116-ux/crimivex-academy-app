@@ -203,7 +203,7 @@ const AdmissionApplicationsPanel: React.FC = () => {
           </select>
         </label>
         <label className="block text-sm font-semibold text-slate-700">Registration pathway
-          <select value={pathway} onChange={e => setPathway(e.target.value as AdmissionApplication["pathway"])} className="mt-1 w-full border border-slate-300 bg-white p-3 text-slate-900">
+          <select value={pathway} onChange={e => { setPathway(e.target.value as AdmissionApplication["pathway"]); setAuthority(""); setLetterReference(""); setAccommodation(""); }} className="mt-1 w-full border border-slate-300 bg-white p-3 text-slate-900">
             <option value="standard">Standard registration — paid</option>
             <option value="financial_aid">Financial aid / sponsorship — review required</option>
             <option value="disability_support">Disability support — confidential review</option>
