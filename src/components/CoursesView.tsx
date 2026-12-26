@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LessonMarkdown } from './LessonMarkdown';
+import { TutorUnitResources } from './TutorUnitResources';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -330,46 +331,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       {activeLesson.readTime && <span className="rounded border border-slate-200 px-2 py-1">Reading: {activeLesson.readTime}</span>}
                     </div>
                   </section>
-                  {/* Text & PDF Learning System Container (No Video) */}
-                  <div className="bg-[#111111] border border-white/10 p-6 space-y-6 shadow-2xl">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-[#009EDB]/10 border border-[#009EDB] text-[#009EDB] flex items-center justify-center font-bold">
-                          <BookOpen className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <span className="text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-widest block">
-                            TEXT-BASED DIGITAL COURSE READER & PDF MATERIALS
-                          </span>
-                          <h3 className="text-base font-black text-white uppercase tracking-wide">
-                            DIGITAL LESSON NOTES & INTERACTIVE READING MODULE
-                          </h3>
-                        </div>
-                      </div>
-
-                      {/* PDF Download Handout Button */}
-                      <div className="bg-zinc-900 border border-amber-500/40 text-amber-200 text-xs font-mono font-bold uppercase px-4 py-2 flex items-center space-x-2" role="status" aria-live="polite">
-                        <FileText className="w-4 h-4 text-amber-400" />
-                        <span>Illustrated textbook PDF — publication pending</span>
-                      </div>
-                    </div>
-
-                    {/* PDF Document Preview Box */}
-                    <div className="bg-zinc-950 border border-white/10 p-4 flex items-center justify-between font-mono text-xs">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-[#009EDB]/10 border border-[#009EDB] text-[#009EDB] flex items-center justify-center font-black">
-                          PDF
-                        </div>
-                        <div>
-                          <span className="text-white font-bold block">{activeLesson.title} — study notes preview</span>
-                          <span className="text-zinc-500 text-[10px] uppercase">Current format: on-screen text notes. A finished illustrated PDF is not available yet.</span>
-                        </div>
-                      </div>
-                      <span className="text-amber-300 font-bold text-[10px] uppercase bg-amber-950/40 border border-amber-600/30 px-2 py-1">
-                        TEXT NOTES — NOT A PUBLISHED PDF
-                      </span>
-                    </div>
-                  </div>
+                  <TutorUnitResources lesson={activeLesson} courseTitle={activeCourse.title} />
 
                   {/* Key Concepts Tags */}
                   {activeLesson.keyConcepts && (
