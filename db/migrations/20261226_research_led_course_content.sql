@@ -1,4 +1,24 @@
 -- CRIMIVEX Academy research-led course authoring and media catalogue.
+-- Add the remaining seven course catalogue entries as drafts. They remain unavailable for enrolment
+-- until substantive lessons, assessments and references have completed editorial review.
+INSERT INTO public.course_catalog (course_id, title, course_status, metadata)
+VALUES
+  ('CRIM-203', 'Criminal Law, Evidence and Courtroom Practice', 'draft',
+   jsonb_build_object('category','Criminal Law & Legal Ethics','level','Intermediate Field','contentStatus','planned')),
+  ('CSI-202', 'Forensic Photography and Scene Documentation', 'draft',
+   jsonb_build_object('category','Crime Scene Investigation (CSI)','level','Intermediate Field','contentStatus','planned')),
+  ('FOR-402', 'Forensic Biology, DNA and Serology', 'draft',
+   jsonb_build_object('category','Forensic Science','level','Senior Specialist','contentStatus','planned')),
+  ('FOR-403', 'Forensic Chemistry and Toxicology', 'draft',
+   jsonb_build_object('category','Forensic Science','level','Senior Specialist','contentStatus','planned')),
+  ('PSY-301', 'Criminal Psychology and Behavioural Analysis', 'draft',
+   jsonb_build_object('category','Criminal Psychology & Profiling','level','Intermediate Field','contentStatus','planned')),
+  ('OSINT-401', 'Open-Source Intelligence and Digital Investigations', 'draft',
+   jsonb_build_object('category','Cyber Forensics & OSINT','level','Senior Specialist','contentStatus','planned')),
+  ('FIN-401', 'Financial Crime, Fraud and Anti-Money Laundering', 'draft',
+   jsonb_build_object('category','Criminal Investigation','level','Senior Specialist','contentStatus','planned'))
+ON CONFLICT (course_id) DO NOTHING;
+
 -- This migration creates additive content tables; it does not publish or fabricate course material.
 CREATE TABLE IF NOT EXISTS public.course_units (
   unit_id text PRIMARY KEY,
