@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { getAcademyAuthUser } from "../../../_lib/auth";
+import { getAcademyAuthUser } from "../../_lib/auth";
 import { createCipheriv,createDecipheriv,randomBytes,createHash } from "node:crypto";
 const getKey=()=>{const raw=process.env.CRIMIVEX_VAULT_KEY||"";const key=Buffer.from(raw,"base64");return key.length===32?key:null;};
 const s=(v:unknown,n:number)=>typeof v==="string"?v.trim().slice(0,n):"";
