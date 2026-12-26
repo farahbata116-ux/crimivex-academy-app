@@ -34,6 +34,7 @@ interface CoursesViewProps {
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
   setActiveTab: (tab: any) => void;
+  onOpenVeritasContext: (context: { courseId: string; courseTitle: string; lessonId: string; lessonTitle: string; moduleTitle?: string; lessonContent?: string; keyConcepts?: string[] }) => void;
 }
 
 export const CoursesView: React.FC<CoursesViewProps> = ({
@@ -45,7 +46,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   onEnrollClick,
   onFinancialAidClick,
   onOpenRegistration,
-  setActiveTab
+  setActiveTab,
+  onOpenVeritasContext
 }) => {
   const [viewMode, setViewMode] = useState<'all' | 'enrolled' | 'free_aid'>('all');
   const [selectedCategory, setSelectedCategory] = useState<CourseTrackCategory>('All Tracks');
@@ -450,11 +452,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       </div>
                       <div>
                         <h4 className="text-xs font-black text-white uppercase tracking-wider">HAVE QUESTIONS ABOUT THIS LESSON?</h4>
-                        <p className="text-[11px] text-zinc-400 font-mono uppercase">CONSULT CRIMIVEX AI FOUNDER & INSTRUCTOR FARAH ABDI HASSAN FOR ADVICE.</p>
+                        <p className="text-[11px] text-zinc-400 font-mono uppercase">ASK VERITAS AI TO EXPLAIN THIS UNIT AND ITS PUBLISHED TUTOR RESOURCES.</p>
                       </div>
                     </div>
                     <button
-                      onClick={() => setActiveTab('crimivex-ai')}
+                      onClick={() => onOpenVeritasContext({ courseId: activeCourse.id, courseTitle: activeCourse.title, lessonId: activeLesson.id, lessonTitle: activeLesson.title, moduleTitle: activeModule?.title, lessonContent: activeLesson.contentMarkdown || activeLesson.description, keyConcepts: activeLesson.keyConcepts || [] })}
                       className="px-4 py-2 bg-zinc-900 border border-white/20 hover:border-[#009EDB] text-white text-xs font-black uppercase tracking-widest transition"
                     >
                       OPEN AI ASSISTANT
