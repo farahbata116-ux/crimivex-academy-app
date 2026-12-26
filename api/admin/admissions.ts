@@ -1,0 +1,133 @@
+import { neon } from "@neondatabase/serverless";
+import { session } from "../_lib/admin";
+
+const STATUSES = new Set(["under_review", "more_information_required", "approved", "declined", "waitlisted"]);
+
+export default async function handler(req: any, res: any) {
+  res.setHeader("Cache-Control", "no-store, private");
+  if (req.method !== "GET" && req.method !== "PATCH") {
+    res.setHeader("Allow", "GET, PATCH");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+  const admin = session(req.headers?.cookie);
+  if (!admin) return res.status(401).json({ error: "Administrator sign-in required" });
+  if (!process.env.DATABASE_URL) return res.status(503).json({ error: "Database unavailable" });
+
+  try {
+    const sql = neon(process.env.DATABASE_URL);
+    const actors = await sql.query(
+      `SELECT p.user_id, p.role
+       FROM public.academy_profiles p
+       JOIN neon_auth."user" u ON u.id = p.user_id
+       WHERE lower(u.email) = lower($1) AND p.account_status = 'active'
+       LIMIT 1`,
+      [admin.email]
+    );
+    const actor = actors[0];
+    if (!actor || actor.role !== "administrator") {
+      return res.status(403).json({ error: "An active Academy administrator profile is required" });
+    }
+
+    if (req.method === "GET") {
+      const applications = await sql.query(
+        `SELECT a.application_id, a.user_id, p.display_name, u.email,
+                a.course_id, c.title AS course_title, a.pathway, a.status,
+                a.payment_status, a.supporting_authority, a.supporting_letter_reference,
+                a.applicant_statement, a.accommodation_request, a.review_note,
+                a.submitted_at, a.updated_at, a.reviewed_at
+         FROM public.academy_admission_applications a
+         JOIN public.academy_profiles p ON p.user_id = a.user_id
+         JOIN neon_auth."user" u ON u.id = a.user_id
+         JOIN public.course_catalog c ON c.course_id = a.course_id
+         ORDER BY a.submitted_at DESC LIMIT 500`
+      );
+      return res.status(200).json({ applications });
+    }
+
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const id = typeof body.applicationId === "string" ? body.applicationId.trim() : "";
+    const nextStatus = typeof body.status === "string" ? body.status.trim() : "";
+    const note = typeof body.note === "string" ? body.note.trim() : "";
+    const verifyPayment = body.verifyPayment === true;
+    const receiptReference = typeof body.receiptReference === "string" ? body.receiptReference.trim() : "";
+    if (!id || !STATUSES.has(nextStatus) || note.length > 2000) {
+      return res.status(400).json({ error: "Provide an application, valid review decision and a note of no more than 2,000 characters" });
+    }
+    if (verifyPayment && (receiptReference.length < 4 || receiptReference.length > 160)) {
+      return res.status(400).json({ error: "A valid receipt reference is required to verify payment" });
+    }
+
+    const currentRows = await sql.query(
+      `SELECT application_id, user_id, course_id, pathway, status, payment_status
+       FROM public.academy_admission_applications
+       WHERE application_id = $1 LIMIT 1`,
+      [id]
+    );
+    const current = currentRows[0];
+    if (!current) return res.status(404).json({ error: "Application not found" });
+    if (["approved", "declined", "withdrawn"].includes(current.status)) {
+      return res.status(409).json({ error: "This application has a final decision and cannot be changed here" });
+    }
+    if (nextStatus === "approved" && current.pathway === "standard" &&
+        current.payment_status !== "verified" && !verifyPayment) {
+      return res.status(409).json({ error: "Standard admission cannot be approved until payment is verified against a receipt" });
+    }
+
+    if (verifyPayment) {
+      if (current.pathway !== "standard") {
+        return res.status(400).json({ error: "Payment verification applies only to standard admission" });
+      }
+      await sql.query(
+        "UPDATE public.academy_admission_applications SET payment_status = 'verified', updated_at = now() WHERE application_id = $1",
+        [id]
+      );
+      await sql.query(
+        `INSERT INTO public.academy_admission_audit
+          (application_id, actor_user_id, actor_type, action, note)
+         VALUES ($1, $2, 'administrator', 'payment_verified', $3)`,
+        [id, actor.user_id, "Receipt reference: " + receiptReference]
+      );
+    }
+
+    const updatedRows = await sql.query(
+      `UPDATE public.academy_admission_applications
+       SET status = $2, review_note = NULLIF($3, ''), reviewed_by = $4,
+           reviewed_at = now(), updated_at = now()
+       WHERE application_id = $1
+       RETURNING application_id, user_id, course_id, pathway, status, payment_status, reviewed_at`,
+      [id, nextStatus, note, actor.user_id]
+    );
+    const updated = updatedRows[0];
+
+    if (nextStatus === "approved") {
+      const enrollmentType = current.pathway === "financial_aid" ? "financial_aid"
+        : current.pathway === "disability_support" ? "sponsored" : "standard";
+      const isFunded = current.pathway !== "standard";
+      await sql.query(
+        `INSERT INTO public.student_enrollments
+          (user_id, course_id, enrollment_status, enrollment_type, tuition_fee_kes, certificate_fee_kes)
+         SELECT $1, c.course_id, 'active', $3,
+                CASE WHEN $4 THEN 0 ELSE c.tuition_fee_kes END,
+                CASE WHEN $4 THEN 0 ELSE c.certificate_fee_kes END
+         FROM public.course_catalog c WHERE c.course_id = $2
+         ON CONFLICT (user_id, course_id) DO UPDATE
+           SET enrollment_status = 'active',
+               enrollment_type = EXCLUDED.enrollment_type,
+               tuition_fee_kes = EXCLUDED.tuition_fee_kes,
+               certificate_fee_kes = EXCLUDED.certificate_fee_kes`,
+        [current.user_id, current.course_id, enrollmentType, isFunded]
+      );
+    }
+
+    await sql.query(
+      `INSERT INTO public.academy_admission_audit
+        (application_id, actor_user_id, actor_type, action, previous_status, new_status, note)
+       VALUES ($1, $2, 'administrator', 'review_decision', $3, $4, NULLIF($5, ''))`,
+      [id, actor.user_id, current.status, nextStatus, note]
+    );
+    return res.status(200).json({ application: updated, enrollmentActivated: nextStatus === "approved" });
+  } catch (error) {
+    console.error("Academy admission review failed:", error);
+    return res.status(503).json({ error: "Admission review service is temporarily unavailable" });
+  }
+}
