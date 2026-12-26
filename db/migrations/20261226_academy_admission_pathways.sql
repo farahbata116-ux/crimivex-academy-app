@@ -76,10 +76,29 @@ FOR EACH ROW EXECUTE FUNCTION public.crimivex_reject_admission_audit_mutation();
 CREATE TABLE IF NOT EXISTS public.academy_campaign_awards (
   campaign_code text NOT NULL CHECK (campaign_code = 'CRIMIDEC26'),
   slot_number integer NOT NULL CHECK (slot_number BETWEEN 1 AND 10),
-  application_id uuid NOT NULL UNIQUE REFERENCES public.academy_admission_applications(application_id) ON DELETE RESTRICT,
+  application_id uuid UNIQUE REFERENCES public.academy_admission_applications(application_id) ON DELETE RESTRICT,
+  legacy_application_id uuid UNIQUE,
   awarded_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
   awarded_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (campaign_code, slot_number)
+  PRIMARY KEY (campaign_code, slot_number),
+  CHECK ((application_id IS NOT NULL) <> (legacy_application_id IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS academy_campaign_awards_app_idx
   ON public.academy_campaign_awards(application_id);
+CREATE INDEX IF NOT EXISTS academy_campaign_awards_legacy_app_idx
+  ON public.academy_campaign_awards(legacy_application_id);
+
+-- Carry forward any existing CRIMIDEC26 awards so the ten-place cap is shared
+-- between the legacy sponsorship review and the new account-linked admissions flow.
+DO $
+BEGIN
+  IF to_regclass('public.sponsorship_awards') IS NOT NULL THEN
+    INSERT INTO public.academy_campaign_awards
+      (campaign_code, slot_number, legacy_application_id, awarded_at)
+    SELECT 'CRIMIDEC26', sa.slot_number, sa.application_id, sa.awarded_at
+    FROM public.sponsorship_awards sa
+    WHERE sa.campaign_code = 'CRIMIDEC26'
+    ON CONFLICT (campaign_code, slot_number) DO NOTHING;
+  END IF;
+END;
+$;
