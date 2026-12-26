@@ -16,12 +16,12 @@ export default async function handler(req:any,res:any){
   let profile:any=null;
   if(actor){const p=await sql.query("SELECT role,account_status,display_name FROM public.academy_profiles WHERE user_id=$1 LIMIT 1",[actor.id]);profile=p[0]||null;}
   if(req.method==="POST"){
-   const b=req.body||{},name=clean(b.fullName||actor?.name||profile?.display_name,120),contact=email(b.email||actor?.email),category=clean(b.category,40),subject=clean(b.subject,180),description=clean(b.description,5000);
+   const b=req.body||{},activeActor=actor&&profile?.account_status==="active"?actor:null,name=clean(b.fullName||activeActor?.name||profile?.display_name,120),contact=email(b.email||activeActor?.email),category=clean(b.category,40),subject=clean(b.subject,180),description=clean(b.description,5000);
    if(name.length<2||!contact||!CATEGORIES.includes(category)||subject.length<4||description.length<15)return res.status(400).json({error:"Enter your name, valid email, issue category, subject and at least 15 characters describing the problem."});
-   if(actor&&(!profile||profile.account_status!=="active"))return res.status(403).json({error:"Your Academy account is not active. Use the public registration support form or contact the Academy."});
    const ticketRef=ref(),accessToken=randomBytes(24).toString("base64url"),hash=createHash("sha256").update(accessToken).digest("hex");
-   const rows=await sql.query("INSERT INTO public.academy_support_tickets(ticket_reference,user_id,contact_name,contact_email,category,subject,description,access_token_hash,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'open') RETURNING id,ticket_reference,category,subject,status,created_at",[ticketRef,actor?.id||null,name,contact,category,subject,description,hash]);
-   await sql.query("INSERT INTO public.academy_support_messages(ticket_id,sender_user_id,sender_role,message) VALUES($1,$2,$3,$4)",[rows[0].id,actor?.id||null,actor?(profile.role||"student"):"applicant",description]);
+   const rows=await sql.query("INSERT INTO public.academy_support_tickets(ticket_reference,user_id,contact_name,contact_email,category,subject,description,access_token_hash,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'open') RETURNING id,ticket_reference,category,subject,status,created_at",[ticketRef,activeActor?.id||null,name,contact,category,subject,description,hash]);
+   const senderRole=!activeActor?"applicant":(["administrator","instructor"].includes(profile.role)?profile.role:"student");
+   await sql.query("INSERT INTO public.academy_support_messages(ticket_id,sender_user_id,sender_role,message) VALUES($1,$2,$3,$4)",[rows[0].id,activeActor?.id||null,senderRole,description]);
    return res.status(201).json({ticket:rows[0],accessCode:accessToken,notice:"Save your ticket reference and access code. They are needed to look up this request if you are not signed in."});
   }
   if(req.method==="GET"){
