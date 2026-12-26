@@ -32,7 +32,7 @@ export default async function handler(req: any, res: any) {
       const applications = await sql.query(
         `SELECT a.application_id, a.user_id, p.display_name, u.email,
                 a.course_id, c.title AS course_title, a.pathway, a.status,
-                a.payment_status, a.aid_award_type, a.campaign_code, a.approved_tuition_fee_kes,
+                a.payment_status, a.aid_award_type, a.campaign_code, ca.slot_number AS campaign_award_slot, a.approved_tuition_fee_kes,
                 a.approved_certificate_fee_kes, a.supporting_authority, a.supporting_letter_reference,
                 a.applicant_statement, a.accommodation_request, a.review_note,
                 a.submitted_at, a.updated_at, a.reviewed_at
@@ -40,6 +40,7 @@ export default async function handler(req: any, res: any) {
          JOIN public.academy_profiles p ON p.user_id = a.user_id
          JOIN neon_auth."user" u ON u.id = a.user_id
          JOIN public.course_catalog c ON c.course_id = a.course_id
+         LEFT JOIN public.academy_campaign_awards ca ON ca.application_id = a.application_id
          ORDER BY a.submitted_at DESC LIMIT 500`
       );
       return res.status(200).json({ applications });
