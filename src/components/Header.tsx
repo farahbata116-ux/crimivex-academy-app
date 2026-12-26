@@ -206,7 +206,8 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
           {tabs.filter((tab) => {
             if (tab.id === 'cadet-dossier') return isAuthenticated;
-            if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
+            if (tab.id === 'publisher') return userRole === 'instructor' || userRole === 'administrator';
+            if (tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'examiner' || userRole === 'administrator';
             if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard') return userRole === 'administrator';
             return true;
           }).map((tab) => {

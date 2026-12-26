@@ -70,6 +70,59 @@ export const ACADEMY_COURSES: Course[] = [
             type: 'lecture',
             description: 'Understanding crime as a social and legal phenomenon, criminal law elements, and state prosecution.',
             keyConcepts: ['Actus Reus', 'Mens Rea', 'Deviance vs. Crime', 'Due Process'],
+            learningOutcomes: [
+              'Define criminology and distinguish it from criminal law, criminalistics and criminal justice.',
+              'Explain how crime is both a legal category and a social phenomenon.',
+              'Outline the principal stages and institutions in a criminal justice process.',
+              'Distinguish an allegation, suspect, charge, evidence and judicial finding.',
+              'Explain actus reus, mens rea and why offence-specific law must be consulted.',
+              'Apply legality, fairness, presumption of innocence and evidence-led reasoning to a fictional case.'
+            ],
+            summary: 'Criminology studies crime, victimisation and social responses. It is distinct from criminal law and forensic science. An allegation, suspect or charge is not proof of guilt; investigations must be lawful, evidence-led, fair and attentive to alternative explanations.',
+            activities: [
+              {
+                id: 'ACT-CRIM101-KC-01',
+                assessmentId: 'CRIM101-KC-01',
+                title: 'Lesson 1.1 Knowledge Check',
+                activityType: 'knowledge_check',
+                instructions: 'Answer both questions. The required pass mark is 80%.',
+                passMarkPercent: 80
+              },
+              {
+                id: 'ACT-CRIM101-AS-01',
+                assessmentId: 'CRIM101-AS-01',
+                title: 'Applied Case Analysis Assignment',
+                activityType: 'assignment',
+                instructions: 'Write a 300–500 word analysis of the fictional shop scenario. Identify two competing hypotheses, distinguish known facts from assumptions, propose lawful lines of inquiry and explain how fairness should guide evidence collection.',
+                passMarkPercent: 80,
+                rubric: [
+                  'Accurate distinction between fact and inference (25 marks)',
+                  'Two plausible competing hypotheses (20 marks)',
+                  'Lawful and proportionate lines of inquiry (25 marks)',
+                  'Fairness, alternative explanations and clear writing (30 marks)'
+                ]
+              }
+            ],
+            references: [
+              {
+                id: 'REF-CRIM101-001',
+                sourceType: 'primary_law',
+                citation: 'Republic of Kenya. (2010). Constitution of Kenya, 2010. Official parliamentary publication.',
+                url: 'https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf',
+                publicationDate: '2010-08-27',
+                accessedDate: '2026-12-26',
+                verificationStatus: 'verified'
+              },
+              {
+                id: 'REF-CRIM101-002',
+                sourceType: 'official_source',
+                citation: 'United Nations General Assembly. (1948). Universal Declaration of Human Rights, Resolution 217 A (III).',
+                url: 'https://www.un.org/about-us/universal-declaration-of-human-rights',
+                publicationDate: '1948-12-10',
+                accessedDate: '2026-12-26',
+                verificationStatus: 'verified'
+              }
+            ],
             contentMarkdown: `# Unit 1.1 — Criminology, Crime and the Criminal Justice System
 
 ## Unit purpose
@@ -864,8 +917,161 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     progressPercent: 0,
     isEnrolled: false,
     modules: []
+  },
+  {
+    id: 'CRIM-203',
+    title: 'Criminal Law, Evidence and Courtroom Practice',
+    subtitle: 'Study offence elements, evidential reasoning, criminal procedure and fair trial practice.',
+    category: 'Criminal Law & Legal Ethics',
+    level: 'Intermediate Field',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 32,
+    prerequisites: ['CRIM-101 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Criminal Law and Evidence Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on criminal law foundations, evidence principles, procedural safeguards, courtroom roles and reasoned legal analysis. Content remains in development pending research and editorial review.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'CSI-202',
+    title: 'Forensic Photography and Scene Documentation',
+    subtitle: 'Develop disciplined scene imaging, mapping, note-taking and documentation practices.',
+    category: 'Crime Scene Investigation (CSI)',
+    level: 'Intermediate Field',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '6 Weeks (6 Modules Planned)',
+    durationHours: 24,
+    prerequisites: ['CSI-101 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 6, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Forensic Scene Documentation Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on photographic sequences, scale, orientation, scene mapping, image integrity and documentation quality. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'FOR-402',
+    title: 'Forensic Biology, DNA and Serology',
+    subtitle: 'Understand biological evidence, laboratory workflows, interpretation limits and reporting.',
+    category: 'Forensic Chemistry & DNA',
+    level: 'Senior Specialist',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 32,
+    prerequisites: ['CSI-101 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Forensic Biology Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on biological trace recognition, DNA concepts, serology, quality assurance, contamination prevention and cautious interpretation. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'FOR-403',
+    title: 'Forensic Chemistry and Toxicology',
+    subtitle: 'Explore analytical chemistry, toxicology reports, screening and confirmatory testing.',
+    category: 'Forensic Chemistry & DNA',
+    level: 'Senior Specialist',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 32,
+    prerequisites: ['FOR-402 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Forensic Chemistry Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on analytical methods, toxicological interpretation, uncertainty, laboratory controls and expert reporting. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'PSY-301',
+    title: 'Criminal Psychology and Behavioural Analysis',
+    subtitle: 'Examine behavioural theories and investigative hypotheses without unsupported profiling.',
+    category: 'Criminal Psychology & Profiling',
+    level: 'Intermediate Field',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 30,
+    prerequisites: ['CRIM-101 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Behavioural Analysis Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on psychological theories, behavioural evidence, investigative interviewing, bias and the limits of offender profiling. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'OSINT-401',
+    title: 'Open-Source Intelligence and Digital Investigations',
+    subtitle: 'Learn lawful public-source collection, provenance, verification and analytical reporting.',
+    category: 'Cyber Forensics & OSINT',
+    level: 'Senior Specialist',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 32,
+    prerequisites: ['CYBER-301 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Open-Source Intelligence Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on lawful open-source research, source provenance, verification, link analysis, privacy and cautious attribution. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
+  },
+  {
+    id: 'FIN-401',
+    title: 'Financial Crime, Fraud and Anti-Money Laundering',
+    subtitle: 'Study fraud indicators, financial records, investigative methods and compliance frameworks.',
+    category: 'Criminology & Criminal Justice',
+    level: 'Senior Specialist',
+    instructor: FARAH_INSTRUCTOR,
+    duration: '8 Weeks (8 Modules Planned)',
+    durationHours: 32,
+    prerequisites: ['CRIM-101 recommended'],
+    courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
+    badgeEarned: 'Financial Crime Investigation Scholar',
+    coverImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
+    description: 'A planned course on fraud typologies, financial record analysis, suspicious activity indicators, lawful investigation and anti-money-laundering controls. Content remains in development.',
+    progressPercent: 0, isEnrolled: false, modules: []
   }
 ];
+
+// CRIM101 is arranged into three teaching units while retaining the existing module IDs
+// so learner progress and legacy course links remain stable.
+const criminologyFoundation = ACADEMY_COURSES.find(course => course.id === 'CRIM-101');
+if (criminologyFoundation) {
+  criminologyFoundation.units = [
+    {
+      id: 'CRIM101-UNIT-01',
+      title: 'Unit 1 — Foundations of Criminology and Legal Frameworks',
+      description: 'Core concepts, theories, legal principles and the institutions of criminal justice.',
+      learningOutcomes: [
+        'Distinguish criminology, criminal law, criminalistics and criminal justice.',
+        'Compare foundational explanations of crime and assess their limits.',
+        'Apply legality, due process and presumption-of-innocence principles to fictional scenarios.'
+      ],
+      modules: criminologyFoundation.modules.slice(0, 3)
+    },
+    {
+      id: 'CRIM101-UNIT-02',
+      title: 'Unit 2 — Investigation, Victimology and Evidence',
+      description: 'Investigation practice, crime measurement, victim experiences and evidence-informed reasoning.',
+      learningOutcomes: [
+        'Explain lawful investigative decision-making and evidence continuity.',
+        'Interpret crime and victimisation information cautiously.',
+        'Identify alternative explanations and avoid unsupported inference.'
+      ],
+      modules: criminologyFoundation.modules.slice(3, 7)
+    },
+    {
+      id: 'CRIM101-UNIT-03',
+      title: 'Unit 3 — Justice Systems, Forensic Foundations and Capstone',
+      description: 'Courts, corrections, youth justice, forensic fundamentals and final applied evaluation.',
+      learningOutcomes: [
+        'Describe core court, correctional and youth-justice functions.',
+        'Explain the contribution and limitations of introductory forensic methods.',
+        'Integrate course concepts in a structured capstone response.'
+      ],
+      modules: criminologyFoundation.modules.slice(7)
+    }
+  ];
+}
 
 export const COLD_CASES: CaseFile[] = [
   {

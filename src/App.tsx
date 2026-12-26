@@ -31,6 +31,9 @@ import { SecurityPrivacyView } from './components/SecurityPrivacyView';
 import { RegistrationModal } from './components/RegistrationModal';
 import { PromoCampaignLanding } from './components/PromoCampaignLanding';
 import { SponsorshipAdminView } from './components/SponsorshipAdminView';
+import { AdmissionAdminView } from './components/AdmissionAdminView';
+import { AssessmentReviewView } from './components/AssessmentReviewView';
+import { CourseStaffAdminView } from './components/CourseStaffAdminView';
 import { EnrollmentCheckoutModal } from './components/EnrollmentCheckoutModal';
 import { FinancialAidModal } from './components/FinancialAidModal';
 import { MobileAppModal } from './components/MobileAppModal';
@@ -112,10 +115,13 @@ export default function App() {
   // Modal States
   const isPromoCampaign = new URLSearchParams(window.location.search).get('promo')?.trim().toUpperCase() === 'CRIMIDEC26';
   const [isRegistrationOpen, setIsRegistrationOpen] = useState<boolean>(false);
+  const [isCampaignApplicationOpen, setIsCampaignApplicationOpen] = useState<boolean>(false);
   const [isMobileAppModalOpen, setIsMobileAppModalOpen] = useState<boolean>(false);
   const [isMobileSimulator, setIsMobileSimulator] = useState<boolean>(false);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<Course | null>(null);
   const [selectedCourseForFinancialAid, setSelectedCourseForFinancialAid] = useState<Course | null>(null);
+  const [admissionCourseId, setAdmissionCourseId] = useState<string | undefined>(undefined);
+  const [admissionPathway, setAdmissionPathway] = useState<'standard' | 'financial_aid' | 'disability_support'>('standard');
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -293,11 +299,14 @@ export default function App() {
   if (isPromoCampaign) {
     return (
       <div className="min-h-screen bg-[#080d14]">
-        <PromoCampaignLanding onApply={() => setIsRegistrationOpen(true)} />
-        <RegistrationModal
-          isOpen={isRegistrationOpen}
-          onClose={() => setIsRegistrationOpen(false)}
-        />
+        {isCampaignApplicationOpen ? (
+          <div className="mx-auto max-w-6xl p-4 md:p-8">
+            <button onClick={() => setIsCampaignApplicationOpen(false)} className="mb-4 border border-[#D4AF37] px-4 py-2 text-xs font-bold text-[#FFD700]">Back to campaign information</button>
+            <AccountAccessView initialCourseId="CRIM-101" initialPathway="financial_aid" initialCampaignCode="CRIMIDEC26" />
+          </div>
+        ) : (
+          <PromoCampaignLanding onApply={() => setIsCampaignApplicationOpen(true)} />
+        )}
       </div>
     );
   }
@@ -342,8 +351,8 @@ export default function App() {
               courses={courses}
               onNavigateTab={setActiveTab}
               onOpenRegister={() => setIsRegistrationOpen(true)}
-              onSelectCourseEnroll={(course) => setSelectedCourseForEnrollment(course)}
-              onSelectCourseAid={(course) => setSelectedCourseForFinancialAid(course)}
+              onSelectCourseEnroll={(course) => { if (course.modules.length === 0) { setActiveTab('courses'); } else { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); } }}
+              onSelectCourseAid={(course) => { if (course.modules.length === 0) { setActiveTab('courses'); } else { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); } }}
             />
           )}
 
@@ -354,14 +363,14 @@ export default function App() {
               setSearchQuery={setSearchQuery}
               cadet={cadet}
               onCompleteLesson={handleCompleteLesson}
-              onEnrollClick={(course) => setSelectedCourseForEnrollment(course)}
-              onFinancialAidClick={(course) => setSelectedCourseForFinancialAid(course)}
+              onEnrollClick={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
+              onFinancialAidClick={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
               setActiveTab={setActiveTab}
             />
           )}
 
-          {activeTab === 'account-access' && <AccountAccessView />}
+          {activeTab === 'account-access' && <AccountAccessView initialCourseId={admissionCourseId} initialPathway={admissionPathway} />}
 
           {activeTab === 'about' && <AboutView />}
 
@@ -369,8 +378,8 @@ export default function App() {
             <AdmissionAidView
               cadet={cadet}
               courses={courses}
-              onOpenFinancialAid={(course) => setSelectedCourseForFinancialAid(course)}
-              onOpenEnrollment={(course) => setSelectedCourseForEnrollment(course)}
+              onOpenFinancialAid={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
+              onOpenEnrollment={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
               onOpenRegistration={() => setIsRegistrationOpen(true)}
             />
           )}
@@ -409,11 +418,16 @@ export default function App() {
             </section>
           )}
 
-          {activeTab === 'instructor-dashboard' && (userRole === 'instructor' || userRole === 'administrator') && (
-            <InstructorDashboardView
-              courses={courses}
-              onAddCourse={(newC) => setCourses([newC, ...courses])}
-            />
+          {activeTab === 'instructor-dashboard' && (userRole === 'instructor' || userRole === 'examiner' || userRole === 'administrator') && (
+            <div className="space-y-8">
+              <AssessmentReviewView />
+              {userRole !== 'examiner' && (
+                <InstructorDashboardView
+                  courses={courses}
+                  onAddCourse={(newC) => setCourses([newC, ...courses])}
+                />
+              )}
+            </div>
           )}
 
           {activeTab === 'tinyfish-dashboard' && userRole === 'administrator' && <TinyFishDashboard />}
@@ -425,7 +439,7 @@ export default function App() {
           {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
           {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
-            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /></div>
+            <div className="space-y-8"><AdmissionAdminView /><AssessmentReviewView /><CourseStaffAdminView /><SponsorshipAdminView /><RoleManagementPanel /></div>
           )}
 
           {activeTab === 'admin-dashboard' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Administrator access is restricted to an authenticated Academy administrator.</div>}
@@ -440,6 +454,7 @@ export default function App() {
       <RegistrationModal
         isOpen={isRegistrationOpen}
         onClose={() => setIsRegistrationOpen(false)}
+        onGoToAccount={() => { setIsRegistrationOpen(false); setActiveTab('account-access'); }}
       />
 
       <EnrollmentCheckoutModal

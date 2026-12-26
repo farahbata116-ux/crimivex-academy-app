@@ -79,7 +79,53 @@ export default async function handler(req: any, res: any) {
     if (profile.account_status !== "active") {
       return res.status(403).json({ error: "This Academy account is not active" });
     }
-    return res.status(200).json({ profile: { ...profile, email: user.email } });
+    const enrollments = await sql.query(
+      `SELECT e.enrollment_id, e.course_id, c.title AS course_title,
+              e.enrollment_status, e.enrollment_type, e.tuition_fee_kes,
+              e.certificate_fee_kes, e.enrolled_at, e.completed_at,
+              (COUNT(lp.progress_id) FILTER (WHERE lp.completed = true))::int AS lessons_completed
+       FROM public.student_enrollments e
+       JOIN public.course_catalog c ON c.course_id = e.course_id
+       LEFT JOIN public.lesson_progress lp ON lp.enrollment_id = e.enrollment_id
+       WHERE e.user_id = $1
+       GROUP BY e.enrollment_id, c.title
+       ORDER BY e.enrolled_at DESC`,
+      [user.id]
+    );
+    const assessmentAttempts = await sql.query(
+      `SELECT aa.attempt_id, aa.assessment_id, ca.title AS assessment_title,
+              aa.score, aa.max_score, aa.passed, aa.submitted_at
+       FROM public.assessment_attempts aa
+       JOIN public.student_enrollments e ON e.enrollment_id = aa.enrollment_id
+       LEFT JOIN public.course_assessments ca ON ca.assessment_id = aa.assessment_id
+       WHERE e.user_id = $1
+       ORDER BY aa.submitted_at DESC LIMIT 100`,
+      [user.id]
+    );
+    const assignmentSubmissions = await sql.query(
+      `SELECT s.submission_id, s.assessment_id, a.title AS assessment_title,
+              s.status, s.score, s.max_score, s.feedback, s.submitted_at, s.reviewed_at
+       FROM public.course_assessment_submissions s
+       JOIN public.student_enrollments e ON e.enrollment_id = s.enrollment_id
+       LEFT JOIN public.course_assessments a ON a.assessment_id = s.assessment_id
+       WHERE e.user_id = $1
+       ORDER BY s.submitted_at DESC LIMIT 100`,
+      [user.id]
+    );
+    const certificates = await sql.query(
+      `SELECT cr.certificate_id, cr.grade, cr.certificate_status, cr.issued_at,
+              c.title AS course_title
+       FROM public.certificate_registry cr
+       JOIN public.student_enrollments e ON e.enrollment_id = cr.enrollment_id
+       JOIN public.course_catalog c ON c.course_id = e.course_id
+       WHERE e.user_id = $1
+       ORDER BY cr.issued_at DESC`,
+      [user.id]
+    );
+    return res.status(200).json({
+      profile: { ...profile, email: user.email },
+      academicRecord: { enrollments, assessmentAttempts, assignmentSubmissions, certificates }
+    });
   } catch (error) {
     console.error("Academy profile lookup failed:", error);
     return res.status(503).json({ error: "Student account service is temporarily unavailable" });

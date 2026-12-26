@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LessonMarkdown } from './LessonMarkdown';
+import { LessonAssessmentPanel } from './LessonAssessmentPanel';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -224,7 +225,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               {/* Modules Accordion */}
               <div className="space-y-3 pt-2">
                 <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">
-                  PUBLISHED SYLLABUS MODULES ({activeCourse.modules.length} / {activeCourse.totalModules} PLANNED)
+                  COURSE UNITS & PUBLISHED MODULES ({activeCourse.modules.length} / {activeCourse.totalModules} PLANNED)
                 </h3>
 
                 {activeCourse.modules.length === 0 ? (
@@ -234,6 +235,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 ) : (
                   activeCourse.modules.map((mod) => (
                     <div key={mod.id} className="bg-zinc-900 border border-white/10 overflow-hidden">
+                      {activeCourse.units?.find(unit => unit.modules[0]?.id === mod.id) && (
+                        <div className="px-3 py-3 bg-[#E5E7EB] border-b border-[#D4AF37]">
+                          <p className="text-[10px] font-black uppercase tracking-widest text-[#009EDB]">{activeCourse.units.find(unit => unit.modules[0]?.id === mod.id)?.title}</p>
+                          <p className="mt-1 text-[11px] text-[#222222]">{activeCourse.units.find(unit => unit.modules[0]?.id === mod.id)?.description}</p>
+                        </div>
+                      )}
                       <div className="p-3 bg-black border-b border-white/10 flex items-center justify-between">
                         <span className="text-xs font-black uppercase tracking-wider text-white">
                           {mod.title}
@@ -343,6 +350,48 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   </div>
 
+                  {activeLesson.learningOutcomes && activeLesson.learningOutcomes.length > 0 && (
+                    <section className="border border-[#009EDB]/40 bg-[#E5E7EB] p-4 space-y-2">
+                      <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">Learning outcomes</h3>
+                      <ul className="list-disc pl-5 space-y-1 text-xs text-[#222222]">
+                        {activeLesson.learningOutcomes.map((outcome, index) => <li key={index}>{outcome}</li>)}
+                      </ul>
+                    </section>
+                  )}
+
+                  {activeLesson.summary && (
+                    <section className="border-l-4 border-[#D4AF37] bg-[#FFD700]/10 p-4">
+                      <h3 className="text-xs font-black uppercase tracking-widest text-[#D4AF37]">Lesson summary</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-800">{activeLesson.summary}</p>
+                    </section>
+                  )}
+
+                  {activeLesson.media && activeLesson.media.length > 0 && (
+                    <section className="border border-[#E5E7EB] bg-zinc-950 p-4 space-y-3">
+                      <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">Practical media and learning resources</h3>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {activeLesson.media.map(asset => (
+                          <figure key={asset.id} className="min-w-0 border border-white/10 p-2 space-y-2">
+                            {(asset.type === 'image' || asset.type === 'diagram') ? (
+                              <img src={asset.url} alt={asset.altText || asset.title} loading="lazy" className="w-full max-h-72 object-contain bg-white"/>
+                            ) : asset.type === 'video' ? (
+                              <video controls preload="metadata" className="w-full bg-black">
+                                <source src={asset.url}/>
+                                {asset.captionsUrl && <track kind="captions" src={asset.captionsUrl} srcLang="en" label="English captions" default/>}
+                                Your browser does not support embedded video.
+                              </video>
+                            ) : (
+                              <a href={asset.url} target="_blank" rel="noreferrer" className="block p-4 bg-white text-[#009EDB] font-bold text-sm underline">{asset.type.toUpperCase()}: {asset.title}</a>
+                            )}
+                            <figcaption className="text-[11px] text-zinc-300">{asset.title}{asset.attribution ? ` · ${asset.attribution}` : ''}{asset.licence ? ` · Licence: ${asset.licence}` : ''}</figcaption>
+                            {asset.transcriptUrl && <a href={asset.transcriptUrl} target="_blank" rel="noreferrer" className="text-[11px] text-[#D4AF37] underline">Open transcript</a>}
+                            {asset.syntheticOnly && <p className="text-[10px] text-amber-300">Synthetic training material only.</p>}
+                          </figure>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+
                   {/* Key Concepts Tags */}
                   {activeLesson.keyConcepts && (
                     <div className="flex items-center space-x-2">
@@ -369,8 +418,30 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   </div>
 
+                  {activeLesson.references && activeLesson.references.length > 0 && (
+                    <section className="border border-[#D4AF37]/50 bg-white p-4 space-y-3">
+                      <h3 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">Research references and further reading</h3>
+                      <ol className="list-decimal pl-5 space-y-2">
+                        {activeLesson.references.map(reference => (
+                          <li key={reference.id} className="text-xs text-slate-800">
+                            {reference.url ? <a href={reference.url} target="_blank" rel="noreferrer" className="underline decoration-[#009EDB]">{reference.citation}</a> : reference.citation}
+                            {reference.doi && <span> · DOI: {reference.doi}</span>}
+                            <span className="ml-2 inline-block text-[10px] font-bold uppercase text-[#D4AF37]">{reference.verificationStatus.replaceAll("_", " ")}</span>
+                            {reference.accessedDate && <span className="ml-2 text-[10px] text-slate-500">Accessed {reference.accessedDate}</span>}
+                          </li>
+                        ))}
+                      </ol>
+                    </section>
+                  )}
+
+                  {activeLesson.activities && activeLesson.activities.length > 0 && (
+                    <div className="space-y-4">
+                      {activeLesson.activities.map(activity => <LessonAssessmentPanel key={activity.id} activity={activity}/>)}
+                    </div>
+                  )}
+
                   {/* Quiz Challenge Section */}
-                  {activeLesson.quiz && activeLesson.quiz.length > 0 && (
+                  {activeLesson.quiz && activeLesson.quiz.length > 0 && !activeLesson.activities?.some(activity => activity.activityType === 'knowledge_check') && (
                     <div className="bg-zinc-900 border border-[#009EDB]/40 p-6 space-y-4 shadow-xl">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-2 text-[#009EDB]">
