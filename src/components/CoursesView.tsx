@@ -55,6 +55,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
   const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
+  const [readingSize, setReadingSize] = useState<'standard' | 'large'>('standard');
 
   const categories: CourseTrackCategory[] = [
     'All Tracks',
@@ -380,7 +381,17 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     <h3 className="text-xs font-black text-[#009EDB] uppercase tracking-widest border-b border-white/10 pb-2">
                       ACADEMY LECTURE NOTES & LEGAL STANDARDS
                     </h3>
-                    <div className="rounded-lg bg-white p-5 sm:p-7">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                      <div>
+                        <span className="block text-[10px] font-black uppercase tracking-widest text-[#009EDB]">Reading accessibility</span>
+                        <span className="text-xs text-slate-600">Adjust lesson text for comfortable study.</span>
+                      </div>
+                      <div className="flex gap-2" role="group" aria-label="Lesson text size">
+                        <button type="button" onClick={() => setReadingSize('standard')} aria-pressed={readingSize === 'standard'} className={`rounded border px-3 py-2 text-xs font-bold transition ${readingSize === 'standard' ? 'border-[#009EDB] bg-[#009EDB] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>Standard text</button>
+                        <button type="button" onClick={() => setReadingSize('large')} aria-pressed={readingSize === 'large'} className={`rounded border px-3 py-2 text-xs font-bold transition ${readingSize === 'large' ? 'border-[#009EDB] bg-[#009EDB] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>Larger text</button>
+                      </div>
+                    </div>
+                    <div className={`academy-lesson-reading rounded-lg bg-white p-5 sm:p-7 ${readingSize === 'large' ? 'academy-lesson-reading-large' : ''}`}>
                       <LessonMarkdown content={activeLesson.contentMarkdown || activeLesson.description} />
                     </div>
                   </div>
