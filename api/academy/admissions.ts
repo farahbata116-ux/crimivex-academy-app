@@ -34,11 +34,13 @@ export default async function handler(req: any, res: any) {
       const applications = await sql.query(
         `SELECT a.application_id, a.course_id, c.title AS course_title, a.pathway,
                 a.status, a.payment_status, a.aid_award_type, a.campaign_code,
+                ca.slot_number AS campaign_award_slot,
                 a.approved_tuition_fee_kes, a.approved_certificate_fee_kes,
                 a.supporting_authority, a.supporting_letter_reference, a.applicant_statement,
                 a.accommodation_request, a.review_note, a.submitted_at, a.updated_at
          FROM public.academy_admission_applications a
          JOIN public.course_catalog c ON c.course_id = a.course_id
+         LEFT JOIN public.academy_campaign_awards ca ON ca.application_id = a.application_id
          WHERE a.user_id = $1
          ORDER BY a.submitted_at DESC LIMIT 50`,
         [user.id]
