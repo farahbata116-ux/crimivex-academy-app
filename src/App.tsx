@@ -17,7 +17,7 @@ import { Header, ThemeMode } from './components/Header';
 import { CoursesView } from './components/CoursesView';
 import { ForensicLabView } from './components/ForensicLabView';
 import { ColdCasesView } from './components/ColdCasesView';
-import { CrimivexAIView } from './components/CrimivexAIView';
+import { VeritasAIWorkspace } from './components/VeritasAIWorkspace';
 import { WorkshopsView } from './components/WorkshopsView';
 import { UserRole } from './types';
 import { InstructorDashboardView } from './components/InstructorDashboardView';
@@ -418,7 +418,7 @@ export default function App() {
           )}
 
           {activeTab === 'crimivex-ai' && (
-            <CrimivexAIView initialInterrogationTarget={interrogationTarget} />
+            <VeritasAIWorkspace initialInterrogationTarget={interrogationTarget} />
           )}
 
           {activeTab === 'cadet-dossier' && isAuthenticated && (
