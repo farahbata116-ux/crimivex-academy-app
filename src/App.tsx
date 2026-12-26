@@ -45,6 +45,7 @@ import { AccountAccessView } from './components/AccountAccessView';
 import { RoleManagementPanel } from './components/RoleManagementPanel';
 import { authClient } from './lib/authClient';
 import { InfrastructureSetupView } from './components/InfrastructureSetupView';
+import { StudentSupportView } from './components/StudentSupportView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>(() => window.location.pathname === '/register' ? 'account-access' : 'home');
@@ -402,6 +403,8 @@ export default function App() {
           {activeTab === 'dictionary' && <AcademyDictionaryView />}
 
           {activeTab === 'contact' && <ContactView />}
+
+          {activeTab === 'student-support' && <StudentSupportView staff={userRole === 'administrator' || userRole === 'instructor'} />}
 
           {activeTab === 'security-privacy' && (
             <SecurityPrivacyView cadet={cadet} courses={courses} />
