@@ -49,6 +49,33 @@ export default async function handler(req: any, res: any) {
       return res.status(403).json({ error: "An active Academy profile is required" });
     }
 
+    if (req.method === "GET" && typeof req.query?.assessmentId === "string") {
+      const assessmentId = req.query.assessmentId.trim();
+      const assessment = await findPublishedAssessment(sql, assessmentId);
+      if (!assessment || !assessment.course_id) return res.status(404).json({ error: "This assessment is not published or is not available" });
+      const enrolled = await sql.query(
+        `SELECT enrollment_id FROM public.student_enrollments
+         WHERE user_id = $1 AND course_id = $2 AND enrollment_status = 'active' LIMIT 1`,
+        [user.id, assessment.course_id]
+      );
+      if (!enrolled[0]) return res.status(403).json({ error: "Active course enrolment is required to access this assessment" });
+      const questionBank = Array.isArray(assessment.question_bank) ? assessment.question_bank : [];
+      return res.status(200).json({
+        assessment: {
+          assessmentId: assessment.assessment_id,
+          title: assessment.title,
+          type: assessment.assessment_type,
+          instructions: assessment.instructions,
+          passMarkPercent: Number(assessment.pass_mark_percent),
+          totalMarks: Number(assessment.total_marks),
+          questions: questionBank.map((q: any) => ({
+            id: q.id, question: q.question || q.prompt, options: q.options,
+            points: Number.isFinite(Number(q.points)) ? Number(q.points) : 1
+          }))
+        }
+      });
+    }
+
     if (req.method === "GET" && req.query?.queue === "1") {
       if (!["instructor", "examiner", "administrator"].includes(profile.role)) {
         return res.status(403).json({ error: "Academic staff access is required" });
