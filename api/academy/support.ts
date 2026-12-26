@@ -34,7 +34,7 @@ export default async function handler(req:any,res:any){
     const rows=await sql.query("SELECT t.id,t.ticket_reference,t.category,t.subject,t.description,t.status,t.created_at,t.updated_at,COALESCE(json_agg(json_build_object('id',m.id,'sender_role',m.sender_role,'message',m.message,'created_at',m.created_at) ORDER BY m.created_at) FILTER(WHERE m.id IS NOT NULL),'[]'::json) AS messages FROM public.academy_support_tickets t LEFT JOIN public.academy_support_messages m ON m.ticket_id=t.id WHERE t.user_id=$1 OR (t.user_id IS NULL AND t.contact_email=$2) GROUP BY t.id ORDER BY t.updated_at DESC LIMIT 100",[actor.id,actor.email]);
     return res.status(200).json({tickets:rows,staff:false});
    }
-   const ticketRef=clean(b.reference,40),accessCode=clean(b.accessCode,100);
+   const ticketRef=clean(req.headers?.["x-ticket-reference"]||b.reference,40),accessCode=clean(req.headers?.["x-ticket-access-code"]||b.accessCode,100);
    if(!ticketRef||!accessCode)return res.status(401).json({error:"Sign in or enter the ticket reference and access code to view a pre-registration request."});
    const hash=createHash("sha256").update(accessCode).digest("hex");
    const rows=await sql.query("SELECT t.id,t.ticket_reference,t.category,t.subject,t.description,t.status,t.created_at,t.updated_at,COALESCE(json_agg(json_build_object('id',m.id,'sender_role',m.sender_role,'message',m.message,'created_at',m.created_at) ORDER BY m.created_at) FILTER(WHERE m.id IS NOT NULL),'[]'::json) AS messages FROM public.academy_support_tickets t LEFT JOIN public.academy_support_messages m ON m.ticket_id=t.id WHERE t.ticket_reference=$1 AND t.access_token_hash=$2 GROUP BY t.id LIMIT 1",[ticketRef,hash]);
