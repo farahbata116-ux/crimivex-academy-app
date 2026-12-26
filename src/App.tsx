@@ -346,8 +346,8 @@ export default function App() {
               courses={courses}
               onNavigateTab={setActiveTab}
               onOpenRegister={() => setIsRegistrationOpen(true)}
-              onSelectCourseEnroll={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); }}
-              onSelectCourseAid={(course) => { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); }}
+              onSelectCourseEnroll={(course) => { if (course.modules.length === 0) { setActiveTab('courses'); } else { setAdmissionCourseId(course.id); setAdmissionPathway('standard'); setActiveTab('account-access'); } }}
+              onSelectCourseAid={(course) => { if (course.modules.length === 0) { setActiveTab('courses'); } else { setAdmissionCourseId(course.id); setAdmissionPathway('financial_aid'); setActiveTab('account-access'); } }}
             />
           )}
 
