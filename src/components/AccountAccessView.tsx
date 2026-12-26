@@ -2,6 +2,12 @@ import React, { useEffect, useState } from "react";
 import { authClient } from "../lib/authClient";
 
 type AccountProfile = { display_name: string; email: string; role: string; badge_number: string | null; account_status: string };
+type AcademicRecord = {
+  enrollments: any[];
+  assessmentAttempts: any[];
+  assignmentSubmissions: any[];
+  certificates: any[];
+};
 type AdmissionPathway = "standard" | "financial_aid" | "disability_support";
 interface AccountAccessViewProps { initialCourseId?: string; initialPathway?: AdmissionPathway; }
 
@@ -19,12 +25,13 @@ const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialC
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [profile, setProfile] = useState<AccountProfile | null>(null);
+  const [academicRecord, setAcademicRecord] = useState<AcademicRecord | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
   const loadProfile = async (): Promise<boolean> => {
     const sessionResult = await client.getSession({ query: {} });
-    if (!sessionResult.data?.user) { setProfile(null); return false; }
+    if (!sessionResult.data?.user) { setProfile(null); setAcademicRecord(null); return false; }
     const tokenResult = await client.token({ query: {} });
     const token = tokenResult.data?.token;
     if (!token) throw new Error("Your session is not ready. Verify your email if requested, then sign in again.");
@@ -32,6 +39,7 @@ const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialC
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || "Could not load your Academy account.");
     setProfile(body.profile);
+    setAcademicRecord(body.academicRecord || { enrollments: [], assessmentAttempts: [], assignmentSubmissions: [], certificates: [] });
     window.dispatchEvent(new Event("crimivex-auth-updated"));
     return true;
   };
@@ -55,7 +63,7 @@ const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialC
 
   const signOut = async () => {
     setBusy(true); setMessage("");
-    try { await client.signOut({}); setProfile(null); window.dispatchEvent(new Event("crimivex-auth-updated")); setMessage("You have signed out."); }
+    try { await client.signOut({}); setProfile(null); setAcademicRecord(null); window.dispatchEvent(new Event("crimivex-auth-updated")); setMessage("You have signed out."); }
     catch { setMessage("Sign-out could not be completed. Please retry."); }
     finally { setBusy(false); }
   };
@@ -71,6 +79,7 @@ const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialC
             <p className="text-xs uppercase tracking-wider text-[#009EDB]">Role: {profile.role.replaceAll("_", " ")}</p>
             {profile.badge_number && <p className="text-xs text-slate-600">Badge: {profile.badge_number}</p>}
           </div>
+          <AcademicRecordPanel record={academicRecord} />
           <AdmissionApplicationsPanel initialCourseId={initialCourseId} initialPathway={initialPathway} />
           <button onClick={signOut} disabled={busy} className="px-5 py-3 bg-[#009EDB] text-white font-bold text-sm disabled:opacity-50">{busy ? "Please wait…" : "Sign out"}</button>
         </div>
@@ -119,6 +128,38 @@ const applicationStatusLabels: Record<string, string> = {
   waitlisted: "Waitlisted",
   withdrawn: "Withdrawn",
 };
+
+const AcademicRecordPanel: React.FC<{ record: AcademicRecord | null }> = ({ record }) => (
+  <section className="border border-[#009EDB]/30 bg-white p-4 md:p-5 space-y-4">
+    <div>
+      <p className="text-xs font-bold uppercase tracking-widest text-[#009EDB]">Personal academic record</p>
+      <h2 className="text-xl font-black text-slate-900">My learning record</h2>
+      <p className="text-xs text-slate-500">Enrolments, assessment results, assignments and issued certificates attached to this Academy account.</p>
+    </div>
+    {!record ? <p className="text-sm text-slate-500">Loading your academic record…</p> : (
+      <>
+        <div className="grid gap-2 sm:grid-cols-4">
+          <div className="border border-[#E5E7EB] bg-[#E5E7EB]/40 p-3"><p className="text-xl font-black text-[#009EDB]">{record.enrollments.length}</p><p className="text-[10px] uppercase text-slate-600">Enrolments</p></div>
+          <div className="border border-[#E5E7EB] bg-[#E5E7EB]/40 p-3"><p className="text-xl font-black text-[#009EDB]">{record.assessmentAttempts.length}</p><p className="text-[10px] uppercase text-slate-600">Quiz attempts</p></div>
+          <div className="border border-[#E5E7EB] bg-[#E5E7EB]/40 p-3"><p className="text-xl font-black text-[#009EDB]">{record.assignmentSubmissions.length}</p><p className="text-[10px] uppercase text-slate-600">Assignments</p></div>
+          <div className="border border-[#E5E7EB] bg-[#E5E7EB]/40 p-3"><p className="text-xl font-black text-[#009EDB]">{record.certificates.length}</p><p className="text-[10px] uppercase text-slate-600">Certificates</p></div>
+        </div>
+        <div className="space-y-2">
+          <h3 className="text-sm font-bold text-slate-900">Course enrolments</h3>
+          {record.enrollments.length === 0 ? <p className="text-xs text-slate-500">No approved course enrolments yet.</p> : record.enrollments.map(item => (
+            <div key={item.enrollment_id} className="flex flex-col gap-1 border border-[#E5E7EB] p-3 sm:flex-row sm:justify-between">
+              <div><p className="text-sm font-semibold text-slate-900">{item.course_title}</p><p className="text-xs text-slate-500">{item.enrollment_type.replaceAll("_", " ")} · {item.enrollment_status}</p></div>
+              <div className="text-xs text-slate-600 sm:text-right"><p>{item.lessons_completed} lesson records completed</p><p>Tuition KSh {item.tuition_fee_kes} · Certificate KSh {item.certificate_fee_kes}</p></div>
+            </div>
+          ))}
+        </div>
+        {record.assessmentAttempts.length > 0 && <div className="space-y-2"><h3 className="text-sm font-bold text-slate-900">Knowledge-check results</h3>{record.assessmentAttempts.map(item => <div key={item.attempt_id} className="flex justify-between border-b border-[#E5E7EB] py-2 text-xs"><span className="text-slate-700">{item.assessment_title || item.assessment_id}</span><span className="font-bold text-slate-900">{item.score}/{item.max_score} · {item.passed ? "Passed" : "Not passed"}</span></div>)}</div>}
+        {record.assignmentSubmissions.length > 0 && <div className="space-y-2"><h3 className="text-sm font-bold text-slate-900">Assignment status</h3>{record.assignmentSubmissions.map(item => <div key={item.submission_id} className="flex justify-between border-b border-[#E5E7EB] py-2 text-xs"><span className="text-slate-700">{item.assessment_title || item.assessment_id}</span><span className="font-bold text-[#009EDB]">{item.status.replaceAll("_", " ")}{item.score !== null ? ` · ${item.score}/${item.max_score}` : ""}</span></div>)}</div>}
+        {record.certificates.length > 0 && <div className="space-y-2"><h3 className="text-sm font-bold text-slate-900">Certificates</h3>{record.certificates.map(item => <div key={item.certificate_id} className="flex justify-between border-b border-[#E5E7EB] py-2 text-xs"><span className="text-slate-700">{item.course_title} · {item.certificate_id}</span><span className="font-bold text-[#009EDB]">{item.certificate_status}</span></div>)}</div>}
+      </>
+    )}
+  </section>
+);
 
 const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
   const [courses, setCourses] = useState<AdmissionCourse[]>([]);
