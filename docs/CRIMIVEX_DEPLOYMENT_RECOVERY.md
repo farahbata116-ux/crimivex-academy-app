@@ -5,6 +5,7 @@ This is the project-owned operational runbook for the existing CRIMIVEX Academy 
 ## Components
 
 - **CRIMIDEV** — repeatable build and configuration diagnostics.
+- **CRIMIFLARE** — edge security, DNS/TLS and rate-limit policy; security changes remain separate from deployment recovery.
 - **CRIMIFIX** — reviewed, reversible fixes. No automatic destructive changes.
 - **CRIMIWATCH** — HTTP and read-only database health probes.
 - **CRIMIBACKUP** — backup/restore procedures and recovery checkpoints.
