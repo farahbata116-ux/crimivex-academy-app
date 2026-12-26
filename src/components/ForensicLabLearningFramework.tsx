@@ -56,10 +56,10 @@ export const ForensicLabLearningFramework: React.FC = () => {
   if (submissionText.trim().length < 40) { setSubmissionState('error'); setSubmissionMessage('Please provide a substantive response of at least 40 characters before submitting.'); return; }
   setSubmissionState('sending'); setSubmissionMessage('');
   try {
-   const response = await fetch('/api/academy/lab-submissions', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body:JSON.stringify({labId:lab.id, practicalNumber:practicalIndex+1, response:submissionText.trim()}) });
+   const response = await fetch('/api/academy/lab-submissions', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body:JSON.stringify({labId:lab.id, practicalNumber:section==='p1'?1:section==='p2'?2:3, response:submissionText.trim()}) });
    const result = await response.json().catch(()=>({}));
    if (!response.ok) throw new Error(result.error || 'Submission could not be saved. Please sign in and try again.');
-   setSubmissionState('sent'); setSubmissionMessage(`Submission received. Reference: ${result.submission?.id || 'recorded'}. Status: awaiting examiner review.`);
+   setSubmissionState('sent'); setSubmissionMessage(`Submission received. Reference: ${result.submission?.submission_id || 'recorded'}. Status: awaiting examiner review.`);
   } catch (error) { setSubmissionState('error'); setSubmissionMessage(error instanceof Error ? error.message : 'Submission could not be saved.'); }
  };
  const stopVoiceOnTabChange = (next:string) => { stopLesson(); setSection(next); };
