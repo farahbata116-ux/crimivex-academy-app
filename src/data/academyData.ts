@@ -867,6 +867,47 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
   }
 ];
 
+// CRIM101 is arranged into three teaching units while retaining the existing module IDs
+// so learner progress and legacy course links remain stable.
+const criminologyFoundation = ACADEMY_COURSES.find(course => course.id === 'CRIM-101');
+if (criminologyFoundation) {
+  criminologyFoundation.units = [
+    {
+      id: 'CRIM101-UNIT-01',
+      title: 'Unit 1 — Foundations of Criminology and Legal Frameworks',
+      description: 'Core concepts, theories, legal principles and the institutions of criminal justice.',
+      learningOutcomes: [
+        'Distinguish criminology, criminal law, criminalistics and criminal justice.',
+        'Compare foundational explanations of crime and assess their limits.',
+        'Apply legality, due process and presumption-of-innocence principles to fictional scenarios.'
+      ],
+      modules: criminologyFoundation.modules.slice(0, 3)
+    },
+    {
+      id: 'CRIM101-UNIT-02',
+      title: 'Unit 2 — Investigation, Victimology and Evidence',
+      description: 'Investigation practice, crime measurement, victim experiences and evidence-informed reasoning.',
+      learningOutcomes: [
+        'Explain lawful investigative decision-making and evidence continuity.',
+        'Interpret crime and victimisation information cautiously.',
+        'Identify alternative explanations and avoid unsupported inference.'
+      ],
+      modules: criminologyFoundation.modules.slice(3, 7)
+    },
+    {
+      id: 'CRIM101-UNIT-03',
+      title: 'Unit 3 — Justice Systems, Forensic Foundations and Capstone',
+      description: 'Courts, corrections, youth justice, forensic fundamentals and final applied evaluation.',
+      learningOutcomes: [
+        'Describe core court, correctional and youth-justice functions.',
+        'Explain the contribution and limitations of introductory forensic methods.',
+        'Integrate course concepts in a structured capstone response.'
+      ],
+      modules: criminologyFoundation.modules.slice(7)
+    }
+  ];
+}
+
 export const COLD_CASES: CaseFile[] = [
   {
     id: 'CASE-8821',
