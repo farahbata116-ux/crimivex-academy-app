@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, FileText, PlayCircle, Clock3, Download, MessageCircle, Subtitles } from 'lucide-react';
 import { Lesson } from '../types';
 
 interface TutorUnitResourcesProps {
   lesson: Lesson;
   courseTitle: string;
+  courseId: string;
 }
 
 function resolveVideo(url?: string): { kind: 'youtube' | 'vimeo' | 'file'; src: string } | null {
@@ -37,13 +38,43 @@ function formatTime(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, '0')}`;
 }
 
-export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, courseTitle }) => {
+export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, courseTitle, courseId }) => {
+  const [remoteResource, setRemoteResource] = useState<Partial<Lesson> | null>(null);
+  useEffect(() => {
+    let active = true;
+    setRemoteResource(null);
+    const params = new URLSearchParams({ courseId, lessonId: lesson.id });
+    fetch(`/api/academy/unit-resources?${params.toString()}`, { cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok) return null;
+        const body = await response.json();
+        return body.resource || null;
+      })
+      .then(resource => {
+        if (!active || !resource) return;
+        let chapters = resource.video_chapters;
+        if (typeof chapters === 'string') { try { chapters = JSON.parse(chapters); } catch { chapters = []; } }
+        setRemoteResource({
+          pdfUrl: resource.pdf_url || undefined,
+          pdfVersion: resource.pdf_version || undefined,
+          videoUrl: resource.video_url || undefined,
+          videoTitle: resource.video_title || undefined,
+          tutorName: resource.tutor_name || undefined,
+          tutorTitle: resource.tutor_title || undefined,
+          transcript: resource.transcript || undefined,
+          videoChapters: Array.isArray(chapters) ? chapters : []
+        });
+      })
+      .catch(() => { /* Offline/preview mode keeps the lesson's authored resource metadata. */ });
+    return () => { active = false; };
+  }, [courseId, lesson.id]);
+  const learningLesson = { ...lesson, ...(remoteResource || {}) };
   const [activePage, setActivePage] = useState<number | null>(null);
   const [activeChapter, setActiveChapter] = useState<number | null>(null);
-  const video = useMemo(() => resolveVideo(lesson.videoUrl), [lesson.videoUrl]);
-  const hasPdf = Boolean(lesson.pdfUrl && /^https:\/\//i.test(lesson.pdfUrl));
-  const pdfSrc = hasPdf ? `${lesson.pdfUrl}#toolbar=1&navpanes=0${activePage ? `&page=${activePage}` : ''}` : '';
-  const chapters = lesson.videoChapters || [];
+  const video = useMemo(() => resolveVideo(learningLesson.videoUrl), [learningLesson.videoUrl]);
+  const hasPdf = Boolean(learningLesson.pdfUrl && /^https:\/\//i.test(learningLesson.pdfUrl));
+  const pdfSrc = hasPdf ? `${learningLesson.pdfUrl}#toolbar=1&navpanes=0${activePage ? `&page=${activePage}` : ''}` : '';
+  const chapters = learningLesson.videoChapters || [];
 
   return (
     <section className="rounded-xl border border-[#009EDB]/30 bg-[#101820] p-4 sm:p-6 space-y-5" aria-labelledby="unit-learning-resources">
@@ -51,7 +82,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#009EDB]">CRIMIVEX ACADEMY • UNIT LEARNING</p>
           <h2 id="unit-learning-resources" className="mt-1 text-lg font-black text-white">Read the unit. Learn with your tutor.</h2>
-          <p className="mt-1 text-xs text-slate-300">{courseTitle} · {lesson.title}</p>
+          <p className="mt-1 text-xs text-slate-300">{courseTitle} · {learningLesson.title}</p>
         </div>
         <span className="rounded border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#F3D889]">PDF + tutor lesson</span>
       </div>
@@ -68,7 +99,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
                 <iframe title={`${lesson.title} official PDF`} src={pdfSrc} className="h-full w-full" />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-                <span>Edition: {lesson.pdfVersion || 'Version not specified'}</span>
+                <span>Edition: {learningLesson.pdfVersion || 'Version not specified'}</span>
                 <label className="flex items-center gap-2">Go to page
                   <input aria-label="PDF page number" type="number" min="1" value={activePage ?? ''} onChange={e => setActivePage(e.target.value ? Math.max(1, Number(e.target.value)) : null)} className="w-20 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-white" />
                 </label>
@@ -86,7 +117,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
         <div className="min-w-0 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-white"><PlayCircle className="h-4 w-4 text-[#009EDB]" /> Tutor video lesson</h3>
-            {lesson.duration && <span className="inline-flex items-center gap-1 text-[11px] text-slate-300"><Clock3 className="h-3.5 w-3.5" /> {lesson.duration}</span>}
+            {learningLesson.duration && <span className="inline-flex items-center gap-1 text-[11px] text-slate-300"><Clock3 className="h-3.5 w-3.5" /> {lesson.duration}</span>}
           </div>
           {video ? (
             <div className="aspect-video overflow-hidden rounded-lg border border-white/15 bg-black">
@@ -95,7 +126,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
                   Your browser does not support the video element.
                 </video>
               ) : (
-                <iframe title={lesson.videoTitle || `${lesson.title} tutor lesson`} src={video.src} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+                <iframe title={learningLesson.videoTitle || `${lesson.title} tutor lesson`} src={video.src} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
               )}
             </div>
           ) : (
@@ -107,8 +138,8 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
           )}
           <div className="rounded-lg border border-white/10 bg-slate-900/70 p-3">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#009EDB]">Tutor information</p>
-            <p className="mt-1 text-sm font-semibold text-white">{lesson.tutorName || 'Tutor to be assigned'}</p>
-            <p className="text-xs text-slate-300">{lesson.tutorTitle || 'Tutor details will be published after verification.'}</p>
+            <p className="mt-1 text-sm font-semibold text-white">{learningLesson.tutorName || 'Tutor to be assigned'}</p>
+            <p className="text-xs text-slate-300">{learningLesson.tutorTitle || 'Tutor details will be published after verification.'}</p>
           </div>
         </div>
       </div>
@@ -128,7 +159,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
         </div>
       )}
 
-      {lesson.transcript ? (
+      {learningLesson.transcript ? (
         <details className="rounded-lg border border-white/10 bg-slate-900/70 p-3">
           <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-bold text-white"><Subtitles className="h-4 w-4 text-[#009EDB]" /> Read tutor transcript</summary>
           <div className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{lesson.transcript}</div>
