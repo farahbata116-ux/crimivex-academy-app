@@ -1,0 +1,150 @@
+-- CRIMIVEX Academy research-led course authoring and media catalogue.
+-- This migration creates additive content tables; it does not publish or fabricate course material.
+CREATE TABLE IF NOT EXISTS public.course_units (
+  unit_id text PRIMARY KEY,
+  course_id text NOT NULL REFERENCES public.course_catalog(course_id) ON DELETE RESTRICT,
+  title text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  learning_outcomes jsonb NOT NULL DEFAULT '[]'::jsonb,
+  sort_order integer NOT NULL DEFAULT 0,
+  content_status text NOT NULL DEFAULT 'draft'
+    CHECK (content_status IN ('draft','in_review','approved','published','archived')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE(course_id, sort_order)
+);
+
+CREATE TABLE IF NOT EXISTS public.course_modules (
+  module_id text PRIMARY KEY,
+  unit_id text NOT NULL REFERENCES public.course_units(unit_id) ON DELETE RESTRICT,
+  title text NOT NULL,
+  description text NOT NULL DEFAULT '',
+  learning_outcomes jsonb NOT NULL DEFAULT '[]'::jsonb,
+  sort_order integer NOT NULL DEFAULT 0,
+  content_status text NOT NULL DEFAULT 'draft'
+    CHECK (content_status IN ('draft','in_review','approved','published','archived')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE(unit_id, sort_order)
+);
+
+CREATE TABLE IF NOT EXISTS public.course_lessons (
+  lesson_id text PRIMARY KEY,
+  module_id text NOT NULL REFERENCES public.course_modules(module_id) ON DELETE RESTRICT,
+  title text NOT NULL,
+  lesson_type text NOT NULL DEFAULT 'lecture'
+    CHECK (lesson_type IN ('lecture','video','practical','case_study','reading','quiz','assignment')),
+  content_markdown text NOT NULL DEFAULT '',
+  learning_outcomes jsonb NOT NULL DEFAULT '[]'::jsonb,
+  key_terms jsonb NOT NULL DEFAULT '[]'::jsonb,
+  summary text NOT NULL DEFAULT '',
+  estimated_minutes integer NOT NULL DEFAULT 15 CHECK (estimated_minutes BETWEEN 1 AND 600),
+  sort_order integer NOT NULL DEFAULT 0,
+  content_status text NOT NULL DEFAULT 'draft'
+    CHECK (content_status IN ('draft','in_review','approved','published','archived')),
+  version integer NOT NULL DEFAULT 1 CHECK (version > 0),
+  authored_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  reviewed_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  published_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE(module_id, sort_order)
+);
+
+CREATE TABLE IF NOT EXISTS public.lesson_media_assets (
+  media_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  lesson_id text NOT NULL REFERENCES public.course_lessons(lesson_id) ON DELETE RESTRICT,
+  media_type text NOT NULL CHECK (media_type IN ('image','video','audio','diagram','document')),
+  title text NOT NULL,
+  asset_url text NOT NULL,
+  alt_text text,
+  transcript_url text,
+  captions_url text,
+  attribution text,
+  licence text,
+  synthetic_only boolean NOT NULL DEFAULT false,
+  sort_order integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (length(asset_url) <= 2048),
+  CHECK (alt_text IS NULL OR length(alt_text) <= 500),
+  CHECK (attribution IS NULL OR length(attribution) <= 1000)
+);
+
+CREATE TABLE IF NOT EXISTS public.lesson_references (
+  reference_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  lesson_id text NOT NULL REFERENCES public.course_lessons(lesson_id) ON DELETE RESTRICT,
+  source_type text NOT NULL CHECK (source_type IN ('primary_law','official_source','peer_reviewed','book','standard','dataset','other')),
+  citation_text text NOT NULL,
+  source_url text,
+  doi text,
+  publication_date date,
+  accessed_at date,
+  verification_status text NOT NULL DEFAULT 'needs_review'
+    CHECK (verification_status IN ('needs_review','verified','unavailable','replaced')),
+  verified_by uuid REFERENCES public.academy_profiles(user_id) ON DELETE SET NULL,
+  verification_note text,
+  sort_order integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (length(citation_text) <= 3000),
+  CHECK (source_url IS NULL OR length(source_url) <= 2048),
+  CHECK (doi IS NULL OR length(doi) <= 255)
+);
+
+CREATE TABLE IF NOT EXISTS public.course_assessments (
+  assessment_id text PRIMARY KEY,
+  module_id text REFERENCES public.course_modules(module_id) ON DELETE RESTRICT,
+  lesson_id text REFERENCES public.course_lessons(lesson_id) ON DELETE RESTRICT,
+  title text NOT NULL,
+  assessment_type text NOT NULL CHECK (assessment_type IN ('knowledge_check','quiz','assignment','practical','case_report','final_exam')),
+  instructions text NOT NULL DEFAULT '',
+  pass_mark_percent numeric(5,2) NOT NULL DEFAULT 80 CHECK (pass_mark_percent BETWEEN 0 AND 100),
+  total_marks numeric(8,2) NOT NULL DEFAULT 100 CHECK (total_marks > 0),
+  rubric jsonb NOT NULL DEFAULT '[]'::jsonb,
+  question_bank jsonb NOT NULL DEFAULT '[]'::jsonb,
+  time_limit_minutes integer CHECK (time_limit_minutes IS NULL OR time_limit_minutes BETWEEN 1 AND 600),
+  content_status text NOT NULL DEFAULT 'draft'
+    CHECK (content_status IN ('draft','in_review','approved','published','archived')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (module_id IS NOT NULL OR lesson_id IS NOT NULL)
+);
+
+CREATE INDEX IF NOT EXISTS course_units_course_order_idx
+  ON public.course_units(course_id, content_status, sort_order);
+CREATE INDEX IF NOT EXISTS course_modules_unit_order_idx
+  ON public.course_modules(unit_id, content_status, sort_order);
+CREATE INDEX IF NOT EXISTS course_lessons_module_order_idx
+  ON public.course_lessons(module_id, content_status, sort_order);
+CREATE INDEX IF NOT EXISTS lesson_media_lesson_order_idx
+  ON public.lesson_media_assets(lesson_id, sort_order);
+CREATE INDEX IF NOT EXISTS lesson_references_lesson_order_idx
+  ON public.lesson_references(lesson_id, sort_order);
+CREATE INDEX IF NOT EXISTS course_assessments_module_idx
+  ON public.course_assessments(module_id, content_status);
+
+-- A lesson cannot be published until its references have been reviewed.
+CREATE OR REPLACE FUNCTION public.crimivex_guard_lesson_publication()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.content_status = 'published' AND OLD.content_status IS DISTINCT FROM 'published' THEN
+    IF EXISTS (
+      SELECT 1 FROM public.lesson_references r
+      WHERE r.lesson_id = NEW.lesson_id AND r.verification_status <> 'verified'
+    ) THEN
+      RAISE EXCEPTION 'All lesson references must be verified before publication';
+    END IF;
+    IF NOT EXISTS (
+      SELECT 1 FROM public.lesson_references r
+      WHERE r.lesson_id = NEW.lesson_id AND r.verification_status = 'verified'
+    ) THEN
+      RAISE EXCEPTION 'A lesson needs at least one verified reference before publication';
+    END IF;
+  END IF;
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS course_lessons_publication_guard ON public.course_lessons;
+CREATE TRIGGER course_lessons_publication_guard
+BEFORE UPDATE OF content_status ON public.course_lessons
+FOR EACH ROW EXECUTE FUNCTION public.crimivex_guard_lesson_publication();
