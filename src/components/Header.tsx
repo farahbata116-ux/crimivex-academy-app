@@ -28,7 +28,8 @@ import {
   Monitor,
   HelpCircle,
   BookA,
-  Settings2
+  Settings2,
+  LifeBuoy
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -68,6 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'faq', label: 'Frequently Asked Questions', icon: <HelpCircle className="w-4 h-4" /> },
     { id: 'dictionary', label: 'Dictionary & Glossary', icon: <BookA className="w-4 h-4" /> },
     { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4" /> },
+    { id: 'student-support', label: 'Registration & Application Help', icon: <LifeBuoy className="w-4 h-4" />, badge: 'Help Desk' },
     { id: 'account-access', label: 'Account Access', icon: <UserCog className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
