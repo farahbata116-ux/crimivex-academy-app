@@ -462,3 +462,490 @@ Evidence and information come in many forms. An exhibit is not automatically aut
 - [ ] Reviewer names and affiliations are published only with verification and written permission.
 
 **Draft status:** These chapters are a substantive first draft for editorial development. They are not yet specialist-reviewed, fully illustrated, typeset or approved for publication.
+
+
+---
+
+# Chapter 4 — Crime Scene Science and Documentation
+
+## Chapter purpose
+
+This chapter introduces the scientific and documentary principles used to create an accurate, reviewable record of a scene. It explains why notes, photographs, sketches, measurements and environmental observations complement one another. It is a learning chapter, not operational authorisation to enter, secure, process or examine a real scene.
+
+## Learning outcomes
+
+By the end of this chapter, you should be able to:
+1. Explain why scene documentation is essential to later review.
+2. Distinguish overall, mid-range and close-up photographic perspectives.
+3. Explain the complementary roles of notes, photographs, sketches and measurements.
+4. Identify essential scene-condition information, including date, time, lighting and weather where relevant.
+5. Interpret a basic fictional scene sketch and identify missing documentation.
+6. Explain why a sketch must distinguish measured information from estimates and assumptions.
+
+## 4.1 Why documentation matters
+
+A scene changes. People move, weather changes, light changes, objects may be moved for safety or other legitimate reasons, and temporary conditions may disappear. A reliable documentary record helps later readers understand what was observed, what was changed, when information was recorded and how the different records relate.
+
+Documentation is not decoration added after the important work. It is part of the scientific record. A photograph can preserve visual appearance, a sketch can clarify spatial relationships, measurements can describe dimensions, and notes can explain context that a camera cannot show.
+
+The National Institute of Justice describes notes, photography and sketching as complementary forms of scene documentation. Sketches can show spatial relationships that are difficult to communicate in photographs. The exact procedures used in real work depend on jurisdiction, agency policy, competence and current guidance.
+
+## 4.2 Four connected forms of documentation
+
+**Written notes** describe observations, context, actions, times, people present, scene conditions, changes and decisions. Notes should distinguish what the writer personally observed from what another person reported.
+
+**Photography and video** provide visual records from particular viewpoints. A photograph is not a complete record of a scene: it shows only what was within the frame, visible under the conditions and captured at the time.
+
+**Sketches and diagrams** communicate layout, relative positions and spatial relationships. A sketch supplements rather than replaces photographs and notes.
+
+**Measurements** give dimensions or positions in stated units and relative to stated reference points. A number without a unit, method or reference may be difficult to interpret.
+
+A strong documentary record allows a reader to cross-check these forms without assuming they are identical or error-free.
+
+## 4.3 Photographic perspectives
+
+Introductory teaching commonly distinguishes:
+
+- **Overall view:** shows the wider location and orientation.
+- **Mid-range view:** shows an item or feature in relation to nearby surroundings.
+- **Close-up view:** records detail of a specific feature.
+
+A close-up without context may be difficult to locate within the scene. An overall view may not show fine detail. The views therefore serve different purposes.
+
+A measurement scale in an image can assist size interpretation only when it is appropriate to the subject, correctly positioned and photographed in a way that avoids misleading perspective. The presence of a ruler in a photograph does not automatically make every dimension reliable.
+
+Students should learn to ask:
+- What is inside the frame?
+- What is outside the frame?
+- Is the viewpoint identified?
+- Is the image sequence understandable?
+- Is the scale visible and suitable?
+- Could perspective, focus, glare, low light or obstruction affect interpretation?
+
+## 4.4 Scene sketching: rough and finished
+
+A **rough sketch** is an initial diagram recording the scene layout and relevant relationships. A **finished sketch** is a clearer presentation prepared from the underlying notes and measurements. The finished version must not silently introduce detail that was not recorded or verified.
+
+Common educational sketch types include:
+- plan or bird's-eye view;
+- elevation view;
+- cross-projection view;
+- three-dimensional illustrative view;
+- surrounding-area or location sketch.
+
+A sketch should normally identify the scene or fictional exercise, author, date, time where relevant, orientation, legend, measurement units, reference points and whether it is drawn to scale. If it is not to scale, that fact must be stated clearly.
+
+## 4.5 Measurement and reference points
+
+A measurement is meaningful only when its basis is clear. Students should understand:
+- the object or point being measured;
+- the instrument or method represented in the exercise;
+- the unit used;
+- the reference point or baseline;
+- whether the value is direct, calculated or estimated;
+- the stated precision and any uncertainty;
+- whether the diagram is scaled or not to scale.
+
+For a fictional floor-plan exercise, a learner may be asked to record the distance between two fixed points. The student must identify both points and use a consistent unit. A sketch that simply writes “2.4” without saying metres, centimetres or another unit is incomplete.
+
+Measurement systems should not be mixed without conversion. Conversion must be shown and checked. The apparent precision of a value must not exceed what the supplied exercise data justify.
+
+## 4.6 Date, time and environmental conditions
+
+Scene context can affect what was visible and how observations should be interpreted. Where relevant, documentation may include:
+- date and local time;
+- time zone or clock source where known;
+- daylight, darkness, dawn or dusk;
+- natural and artificial lighting;
+- weather and precipitation;
+- temperature and humidity where measured and relevant;
+- indoor or outdoor setting;
+- visibility, obstruction and access conditions;
+- transient features such as odours, sounds or temporary conditions, where safely and lawfully observed.
+
+Students must distinguish a measured condition from a description. “Temperature: 18 °C, instrument and time recorded” is different from “the room felt cool.” Both may have context, but they are not equivalent forms of information.
+
+A scene record should not infer an exact event time merely because a photograph, device or witness record displays a time. Clock accuracy, time settings and the source of the timestamp may need evaluation.
+
+## 4.7 Fictional case exercise — The community office
+
+A fictional office is found with a damaged window. The supplied scenario includes:
+- an overall photograph taken from the doorway;
+- a close-up image of the damaged frame;
+- a rough floor-plan sketch;
+- a note stating “late evening”;
+- a weather summary from a public station several kilometres away.
+
+Learner task:
+1. Identify what each record directly shows.
+2. List what is missing from the documentation.
+3. Explain why the weather station reading cannot automatically be treated as the exact indoor condition.
+4. Identify whether the sketch has orientation, units, reference points and a scale statement.
+5. Draft a neutral scene summary that does not infer who caused the damage or exactly when it occurred.
+
+**Expected submission:** a documentation audit, annotated sketch, list of missing information and a concise neutral report.
+
+## 4.8 Chapter summary
+
+Scene documentation creates a record for later understanding and review. Notes, photographs, sketches and measurements have different strengths and limitations. Environmental conditions, dates, times, reference points, units and changes to the scene must be recorded carefully. A diagram should not imply greater certainty or precision than the underlying information supports.
+
+## 4.9 Knowledge check
+
+1. Why are sketches used alongside photographs?
+   
+   **Answer:** Sketches can communicate layout and spatial relationships that may be difficult to understand from photographs alone.
+
+2. Does a close-up photograph always show where an item was located?
+   
+   **Answer:** No. It may lack wider context and should be related to other views and records.
+
+3. What is wrong with a sketch measurement labelled only “2.4”?
+   
+   **Answer:** The unit and measurement basis are missing.
+
+4. Does a nearby weather station reading prove the exact temperature at an indoor scene?
+   
+   **Answer:** No. It is a reading from another location and may not represent indoor conditions.
+
+5. If a sketch is not proportional, what should the author do?
+   
+   **Answer:** Clearly label it “not to scale” and preserve the underlying measurements and reference information.
+
+## 4.10 Figure plan
+
+- **Figure 4.1 — Overall, mid-range and close-up views:** three original, clearly labelled teaching illustrations using the same fictional setting.
+- **Figure 4.2 — Elements of a scene sketch:** title, orientation, legend, reference points, units, dimensions, author and scale statement.
+- **Figure 4.3 — Documentation cross-check:** notes, photographs, sketch and measurements linked to the same fictional scene identifier.
+
+## Chapter 4 references
+
+1. National Institute of Justice, *Crime Scene and DNA Basics for Forensic Analysts — Documentation and Chain of Custody*, https://nij.ojp.gov/nij-hosted-online-training-courses/crime-scene-and-dna-basics-for-forensic-analysts/evidence-crime-scene/documentation-chain-custody (accessed 26 December 2026).
+2. National Institute of Justice, *Collecting DNA Evidence at Property Crime Scenes — Documentation*, https://nij.ojp.gov/nij-hosted-online-training-courses/collecting-dna-evidence-property-crime-scenes/crime-scenes/documentation (accessed 26 December 2026).
+3. National Institute of Justice, *Crime Scene Investigation: A Guide for Law Enforcement*, https://www.ojp.gov/library/publications/crime-scene-investigation-guide-law-enforcement (2013; accessed 26 December 2026).
+4. National Institute of Justice, *Death Investigation: A Guide for the Scene Investigator*, https://www.ojp.gov/pdffiles1/nij/308955.pdf (accessed 26 December 2026).
+
+---
+
+# Chapter 5 — Fingerprint Science and Friction Ridge Evidence
+
+## Chapter purpose
+
+This chapter introduces friction ridge skin, fingerprint terminology, impression types, basic pattern concepts, the role of comparison and the limits of interpretation. It emphasises that recognising a pattern is not the same as making a reliable source attribution.
+
+## Learning outcomes
+
+By the end of this chapter, you should be able to:
+1. Explain what friction ridge skin is.
+2. Distinguish visible, latent and impressed fingerprint deposits or marks at an introductory level.
+3. Identify basic pattern families and common ridge features in teaching diagrams.
+4. Explain the difference between a fingerprint image, a reference impression and an examination conclusion.
+5. Describe the broad stages of a comparison framework without treating it as an automatic decision rule.
+6. Explain why quality, distortion, substrate, context, examiner competence and uncertainty matter.
+
+## 5.1 What is a fingerprint?
+
+The skin on the palmar surfaces of fingers and hands and the plantar surfaces of feet contains raised friction ridges and intervening furrows. Impressions of these ridge structures may be relevant to identification questions.
+
+In forensic terminology, the broader concept is often called **friction ridge evidence** or **friction ridge impressions**. Fingerprints are one familiar form. Palm and plantar impressions may also be examined by appropriately trained specialists.
+
+The ridge pattern is not simply a decorative swirl. It is a complex biological surface. A two-dimensional impression is a recording of part of that surface under particular conditions. It may be incomplete, distorted, smudged, overlapped or affected by the surface and recording method.
+
+## 5.2 Three introductory impression categories
+
+For learning purposes, students commonly encounter:
+
+- **Visible or patent impression:** a mark that can be seen without specialised development, for example because material is visibly transferred.
+- **Latent impression:** a mark that is not readily visible under ordinary viewing conditions and may require appropriate examination methods to visualise.
+- **Plastic or impressed mark:** a three-dimensional impression in a deformable material.
+
+These categories describe how an impression appears or is formed. They do not by themselves establish who made it, when it was deposited or why it is present.
+
+## 5.3 Basic pattern families
+
+Introductory fingerprint diagrams commonly show three broad pattern families:
+- **Loop:** ridges enter from one side, curve and generally exit on the same side.
+- **Whorl:** ridges form a circular, spiral or similarly rounded pattern configuration.
+- **Arch:** ridges generally enter from one side and exit the other, rising in the centre.
+
+Pattern classification is a learning aid. A broad pattern family is not a unique personal identifier. Many people share the same broad pattern category.
+
+## 5.4 Ridge detail and terminology
+
+Students may encounter terms such as:
+- ridge ending;
+- bifurcation;
+- short ridge;
+- enclosure;
+- dot or island;
+- core;
+- delta;
+- ridge flow;
+- pore detail, where image quality and method permit.
+
+A labelled diagram can help students recognise these features. A real examination requires suitable image quality, a defined method, validated procedures and trained personnel. A learner must not infer a source from one or two visually similar features in a simplified diagram.
+
+## 5.5 The role of instruments and image quality
+
+A fingerprint learning collection may introduce:
+- hand magnifier;
+- comparison microscope or suitable optical comparison system;
+- calibrated imaging equipment;
+- digital image workstation and display;
+- photographic scale;
+- reference impression cards or authorised digital exemplars;
+- lighting equipment used in relevant professional settings;
+- documentation forms and secure record systems.
+
+The precise apparatus, model, settings and procedures vary by laboratory and method. Manufacturer specifications must be verified before a model is named. The Academy's equipment guide must explain each instrument's purpose, parts, scientific principle, limitations, care and safe educational use.
+
+Image quality matters. A ridge impression may be affected by:
+- incomplete contact;
+- pressure and movement;
+- distortion;
+- substrate texture;
+- smearing or overlap;
+- contamination or background marks;
+- image resolution and compression;
+- lighting and contrast;
+- recording angle and scale.
+
+Poor quality cannot be repaired merely by increasing screen brightness or enlarging pixels. Digital enhancement must be documented and must not create misleading detail.
+
+## 5.6 Comparison is a reasoned examination, not a pattern-matching game
+
+A simplified teaching framework may describe stages such as analysis, comparison, evaluation and verification. These labels are not a guarantee that a conclusion is accurate or that every laboratory applies an identical method.
+
+A responsible examination considers:
+- whether the impression has sufficient quality and detail for the question;
+- whether comparable areas are present;
+- whether apparent similarities are genuine or caused by distortion;
+- whether differences are meaningful or explainable;
+- whether the comparison method and decision criteria are appropriate;
+- the risk of contextual or confirmation bias;
+- the limitations and uncertainty that should be communicated.
+
+The National Institute of Standards and Technology's work on statistical friction ridge analysis focuses on developing scientific ways to characterise uncertainty in decisions about friction ridge evidence. This is a reminder that a comparison conclusion must not be presented as infallible.
+
+## 5.7 Presence, activity and timing are different questions
+
+Even if an impression is assessed as having come from a particular finger, that conclusion does not automatically establish:
+- when the impression was deposited;
+- what activity caused it;
+- whether it was deposited during the alleged event;
+- whether the person committed an offence;
+- whether the person had lawful or innocent access.
+
+The context of the surface, access history, persistence, transfer and other information may matter. Students must separate source-level questions from activity-level and event-level questions.
+
+## 5.8 Fictional case exercise — The glass cabinet
+
+A fictional teaching image shows a partial ridge impression on a glass cabinet. A separate reference image is supplied for comparison practice. The two images differ in clarity and contain areas that are not visible in both.
+
+Learner task:
+1. Identify the visible pattern family if possible.
+2. Label only clearly visible ridge features on the teaching diagram.
+3. Identify areas that cannot be assessed because of image quality.
+4. Explain why broad pattern similarity is not enough to identify a source.
+5. Write a cautious conclusion limited to the supplied educational images.
+
+**Expected submission:** annotated diagrams, image-quality checklist, comparison limitations and a short written explanation. No real person or real fingerprint database is used.
+
+## 5.9 Chapter summary
+
+Fingerprints are impressions of friction ridge skin. Broad pattern categories and ridge features support learning and description but do not independently prove identity. Quality, distortion, method, examiner competence, uncertainty and context matter. Source attribution does not automatically answer when or why an impression was deposited.
+
+## 5.10 Knowledge check
+
+1. Are loop, whorl and arch patterns unique to one person?
+   
+   **Answer:** No. They are broad pattern families shared by many people.
+
+2. Does a source-level conclusion automatically establish when an impression was deposited?
+   
+   **Answer:** No. Source and activity/timing questions are different.
+
+3. Why is image quality important?
+   
+   **Answer:** Poor or distorted impressions may not contain enough reliable detail for meaningful evaluation.
+
+4. Does following a named comparison framework guarantee a correct conclusion?
+   
+   **Answer:** No. Method quality, validation, examiner competence, bias controls and uncertainty remain important.
+
+5. What should a student do when a ridge area is unclear?
+   
+   **Answer:** Record it as unclear or not assessable rather than inventing detail.
+
+## 5.11 Figure plan
+
+- **Figure 5.1 — Friction ridge skin:** labelled teaching illustration of ridge and furrow.
+- **Figure 5.2 — Loop, whorl and arch:** three original schematic pattern diagrams, clearly labelled as simplified educational illustrations.
+- **Figure 5.3 — Ridge feature vocabulary:** labelled examples of endings, bifurcations, short ridges and other basic terms.
+- **Figure 5.4 — Image-quality limitations:** examples of incomplete, blurred, distorted and overlapped impressions, using synthetic diagrams.
+
+## Chapter 5 references
+
+1. NIST, *Friction Ridge Analysis*, OSAC Lexicon, https://www.nist.gov/glossary-term/48556 (accessed 26 December 2026).
+2. NIST, *Statistical Friction Ridge Analysis (SFRA)*, https://www.nist.gov/programs-projects/statistical-friction-ridge-analysis-sfra (accessed 26 December 2026).
+3. NIST, *Forensic Science Environmental Scan 2023*, NIST IR 8515, https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8515.pdf (2024; accessed 26 December 2026).
+4. NIJ, *Forensic Science Disciplines*, https://nij.ojp.gov/topics/forensics/forensic-science-disciplines (accessed 26 December 2026).
+
+---
+
+# Chapter 6 — Forensic Biology and DNA: Foundations and Interpretation
+
+## Chapter purpose
+
+This chapter introduces biological evidence and the role of DNA analysis in forensic science. It explains basic genetic concepts, the broad stages of laboratory analysis, contamination and quality concerns, and the limits of what a DNA result can establish. It is conceptual education, not a wet-laboratory protocol.
+
+## Learning outcomes
+
+By the end of this chapter, you should be able to:
+1. Explain what DNA is and why it can be useful in forensic biology.
+2. Distinguish biological material, a DNA sample, a DNA profile and an interpretation.
+3. Describe the broad stages of forensic DNA analysis at a conceptual level.
+4. Explain why contamination, degradation, mixtures and low-level material can complicate interpretation.
+5. Distinguish source-level findings from activity-level and offence-level conclusions.
+6. Explain why statistical interpretation and laboratory validation matter.
+
+## 6.1 What is forensic biology?
+
+Forensic biology examines biological material that may be relevant to a legal or investigative question. Depending on the case and the laboratory's competence, this may involve identifying biological material, examining cellular material or analysing DNA.
+
+Biological material may include blood, saliva, semen, hair with suitable tissue, skin cells and other materials. The mere appearance of a stain does not establish its biological identity. A suitable examination is required, and different methods answer different questions.
+
+The National Institute of Justice describes forensic biology as involving the collection, study and analysis of biological material, including DNA, associated with crime-scene evidence. The exact methods and scope depend on the laboratory, validated procedures and applicable standards.
+
+## 6.2 DNA in plain language
+
+Deoxyribonucleic acid (DNA) is a molecule that carries inherited biological information. In humans, most DNA is organised into chromosomes in the cell nucleus; mitochondrial DNA is found in mitochondria. Different people generally have different combinations of genetic variants, except in special circumstances such as identical twins and other biological relationships that affect interpretation.
+
+Forensic DNA analysis commonly examines selected variable regions rather than sequencing every part of a person's genome. Short tandem repeats (STRs) are one widely used category of markers in forensic DNA profiling. A profile is a set of results at selected genetic locations. It is not a photograph of a person and does not describe character, guilt or behaviour.
+
+## 6.3 Biological material is not the same as a DNA profile
+
+Keep these terms separate:
+
+- **Biological material:** the material that may contain cells or DNA.
+- **Sample:** material selected or submitted for a particular examination.
+- **DNA extract:** DNA obtained from the biological material through a laboratory process.
+- **DNA profile:** the set of genetic results obtained at the loci examined.
+- **Reference sample:** a sample collected or provided for comparison under an authorised process.
+- **Comparison:** evaluation of the questioned result against another profile.
+- **Interpretation:** assessment of what the results support, including uncertainty and limitations.
+
+A sample may contain little DNA, degraded DNA, DNA from multiple contributors or material that is not suitable for the intended analysis.
+
+## 6.4 Broad stages of DNA analysis
+
+At a conceptual level, forensic DNA workflows may include:
+1. receipt and documentation of a sample;
+2. assessment of suitability and condition;
+3. extraction of DNA from biological material;
+4. quantification or assessment of DNA quantity and quality;
+5. amplification of selected target regions, where the method uses PCR;
+6. separation and detection of genetic markers;
+7. interpretation and comparison;
+8. technical review and reporting.
+
+This is a simplified educational overview, not a universal laboratory procedure. Laboratories must use validated methods, trained personnel, quality controls, documented procedures and suitable equipment. This textbook does not provide reagent recipes, operating settings or step-by-step wet-lab instructions.
+
+## 6.5 Contamination, degradation and mixtures
+
+DNA analysis can be affected by:
+- contamination from people, objects or environments;
+- transfer before, during or after an event;
+- degradation caused by environmental conditions;
+- very small quantities of DNA;
+- mixtures from more than one contributor;
+- allele drop-out or drop-in in relevant circumstances;
+- inhibition or other analytical complications;
+- sample mislabelling or documentation errors.
+
+A DNA result must be interpreted in the context of the sample, the analytical method, the controls, the laboratory's validated approach and the question being asked.
+
+**Contamination** is not merely a laboratory concern. It can arise at multiple points in the life of a sample. A record of how material was handled and documented is therefore important. This chapter teaches the concepts without directing students to handle real biological evidence.
+
+## 6.6 DNA statistics and careful language
+
+A DNA profile comparison may be evaluated using statistical methods and population data. The meaning of a statistic depends on the proposition being evaluated, the assumptions and the relevant population data.
+
+Students must not confuse:
+- the probability of observing a profile under a specified population model;
+- the probability that a particular person is the source;
+- the probability that an allegation is true;
+- the probability of guilt.
+
+These are not interchangeable statements.
+
+A match statistic does not, by itself, establish the activity that deposited the material, when it was deposited or whether the activity was criminal. Interpretation must be conducted and reported by competent practitioners using appropriate validated methods and statistical frameworks.
+
+## 6.7 Fictional case exercise — The mixed-source sample
+
+A fictional teaching report states that a synthetic biological sample produced a profile with results consistent with more than one contributor. The exercise provides a simplified table with selected markers and several incomplete or uncertain entries. No real genetic data or real individual is represented.
+
+Learner task:
+1. Identify which entries are clear and which are uncertain.
+2. Explain why a mixture is more complex than a single-source profile.
+3. List possible limitations that should be documented.
+4. Explain why the table alone does not identify who deposited the material or when.
+5. Write a short, cautious summary that does not calculate or invent a match statistic.
+
+**Expected submission:** a terminology worksheet, uncertainty table, interpretation-limits paragraph and fictional laboratory report summary.
+
+## 6.8 Chapter summary
+
+Forensic biology examines biological material, and DNA analysis can provide useful information when suitable samples and validated methods are available. A biological stain, DNA sample and DNA profile are different things. Contamination, degradation, mixtures and low-level material can complicate interpretation. Statistical results must be explained correctly. A DNA finding does not independently establish when or why material was deposited or whether a person committed an offence.
+
+## 6.9 Knowledge check
+
+1. Is a DNA profile the same thing as a biological sample?
+   
+   **Answer:** No. A biological sample may contain cells and DNA; a DNA profile is the analytical result at selected genetic locations.
+
+2. Does a DNA result automatically prove when DNA was deposited?
+   
+   **Answer:** No. Source and timing/activity are separate questions.
+
+3. Why can a mixed DNA profile be difficult to interpret?
+   
+   **Answer:** Results may include contributions from multiple people, and the data may be incomplete or uncertain.
+
+4. Does a DNA match statistic equal the probability that a person is guilty?
+   
+   **Answer:** No. It is not a probability of guilt and must be interpreted under the correct propositions and assumptions.
+
+5. Why are laboratory validation and quality controls important?
+   
+   **Answer:** They help establish that the method performs reliably for its intended use and that results are evaluated within documented limits.
+
+## 6.10 Figure plan
+
+- **Figure 6.1 — DNA structure overview:** simplified, labelled educational illustration of DNA, chromosomes and cells.
+- **Figure 6.2 — Conceptual DNA workflow:** sample receipt → extraction → quantification → profiling → interpretation → review/report. Mark as a simplified overview.
+- **Figure 6.3 — Single-source and mixed-source profile concept:** synthetic non-human data illustration with a clear warning that it is not a real case result.
+- **Figure 6.4 — Source/activity/offence distinction:** three separate questions showing why a source-level result cannot answer every investigative question.
+
+## Chapter 6 references
+
+1. National Institute of Justice, *Forensic Biology Research and Development at NIJ*, https://nij.ojp.gov/topics/forensics/forensic-biology-research-and-development-nij (2 October 2024; accessed 26 December 2026).
+2. National Institute of Justice, *DNA Evidence: Basics of Analyzing*, https://nij.ojp.gov/topics/articles/dna-evidence-basics-analyzing (8 August 2012; accessed 26 December 2026).
+3. NIST, *DNA and Biological Evidence*, https://www.nist.gov/forensic-science/dna-and-biological-evidence (accessed 26 December 2026).
+4. NIST, *Forensic Science*, https://www.nist.gov/forensic-science (accessed 26 December 2026).
+
+---
+
+## Editorial review checklist for Chapters 4–6
+
+- [ ] Crime-scene documentation content checked against current applicable professional guidance.
+- [ ] Sketching, measurement and environmental-condition explanations checked for accuracy.
+- [ ] Fingerprint terminology and scientific limitations reviewed by a qualified friction ridge examiner.
+- [ ] DNA terminology, statistical language and interpretation limitations reviewed by a qualified forensic DNA specialist.
+- [ ] All instrument names, models and specifications verified against authoritative documentation before inclusion.
+- [ ] All figures created or licensed, captioned, accessible and checked for readability.
+- [ ] All fictional case materials clearly labelled and contain no real personal or genetic data.
+- [ ] Assessment answer keys checked.
+- [ ] Citations verified and rights audit completed.
+- [ ] Editorial and educational review completed and logged.
+
+**Draft status:** Chapters 4–6 are substantive first drafts for specialist and educational review. They are not yet peer-reviewed, fully illustrated, typeset, ISBN-assigned or published.
