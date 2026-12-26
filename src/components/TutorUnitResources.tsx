@@ -76,6 +76,12 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
   const hasPdf = Boolean(learningLesson.pdfUrl && /^https:\/\//i.test(learningLesson.pdfUrl));
   const pdfSrc = hasPdf ? `${learningLesson.pdfUrl}#toolbar=1&navpanes=0${activePage ? `&page=${activePage}` : ''}` : '';
   const chapters = learningLesson.videoChapters || [];
+  const selectedChapter = activeChapter === null ? null : chapters[activeChapter];
+  const embeddedVideoSrc = video && video.kind !== 'file' && selectedChapter
+    ? video.kind === 'youtube'
+      ? `${video.src}?start=${selectedChapter.timestampSeconds}`
+      : `${video.src}#t=${selectedChapter.timestampSeconds}s`
+    : video?.src || '';
 
   return (
     <section className="rounded-xl border border-[#009EDB]/30 bg-[#101820] p-4 sm:p-6 space-y-5" aria-labelledby="unit-learning-resources">
@@ -127,7 +133,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
                   Your browser does not support the video element.
                 </video>
               ) : (
-                <iframe title={learningLesson.videoTitle || `${learningLesson.title} tutor lesson`} src={video.src} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+                <iframe key={activeChapter ?? "lesson-video"} title={learningLesson.videoTitle || `${learningLesson.title} tutor lesson`} src={embeddedVideoSrc} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
               )}
             </div>
           ) : (
@@ -156,7 +162,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
               </button>
             ))}
           </div>
-          <p className="text-[10px] text-slate-400">Selecting a chapter opens its linked PDF page and seeks direct video files to the matching timestamp. Embedded platforms may require their own chapter controls.</p>
+          <p className="text-[10px] text-slate-400">Selecting a chapter opens its linked PDF page and seeks the tutor recording to the matching timestamp.</p>
         </div>
       )}
 
