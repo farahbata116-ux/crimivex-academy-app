@@ -29,7 +29,7 @@ Run locally:
 CRIMIVEX_HEALTHCHECK_URL=https://YOUR-SERVICE.onrender.com node scripts/crimiwatch-healthcheck.mjs
 ```
 
-For scheduled GitHub Actions monitoring, add a repository Actions secret named `CRIMIVEX_HEALTHCHECK_URL` containing the public service origin. The workflow `.github/workflows/crimiwatch.yml` runs on a schedule and can also be started manually. It performs GET requests only.
+The GitHub Actions workflow `.github/workflows/crimiwatch.yml` runs every 30 minutes and can also be started manually. It uses the repository Actions secret `CRIMIVEX_HEALTHCHECK_URL` when supplied; otherwise it checks the existing production origin `https://crimivex-academy.onrender.com`. The probe performs GET requests only.
 
 ## Render configuration review
 
