@@ -91,12 +91,12 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
         <div className="min-w-0 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-white"><FileText className="h-4 w-4 text-[#D4AF37]" /> Official unit PDF</h3>
-            {hasPdf && <a href={lesson.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-[#7DD3FC] hover:underline"><Download className="h-3.5 w-3.5" /> Open / download</a>}
+            {hasPdf && <a href={learningLesson.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-[#7DD3FC] hover:underline"><Download className="h-3.5 w-3.5" /> Open / download</a>}
           </div>
           {hasPdf ? (
             <>
               <div className="aspect-[3/4] min-h-[340px] overflow-hidden rounded-lg border border-white/15 bg-white">
-                <iframe title={`${lesson.title} official PDF`} src={pdfSrc} className="h-full w-full" />
+                <iframe title={`${learningLesson.title} official PDF`} src={pdfSrc} className="h-full w-full" />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
                 <span>Edition: {learningLesson.pdfVersion || 'Version not specified'}</span>
@@ -117,7 +117,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
         <div className="min-w-0 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-white"><PlayCircle className="h-4 w-4 text-[#009EDB]" /> Tutor video lesson</h3>
-            {learningLesson.duration && <span className="inline-flex items-center gap-1 text-[11px] text-slate-300"><Clock3 className="h-3.5 w-3.5" /> {lesson.duration}</span>}
+            {learningLesson.duration && <span className="inline-flex items-center gap-1 text-[11px] text-slate-300"><Clock3 className="h-3.5 w-3.5" /> {learningLesson.duration}</span>}
           </div>
           {video ? (
             <div className="aspect-video overflow-hidden rounded-lg border border-white/15 bg-black">
@@ -126,7 +126,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
                   Your browser does not support the video element.
                 </video>
               ) : (
-                <iframe title={learningLesson.videoTitle || `${lesson.title} tutor lesson`} src={video.src} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+                <iframe title={learningLesson.videoTitle || `${learningLesson.title} tutor lesson`} src={video.src} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
               )}
             </div>
           ) : (
@@ -162,7 +162,7 @@ export const TutorUnitResources: React.FC<TutorUnitResourcesProps> = ({ lesson, 
       {learningLesson.transcript ? (
         <details className="rounded-lg border border-white/10 bg-slate-900/70 p-3">
           <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-bold text-white"><Subtitles className="h-4 w-4 text-[#009EDB]" /> Read tutor transcript</summary>
-          <div className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{lesson.transcript}</div>
+          <div className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{learningLesson.transcript}</div>
         </details>
       ) : (
         <p className="flex items-center gap-2 text-[11px] text-slate-400"><Subtitles className="h-4 w-4" /> Transcript and captions will be attached with the approved recording.</p>
