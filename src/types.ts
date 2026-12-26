@@ -67,7 +67,9 @@ export type AcademyTab =
   | 'publications'
   | 'security-privacy'
   | 'faq'
-  | 'dictionary';
+  | 'dictionary'
+  | 'infrastructure-setup'
+  | 'student-support';
 
 export type CourseTrackCategory = 
   | 'All Tracks'

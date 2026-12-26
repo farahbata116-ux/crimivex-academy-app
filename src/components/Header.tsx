@@ -27,7 +27,9 @@ import {
   Smartphone,
   Monitor,
   HelpCircle,
-  BookA
+  BookA,
+  Settings2,
+  LifeBuoy
 } from 'lucide-react';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -67,6 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'faq', label: 'Frequently Asked Questions', icon: <HelpCircle className="w-4 h-4" /> },
     { id: 'dictionary', label: 'Dictionary & Glossary', icon: <BookA className="w-4 h-4" /> },
     { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4" /> },
+    { id: 'student-support', label: 'Registration & Application Help', icon: <LifeBuoy className="w-4 h-4" />, badge: 'Help Desk' },
     { id: 'account-access', label: 'Account Access', icon: <UserCog className="w-4 h-4" /> },
     { id: 'security-privacy', label: 'Security & Backup', icon: <Lock className="w-4 h-4" /> },
     { id: 'forensic-lab', label: 'Forensic Lab', icon: <FlaskConical className="w-4 h-4" />, badge: 'Interactive' },
@@ -75,6 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'cadet-dossier', label: 'Learner Dashboard', icon: <Award className="w-4 h-4" /> },
     { id: 'instructor-dashboard', label: 'Instructor Portal', icon: <UserCheck className="w-4 h-4" />, badge: 'Farah Abdi' },
     { id: 'admin-dashboard', label: 'Admin Dashboard', icon: <UserCog className="w-4 h-4" />, badge: 'System' },
+    { id: 'infrastructure-setup', label: 'Setup & Operations', icon: <Settings2 className="w-4 h-4" />, badge: 'Admin' },
     { id: 'tinyfish-dashboard', label: 'CRIMIVEX TinyFish', icon: <Bot className="w-4 h-4" />, badge: 'Technology' },
     { id: 'publications', label: 'CRIMIVEX Publications', icon: <LibraryBig className="w-4 h-4" />, badge: 'Public' },
     { id: 'publisher', label: 'CRIMIVEX Publisher', icon: <FileText className="w-4 h-4" />, badge: 'Editorial' },
@@ -211,7 +215,7 @@ export const Header: React.FC<HeaderProps> = ({
           {tabs.filter((tab) => {
             if (tab.id === 'cadet-dossier') return isAuthenticated;
             if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
-            if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard') return userRole === 'administrator';
+            if (tab.id === 'admin-dashboard' || tab.id === 'tinyfish-dashboard' || tab.id === 'infrastructure-setup') return userRole === 'administrator';
             return true;
           }).map((tab) => {
             const isActive = activeTab === tab.id;
