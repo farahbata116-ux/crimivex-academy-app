@@ -20,6 +20,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { SupplementaryForensicLabPanel, SupplementaryLabId } from './SupplementaryForensicLabs';
+import { ForensicLabLearningFramework } from './ForensicLabLearningFramework';
 
 export const ForensicLabView: React.FC = () => {
   const [activeTool, setActiveTool] = useState<'fingerprint' | 'dna' | 'ballistics' | 'hexdump' | 'bloodstain' | SupplementaryLabId>('fingerprint');
@@ -128,6 +129,13 @@ export const ForensicLabView: React.FC = () => {
 
       <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
         {catalogueStatus === 'connected' ? `CRIMIBASE CATALOGUE CONNECTED • ${publishedLabCount} PUBLISHED SIMULATIONS` : catalogueStatus === 'loading' ? 'CHECKING CRIMIBASE LAB CATALOGUE…' : 'LOCAL SIMULATIONS AVAILABLE • DATABASE CATALOGUE NOT CONFIRMED'}
+      </div>
+
+      <ForensicLabLearningFramework />
+
+      <div className="rounded-xl border border-[#D4AF37]/50 bg-white p-4 text-[#222222]">
+        <h2 className="text-lg font-black text-[#009EDB]">Interactive simulation stations</h2>
+        <p className="mt-1 text-sm">These existing stations support the Academy laboratory departments. They do not replace the beginner lessons, apparatus teaching and three practical exercises in each laboratory.</p>
       </div>
 
       {/* Lab Selector Tabs */}
