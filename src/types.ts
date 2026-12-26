@@ -103,6 +103,47 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface ResearchReference {
+  id: string;
+  sourceType: 'primary_law' | 'official_source' | 'peer_reviewed' | 'book' | 'standard' | 'dataset' | 'other';
+  citation: string;
+  url?: string;
+  doi?: string;
+  publicationDate?: string;
+  accessedDate?: string;
+  verificationStatus: 'needs_review' | 'verified' | 'unavailable' | 'replaced';
+}
+
+export interface LessonMediaAsset {
+  id: string;
+  type: 'image' | 'video' | 'audio' | 'diagram' | 'document';
+  title: string;
+  url: string;
+  altText?: string;
+  transcriptUrl?: string;
+  captionsUrl?: string;
+  attribution?: string;
+  licence?: string;
+  syntheticOnly?: boolean;
+}
+
+export interface CourseUnit {
+  id: string;
+  title: string;
+  description: string;
+  learningOutcomes: string[];
+  modules: Module[];
+}
+
+export interface LessonActivity {
+  id: string;
+  title: string;
+  activityType: 'knowledge_check' | 'quiz' | 'assignment' | 'practical' | 'case_report' | 'final_exam';
+  instructions: string;
+  passMarkPercent?: number;
+  rubric?: string[];
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -113,6 +154,11 @@ export interface Lesson {
   videoTitle?: string;
   readTime?: string;
   contentMarkdown?: string;
+  learningOutcomes?: string[];
+  summary?: string;
+  references?: ResearchReference[];
+  media?: LessonMediaAsset[];
+  activities?: LessonActivity[];
   keyConcepts: string[];
   quiz?: QuizQuestion[];
   isCompleted?: boolean;
@@ -149,6 +195,7 @@ export interface Course {
   coverImage: string;
   description: string;
   modules: Module[];
+  units?: CourseUnit[];
   progressPercent?: number;
   isEnrolled?: boolean;
   enrollmentType?: 'paid' | 'financial_aid';
