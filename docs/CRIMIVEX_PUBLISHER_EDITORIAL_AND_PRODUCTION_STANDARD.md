@@ -211,3 +211,18 @@ A release folder must contain:
 ## 12. Publisher disclaimer
 
 CRIMIVEX Publisher publishes independent educational materials. Publication does not imply accreditation, government approval, university endorsement, professional licensing or recognition by a regulator. Such status may be claimed only where documentary evidence establishes the exact title, programme, scope and period concerned.
+
+
+## 13. Kenya ISBN and legal-deposit compliance notes
+
+For publications initiated and published from Kenya, the publisher must use the Kenya National Library Service (KNLS) as the national ISBN agency and apply through the official ISBN process. ISBN allocation is not automatic and must not be represented as obtained until KNLS issues the identifier for the relevant publication and format.
+
+Official KNLS information:
+- ISBN service: https://www.knls.ac.ke/isbn/
+- ISBN Manager: https://isbn.ac.ke/
+- International ISBN Agency guidance: https://www.isbn-international.org/content/how-get-isbn/24
+
+The KNLS legal-deposit page states that the Books and Newspapers Act, Cap. 111 requires publishers to submit two copies of each newly published title to KNLS within 14 days of publication. Confirm the current process, eligible formats and delivery details with KNLS at the time of each release:
+- https://www.knls.ac.ke/legal-deposit/
+
+The production checklist must include an ISBN decision and legal-deposit check for every title. Do not assign one ISBN to different formats or editions without checking the current ISBN rules. Do not display a placeholder or example ISBN as if it were real.
