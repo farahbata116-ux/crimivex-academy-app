@@ -57,3 +57,20 @@ Build an advisory network with verified contributors in forensic science, crimin
 
 ## Transparency
 CRIMIVEX Academy is an independent educational initiative. It is not an accredited university, government forensic laboratory or law-enforcement agency and does not award academic degrees. All online case files, exhibits and outputs are fictional educational simulations. Online learning does not replace supervised physical laboratory training or professional qualifications.
+
+## Teaching, audio and assessed student experience
+
+Every published laboratory must support a beginner learning journey with readable, plain-language teaching; glossary and worked examples; instructor-led or clearly attributed demonstrations; captions and transcripts for recorded media; a listen-to-lesson option; apparatus identification; guided observation; a practical task; and a structured submission. Browser text-to-speech is an accessibility fallback and must not be represented as a recorded specialist instructor.
+
+Practical submissions are authenticated and stored against the learner's Academy account. Initial submissions enter a pending-examiner-review state. No automated score, pass result, certificate eligibility or professional competence claim is generated until a properly configured assessment and authorised examiner workflow exists. Feedback must identify strengths, errors, missing evidence, reasoning gaps and opportunities to revise.
+
+## External quality references and benchmarking
+
+Use current, discipline-relevant material from:
+- NIST Forensic Science Program and its primers on quality assurance, method validation, measurement traceability, statistics, uncertainty and reporting: https://www.nist.gov/programs-projects/nist-forensic-science-training-program
+- NIST Organization of Scientific Area Committees (OSAC) standards resources and registry: https://www.nist.gov/spo/forensic-science-standards-program
+- Chartered Society of Forensic Sciences Educational Quality Standards, including interpretation, evaluation and presentation of evidence: https://www.csofs.org/quality-standards/educational-standards/
+- Forensic Science Regulator statutory Code of Practice for competence, role requirements, training and documented competence: https://www.gov.uk/government/publications/forensic-science-activities-statutory-code-of-practice-version-2
+- ENFSI best-practice manuals for field-specific processes, validation, methodology, quality assurance and reporting: https://enfsi.eu/
+
+These are reference frameworks, not CRIMIVEX endorsements, partnerships, approvals or accreditations. Confirm the current edition and applicability before each curriculum release; do not copy protected manuals or course content. Cite the source, version/date, relevant section and access date in each lesson's reference panel.
