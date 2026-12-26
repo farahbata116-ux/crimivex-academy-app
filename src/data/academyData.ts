@@ -70,6 +70,35 @@ export const ACADEMY_COURSES: Course[] = [
             type: 'lecture',
             description: 'Understanding crime as a social and legal phenomenon, criminal law elements, and state prosecution.',
             keyConcepts: ['Actus Reus', 'Mens Rea', 'Deviance vs. Crime', 'Due Process'],
+            learningOutcomes: [
+              'Define criminology and distinguish it from criminal law, criminalistics and criminal justice.',
+              'Explain how crime is both a legal category and a social phenomenon.',
+              'Outline the principal stages and institutions in a criminal justice process.',
+              'Distinguish an allegation, suspect, charge, evidence and judicial finding.',
+              'Explain actus reus, mens rea and why offence-specific law must be consulted.',
+              'Apply legality, fairness, presumption of innocence and evidence-led reasoning to a fictional case.'
+            ],
+            summary: 'Criminology studies crime, victimisation and social responses. It is distinct from criminal law and forensic science. An allegation, suspect or charge is not proof of guilt; investigations must be lawful, evidence-led, fair and attentive to alternative explanations.',
+            references: [
+              {
+                id: 'REF-CRIM101-001',
+                sourceType: 'primary_law',
+                citation: 'Republic of Kenya. (2010). Constitution of Kenya, 2010. Official parliamentary publication.',
+                url: 'https://www.parliament.go.ke/sites/default/files/2025-04/The_Constitution_of_Kenya_2010.pdf',
+                publicationDate: '2010-08-27',
+                accessedDate: '2026-12-26',
+                verificationStatus: 'verified'
+              },
+              {
+                id: 'REF-CRIM101-002',
+                sourceType: 'official_source',
+                citation: 'United Nations General Assembly. (1948). Universal Declaration of Human Rights, Resolution 217 A (III).',
+                url: 'https://www.un.org/about-us/universal-declaration-of-human-rights',
+                publicationDate: '1948-12-10',
+                accessedDate: '2026-12-26',
+                verificationStatus: 'verified'
+              }
+            ],
             contentMarkdown: `# Unit 1.1 — Criminology, Crime and the Criminal Justice System
 
 ## Unit purpose
