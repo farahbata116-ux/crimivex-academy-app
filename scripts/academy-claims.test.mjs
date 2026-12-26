@@ -77,12 +77,14 @@ test('forensic labs clearly identify synthetic training outputs and avoid false 
 });
 
 
-test('application form does not pretend to create a learner account or collect national IDs', () => {
-  assert.match(registration, /APPLICATION INTEREST FORM/);
-  assert.match(registration, /does not create a student account/);
-  assert.match(registration, /no student ID or badge has been issued/);
-  assert.doesNotMatch(registration, /NATIONAL ID \/ STUDENT NO\.|isRegistered:\s*true|badgeNumber:/);
-  assert.doesNotMatch(app, /handleRegister|Registration successful! Welcome to CRIMIVEX Academy/);
+test('registration explains the single Academy account and reviewed admission pathways without collecting national IDs', () => {
+  assert.match(registration, /Create your Academy account/);
+  assert.match(registration, /one learner account for registration, admission applications, course enrolment, learning progress and academic records/);
+  assert.match(registration, /Standard/);
+  assert.match(registration, /Financial aid/);
+  assert.match(registration, /Disability support/);
+  assert.match(registration, /not automatically approved/);
+  assert.doesNotMatch(registration, /NATIONAL ID \/ STUDENT NO\.|badgeNumber:/);
 });
 
 
