@@ -1,20 +1,37 @@
-# AGENTS.md - CRIMIVEX Academy Development Instructions
+# CRIMIVEX Academy Development Instructions
 
-## Brand Guidelines
-- **Academy Name**: CRIMIVEX Academy
-- **Tagline**: Criminology • Criminal Justice • Forensic Science • Cybersecurity
-- **Classification**: Independent Online Education & Professional Training Platform
-- **Founder & Lead Instructor**: Farah Abdi Hassan
+## Academy identity
+- Academy name: CRIMIVEX Academy
+- Tagline: Learn. Investigate. Lead.
+- Founder / Chief Administrator: Farah Abdi Hassan
+- Classification: independent educational initiative in criminology, criminal justice and forensic science.
+- Never claim university, government, TVETA or other institutional accreditation or affiliation.
+- All casework, evidence and laboratory exercises are fictional educational simulations. Never solicit real confidential case evidence.
 
-## Official Brand Palette
-- **Obsidian Black (`#0B0C0E` / `bg-[#0B0C0E]` / `bg-zinc-950`)**: Base canvas & professional authority.
-- **Aurora Cyan (`text-cyan-400` / `border-cyan-500` / `bg-cyan-500/10`)**: Technology, innovation, cyber intelligence.
-- **Titanium Silver (`text-slate-300` / `border-slate-700` / `bg-slate-900`)**: Modern academic structure & silver metallic styling.
-- **Crimson Red Accent (`text-red-500` / `bg-red-600`)**: Emergency alert & high-priority tags.
+## Official Academy palette
+- Primary blue: #009EDB
+- Gold: #D4AF37
+- Light grey: #E5E7EB
+- Yellow: #FFD700
+- White: #FFFFFF
+- Text: #222222
 
-## Document & Layout Requirements
-All UI components, generated documents, student forms, certificates, handbooks, assignments, and reports must adhere to:
-- Official Logo & Tagline block at top center or top left.
-- Unique Document Identification Code (e.g., `CRIM-DOC-2026-XXXX`).
-- Official Contact Footer (`farahbata116@gmail.com`).
-- Legal notice confirming independent professional training status.
+Use blue for navigation, headings and primary actions; gold for definitions and key concepts; light grey for information panels; yellow for warnings and reminders; white for clean reading surfaces. Do not reintroduce the retired cyan/obsidian/crimson brand palette as the Academy identity.
+
+## Product integrity
+- Preserve the existing CRIMIVEX Academy project, routes, records, integrations and working features. Extend rather than replace.
+- Keep Academy branding separate from CRIMIVEX Technology branding.
+- Do not create duplicate demo sites or competing Academy versions.
+- Do not claim a feature is live until its implementation and production behaviour have been verified.
+- Do not expose secrets, credentials, environment-variable values or private learner information.
+
+## Learning quality
+Every course must have a clear description, audience, prerequisites, learning outcomes, estimated study time, modules, units and lessons. Lessons should include substantive explanations, key terms, worked examples, learning activities, knowledge checks, references and further reading.
+Practical content must include safety/ethics notes, fictional scenario context, objectives, supplied materials, step-by-step learner tasks, expected outputs, assessment rubrics and debriefs.
+Assessments must map to learning outcomes and provide feedback. Course completion and certificates must use verified server-side progress and assessment results, not client-side toggles alone.
+
+## Roles and access
+Supported roles: student, instructor, examiner, lab technician and administrator. Enforce permissions on the server for every protected operation; hiding a button is not access control.
+
+## Documents
+Use the official Academy identity and contact footer farahbata116@gmail.com where appropriate. Clearly state independent educational initiative status and simulation-only limitations on relevant documents.
