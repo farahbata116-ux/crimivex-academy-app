@@ -142,15 +142,15 @@ export default async function handler(req: any, res: any) {
       }
       const slots = await sql.query(
         `WITH free AS (
-           SELECT n FROM generate_series(1,10) n
+           SELECT gs.slot_number FROM generate_series(1,10) AS gs(slot_number)
            WHERE NOT EXISTS (
              SELECT 1 FROM public.academy_campaign_awards
-             WHERE campaign_code = 'CRIMIDEC26' AND slot_number = n
+             WHERE campaign_code = 'CRIMIDEC26' AND slot_number = gs.slot_number
            )
-           ORDER BY n LIMIT 1
+           ORDER BY gs.slot_number LIMIT 1
          )
          INSERT INTO public.academy_campaign_awards(slot_number, application_id, campaign_code, awarded_by)
-         SELECT n, $1, 'CRIMIDEC26', $2 FROM free
+         SELECT free.slot_number, $1, 'CRIMIDEC26', $2 FROM free
          ON CONFLICT DO NOTHING
          RETURNING slot_number`,
         [id, actor.user_id]
