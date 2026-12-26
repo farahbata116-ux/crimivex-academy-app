@@ -15,10 +15,10 @@ export const AccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCou
   if (!authClient) {
     return <section className="max-w-2xl mx-auto bg-white border border-[#009EDB]/30 p-6 space-y-3"><h1 className="text-2xl font-black text-[#009EDB]">Academy account access</h1><p className="text-sm text-slate-700">Account access is not configured in this preview. Public course information remains available.</p></section>;
   }
-  return <ConnectedAccountAccessView initialCourseId={initialCourseId} initialPathway={initialPathway} />;
+  return <ConnectedAccountAccessView initialCourseId={initialCourseId} initialPathway={initialPathway} initialCampaignCode={initialCampaignCode} />;
 };
 
-const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
+const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway, initialCampaignCode }) => {
   const client = authClient!;
   const [mode, setMode] = useState<"signin" | "signup">("signup");
   const [name, setName] = useState("");
