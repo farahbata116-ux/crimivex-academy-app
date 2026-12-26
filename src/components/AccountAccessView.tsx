@@ -2,15 +2,17 @@ import React, { useEffect, useState } from "react";
 import { authClient } from "../lib/authClient";
 
 type AccountProfile = { display_name: string; email: string; role: string; badge_number: string | null; account_status: string };
+type AdmissionPathway = "standard" | "financial_aid" | "disability_support";
+interface AccountAccessViewProps { initialCourseId?: string; initialPathway?: AdmissionPathway; }
 
-export const AccountAccessView: React.FC = () => {
+export const AccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
   if (!authClient) {
     return <section className="max-w-2xl mx-auto bg-white border border-[#009EDB]/30 p-6 space-y-3"><h1 className="text-2xl font-black text-[#009EDB]">Academy account access</h1><p className="text-sm text-slate-700">Account access is not configured in this preview. Public course information remains available.</p></section>;
   }
-  return <ConnectedAccountAccessView />;
+  return <ConnectedAccountAccessView initialCourseId={initialCourseId} initialPathway={initialPathway} />;
 };
 
-const ConnectedAccountAccessView: React.FC = () => {
+const ConnectedAccountAccessView: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
   const client = authClient!;
   const [mode, setMode] = useState<"signin" | "signup">("signup");
   const [name, setName] = useState("");
@@ -69,7 +71,7 @@ const ConnectedAccountAccessView: React.FC = () => {
             <p className="text-xs uppercase tracking-wider text-[#009EDB]">Role: {profile.role.replaceAll("_", " ")}</p>
             {profile.badge_number && <p className="text-xs text-slate-600">Badge: {profile.badge_number}</p>}
           </div>
-          <AdmissionApplicationsPanel />
+          <AdmissionApplicationsPanel initialCourseId={initialCourseId} initialPathway={initialPathway} />
           <button onClick={signOut} disabled={busy} className="px-5 py-3 bg-[#009EDB] text-white font-bold text-sm disabled:opacity-50">{busy ? "Please wait…" : "Sign out"}</button>
         </div>
       ) : (
@@ -115,11 +117,11 @@ const applicationStatusLabels: Record<string, string> = {
   withdrawn: "Withdrawn",
 };
 
-const AdmissionApplicationsPanel: React.FC = () => {
+const AdmissionApplicationsPanel: React.FC<AccountAccessViewProps> = ({ initialCourseId, initialPathway }) => {
   const [courses, setCourses] = useState<AdmissionCourse[]>([]);
   const [applications, setApplications] = useState<AdmissionApplication[]>([]);
-  const [courseId, setCourseId] = useState("");
-  const [pathway, setPathway] = useState<AdmissionApplication["pathway"]>("standard");
+  const [courseId, setCourseId] = useState(initialCourseId || "");
+  const [pathway, setPathway] = useState<AdmissionApplication["pathway"]>(initialPathway || "standard");
   const [authority, setAuthority] = useState("");
   const [letterReference, setLetterReference] = useState("");
   const [statement, setStatement] = useState("");
