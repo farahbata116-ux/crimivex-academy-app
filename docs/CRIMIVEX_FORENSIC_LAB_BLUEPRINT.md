@@ -1,0 +1,59 @@
+# CRIMIVEX Academy — Forensic Laboratory Ownership & Delivery Blueprint
+
+Version 1.0 | Product and curriculum implementation blueprint
+
+## Brand and ownership boundary
+CRIMIVEX Academy owns and governs its educational experience: the 12 laboratory curricula, names, teaching materials, synthetic case studies, apparatus library, practical exercises, workbooks, rubrics, debriefs, references and learning records. CRIMIVEX Technology supplies the underlying application, hosting, database, authentication, security, storage, messaging, monitoring and integrations. The brands retain separate logos, colour systems and interfaces. Student-facing laboratory pages use the approved CRIMIVEX Academy identity; Technology branding must not replace it.
+
+## The 12 Academy laboratory departments
+1. Fingerprint Examination
+2. Forensic Biology and DNA
+3. Digital Forensics
+4. Crime Scene Documentation
+5. Questioned Documents
+6. Trace Evidence
+7. Forensic Toxicology
+8. Forensic Ballistics
+9. Forensic Pathology Learning
+10. Crime Scene Reconstruction
+11. Forensic Intelligence and OSINT
+12. Evidence Management and Chain of Custody
+
+Existing interactive stations can be reused as teaching instruments inside these departments. Multiple stations can belong to one department; a tool or station is not itself a complete laboratory.
+
+## Mandatory beginner-first structure
+Every lab must explain its purpose, scope, evidence types, scientific principles and vocabulary in plain language before specialist terminology. It must teach physical apparatus using clear images or diagrams, correct names, labelled parts, function, selection, safe handling, limitations and common errors. Include appropriate PPE, contamination prevention, ethics, worked measurement examples, guided practice, independent work, notebook/report templates, rubrics, feedback and debrief.
+
+## Three required practical exercises per laboratory
+**Practical 1 — Orientation and apparatus fundamentals:** identify the laboratory, vocabulary, apparatus, labelled parts, purpose, safe handling and limitations. Submit an annotated apparatus worksheet and knowledge check.
+
+**Practical 2 — Guided examination and measurement:** use a fictional exhibit, follow a guided method, record observations, instrument, units, reference points, date/time and relevant uncertainty. Submit a laboratory notebook entry.
+
+**Practical 3 — Independent fictional case and report:** apply the method to a new synthetic case, justify the approach, distinguish observations from interpretation, discuss alternatives and limitations, and submit a structured report for rubric-based assessment.
+
+Progression: identify/explain → guided application → independent application. A title, video or quiz alone is not a practical.
+
+## Measurement and scene context
+Teach relevant SI units and conversions, including mm, cm, m, µm, g, kg, mL, L, °C and time units. Explain scale ratios, instrument resolution, calibration concepts, uncertainty, significant figures and reference points. Scene documentation/reconstruction should include baseline, coordinate or triangulation concepts where appropriate. Digital topics should include timestamp formats, time zones, clock offsets and hash comparison. Never report unsupported precision.
+
+Where relevant, every fictional scene should specify date, local time, time zone, indoor/outdoor setting, day/night, lighting, weather, visibility and measurement reference points. Explain how these conditions affect observation and interpretation.
+
+## Forensic pathology safeguards
+Use non-graphic diagrams, anatomical models and fictional reports. Teach anatomy, anatomical orientation, postmortem terminology, external examination documentation, injury description and measurement, postmortem changes and uncertainty, and cause/mechanism/manner of death distinctions. Teach antemortem, perimortem and postmortem carefully. Do not teach invasive autopsy procedures or imply that students can make independent medical determinations. Real examinations require appropriately qualified professionals and lawful authority.
+
+## Apparatus visual library
+Each apparatus entry requires a correct generic name and verified model details only where available; original or appropriately licensed image; labelled parts and function; relevant practical; verified units/range/resolution where relevant; safe handling and limitations; source/review date; alt text and caption. Distinguish actual instrument photographs from generic illustrations and interactive models. Never invent specifications.
+
+## Digital product and technical architecture
+The Academy frontend presents one consistent learning environment. Technology services power it behind the scenes. Required features include laboratory catalogue, apparatus library, measurement workbench, synthetic case/exhibit viewer, guided procedure, observation notebook, practical submissions, report templates, rubric marking, feedback, debrief, instructor/examiner/technician workflows, content versioning and audit history.
+
+Learner attempts, notebook entries, submissions, marks, feedback and completion must be stored server-side and linked to authenticated learners. A local browser checklist is only a practice aid, not official progress or assessment. Server-side rules must control marks, attempts, pass thresholds and certificate eligibility.
+
+## Publication and quality gate
+A lab is complete only when it has beginner orientation, reviewed apparatus register, scientifically reviewed measurement content, three fully authored and functional practicals, fictional case materials and provenance, relevant day/night and environmental context, accessible demonstrations and worksheets, notebook/report templates, published rubric and debrief, specialist review, references and revision history, and mobile/accessibility/persistence/privacy/security tests.
+
+## External recognition pathway
+Build an advisory network with verified contributors in forensic science, criminology, pathology, digital forensics, engineering/metrology, investigations, security, legal/ethical practice and university teaching. Verify credentials, experience, conflicts and permission to publish affiliations. Pilot with beginners and specialists, document corrections and seek independent review. Formal recognition, endorsement or accreditation requires actual application and external assessment. Never imply endorsement or use third-party logos without written permission.
+
+## Transparency
+CRIMIVEX Academy is an independent educational initiative. It is not an accredited university, government forensic laboratory or law-enforcement agency and does not award academic degrees. All online case files, exhibits and outputs are fictional educational simulations. Online learning does not replace supervised physical laboratory training or professional qualifications.
