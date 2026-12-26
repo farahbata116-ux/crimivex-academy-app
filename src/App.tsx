@@ -202,9 +202,12 @@ export default function App() {
 
     setCadet((prev) => {
       const newXp = prev.xp + xpEarned;
-      const levelUps = Math.floor(newXp / 2500) - Math.floor(prev.xp / 2500);
-      const newLevel = prev.level + Math.max(0, levelUps);
-      const newNextRankXp = (Math.floor(newXp / 2500) + 1) * 2500;
+      let newLevel = prev.level;
+      let newNextRankXp = prev.nextRankXp;
+      while (newXp >= newNextRankXp) {
+        newLevel += 1;
+        newNextRankXp += 2500;
+      }
 
       showToast(`🎉 Lesson Completed! +${xpEarned} XP Earned.`);
 
