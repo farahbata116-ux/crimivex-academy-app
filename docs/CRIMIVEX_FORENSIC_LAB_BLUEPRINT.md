@@ -74,3 +74,24 @@ Use current, discipline-relevant material from:
 - ENFSI best-practice manuals for field-specific processes, validation, methodology, quality assurance and reporting: https://enfsi.eu/
 
 These are reference frameworks, not CRIMIVEX endorsements, partnerships, approvals or accreditations. Confirm the current edition and applicability before each curriculum release; do not copy protected manuals or course content. Cite the source, version/date, relevant section and access date in each lesson's reference panel.
+
+## Realistic instructor, apparatus and video production standard
+
+Each of the 12 laboratories has a discipline-specific virtual instructor role, work setting, dress/PPE brief and demonstration brief. AI-generated presenters must be explicitly disclosed as virtual characters. They must not be represented as actual employees, credentialed experts, witnesses or endorsers. Any real human lecturer must provide written permission for likeness and voice use and have qualifications independently verified before credentials are published.
+
+### Required media dimensions and delivery
+- Laboratory hero / environment image: 1600 × 900 px, 16:9, WebP, target 180–300 KB.
+- Apparatus photograph: 1200 × 800 px, 3:2, WebP, target 100–220 KB; show the full instrument and a close-up detail where useful.
+- Instructor portrait: 900 × 1200 px, 3:4, WebP, target 100–200 KB.
+- Technical diagram: SVG preferred for labels; otherwise 1600 px wide WebP with readable labels.
+- Video poster: 1920 × 1080 px, 16:9, WebP, target 150–250 KB.
+- Demonstration video: 1920 × 1080 px master, MP4 H.264 or WebM with adaptive delivery; provide WebVTT captions and a full transcript. Optimise lower-bandwidth playback and test mobile devices.
+
+### Video and image quality controls
+Each media asset needs a unique ID, lab and lesson mapping, descriptive title, alt text/caption, creator/source, licence or consent record, technical reviewer, review date, version, language, transcript/caption status and publication status. Do not publish a technical demonstration until the method, instrument, PPE and visible procedure have been reviewed by an appropriate subject specialist. Never invent instrument model numbers, measurement ranges, resolution or manufacturer claims. Do not use AI-generated imagery as proof of real equipment or as a substitute for a technically accurate apparatus photograph.
+
+### AI virtual instructor standard
+Use a balanced mix of male and female adult virtual presenters with realistic, professional appearance and discipline-appropriate workwear. Match PPE to the specific environment and task. Presenters must be labelled “AI-generated virtual instructor”. No synthetic person may be assigned fabricated professional credentials, real-world institutional affiliation or claimed personal experience. For complex technical procedures, the virtual presenter narrates a specialist-reviewed script and demonstrates only an approved simulation or reviewed visual sequence.
+
+### Current implementation boundary
+The frontend contains instructor role/appearance briefs and responsive media slots for all 12 labs. The visual placeholders are not finished apparatus photographs, finished AI instructor portraits or published lesson videos. Do not mark a laboratory as media-complete until the actual licensed/generated asset files, captions, transcripts and technical reviews are present and tested in production.
