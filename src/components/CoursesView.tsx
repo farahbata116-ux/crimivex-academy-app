@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LessonMarkdown } from './LessonMarkdown';
+import { LessonAssessmentPanel } from './LessonAssessmentPanel';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
   BookOpen, 
@@ -433,8 +434,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </section>
                   )}
 
+                  {activeLesson.activities && activeLesson.activities.length > 0 && (
+                    <div className="space-y-4">
+                      {activeLesson.activities.map(activity => <LessonAssessmentPanel key={activity.id} activity={activity}/>)}
+                    </div>
+                  )}
+
                   {/* Quiz Challenge Section */}
-                  {activeLesson.quiz && activeLesson.quiz.length > 0 && (
+                  {activeLesson.quiz && activeLesson.quiz.length > 0 && !activeLesson.activities?.some(activity => activity.activityType === 'knowledge_check') && (
                     <div className="bg-zinc-900 border border-[#009EDB]/40 p-6 space-y-4 shadow-xl">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-2 text-[#009EDB]">
