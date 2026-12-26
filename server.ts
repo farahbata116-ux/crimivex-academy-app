@@ -10,6 +10,7 @@ import sponsorshipHandler from "./api/sponsorship";
 import academyMeHandler from "./api/academy/me";
 import academyLabsHandler from "./api/academy/labs";
 import academyLabSubmissionsHandler from "./api/academy/lab-submissions";
+import academyUnitResourcesHandler from "./api/academy/unit-resources";
 import academyRolesHandler from "./api/academy/admin/roles";
 import analyzeCaseHandler from "./api/ai/analyze-case";
 import generateCaseHandler from "./api/ai/generate-case";
@@ -38,6 +39,8 @@ app.post("/api/sponsorship", sponsorshipHandler);
 app.get("/api/academy/me", academyMeHandler);
 app.get("/api/academy/labs", academyLabsHandler);
 app.post("/api/academy/lab-submissions", academyLabSubmissionsHandler);
+app.get("/api/academy/unit-resources", academyUnitResourcesHandler);
+app.post("/api/academy/unit-resources", academyUnitResourcesHandler);
 app.get("/api/academy/admin/roles", academyRolesHandler);
 app.post("/api/academy/admin/roles", academyRolesHandler);
 
