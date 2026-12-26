@@ -110,6 +110,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   });
 
   const enrolledCoursesCount = courses.filter((c) => c.isEnrolled).length;
+  const activeModule = activeCourse?.modules.find((module) => module.lessons.some((lesson) => lesson.id === activeLesson?.id)) ?? null;
 
   const handleSelectCourse = (course: Course) => {
     setActiveCourse(course);
@@ -302,6 +303,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               {activeLesson ? (
                 <div className="space-y-6">
                   {/* Lesson Header */}
+                  {activeModule && (
+                    <section className="rounded-lg border border-[#D4AF37]/50 bg-[#FFFEFA] p-4 space-y-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-[#009EDB]">{activeModule.title}</p>
+                      <p className="text-sm leading-relaxed text-slate-700">{activeModule.description}</p>
+                    </section>
+                  )}
                   <div className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <span className="text-xs font-mono font-black text-[#009EDB] uppercase tracking-widest">
@@ -319,6 +326,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   </div>
 
+                  <section className="rounded-lg border border-slate-200 bg-white p-4 space-y-2">
+                    <h2 className="text-xs font-black uppercase tracking-widest text-[#009EDB]">Lesson overview</h2>
+                    <p className="text-sm leading-relaxed text-slate-700">{activeLesson.description}</p>
+                    <div className="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                      <span className="rounded border border-slate-200 px-2 py-1">Course: {activeCourse.title}</span>
+                      <span className="rounded border border-slate-200 px-2 py-1">Module: {activeModule?.title ?? 'Module not specified'}</span>
+                      {activeLesson.readTime && <span className="rounded border border-slate-200 px-2 py-1">Reading: {activeLesson.readTime}</span>}
+                    </div>
+                  </section>
                   {/* Text & PDF Learning System Container (No Video) */}
                   <div className="bg-[#111111] border border-white/10 p-6 space-y-6 shadow-2xl">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
