@@ -1,0 +1,18 @@
+name: CRIMIWATCH deployment health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run CRIMIWATCH
+        env:
+          CRIMIVEX_HEALTHCHECK_URL: ${{ secrets.CRIMIVEX_HEALTHCHECK_URL || 'https://crimivex-academy.onrender.com' }}
+        run: node scripts/crimiwatch-healthcheck.mjs
