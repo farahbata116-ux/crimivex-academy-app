@@ -447,6 +447,7 @@ export default function App() {
       <RegistrationModal
         isOpen={isRegistrationOpen}
         onClose={() => setIsRegistrationOpen(false)}
+        onGoToAccount={() => { setIsRegistrationOpen(false); setActiveTab('account-access'); }}
       />
 
       <EnrollmentCheckoutModal
