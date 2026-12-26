@@ -286,3 +286,135 @@ A unit is ready for learners only when:
 - a named academic/editorial owner has signed the release record.
 
 If the book is still a draft, all linked teaching materials must also be labelled draft or provisional and must not be marketed as a fully approved textbook-based course.
+
+
+## 15. Complete student, tutor and academic community ecosystem
+
+CRIMIVEX Academy is a structured learning community connected to the approved curriculum and Publisher materials. The learning platform must support student learning, tutor support, academic discussion, collaboration, feedback and accountable assessment. Social interaction must strengthen learning and must not replace the approved books, reliable sources or qualified academic judgement.
+
+### 15.1 Student learning environment
+
+Each authenticated student should have a personal learning dashboard showing:
+- enrolled courses and current curriculum/book edition;
+- course pathway, modules, units, chapters and lesson sequence;
+- reading assignments and linked textbook sections;
+- matching videos, transcripts, diagrams and apparatus resources;
+- lesson completion and revision status;
+- quizzes, attempts, explanations and progress;
+- assignments, deadlines, submission status and feedback;
+- practical exercises, fictional case files, notebook records and rubrics;
+- discussion/forum participation and tutor announcements;
+- certificates earned only after verified eligibility;
+- accessibility settings and support routes.
+
+Students should be able to ask questions, bookmark resources, take personal notes, maintain a learning portfolio, revisit weak topics and see clear next steps. Personal notes and work must be private by default, with sharing controlled by the learner and platform permissions.
+
+### 15.2 Tutor and instructor workspace
+
+Tutors/instructors need a role-protected workspace to:
+- see only assigned courses, cohorts and permitted learner records;
+- view the approved textbook edition, lesson plans and aligned videos;
+- publish announcements and schedule learning discussions;
+- answer student questions and direct learners to the relevant chapter/section;
+- facilitate discussions without presenting unsupported opinions as scientific fact;
+- create or release approved formative activities where authorised;
+- review submissions using the current rubric;
+- give constructive, evidence-based feedback and remediation tasks;
+- identify common learning difficulties and recommend revision;
+- refer disputed scientific, safety or legal questions to the designated subject lead;
+- maintain appropriate records of learner support and assessment decisions.
+
+Tutor permissions must not automatically include editing the master curriculum, changing pass thresholds, issuing certificates or viewing unrelated private student records.
+
+### 15.3 Discussion forums and academic communities
+
+Provide structured, moderated spaces such as:
+- Course and chapter discussion boards.
+- Laboratory-specific discussion rooms.
+- Practical exercise and fictional case discussion areas.
+- Research methods and academic writing forum.
+- Student peer-learning and study groups.
+- Tutor question-and-answer sessions.
+- Announcements and academic notices.
+- General learner support and platform help.
+
+Every course discussion should display its course, module and relevant book chapter/section. Where possible, students should be able to attach a reference to the exact learning resource being discussed. Threads should support replies, clear titles, search, useful tags, reporting, moderation and accepted tutor explanations where enabled.
+
+Forum rules must require respectful conduct, evidence-based argument, clear separation of observation and opinion, proper citation, privacy protection and no disclosure of real case data or identifying personal information. Prohibit harassment, discrimination, doxxing, impersonation, plagiarism, fabricated evidence, unsafe procedural advice and unauthorised sharing of copyrighted books or answer keys.
+
+Forums are educational discussions, not emergency reporting channels, legal advice services or substitutes for formal assessment. Moderators must be able to hide harmful content, lock threads, escalate safety/privacy concerns and record moderation actions under a published policy.
+
+### 15.4 Student collaboration and peer learning
+
+Support structured group activities where the course permits:
+- shared analysis of fictional case exhibits;
+- group research questions and literature matrices;
+- peer review of non-confidential drafts using a rubric;
+- collaborative timelines, evidence maps and scientific diagrams;
+- moderated study groups and revision sessions;
+- group presentations and reflective debriefs.
+
+Each activity must identify individual and group responsibilities, contribution records, assessment criteria and academic-integrity expectations. Peer feedback is formative unless formally moderated and approved for assessment.
+
+### 15.5 Questions, answers and knowledge support
+
+Students should be able to ask questions from a lesson, book section, video or practical activity. A good answer workflow should:
+1. identify the relevant course and curriculum version;
+2. link to the appropriate book chapter, section or figure;
+3. provide a clear explanation at the learner's level;
+4. cite the approved source or authoritative reference;
+5. distinguish established facts, interpretation and uncertainty;
+6. identify when a tutor or subject specialist must respond;
+7. allow the student to ask a follow-up or report a possible error.
+
+Use separate student-facing model answers and restricted examiner answer keys. Do not expose live examination answers, confidential marking notes or another student's work. AI-generated explanations must be labelled appropriately, grounded in approved material, and subject to human review where scientific, safety or assessment consequences are significant.
+
+### 15.6 Assessment, feedback and academic integrity
+
+The platform should support formative quizzes, assignments, practical reports, reflective journals, presentations, research projects and controlled final assessments as appropriate to each course. Every task must state its learning outcomes, instructions, due date where relevant, permitted resources, submission format, rubric, feedback process and appeal/query route.
+
+Provide plagiarism and attribution education, citation guidance, collaboration rules, disclosure of permitted AI assistance and fair procedures for suspected misconduct. Do not make an automated similarity score or AI detector the sole basis for a misconduct finding. Preserve assessment records with role-based access and an auditable change history.
+
+### 15.7 Roles and permissions
+
+Use least-privilege access and enforce permissions on the server, not only by hiding interface controls:
+- **Student:** access own enrolments, learning resources, submissions, feedback and permitted forums.
+- **Tutor:** support assigned learners, facilitate assigned discussions and provide authorised formative feedback.
+- **Instructor:** manage assigned teaching delivery and approved course activities within delegated scope.
+- **Examiner:** access authorised assessment submissions, rubrics, moderation and decisions; keep confidential answer keys restricted.
+- **Lab Technician:** manage approved apparatus learning resources, simulation readiness and safety information within assigned scope; no automatic access to unrelated grades or private messages.
+- **Administrator:** manage accounts, roles, courses and platform operations according to audited administrative policy. Administrative access must not be treated as academic approval.
+
+Record role changes and sensitive actions. Provide a clear route for correction, complaints, appeals and access support.
+
+### 15.8 Community safety, privacy and accessibility
+
+Publish community standards, privacy notices, acceptable-use rules, moderation procedures, retention and deletion policies, safeguarding escalation routes and accessibility support. Collect only necessary personal data, restrict access, protect credentials and avoid posting real evidence, case identifiers, medical records or confidential information. Use fictional/synthetic learning materials.
+
+Support mobile use, low-bandwidth access where feasible, captions, transcripts, keyboard navigation, readable contrast, accessible documents and reasonable alternatives to activities that depend on a particular sensory or physical interaction.
+
+### 15.9 Community quality indicators
+
+Evaluate the learning community using meaningful, privacy-conscious indicators such as:
+- student questions receiving useful responses;
+- time to tutor response within published service expectations;
+- participation and constructive peer feedback;
+- lesson and reading completion;
+- assignment feedback quality and timeliness;
+- learner improvement after remediation;
+- unresolved or repeatedly misunderstood topics;
+- moderation response and accessibility issues.
+
+Do not equate high post counts, logins or time online with learning achievement. Review recurring questions and misconceptions to improve the textbook, lesson, video, tutor guide and assessment together.
+
+### 15.10 Academic content feedback loop
+
+When a forum question reveals an error, ambiguity or missing explanation:
+1. record the issue and link it to the exact book/lesson/video version;
+2. refer scientific or legal questions to an appropriate reviewer;
+3. issue a clearly labelled tutor clarification when needed;
+4. correct the authoritative source through editorial change control;
+5. update linked lessons, videos, assessments and tutor notes;
+6. record the correction and notify affected learners where material.
+
+A forum answer must not silently override the approved textbook or become a permanent scientific rule without review.
