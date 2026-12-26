@@ -83,7 +83,7 @@ export default async function handler(req: any, res: any) {
       `SELECT e.enrollment_id, e.course_id, c.title AS course_title,
               e.enrollment_status, e.enrollment_type, e.tuition_fee_kes,
               e.certificate_fee_kes, e.enrolled_at, e.completed_at,
-              COUNT(lp.progress_id) FILTER (WHERE lp.completed = true)::int AS lessons_completed
+              (COUNT(lp.progress_id) FILTER (WHERE lp.completed = true))::int AS lessons_completed
        FROM public.student_enrollments e
        JOIN public.course_catalog c ON c.course_id = e.course_id
        LEFT JOIN public.lesson_progress lp ON lp.enrollment_id = e.enrollment_id
