@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { authClient } from "../lib/authClient";
 
 type ReviewItem = {
   submission_id: string;
@@ -21,8 +22,18 @@ export const AssessmentReviewView: React.FC = () => {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  const getToken = async () => {
+    if (!authClient) throw new Error("Academy authentication is not configured.");
+    const result = await authClient.token({ query: {} });
+    if (result.error || !result.data?.token) throw new Error("Sign in with your authorised staff account.");
+    return result.data.token;
+  };
+
   const load = async () => {
-    const response = await fetch("/api/academy/assessments?queue=1", { cache: "no-store" });
+    const accessToken = await getToken();
+    const response = await fetch("/api/academy/assessments?queue=1", {
+      headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store"
+    });
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || "Could not load the assessment review queue.");
     setQueue(body.queue || []);
@@ -38,9 +49,10 @@ export const AssessmentReviewView: React.FC = () => {
     }
     setBusyId(item.submission_id); setError(""); setMessage("");
     try {
+      const accessToken = await getToken();
       const response = await fetch("/api/academy/assessments", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
         body: JSON.stringify({ action: "grade", submissionId: item.submission_id, score, feedback: note }),
       });
       const body = await response.json();
