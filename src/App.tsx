@@ -25,6 +25,7 @@ import { AboutView } from './components/AboutView';
 import { AdmissionAidView } from './components/AdmissionAidView';
 import { VerifyCertificateView } from './components/VerifyCertificateView';
 import { ContactView } from './components/ContactView';
+import { FaqSection } from './components/FaqSection';
 import { PublicHomepageView } from './components/PublicHomepageView';
 import { StudentSuccessNewsView } from './components/StudentSuccessNewsView';
 import { SecurityPrivacyView } from './components/SecurityPrivacyView';
@@ -391,6 +392,8 @@ export default function App() {
           {activeTab === 'success-news' && <StudentSuccessNewsView />}
 
           {activeTab === 'verify-cert' && <VerifyCertificateView />}
+
+          {activeTab === 'faq' && <FaqSection />}
 
           {activeTab === 'contact' && <ContactView />}
 
