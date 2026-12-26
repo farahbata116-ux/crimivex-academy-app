@@ -132,3 +132,34 @@
   }
   #publisher-print-document .publisher-print-manuscript pre { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
 }
+
+/* CRIMIVEX Academy learning environment — official blue, gold and white system */
+.academy-learning { color:#222222; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.academy-learning-hero { background:#FFFFFF; border:1px solid #E5E7EB; padding:clamp(18px,3vw,32px); }
+.academy-learning-hero-copy { max-width:1000px; }
+.academy-meta-pill { display:inline-flex; align-items:center; padding:6px 10px; border:1px solid #E5E7EB; background:#F8FAFC; color:#334155; font-size:10px; font-weight:800; letter-spacing:.04em; }
+.academy-pathways-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.academy-pathway-card { min-height:190px; display:flex; flex-direction:column; align-items:flex-start; padding:20px; border:1px solid #D4AF37; border-top:4px solid #009EDB; background:#FFFFFF; }
+.academy-pathway-practical { border-top-color:#D4AF37; background:#FFFEFA; }
+.academy-pathway-research { border-top-color:#64748B; background:#F8FAFC; }
+.academy-pathway-number { color:#009EDB; font-size:10px; font-weight:900; letter-spacing:.14em; }
+.academy-pathway-card h2 { margin:12px 0 8px; color:#222222; font-size:18px; line-height:1.25; font-weight:900; }
+.academy-pathway-card p { color:#475569; font-size:12px; line-height:1.65; margin:0 0 14px; }
+.academy-pathway-link { margin-top:auto; color:#007EAF; font-size:10px; font-weight:900; letter-spacing:.09em; }
+.academy-learning-note { padding:12px 14px; border-left:4px solid #FFD700; background:#FFFBE6; color:#475569; font-size:11px; line-height:1.6; }
+.academy-learning-note strong { color:#222222; }
+.academy-learning .bg-zinc-900,.academy-learning .bg-black { background:#FFFFFF !important; }
+.academy-learning .bg-zinc-950 { background:#F8FAFC !important; }
+.academy-learning .text-white { color:#222222 !important; }
+.academy-learning .text-zinc-300 { color:#334155 !important; }
+.academy-learning .text-zinc-400,.academy-learning .text-zinc-500 { color:#64748B !important; }
+.academy-learning .border-white\/10,.academy-learning .border-white\/5 { border-color:#E5E7EB !important; }
+.academy-learning .bg-zinc-800 { background:#F1F5F9 !important; }
+.academy-learning .hover\\:bg-zinc-800:hover { background:#E5E7EB !important; }
+.academy-learning .bg-black\/60 { background:#F8FAFC !important; }
+.academy-learning .bg-black\/90 { background:#F1F5F9 !important; }
+.academy-learning .bg-gradient-to-t { background-image:linear-gradient(to top,rgba(255,255,255,.94),rgba(255,255,255,.2),transparent) !important; }
+.academy-learning .shadow-xl,.academy-learning .shadow-2xl { box-shadow:0 8px 24px rgba(15,23,42,.07) !important; }
+.academy-learning input,.academy-learning select { color:#222222 !important; background:#FFFFFF !important; border-color:#CBD5E1 !important; }
+.academy-learning .text-\\[\\#009EDB\\] { color:#009EDB !important; }
+@media (max-width:850px) { .academy-pathways-grid { grid-template-columns:1fr; } .academy-pathway-card { min-height:unset; } }
