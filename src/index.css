@@ -163,3 +163,19 @@
 .academy-learning input,.academy-learning select { color:#222222 !important; background:#FFFFFF !important; border-color:#CBD5E1 !important; }
 .academy-learning .text-\\[\\#009EDB\\] { color:#009EDB !important; }
 @media (max-width:850px) { .academy-pathways-grid { grid-template-columns:1fr; } .academy-pathway-card { min-height:unset; } }
+
+
+/* Accessible lesson reader text scaling */
+.academy-lesson-reading { color: #334155; }
+.academy-lesson-reading-large { font-size: 1.125rem; }
+.academy-lesson-reading-large p,
+.academy-lesson-reading-large li,
+.academy-lesson-reading-large blockquote { font-size: 1.125rem !important; line-height: 1.9 !important; }
+.academy-lesson-reading-large h1 { font-size: 1.9rem !important; }
+.academy-lesson-reading-large h2 { font-size: 1.4rem !important; }
+.academy-lesson-reading-large h3 { font-size: 1.2rem !important; }
+@media (max-width: 640px) {
+  .academy-lesson-reading-large p,
+  .academy-lesson-reading-large li,
+  .academy-lesson-reading-large blockquote { font-size: 1.05rem !important; }
+}
