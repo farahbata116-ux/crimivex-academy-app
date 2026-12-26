@@ -66,7 +66,8 @@ export type AcademyTab =
   | 'publisher'
   | 'publications'
   | 'security-privacy'
-  | 'faq';
+  | 'faq'
+  | 'dictionary';
 
 export type CourseTrackCategory = 
   | 'All Tracks'
