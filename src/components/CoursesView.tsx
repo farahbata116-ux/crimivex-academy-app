@@ -17,7 +17,6 @@ import {
   Search,
   ArrowUpDown,
   Filter,
-  Printer,
   ShieldCheck,
   Check,
   FileText,
