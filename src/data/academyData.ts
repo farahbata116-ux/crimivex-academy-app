@@ -79,6 +79,30 @@ export const ACADEMY_COURSES: Course[] = [
               'Apply legality, fairness, presumption of innocence and evidence-led reasoning to a fictional case.'
             ],
             summary: 'Criminology studies crime, victimisation and social responses. It is distinct from criminal law and forensic science. An allegation, suspect or charge is not proof of guilt; investigations must be lawful, evidence-led, fair and attentive to alternative explanations.',
+            activities: [
+              {
+                id: 'ACT-CRIM101-KC-01',
+                assessmentId: 'CRIM101-KC-01',
+                title: 'Lesson 1.1 Knowledge Check',
+                activityType: 'knowledge_check',
+                instructions: 'Answer both questions. The required pass mark is 80%.',
+                passMarkPercent: 80
+              },
+              {
+                id: 'ACT-CRIM101-AS-01',
+                assessmentId: 'CRIM101-AS-01',
+                title: 'Applied Case Analysis Assignment',
+                activityType: 'assignment',
+                instructions: 'Write a 300–500 word analysis of the fictional shop scenario. Identify two competing hypotheses, distinguish known facts from assumptions, propose lawful lines of inquiry and explain how fairness should guide evidence collection.',
+                passMarkPercent: 80,
+                rubric: [
+                  'Accurate distinction between fact and inference (25 marks)',
+                  'Two plausible competing hypotheses (20 marks)',
+                  'Lawful and proportionate lines of inquiry (25 marks)',
+                  'Fairness, alternative explanations and clear writing (30 marks)'
+                ]
+              }
+            ],
             references: [
               {
                 id: 'REF-CRIM101-001',
