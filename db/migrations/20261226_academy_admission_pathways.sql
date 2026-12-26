@@ -9,6 +9,10 @@ CREATE TABLE IF NOT EXISTS public.academy_admission_applications (
     CHECK (status IN ('submitted','under_review','more_information_required','approved','declined','waitlisted','withdrawn')),
   payment_status text NOT NULL DEFAULT 'not_required'
     CHECK (payment_status IN ('not_required','unpaid','pending_verification','verified','refunded')),
+  aid_award_type text NOT NULL DEFAULT 'none'
+    CHECK (aid_award_type IN ('none','full','partial')),
+  approved_tuition_fee_kes integer CHECK (approved_tuition_fee_kes IS NULL OR approved_tuition_fee_kes >= 0),
+  approved_certificate_fee_kes integer CHECK (approved_certificate_fee_kes IS NULL OR approved_certificate_fee_kes >= 0),
   supporting_authority text,
   supporting_letter_reference text,
   applicant_statement text,
@@ -21,6 +25,11 @@ CREATE TABLE IF NOT EXISTS public.academy_admission_applications (
   CHECK (
     (pathway = 'standard' AND payment_status IN ('unpaid','pending_verification','verified','refunded'))
     OR (pathway IN ('financial_aid','disability_support') AND payment_status = 'not_required')
+  ),
+  CHECK (
+    (pathway = 'standard' AND aid_award_type = 'none')
+    OR (pathway = 'financial_aid' AND aid_award_type IN ('none','full','partial'))
+    OR (pathway = 'disability_support' AND aid_award_type IN ('none','full'))
   ),
   CHECK (supporting_authority IS NULL OR length(supporting_authority) <= 120),
   CHECK (supporting_letter_reference IS NULL OR length(supporting_letter_reference) <= 160),
