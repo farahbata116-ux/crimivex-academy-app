@@ -19,6 +19,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { Course, StudentSubmission } from '../types';
+import { TutorResourceManager } from './TutorResourceManager';
 
 interface InstructorDashboardProps {
   courses: Course[];
@@ -29,7 +30,7 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
   courses,
   onAddCourse
 }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'manage-courses' | 'submissions' | 'communications' | 'reports'>('overview');
+  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'manage-courses' | 'submissions' | 'communications' | 'reports' | 'resources'>('overview');
 
   // Dummy Initial Submissions to review
   const [submissions, setSubmissions] = useState<StudentSubmission[]>([
@@ -214,6 +215,18 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
           </button>
 
           <button
+            onClick={() => setActiveSubTab('resources')}
+            className={`px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider flex items-center space-x-2 transition ${
+              activeSubTab === 'resources'
+                ? 'bg-cyan-500 text-black shadow-[0_0_12px_rgba(0,229,255,0.4)]'
+                : 'bg-zinc-900 text-slate-300 border border-slate-700 hover:border-cyan-500'
+            }`}
+          >
+            <Upload className="w-4 h-4" />
+            <span>Tutor Videos & PDFs</span>
+          </button>
+
+          <button
             onClick={() => setActiveSubTab('reports')}
             className={`px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider flex items-center space-x-2 transition ${
               activeSubTab === 'reports'
@@ -226,6 +239,8 @@ export const InstructorDashboardView: React.FC<InstructorDashboardProps> = ({
           </button>
         </div>
       </div>
+
+      {activeSubTab === 'resources' && <TutorResourceManager courses={courses} />}
 
       {/* Overview Stats SubTab */}
       {activeSubTab === 'overview' && (
