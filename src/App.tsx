@@ -44,6 +44,7 @@ import { Shield, Sparkles, Smartphone, Monitor } from 'lucide-react';
 import { AccountAccessView } from './components/AccountAccessView';
 import { RoleManagementPanel } from './components/RoleManagementPanel';
 import { authClient } from './lib/authClient';
+import { InfrastructureSetupView } from './components/InfrastructureSetupView';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>(() => window.location.pathname === '/register' ? 'account-access' : 'home');
@@ -438,6 +439,9 @@ export default function App() {
           )}
 
           {activeTab === 'tinyfish-dashboard' && userRole === 'administrator' && <TinyFishDashboard />}
+
+          {activeTab === 'infrastructure-setup' && userRole === 'administrator' && <InfrastructureSetupView />}
+          {activeTab === 'infrastructure-setup' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Infrastructure setup is restricted to an authenticated Academy administrator.</div>}
 
           {activeTab === 'publications' && <PublicationsView />}
 
