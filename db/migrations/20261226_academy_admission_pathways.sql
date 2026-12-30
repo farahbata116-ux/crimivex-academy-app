@@ -90,7 +90,7 @@ CREATE INDEX IF NOT EXISTS academy_campaign_awards_legacy_app_idx
 
 -- Carry forward any existing CRIMIDEC26 awards so the ten-place cap is shared
 -- between the legacy sponsorship review and the new account-linked admissions flow.
-DO $
+DO $$
 BEGIN
   IF to_regclass('public.sponsorship_awards') IS NOT NULL THEN
     INSERT INTO public.academy_campaign_awards
@@ -101,4 +101,4 @@ BEGIN
     ON CONFLICT (campaign_code, slot_number) DO NOTHING;
   END IF;
 END;
-$;
+$$;
