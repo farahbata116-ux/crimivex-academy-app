@@ -1,12 +1,12 @@
-CRIMIVEX Academy
+# CRIMIVEX Academy
 
-Learn. Investigate. Lead.
+**Learn. Investigate. Lead.**
 
 An independent educational initiative in criminology, criminal justice, forensic science and digital forensics.
 
 CRIMIVEX Academy is a digital learning platform founded by Farah Abdi Hassan. It aims to make forensic science and criminal investigation education more accessible through structured learning, interactive simulations and AI-assisted educational tools.
 
-Learning Areas
+## Learning areas
 
 - Crime Scene Investigation
 - Fingerprint Science
@@ -19,7 +19,7 @@ Learning Areas
 - Cybercrime Awareness
 - Criminal Investigation and Case Analysis
 
-Platform Features
+## Platform features
 
 - Interactive forensic learning simulations
 - Fictional cold-case exercises
@@ -29,22 +29,24 @@ Platform Features
 - Administrative dashboard
 - Certificate verification development
 
-Website
+## Website
 
-"Visit CRIMIVEX Academy" (https://crimivex-academy-app-hsdq.vercel.app/)
+[Visit CRIMIVEX Academy](https://crimivex-academy.onrender.com/)
 
-Project Documentation
+## Project documentation
 
-See the "docs" directory for development documentation and production-readiness information.
+See the `docs` directory for development documentation and production-readiness information.
 
-Development Status
+- [Verified repository progress and remaining test requirements](docs/VERIFIED_REPOSITORY_PROGRESS_2026-12-24.md)
 
-CRIMIVEX Academy is an evolving educational prototype. Features and security controls are under continuous development.
+## Development status
 
-Important Notice
+CRIMIVEX Academy is an evolving educational platform. Features, integrations and security controls are subject to ongoing implementation and verification. A public website being online does not by itself mean that every feature or integration is production-ready.
 
-CRIMIVEX Academy is an independent, unregistered educational initiative. It is not a TVETA-accredited institution, an operational forensic laboratory or a law-enforcement agency. Simulations are educational exercises, not actual forensic examinations or official investigations.
+## Important notice
 
-Founder: Farah Abdi Hassan
+CRIMIVEX Academy is an independent educational initiative. It is not a TVETA-accredited institution, an operational forensic laboratory or a law-enforcement agency. Simulations are educational exercises, not actual forensic examinations or official investigations. The Academy does not award accredited university degrees.
 
-Focus: Criminology | Criminal Justice | Forensic Science | Digital Forensics | Cybersecurity
+**Founder:** Farah Abdi Hassan
+
+**Focus:** Criminology | Criminal Justice | Forensic Science | Digital Forensics | Cybersecurity
