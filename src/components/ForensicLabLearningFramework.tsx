@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LabMeasurementTools } from './LabMeasurementTools';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 const labs = [
