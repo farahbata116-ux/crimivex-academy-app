@@ -63,11 +63,25 @@ export default function App() {
   const [veritasInitialContext, setVeritasInitialContext] = useState<any>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const resetLearnerData = () => {
+    setCourses(ACADEMY_COURSES.map(course => ({
+      ...course,
+      isEnrolled: false,
+      enrollmentStatus: undefined,
+      progressPercent: 0,
+      modules: course.modules.map(module => ({
+        ...module,
+        lessons: module.lessons.map(lesson => ({ ...lesson, isCompleted: false }))
+      }))
+    })));
+    setCadet(INITIAL_CADET_PROFILE);
+  };
+
   useEffect(() => {
     let cancelled = false;
     const syncRole = async () => {
       if (!authClient) {
-        if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); }
+        if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); resetLearnerData(); }
         return;
       }
       try {
@@ -76,6 +90,7 @@ export default function App() {
         if (!sessionResult.data?.user) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         const tokenResult = await authClient.token({ query: {} });
@@ -83,6 +98,7 @@ export default function App() {
         if (!token) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         const response = await fetch('/api/academy/me', {
@@ -100,6 +116,7 @@ export default function App() {
         }
         setUserRole(role);
         setIsAuthenticated(true);
+        if (role !== 'student') resetLearnerData();
         if (role === 'student') {
           try {
             const [enrollmentResponse, progressResponse] = await Promise.all([
