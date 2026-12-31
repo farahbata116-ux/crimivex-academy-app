@@ -737,7 +737,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
                     {/* Footer Actions (Enroll / Open Syllabus / Free Aid) */}
                     <div className="p-6 pt-0 space-y-2">
-                      {course.isEnrolled ? (
+                      {course.enrollmentStatus === 'pending' ? (
+                        <div className="w-full py-3.5 border border-[#D4AF37]/50 bg-[#FFD700]/15 text-[#222222] text-center text-[10px] font-mono font-black uppercase tracking-widest">
+                          ENROLMENT REQUEST PENDING — ACCESS NOT YET GRANTED
+                        </div>
+                      ) : course.isEnrolled ? (
                         <button
                           onClick={() => handleSelectCourse(course)}
                           className="w-full py-4 bg-[#009EDB] hover:bg-white hover:text-black text-white font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition duration-200"
