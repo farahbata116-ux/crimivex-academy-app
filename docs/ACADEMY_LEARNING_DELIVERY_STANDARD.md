@@ -4,6 +4,8 @@ Version: 2.0
 Status: Engineering and academic quality baseline  
 Brand: CRIMIVEX Academy — Learn. Investigate. Lead.
 
+**Kenyan legal and publication control:** All courses, laboratory books and learning media that address Kenyan law or practice must also follow [CRIMIVEX_KENYA_LEGAL_AND_PUBLISHING_FRAMEWORK_2026.md](CRIMIVEX_KENYA_LEGAL_AND_PUBLISHING_FRAMEWORK_2026.md), including current statutory text, binding case law, rights safeguards, media provenance and publication sign-off.
+
 ## 1. Three permanent learning pathways
 
 ### Pathway 1 — Foundational Learning

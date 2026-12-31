@@ -3,6 +3,8 @@
 Version 1.0 | 26 December 2026
 Applies to CRIMIVEX Academy educational publications.
 
+**Mandatory legal and page-design companion:** [CRIMIVEX Kenyan Legal and Publishing Framework](CRIMIVEX_KENYA_LEGAL_AND_PUBLISHING_FRAMEWORK_2026.md). Use that framework for Kenyan statutory and case-law checks, the official interior-page palette, cover requirements, media rights records, disclaimers and publication release gates. Where this specification and the companion framework overlap, apply the stricter quality and rights safeguard.
+
 ## Common standard for every publication
 
 Every book must identify its intended reader, level, prerequisites, purpose, learning outcomes, scope, jurisdiction where relevant, author/editor, edition, publisher, date, rights statement and simulation/professional-practice boundary.
