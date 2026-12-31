@@ -60,7 +60,7 @@ try {
   const labBody = await labApi.json();
   assert.equal(labBody.labs?.length, 12, "Exactly 12 virtual laboratories should be published");
   assert.ok(labBody.labs.every(item => item.lab_status === "published"), "All 12 catalogue labs should be published");
-  await page.getByRole("button", { name: "Forensic Lab", exact: true }).click();
+  await page.getByRole("button", { name: /Forensic Lab/ }).click();
   await page.getByText(/CRIMIBASE CATALOGUE CONNECTED.*12 PUBLISHED SIMULATIONS/).waitFor({ timeout: 15000 });
   await page.getByRole("button", { name: /Crime Scene Documentation/ }).click();
   await page.getByRole("button", { name: "Measurements", exact: true }).click();
