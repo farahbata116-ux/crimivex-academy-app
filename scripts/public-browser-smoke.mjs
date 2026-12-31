@@ -6,7 +6,11 @@ const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const pageErrors = [];
 const consoleErrors = [];
+const httpErrors = [];
+const failedRequests = [];
 page.on("pageerror", error => pageErrors.push(error.message));
+page.on("response", response => { if (response.status() >= 400) httpErrors.push({ status: response.status(), url: response.url() }); });
+page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "request failed" }));
 page.on("console", message => {
   if (message.type() === "error") consoleErrors.push(message.text());
 });
@@ -31,6 +35,9 @@ try {
     ["/api/academy/admin/support", 401],
     ["/api/academy/admin/email-outbox", 401],
     ["/api/academy/admin/governance", 403],
+    ["/api/academy/admin/enrollments", 401],
+    ["/api/academy/enrollments", 401],
+    ["/api/academy/progress", 401],
   ];
   for (const [path, expectedStatus] of protectedChecks) {
     const response = await page.request.get(base + path);
