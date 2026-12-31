@@ -6,6 +6,12 @@ on:
     paths:
       - '.github/workflows/public-browser-smoke.yml'
       - 'scripts/public-browser-smoke.mjs'
+      - 'src/components/Header.tsx'
+      - 'src/App.tsx'
+      - 'api/academy/support.ts'
+      - 'api/academy/certificates/verify.ts'
+      - 'api/academy/admin/email-outbox.ts'
+      - 'api/academy/admin/governance.ts'
   workflow_dispatch:
   schedule:
     - cron: "15 4 * * *"
