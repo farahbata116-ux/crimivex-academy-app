@@ -94,6 +94,7 @@ try {
   }
   assert.ok(dimensions.content <= dimensions.viewport + 1, "Mobile layout should not overflow horizontally: " + JSON.stringify(dimensions));
 
+  console.log("BROWSER_DIAGNOSTICS", JSON.stringify({ pageErrors, consoleErrors, httpErrors, failedRequests }, null, 2));
   assert.deepEqual(pageErrors, [], "Browser should not produce uncaught page errors");
   assert.deepEqual(consoleErrors, [], "Browser console should not contain errors");
   console.log(JSON.stringify({
