@@ -50,7 +50,7 @@ export default async function handler(req: any, res: any) {
     const ticketReference = "CRX-SUP-" + randomBytes(4).toString("hex").toUpperCase();
     const emailParts = email.split("@");
     const localPart = emailParts[0];
-    const recipientRedacted = (localPart.length <= 2 ? localPart.slice(0, 1) : localPart.slice(0, 1) + "***" + localPart.slice(-1)) + "@" + emailParts[1];
+    const recipientRedacted = localPart.slice(0, 1) + "***" + (localPart.length > 3 ? localPart.slice(-1) : "") + "@" + emailParts[1];
     const sql = neon(process.env.DATABASE_URL);
     const rows = await sql.query(
       `WITH ticket AS (
