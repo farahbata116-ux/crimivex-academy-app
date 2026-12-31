@@ -22,14 +22,31 @@ export const ContactView: React.FC = () => {
     message: ''
   });
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [ticketReference, setTicketReference] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
-    }, 5000);
+    setSubmitting(true);
+    setSubmissionError("");
+    setTicketReference("");
+    try {
+      const response = await fetch("/api/academy/support", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "Your support request could not be saved.");
+      setTicketReference(body.ticketReference);
+      setSubmitted(true);
+      setFormData({ name: "", email: "", subject: "General Inquiry", message: "" });
+    } catch (error) {
+      setSubmissionError(error instanceof Error ? error.message : "Your support request could not be saved. Please retry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -51,7 +68,7 @@ export const ContactView: React.FC = () => {
           </div>
           <div className="bg-zinc-950 border border-slate-800 p-4 font-mono text-xs space-y-1 text-right">
             <span className="text-slate-500 text-[10px] block uppercase">RESPONSE TIME</span>
-            <span className="text-emerald-400 font-bold block">WITHIN 24 HOURS</span>
+            <span className="text-amber-300 font-bold block">EMAIL NOTIFICATIONS OFFLINE</span>
           </div>
         </div>
       </div>
@@ -69,10 +86,12 @@ export const ContactView: React.FC = () => {
           {submitted ? (
             <div className="bg-emerald-950/40 border-2 border-emerald-500/50 p-6 text-center space-y-3 font-mono animate-fadeIn">
               <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-              <h3 className="text-lg font-black text-white uppercase">MESSAGE RECEIVED BY ACADEMY SECRETARIAT</h3>
+              <h3 className="text-lg font-black text-white uppercase">SUPPORT REQUEST SAVED</h3>
               <p className="text-xs text-emerald-200/90 max-w-md mx-auto">
-                Thank you for reaching out. Founder & Lead Instructor Farah Abdi Hassan and the academic support team will reply to your email within 24 hours.
+                Your request has been saved to the Academy support inbox. No confirmation email has been sent because outbound email is not configured.
               </p>
+              <p className="text-sm font-bold text-white">Keep this reference: {ticketReference}</p>
+              <button type="button" onClick={() => setSubmitted(false)} className="mt-2 border border-emerald-400 px-4 py-2 text-xs font-bold text-emerald-200">Send another request</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
@@ -129,12 +148,14 @@ export const ContactView: React.FC = () => {
                 />
               </div>
 
+              {submissionError && <p role="alert" className="border border-red-500/50 bg-red-950/30 p-3 text-sm text-red-200">{submissionError}</p>}
               <button
                 type="submit"
-                className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase tracking-widest py-3 border border-cyan-400 transition flex items-center justify-center space-x-2"
+                disabled={submitting}
+                className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs uppercase tracking-widest py-3 border border-cyan-400 transition flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
-                <span>SUBMIT MESSAGE TO ACADEMY</span>
+                <span>{submitting ? "SAVING REQUEST…" : "SUBMIT SUPPORT REQUEST"}</span>
               </button>
             </form>
           )}
@@ -156,7 +177,7 @@ export const ContactView: React.FC = () => {
                   <a href="mailto:farahbata116@gmail.com" className="text-white hover:text-cyan-400 font-bold block transition">
                     farahbata116@gmail.com
                   </a>
-                  <span className="text-slate-400 text-[10px]">support@crimivex.academy</span>
+                  <span className="text-slate-400 text-[10px]">Online ticket inbox • email alerts not configured</span>
                 </div>
               </div>
 
