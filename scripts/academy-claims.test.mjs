@@ -289,7 +289,7 @@ test('Wave 1 gates block staff role assignment and student AI tutoring until Fou
   assert.match(rolesApi, /Only the configured Founder can assign administrator access/);
   assert.match(rolesApi, /wave1_human_recruitment/);
   assert.match(rolesApi, /non_admin_staff_invitations/);
-  assert.match(rolesApi, /status\\(423\\)/);
+  assert.match(rolesApi, /status\(423\)/);
   assert.match(tutorApi, /student_ai_tutoring/);
   assert.match(tutorApi, /Student AI tutoring remains locked/);
   assert.match(tutorApi, /getAcademyAuthUser/);
