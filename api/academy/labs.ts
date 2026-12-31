@@ -12,7 +12,7 @@ export default async function handler(req: any, res: any) {
   try {
     const sql = neon(process.env.DATABASE_URL);
     const labs = await sql.query(
-      `SELECT lab_id, title, domain, difficulty, description, learning_outcomes
+      `SELECT lab_id, title, domain, difficulty, description, learning_outcomes, lab_status
        FROM public.virtual_lab_catalog
        WHERE lab_status = 'published'
        ORDER BY sort_order, lab_id`
