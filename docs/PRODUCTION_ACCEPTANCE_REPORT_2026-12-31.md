@@ -3,8 +3,8 @@
 **Report date:** 31 December 2026  
 **Deployed URL:** https://crimivex-academy.onrender.com  
 **Repository:** https://github.com/farahbata116-ux/crimivex-academy-app  
-**Live commit at report time:** `a28c8c3a413669a1e4475202fe44defb459b25cb`  
-**Render deployment:** `dep-dcqqrtmk1f9s739cfsfg` — live
+**Live commit at report time:** `bd4e96a8b398ef20caaf53598432d34bb6cebc00`  
+**Render deployment:** `dep-dcqquvtbedkc73839t80` — live
 
 ## Executive verdict
 
@@ -24,7 +24,7 @@ The public deployment, Neon database connection, free browser acceptance suite, 
 
 ### Free automated browser acceptance
 
-GitHub Actions run **52877851282** completed successfully against the deployed public URL.
+GitHub Actions run **52878711396** completed successfully on the final main commit against the deployed public URL.
 
 Observed results:
 
@@ -50,8 +50,8 @@ The browser suite did not create a student account, submit a valid support ticke
 - Academy authentication smoke tests passed.
 - Founder/admin authentication smoke tests passed.
 - CommonJS auth-helper load test passed.
-- 28 Academy regression tests passed with zero failures.
-- The public browser acceptance workflow passed on the deployed main commit.
+- 29 Academy regression tests passed with zero failures.
+- The public browser acceptance workflow passed on the deployed final main commit, including the 12-lab catalogue, live trilateration calculation and evidence-seal worksheet handoff. The provider-neutral email queue wording passed a separate regression test.
 
 ### Neon record counts
 
