@@ -65,9 +65,22 @@ try {
   await page.getByRole("button", { name: /Crime Scene Documentation/ }).click();
   await page.getByRole("button", { name: "Measurements", exact: true }).click();
   assert.ok(await page.getByTestId("scene-triangulation-tool").isVisible(), "Scene documentation should expose the distance-based trilateration tool");
+  await page.getByLabel("Baseline A to B metres").fill("10");
+  await page.getByLabel("Distance A to P metres").fill("6");
+  await page.getByLabel("Distance B to P metres").fill("8");
+  await page.getByText(/x = 3\.60 m · y = ±4\.80 m/).waitFor({ timeout: 5000 });
+
   await page.getByRole("button", { name: /Evidence Management/ }).click();
   await page.getByRole("button", { name: "Measurements", exact: true }).click();
   assert.ok(await page.getByTestId("evidence-seal-checklist").isVisible(), "Evidence management should expose the packaging and tamper-seal checklist");
+  await page.getByLabel("Tamper-evident seal number").fill("SIM-SEAL-001");
+  await page.getByLabel("Handler name / training role").fill("Synthetic Handler");
+  await page.getByLabel("Date and local time").fill("2026-12-31T12:00");
+  await page.getByLabel("Seal condition").selectOption("damaged");
+  await page.getByText(/Discrepancy selected: damaged/).waitFor({ timeout: 5000 });
+  await page.getByRole("button", { name: "Add seal inspection to Practical 3 report" }).click();
+  const practicalReport = page.getByPlaceholder("Write your laboratory response or report here…");
+  assert.ok((await practicalReport.inputValue()).includes("EVIDENCE PACKAGING AND TAMPER-SEAL INSPECTION"), "Seal checklist should hand off a synthetic report without submitting it");
 
   await page.getByRole("button", { name: "Contact & Support", exact: true }).click();
   assert.ok(await page.getByPlaceholder("E.G. FARAH ABDI").isVisible(), "Contact form should be visible");
