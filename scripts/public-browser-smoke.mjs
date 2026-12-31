@@ -46,10 +46,29 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(300);
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth,
-  }));
+  const diagnostics = await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth;
+    const offenders = Array.from(document.querySelectorAll("body *")).map(element => {
+      const rect = element.getBoundingClientRect();
+      return {
+        tag: element.tagName,
+        className: typeof element.className === "string" ? element.className.slice(0, 180) : "",
+        text: (element.textContent || "").trim().slice(0, 80),
+        left: Math.round(rect.left),
+        right: Math.round(rect.right),
+        width: Math.round(rect.width),
+        scrollWidth: element.scrollWidth,
+        clientWidth: element.clientWidth,
+      };
+    }).filter(item => item.right > viewport + 1 || item.left < -1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 12);
+    return { viewport, content: document.documentElement.scrollWidth, offenders };
+  });
+  const dimensions = { viewport: diagnostics.viewport, content: diagnostics.content };
+  if (dimensions.content > dimensions.viewport + 1) {
+    console.log("MOBILE_OVERFLOW_DIAGNOSTICS", JSON.stringify(diagnostics, null, 2));
+  }
   assert.ok(dimensions.content <= dimensions.viewport + 1, "Mobile layout should not overflow horizontally: " + JSON.stringify(dimensions));
 
   assert.deepEqual(pageErrors, [], "Browser should not produce uncaught page errors");
