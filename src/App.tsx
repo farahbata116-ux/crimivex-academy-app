@@ -112,6 +112,7 @@ export default function App() {
         if (!response.ok || !role || !allowedRoles.includes(role)) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         setUserRole(role);
