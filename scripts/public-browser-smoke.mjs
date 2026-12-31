@@ -109,6 +109,8 @@ try {
     mobileViewport: dimensions,
     pageErrors,
     consoleErrors,
+    httpErrors,
+    failedRequests,
   }, null, 2));
 } finally {
   await browser.close();
