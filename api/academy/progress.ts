@@ -58,7 +58,7 @@ export default async function handler(req: any, res: any) {
     if (!enrollments[0]) return res.status(403).json({ error: "An active course enrollment is required before lesson progress can be saved" });
 
     const rows = await sql.query(
-      "INSERT INTO public.lesson_progress (enrollment_id, lesson_id, completed, completed_at) VALUES ($1, $2, true, now()) ON CONFLICT (enrollment_id, lesson_id) DO UPDATE SET completed = true, completed_at = COALESCE(public.lesson_progress.completed_at, now()), updated_at = now() RETURNING progress_id, lesson_id, completed, completed_at, updated_at",
+      "INSERT INTO public.lesson_progress (enrollment_id, lesson_id, completed, completed_at) VALUES ($1, $2, true, now()) ON CONFLICT (enrollment_id, lesson_id) DO UPDATE SET completed = true, completed_at = COALESCE(lesson_progress.completed_at, now()), updated_at = now() RETURNING progress_id, lesson_id, completed, completed_at, updated_at",
       [enrollments[0].enrollment_id, lessonId]
     );
     const counts = await sql.query(
