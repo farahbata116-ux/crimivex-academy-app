@@ -320,4 +320,5 @@ test('mobile header hides secondary controls that previously widened the page', 
   assert.match(header, /hidden sm:flex px-3/);
   assert.match(header, /hidden sm:block relative p-2\.5 bg-white/);
   assert.match(header, /hidden sm:block relative p-2\.5 bg-zinc-900/);
+  assert.match(header, /w-full min-w-0 max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto/);
 });
