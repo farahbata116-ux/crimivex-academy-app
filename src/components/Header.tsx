@@ -207,7 +207,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Navigation Tabs Bar */}
       <div className="bg-white px-4 border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
+        <div className="w-full min-w-0 max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto py-2 no-scrollbar">
           {tabs.filter((tab) => {
             if (tab.id === 'cadet-dossier') return isAuthenticated;
             if (tab.id === 'publisher' || tab.id === 'instructor-dashboard') return userRole === 'instructor' || userRole === 'administrator';
