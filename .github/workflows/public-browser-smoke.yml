@@ -1,6 +1,11 @@
 name: CRIMIVEX public browser smoke
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-browser-smoke.yml'
+      - 'scripts/public-browser-smoke.mjs'
   workflow_dispatch:
   schedule:
     - cron: "15 4 * * *"
