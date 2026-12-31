@@ -1,8 +1,33 @@
+import { neon } from "@neondatabase/serverless";
+import { getAcademyAuthUser } from "../_lib/auth";
 import { failAiUnavailable, getAiClient, getAiModel, guardAiRequest, isPlainRecord, readText } from "../_lib/ai";
 
 const MODES = new Set(["explain", "lesson", "lab", "research", "quiz", "writing"]);
 
 export default async function handler(req: any, res: any) {
+  if (!process.env.DATABASE_URL || !process.env.NEON_AUTH_JWKS_URL) {
+    return res.status(503).json({ error: "Academy AI tutoring is not configured" });
+  }
+  const user = await getAcademyAuthUser(req);
+  if (!user) return res.status(401).json({ error: "Sign in to access Academy AI tutoring" });
+  try {
+    const sql = neon(process.env.DATABASE_URL);
+    const profiles = await sql.query(
+      "SELECT role, account_status FROM public.academy_profiles WHERE user_id = $1 LIMIT 1",
+      [user.id]
+    );
+    const profile = profiles[0];
+    if (!profile || profile.account_status !== "active") return res.status(403).json({ error: "An active Academy profile is required" });
+    if (profile.role === "student") {
+      const gates = await sql.query(
+        "SELECT enabled FROM public.academy_governance_gates WHERE gate_key = 'student_ai_tutoring' LIMIT 1"
+      );
+      if (!gates[0]?.enabled) return res.status(423).json({ error: "Student AI tutoring remains locked pending explicit Founder approval" });
+    }
+  } catch (error) {
+    console.error("Academy AI governance check failed:", error);
+    return res.status(503).json({ error: "Academy AI governance could not be verified" });
+  }
   if (!(await guardAiRequest(req, res))) return;
   const body = req.body || {};
   const modeInput = readText(body.mode, 24, "explain");

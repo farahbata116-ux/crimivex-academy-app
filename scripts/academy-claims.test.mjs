@@ -264,3 +264,33 @@ test('public certificate verification reads only minimal status from the issuer 
   assert.match(verifyView, /Valid Academy record found/);
   assert.match(verifyView, /No matching certificate record/);
 });
+
+
+test('Founder governance gates are seeded locked and only the configured Founder can change them', async () => {
+  const migration = await readFile(new URL('../db/migrations/20261231_founder_governance_gates.sql', import.meta.url), 'utf8');
+  const api = await readFile(new URL('../api/academy/admin/governance.ts', import.meta.url), 'utf8');
+  const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  const panel = await readFile(new URL('../src/components/FounderGovernancePanel.tsx', import.meta.url), 'utf8');
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.academy_governance_gates/);
+  assert.match(migration, /academy_governance_audit/);
+  assert.equal((migration.match(/, false\)/g) || []).length, 8);
+  assert.match(api, /actor\.email\.toLowerCase\(\) !== founderEmail/);
+  assert.match(api, /approvalNote\.length < 10/);
+  assert.match(api, /INSERT INTO public\.academy_governance_audit/);
+  assert.match(server, /app\.patch\("\/api\/academy\/admin\/governance"/);
+  assert.match(panel, /All gates start locked/);
+  assert.match(panel, /Approve & enable/);
+});
+
+
+test('Wave 1 gates block staff role assignment and student AI tutoring until Founder approval', async () => {
+  const rolesApi = await readFile(new URL('../api/academy/admin/roles.ts', import.meta.url), 'utf8');
+  const tutorApi = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
+  assert.match(rolesApi, /Only the configured Founder can assign administrator access/);
+  assert.match(rolesApi, /wave1_human_recruitment/);
+  assert.match(rolesApi, /non_admin_staff_invitations/);
+  assert.match(rolesApi, /status\(423\)/);
+  assert.match(tutorApi, /student_ai_tutoring/);
+  assert.match(tutorApi, /Student AI tutoring remains locked/);
+  assert.match(tutorApi, /getAcademyAuthUser/);
+});

@@ -55,6 +55,20 @@ export default async function handler(req: any, res: any) {
       return res.status(403).json({ error: "Only an active Academy administrator can manage roles" });
     }
 
+    const founderEmail = (process.env.CRIMIVEX_ADMIN_EMAIL || "").trim().toLowerCase();
+    if (req.method === "POST" && newRole === "administrator" && actor.email.toLowerCase() !== founderEmail) {
+      return res.status(403).json({ error: "Only the configured Founder can assign administrator access" });
+    }
+    if (req.method === "POST" && ["instructor", "examiner", "lab_technician"].includes(newRole)) {
+      const gates = await sql.query(
+        "SELECT gate_key, enabled FROM public.academy_governance_gates WHERE gate_key IN ('wave1_human_recruitment', 'non_admin_staff_invitations')"
+      );
+      const enabledGates = new Set(gates.filter((gate: any) => gate.enabled).map((gate: any) => gate.gate_key));
+      if (!enabledGates.has("wave1_human_recruitment") || !enabledGates.has("non_admin_staff_invitations")) {
+        return res.status(423).json({ error: "Staff role assignments remain locked until the Founder approves Wave 1 recruitment and staff invitations" });
+      }
+    }
+
     if (req.method === "GET") {
       const profiles = await sql.query(
         `SELECT profile.user_id, profile.display_name, auth_user.email,

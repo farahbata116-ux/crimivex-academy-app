@@ -27,21 +27,21 @@ try {
   const deepBody = await deepHealth.json();
   assert.equal(deepBody.database, "connected");
 
-  await page.getByRole("button", { name: /Training Programs/i }).click();
+  await page.getByRole("button", { name: "Training Programs", exact: true }).click();
   const courseText = await page.locator("body").innerText();
   const courseIds = ["CRIM-101", "CSI-101", "CYBER-301", "CYBER-302", "FOR-401", "CRIM-202", "CRIM-203", "CSI-202", "FOR-402", "FOR-403", "PSY-301", "OSINT-401", "FIN-401"];
   for (const id of courseIds) assert.ok(courseText.includes(id), "Course catalogue should display " + id);
 
-  await page.getByRole("button", { name: /Contact & Support/i }).click();
+  await page.getByRole("button", { name: "Contact & Support", exact: true }).click();
   assert.ok(await page.getByPlaceholder("E.G. FARAH ABDI").isVisible(), "Contact form should be visible");
   assert.ok(await page.getByPlaceholder("E.G. CADET@EXAMPLE.COM").isVisible(), "Contact email field should be visible");
   assert.ok(await page.getByPlaceholder("PLEASE DESCRIBE YOUR INQUIRY IN DETAIL...").isVisible(), "Contact message field should be visible");
 
-  await page.getByRole("button", { name: /Verify Certificate/i }).click();
+  await page.getByRole("button", { name: "Verify Certificate", exact: true }).click();
   const certificateInput = page.getByLabel("Certificate ID");
   assert.ok(await certificateInput.isVisible(), "Certificate verification input should be visible");
   await certificateInput.fill("CRV-2026-NO-SUCH-RECORD");
-  await page.getByRole("button", { name: /Verify certificate/i }).click();
+  await page.locator("main").getByRole("button", { name: "Verify certificate", exact: true }).click();
   await page.getByText("No matching certificate record").waitFor({ timeout: 15000 });
 
   await page.setViewportSize({ width: 390, height: 844 });
