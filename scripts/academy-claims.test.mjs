@@ -313,3 +313,12 @@ test('support notifications enter a redacted retry queue without storing raw rec
   assert.match(server, /app\.post\("\/api\/academy\/admin\/email-outbox"/);
   assert.match(panel, /Retry pending emails/);
 });
+
+
+test('mobile header hides secondary controls that previously widened the page', async () => {
+  const header = await readFile(new URL('../src/components/Header.tsx', import.meta.url), 'utf8');
+  assert.match(header, /hidden sm:flex px-3/);
+  assert.match(header, /hidden sm:block relative p-2\.5 bg-white/);
+  assert.match(header, /hidden sm:block relative p-2\.5 bg-zinc-900/);
+  assert.match(header, /w-full min-w-0 max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto/);
+});
