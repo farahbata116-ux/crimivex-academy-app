@@ -88,7 +88,7 @@ export const ContactView: React.FC = () => {
               <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
               <h3 className="text-lg font-black text-white uppercase">SUPPORT REQUEST SAVED</h3>
               <p className="text-xs text-emerald-200/90 max-w-md mx-auto">
-                Your request has been saved to the Academy support inbox. No confirmation email has been sent because outbound email is not configured.
+                Your request has been saved to the Academy support inbox. A notification is safely queued, but no email has been sent because the Academy email provider is not configured.
               </p>
               <p className="text-sm font-bold text-white">Keep this reference: {ticketReference}</p>
               <button type="button" onClick={() => setSubmitted(false)} className="mt-2 border border-emerald-400 px-4 py-2 text-xs font-bold text-emerald-200">Send another request</button>
