@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile App Modal Button */}
             <button
               onClick={onOpenMobileApp}
-              className={`px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border flex items-center space-x-1.5 transition ${
+              className={`hidden sm:flex px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border flex items-center space-x-1.5 transition ${
                 isMobileSimulatorActive 
                   ? 'bg-cyan-500 text-black border-[#009EDB]'
                   : 'bg-zinc-900 text-[#009EDB] border-cyan-500/40 hover:bg-[#E5E7EB]'
@@ -184,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
                   window.prompt('Copy the official CRIMIVEX Academy link:', shareUrl);
                 }
               }}
-              className="relative p-2.5 bg-white border border-[#009EDB]/40 text-[#009EDB] hover:bg-[#E5E7EB] transition"
+              className="hidden sm:block relative p-2.5 bg-white border border-[#009EDB]/40 text-[#009EDB] hover:bg-[#E5E7EB] transition"
               title="CRIMIVEX QR code and share link"
               aria-label="Copy CRIMIVEX Academy link for QR sharing"
             >
@@ -194,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Notifications Button */}
             <button 
               onClick={() => setActiveTab('workshops')}
-              className="relative p-2.5 bg-zinc-900 border border-white/10 text-slate-600 hover:text-white hover:border-cyan-500 transition"
+              className="hidden sm:block relative p-2.5 bg-zinc-900 border border-white/10 text-slate-600 hover:text-white hover:border-cyan-500 transition"
               title="Academy Alerts & Masterclasses"
             >
               <Bell className="w-4 h-4" />
