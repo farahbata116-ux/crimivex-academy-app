@@ -48,8 +48,8 @@ export const LabMeasurementTools: React.FC<Props> = ({ labId, onAppendReport }) 
       <section className="mt-5 space-y-4 rounded-xl border border-[#009EDB]/40 bg-[#009EDB]/5 p-4" data-testid="scene-triangulation-tool">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Interactive measurement exercise</p>
-          <h4 className="mt-1 text-lg font-black text-[#009EDB]">Two-reference-point triangulation calculator</h4>
-          <p className="mt-1 text-sm text-slate-700">Use two fixed teaching reference points, A and B, separated by a measured baseline. Enter the distance from each reference point to a fictional target P. All values are synthetic and expressed in metres.</p>
+          <h4 className="mt-1 text-lg font-black text-[#009EDB]">Distance-based scene localisation (trilateration)</h4>
+          <p className="mt-1 text-sm text-slate-700">Use two fixed teaching reference points, A and B, separated by a measured baseline. Enter the distance from each reference point to a fictional target P. This is distance-based trilateration; angle-based triangulation uses measured bearings. All values are synthetic and expressed in metres.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="block text-xs font-bold text-slate-700">Baseline A–B (m)
