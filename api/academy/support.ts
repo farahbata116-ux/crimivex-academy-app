@@ -48,15 +48,36 @@ export default async function handler(req: any, res: any) {
   try {
     const user = await getAcademyAuthUser(req);
     const ticketReference = "CRX-SUP-" + randomBytes(4).toString("hex").toUpperCase();
+    const emailParts = email.split("@");
+    const localPart = emailParts[0];
+    const recipientRedacted = localPart.slice(0, 1) + "***" + (localPart.length > 3 ? localPart.slice(-1) : "") + "@" + emailParts[1];
     const sql = neon(process.env.DATABASE_URL);
     const rows = await sql.query(
-      `INSERT INTO public.academy_support_tickets
-         (ticket_reference, user_id, contact_name, contact_email, category, subject, description)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
-       RETURNING ticket_reference, status, created_at`,
-      [ticketReference, user?.id ?? null, name, email, SUBJECT_CATEGORIES[subject], subject, message]
+      `WITH ticket AS (
+         INSERT INTO public.academy_support_tickets
+           (ticket_reference, user_id, contact_name, contact_email, category, subject, description)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING ticket_reference, status, created_at
+       ),
+       queued AS (
+         INSERT INTO public.academy_email_outbox
+           (ticket_reference, recipient_redacted, template_key, subject, payload, status)
+         SELECT ticket_reference, $8, 'support_ticket_received',
+                'CRIMIVEX Academy support request received',
+                jsonb_build_object('ticketReference', ticket_reference), 'pending'
+         FROM ticket
+         RETURNING outbox_id
+       )
+       SELECT ticket.*, queued.outbox_id FROM ticket CROSS JOIN queued`,
+      [ticketReference, user?.id ?? null, name, email, SUBJECT_CATEGORIES[subject], subject, message, recipientRedacted]
     );
-    return res.status(201).json({ ticketReference: rows[0].ticket_reference, status: rows[0].status, createdAt: rows[0].created_at });
+    return res.status(201).json({
+      ticketReference: rows[0].ticket_reference,
+      status: rows[0].status,
+      createdAt: rows[0].created_at,
+      emailQueueStatus: "pending",
+      recipientRedacted,
+    });
   } catch (error) {
     console.error("Academy support request failed:", error);
     return res.status(503).json({ error: "Your support request could not be saved. Please try again later." });
