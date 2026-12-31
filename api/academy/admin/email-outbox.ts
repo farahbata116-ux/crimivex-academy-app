@@ -51,6 +51,9 @@ export default async function handler(req: any, res: any) {
       });
     }
 
+    await sql.query(
+      "UPDATE public.academy_email_outbox SET status = 'failed', last_error_redacted = 'STALE_PROCESSING', next_attempt_at = now(), updated_at = now() WHERE status = 'processing' AND updated_at < now() - interval '10 minutes' AND attempt_count < 5"
+    );
     const pending = await sql.query(
       "SELECT outbox_id, ticket_reference, subject, attempt_count FROM public.academy_email_outbox WHERE status IN ('pending', 'failed') AND next_attempt_at <= now() AND attempt_count < 5 ORDER BY created_at ASC LIMIT 10"
     );
