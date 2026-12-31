@@ -76,7 +76,7 @@ try {
   await page.getByLabel("Tamper-evident seal number").fill("SIM-SEAL-001");
   await page.getByLabel("Handler name / training role").fill("Synthetic Handler");
   await page.getByLabel("Date and local time").fill("2026-12-31T12:00");
-  await page.locator('[data-testid="evidence-seal-checklist"] select').selectOption("damaged");
+  await page.getByTestId("evidence-seal-checklist").locator("select").nth(1).selectOption("damaged");
   await page.getByText(/Discrepancy selected: damaged/).waitFor({ timeout: 5000 });
   await page.getByRole("button", { name: "Add seal inspection to Practical 3 report" }).click();
   const practicalReport = page.getByPlaceholder("Write your laboratory response or report here…");
