@@ -27,7 +27,7 @@ try {
   const deepBody = await deepHealth.json();
   assert.equal(deepBody.database, "connected");
 
-  await page.getByRole("button", { name: /Training Programs/i }).click();
+  await page.getByRole("button", { name: "Training Programs", exact: true }).click();
   const courseText = await page.locator("body").innerText();
   const courseIds = ["CRIM-101", "CSI-101", "CYBER-301", "CYBER-302", "FOR-401", "CRIM-202", "CRIM-203", "CSI-202", "FOR-402", "FOR-403", "PSY-301", "OSINT-401", "FIN-401"];
   for (const id of courseIds) assert.ok(courseText.includes(id), "Course catalogue should display " + id);
