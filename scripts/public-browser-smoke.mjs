@@ -55,6 +55,33 @@ try {
   const courseIds = ["CRIM-101", "CSI-101", "CYBER-301", "CYBER-302", "FOR-401", "CRIM-202", "CRIM-203", "CSI-202", "FOR-402", "FOR-403", "PSY-301", "OSINT-401", "FIN-401"];
   for (const id of courseIds) assert.ok(courseText.includes(id), "Course catalogue should display " + id);
 
+  const labApi = await page.request.get(base + "/api/academy/labs");
+  assert.equal(labApi.status(), 200, "Virtual laboratory catalogue should load");
+  const labBody = await labApi.json();
+  assert.equal(labBody.labs?.length, 12, "Exactly 12 virtual laboratories should be published");
+  assert.ok(labBody.labs.every(item => item.lab_status === "published"), "All 12 catalogue labs should be published");
+  await page.getByRole("button", { name: /Forensic Lab/ }).click();
+  await page.getByText(/CRIMIBASE CATALOGUE CONNECTED.*12 PUBLISHED SIMULATIONS/).waitFor({ timeout: 15000 });
+  await page.getByRole("button", { name: /Crime Scene Documentation/ }).click();
+  await page.getByRole("button", { name: "Measurements", exact: true }).click();
+  assert.ok(await page.getByTestId("scene-triangulation-tool").isVisible(), "Scene documentation should expose the distance-based trilateration tool");
+  await page.getByLabel("Baseline A to B metres").fill("10");
+  await page.getByLabel("Distance A to P metres").fill("6");
+  await page.getByLabel("Distance B to P metres").fill("8");
+  await page.getByText(/x = 3\.60 m · y = ±4\.80 m/).waitFor({ timeout: 5000 });
+
+  await page.getByRole("button", { name: /Evidence Management/ }).click();
+  await page.getByRole("button", { name: "Measurements", exact: true }).click();
+  assert.ok(await page.getByTestId("evidence-seal-checklist").isVisible(), "Evidence management should expose the packaging and tamper-seal checklist");
+  await page.getByLabel("Tamper-evident seal number").fill("SIM-SEAL-001");
+  await page.getByLabel("Handler name / training role").fill("Synthetic Handler");
+  await page.getByLabel("Date and local time").fill("2026-12-31T12:00");
+  await page.getByLabel("Seal condition").selectOption("damaged");
+  await page.getByText(/Discrepancy selected: damaged/).waitFor({ timeout: 5000 });
+  await page.getByRole("button", { name: "Add seal inspection to Practical 3 report" }).click();
+  const practicalReport = page.getByPlaceholder("Write your laboratory response or report here…");
+  assert.ok((await practicalReport.inputValue()).includes("EVIDENCE PACKAGING AND TAMPER-SEAL INSPECTION"), "Seal checklist should hand off a synthetic report without submitting it");
+
   await page.getByRole("button", { name: "Contact & Support", exact: true }).click();
   assert.ok(await page.getByPlaceholder("E.G. FARAH ABDI").isVisible(), "Contact form should be visible");
   assert.ok(await page.getByPlaceholder("E.G. CADET@EXAMPLE.COM").isVisible(), "Contact email field should be visible");
@@ -104,6 +131,7 @@ try {
     deepHealth: deepBody,
     unauthenticatedSecurityChecks: "passed",
     invalidSupportPayload: "rejected without creating a ticket",
+    virtualLabs: "12 published; scene trilateration and evidence seal checklist visible",
     coursesVerified: courseIds.length,
     contactForm: "visible; not submitted",
     certificateVerification: "read-only unknown reference returned no matching record",

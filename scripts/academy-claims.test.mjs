@@ -365,3 +365,22 @@ test('unknown public certificate references return a normal non-verified result 
   const verifyApi = await readFile(new URL('../api/academy/certificates/verify.ts', import.meta.url), 'utf8');
   assert.ok(verifyApi.includes('res.status(200).json({ verified: false, status: "not_found" })'));
 });
+
+
+test('scene localisation and evidence packaging tools are present in their relevant virtual labs', async () => {
+  const tools = await readFile(new URL('../src/components/LabMeasurementTools.tsx', import.meta.url), 'utf8');
+  const framework = await readFile(new URL('../src/components/ForensicLabLearningFramework.tsx', import.meta.url), 'utf8');
+  assert.ok(tools.includes('Distance-based scene localisation (trilateration)'));
+  assert.ok(tools.includes('triangleValid'));
+  assert.ok(tools.includes('tamper-evident seal inspection'));
+  assert.ok(tools.includes('do not repair, replace or reseal'));
+  assert.ok(tools.includes('SIM-SEAL-001'));
+  assert.ok(framework.includes('<LabMeasurementTools'));
+});
+
+
+test('public virtual lab catalogue exposes only published lab records and their status', async () => {
+  const labsApi = await readFile(new URL('../api/academy/labs.ts', import.meta.url), 'utf8');
+  assert.ok(labsApi.includes("WHERE lab_status = 'published'"));
+  assert.ok(labsApi.includes("learning_outcomes, lab_status"));
+});
