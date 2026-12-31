@@ -236,3 +236,31 @@ test('practical submission role identifiers match the twelve teaching-lab IDs', 
   assert.equal(frameworkIds.length, 12);
   assert.deepEqual(allowedIds, frameworkIds);
 });
+
+
+test('public support messages are saved to a persistent ticket queue and admin access is protected', async () => {
+  const supportApi = await readFile(new URL('../api/academy/support.ts', import.meta.url), 'utf8');
+  const adminSupportApi = await readFile(new URL('../api/academy/admin/support.ts', import.meta.url), 'utf8');
+  const contactView = await readFile(new URL('../src/components/ContactView.tsx', import.meta.url), 'utf8');
+  const expressServer = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  assert.match(supportApi, /INSERT INTO public\.academy_support_tickets/);
+  assert.match(supportApi, /ticketReference/);
+  assert.match(adminSupportApi, /role = 'administrator'/);
+  assert.match(adminSupportApi, /UPDATE public\.academy_support_tickets/);
+  assert.match(expressServer, /app\.post\("\/api\/academy\/support"/);
+  assert.match(expressServer, /app\.get\("\/api\/academy\/admin\/support"/);
+  assert.match(contactView, /SUPPORT REQUEST SAVED/);
+  assert.doesNotMatch(contactView, /within 24 hours|MESSAGE RECEIVED BY ACADEMY SECRETARIAT/i);
+});
+
+test('public certificate verification reads only minimal status from the issuer registry', async () => {
+  const verifyApi = await readFile(new URL('../api/academy/certificates/verify.ts', import.meta.url), 'utf8');
+  const verifyView = await readFile(new URL('../src/components/VerifyCertificateView.tsx', import.meta.url), 'utf8');
+  const expressServer = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  assert.match(verifyApi, /FROM public\.certificate_registry/);
+  assert.match(verifyApi, /certificate_status, issued_at, revoked_at/);
+  assert.doesNotMatch(verifyApi, /student_name|contact_email|verification_hash/);
+  assert.match(expressServer, /app\.get\("\/api\/academy\/certificates\/verify"/);
+  assert.match(verifyView, /Valid Academy record found/);
+  assert.match(verifyView, /No matching certificate record/);
+});
