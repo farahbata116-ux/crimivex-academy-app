@@ -15,6 +15,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
   isOpen,
   onClose,
   course,
+  onConfirmEnrollment,
   onOpenFinancialAid,
 }) => {
   if (!isOpen || !course) return null;
@@ -64,6 +65,11 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             PAYMENT AND ENROLLMENT CHECKOUT NOT ENABLED
           </div>
           <p>Do not send money using Paybill, bank-account or card details shown in older materials. This page cannot accept or verify payments, issue receipts, approve scholarships or activate course access. Official payment instructions will be published only when a verified payment channel is operational.</p>
+        </div>
+
+        <div className="border border-[#D4AF37]/40 bg-[#FFD700]/10 p-4 space-y-3 text-xs text-slate-800">
+          <p>Submitting this request creates a pending enrollment record only. No money is collected, and course access remains locked until an administrator records manual payment or financial-aid verification.</p>
+          <button type="button" onClick={() => onConfirmEnrollment(course.id, false, false)} className="w-full px-4 py-3 bg-[#009EDB] hover:bg-sky-600 text-white text-xs font-black uppercase tracking-widest transition">SUBMIT ENROLMENT REQUEST — NO PAYMENT</button>
         </div>
 
         <div className="border border-cyan-500/30 bg-cyan-950/20 p-4 space-y-2 text-xs text-slate-200">
