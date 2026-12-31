@@ -264,3 +264,20 @@ test('public certificate verification reads only minimal status from the issuer 
   assert.match(verifyView, /Valid Academy record found/);
   assert.match(verifyView, /No matching certificate record/);
 });
+
+
+test('Founder governance gates are seeded locked and only the configured Founder can change them', async () => {
+  const migration = await readFile(new URL('../db/migrations/20261231_founder_governance_gates.sql', import.meta.url), 'utf8');
+  const api = await readFile(new URL('../api/academy/admin/governance.ts', import.meta.url), 'utf8');
+  const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  const panel = await readFile(new URL('../src/components/FounderGovernancePanel.tsx', import.meta.url), 'utf8');
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.academy_governance_gates/);
+  assert.match(migration, /academy_governance_audit/);
+  assert.equal((migration.match(/, false\)/g) || []).length, 8);
+  assert.match(api, /actor\.email\.toLowerCase\(\) !== founderEmail/);
+  assert.match(api, /approvalNote\.length < 10/);
+  assert.match(api, /INSERT INTO public\.academy_governance_audit/);
+  assert.match(server, /app\.patch\("\/api\/academy\/admin\/governance"/);
+  assert.match(panel, /All gates start locked/);
+  assert.match(panel, /Approve & enable/);
+});
