@@ -331,7 +331,7 @@ test('student enrollment is persisted as pending and never grants unpaid access'
   assert.ok(enrollmentApi.includes("INSERT INTO public.student_enrollments"));
   assert.ok(enrollmentApi.includes('course_status !== "published"'));
   assert.ok(enrollmentApi.includes("paymentProcessingEnabled: false"));
-  assert.ok(enrollmentApi.includes("enrollment_status === 'active'"));
+  assert.ok(enrollmentApi.includes('enrollment_status === "active"'));
   assert.ok(modal.includes("No money is collected"));
   assert.ok(modal.includes("onConfirmEnrollment(course.id, false, false)"));
   assert.ok(courseView.includes("ENROLMENT REQUEST PENDING"));
