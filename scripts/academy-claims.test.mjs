@@ -384,3 +384,10 @@ test('public virtual lab catalogue exposes only published lab records and their 
   assert.ok(labsApi.includes("WHERE lab_status = 'published'"));
   assert.ok(labsApi.includes("learning_outcomes, lab_status"));
 });
+
+
+test('administrator email queue UI remains provider-neutral', async () => {
+  const panel = await readFile(new URL('../src/components/EmailRetryQueuePanel.tsx', import.meta.url), 'utf8');
+  assert.ok(!panel.includes('Resend'));
+  assert.ok(panel.includes('email-provider credential'));
+});

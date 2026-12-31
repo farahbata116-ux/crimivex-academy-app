@@ -17,6 +17,7 @@ on:
       - 'api/academy/admin/enrollments.ts'
       - 'src/components/EnrollmentCheckoutModal.tsx'
       - 'src/components/EnrollmentRequestsPanel.tsx'
+      - 'src/components/EmailRetryQueuePanel.tsx'
       - 'src/components/ForensicLabLearningFramework.tsx'
       - 'src/components/ForensicLabView.tsx'
       - 'src/components/LabMeasurementTools.tsx'

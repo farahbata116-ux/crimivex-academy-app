@@ -80,7 +80,7 @@ export const EmailRetryQueuePanel: React.FC = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#009EDB]">CRIMIVEX Academy • Outbound notifications</p>
           <h2 className="text-xl font-black text-slate-900">Redacted email retry queue</h2>
-          <p className="mt-1 text-sm text-slate-600">The queue stores masked recipient addresses and ticket references only. Delivery requires a configured Resend API key and verified sender address.</p>
+          <p className="mt-1 text-sm text-slate-600">The queue stores masked recipient addresses and ticket references only. Delivery requires a configured email-provider credential and verified sender address.</p>
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => void load()} disabled={loading} className="border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 disabled:opacity-40">Refresh</button>
