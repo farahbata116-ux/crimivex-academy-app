@@ -281,3 +281,16 @@ test('Founder governance gates are seeded locked and only the configured Founder
   assert.match(panel, /All gates start locked/);
   assert.match(panel, /Approve & enable/);
 });
+
+
+test('Wave 1 gates block staff role assignment and student AI tutoring until Founder approval', async () => {
+  const rolesApi = await readFile(new URL('../api/academy/admin/roles.ts', import.meta.url), 'utf8');
+  const tutorApi = await readFile(new URL('../api/ai/tutor.ts', import.meta.url), 'utf8');
+  assert.match(rolesApi, /Only the configured Founder can assign administrator access/);
+  assert.match(rolesApi, /wave1_human_recruitment/);
+  assert.match(rolesApi, /non_admin_staff_invitations/);
+  assert.match(rolesApi, /status\\(423\\)/);
+  assert.match(tutorApi, /student_ai_tutoring/);
+  assert.match(tutorApi, /Student AI tutoring remains locked/);
+  assert.match(tutorApi, /getAcademyAuthUser/);
+});
