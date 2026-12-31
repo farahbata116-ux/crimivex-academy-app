@@ -21,7 +21,7 @@ export default async function handler(req: any, res: any) {
        LIMIT 1`,
       [certificateId]
     );
-    if (!rows[0]) return res.status(404).json({ verified: false, status: "not_found" });
+    if (!rows[0]) return res.status(200).json({ verified: false, status: "not_found" });
     const status = rows[0].certificate_status === "valid" && !rows[0].revoked_at ? "valid" : "revoked";
     return res.status(200).json({ verified: status === "valid", status, issuedAt: rows[0].issued_at });
   } catch (error) {

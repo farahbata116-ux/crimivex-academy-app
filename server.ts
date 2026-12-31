@@ -16,6 +16,9 @@ import academySupportHandler from "./api/academy/support";
 import academyAdminSupportHandler from "./api/academy/admin/support";
 import academyGovernanceHandler from "./api/academy/admin/governance";
 import academyEmailOutboxHandler from "./api/academy/admin/email-outbox";
+import academyEnrollmentsHandler from "./api/academy/enrollments";
+import academyProgressHandler from "./api/academy/progress";
+import academyAdminEnrollmentsHandler from "./api/academy/admin/enrollments";
 import certificateVerifyHandler from "./api/academy/certificates/verify";
 import analyzeCaseHandler from "./api/ai/analyze-case";
 import generateCaseHandler from "./api/ai/generate-case";
@@ -55,6 +58,12 @@ app.get("/api/academy/admin/governance", academyGovernanceHandler);
 app.patch("/api/academy/admin/governance", academyGovernanceHandler);
 app.get("/api/academy/admin/email-outbox", academyEmailOutboxHandler);
 app.post("/api/academy/admin/email-outbox", academyEmailOutboxHandler);
+app.get("/api/academy/enrollments", academyEnrollmentsHandler);
+app.post("/api/academy/enrollments", academyEnrollmentsHandler);
+app.get("/api/academy/progress", academyProgressHandler);
+app.post("/api/academy/progress", academyProgressHandler);
+app.get("/api/academy/admin/enrollments", academyAdminEnrollmentsHandler);
+app.patch("/api/academy/admin/enrollments", academyAdminEnrollmentsHandler);
 app.get("/api/academy/certificates/verify", certificateVerifyHandler);
 
 // One shared health handler for Render and Vercel. ?deep=1 performs a read-only SELECT 1.

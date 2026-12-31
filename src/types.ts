@@ -162,6 +162,7 @@ export interface Course {
   modules: Module[];
   progressPercent?: number;
   isEnrolled?: boolean;
+  enrollmentStatus?: 'pending' | 'active' | 'completed' | 'withdrawn' | 'suspended';
   enrollmentType?: 'paid' | 'financial_aid';
   certificatePaid?: boolean;
   financialAidStatus?: 'none' | 'pending' | 'approved';

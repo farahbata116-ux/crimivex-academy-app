@@ -322,3 +322,46 @@ test('mobile header hides secondary controls that previously widened the page', 
   assert.match(header, /hidden sm:block relative p-2\.5 bg-zinc-900/);
   assert.match(header, /w-full min-w-0 max-w-7xl mx-auto flex items-center space-x-2 overflow-x-auto/);
 });
+
+
+test('student enrollment is persisted as pending and never grants unpaid access', async () => {
+  const enrollmentApi = await readFile(new URL('../api/academy/enrollments.ts', import.meta.url), 'utf8');
+  const modal = await readFile(new URL('../src/components/EnrollmentCheckoutModal.tsx', import.meta.url), 'utf8');
+  const courseView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
+  assert.ok(enrollmentApi.includes("INSERT INTO public.student_enrollments"));
+  assert.ok(enrollmentApi.includes('course_status !== "published"'));
+  assert.ok(enrollmentApi.includes("paymentProcessingEnabled: false"));
+  assert.ok(enrollmentApi.includes('enrollment_status === "active"'));
+  assert.ok(modal.includes("No money is collected"));
+  assert.ok(modal.includes("onConfirmEnrollment(course.id, false, false)"));
+  assert.ok(courseView.includes("ENROLMENT REQUEST PENDING"));
+});
+
+test('lesson progress is persisted only for valid lessons in an active student enrollment', async () => {
+  const progressApi = await readFile(new URL('../api/academy/progress.ts', import.meta.url), 'utf8');
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(progressApi.includes("ACADEMY_COURSES.find"));
+  assert.ok(progressApi.includes("enrollment_status = 'active'"));
+  assert.ok(progressApi.includes("INSERT INTO public.lesson_progress"));
+  assert.ok(progressApi.includes("ON CONFLICT (enrollment_id, lesson_id)"));
+  assert.ok(app.includes("fetch('/api/academy/progress'"));
+  assert.ok(!app.includes("PROGRESS SERVICE NOT CONNECTED"));
+});
+
+test('administrator enrollment activation requires manual verification and creates an audit record', async () => {
+  const adminApi = await readFile(new URL('../api/academy/admin/enrollments.ts', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../db/migrations/20261231_enrollment_audit.sql', import.meta.url), 'utf8');
+  const panel = await readFile(new URL('../src/components/EnrollmentRequestsPanel.tsx', import.meta.url), 'utf8');
+  assert.ok(adminApi.includes("offline_payment_verified"));
+  assert.ok(adminApi.includes("financial_aid_awarded"));
+  assert.ok(adminApi.includes("academy_enrollment_audit"));
+  assert.ok(adminApi.includes("approvalNote.length < 10"));
+  assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS public.academy_enrollment_audit"));
+  assert.ok(panel.includes("No payment is collected here"));
+});
+
+
+test('unknown public certificate references return a normal non-verified result without an HTTP error', async () => {
+  const verifyApi = await readFile(new URL('../api/academy/certificates/verify.ts', import.meta.url), 'utf8');
+  assert.ok(verifyApi.includes('res.status(200).json({ verified: false, status: "not_found" })'));
+});

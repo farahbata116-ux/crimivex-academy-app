@@ -46,6 +46,7 @@ import { RoleManagementPanel } from './components/RoleManagementPanel';
 import { SupportInboxPanel } from './components/SupportInboxPanel';
 import { FounderGovernancePanel } from './components/FounderGovernancePanel';
 import { EmailRetryQueuePanel } from './components/EmailRetryQueuePanel';
+import { EnrollmentRequestsPanel } from './components/EnrollmentRequestsPanel';
 import { authClient } from './lib/authClient';
 
 export default function App() {
@@ -62,11 +63,26 @@ export default function App() {
   const [veritasInitialContext, setVeritasInitialContext] = useState<any>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const resetLearnerData = () => {
+    setCourses(ACADEMY_COURSES.map(course => ({
+      ...course,
+      isEnrolled: false,
+      enrollmentStatus: undefined,
+      progressPercent: 0,
+      modules: course.modules.map(module => ({
+        ...module,
+        lessons: module.lessons.map(lesson => ({ ...lesson, isCompleted: false }))
+      }))
+    })));
+    setCadet(INITIAL_CADET_PROFILE);
+  };
+
   useEffect(() => {
     let cancelled = false;
     const syncRole = async () => {
+      if (!cancelled) resetLearnerData();
       if (!authClient) {
-        if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); }
+        if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); resetLearnerData(); }
         return;
       }
       try {
@@ -75,6 +91,7 @@ export default function App() {
         if (!sessionResult.data?.user) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         const tokenResult = await authClient.token({ query: {} });
@@ -82,6 +99,7 @@ export default function App() {
         if (!token) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         const response = await fetch('/api/academy/me', {
@@ -95,14 +113,52 @@ export default function App() {
         if (!response.ok || !role || !allowedRoles.includes(role)) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
           return;
         }
         setUserRole(role);
         setIsAuthenticated(true);
+        if (role !== 'student') resetLearnerData();
+        if (role === 'student') {
+          try {
+            const [enrollmentResponse, progressResponse] = await Promise.all([
+              fetch('/api/academy/enrollments', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' }),
+              fetch('/api/academy/progress', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
+            ]);
+            const enrollmentBody = await enrollmentResponse.json().catch(() => ({}));
+            const progressBody = await progressResponse.json().catch(() => ({}));
+            if (!cancelled && enrollmentResponse.ok && progressResponse.ok) {
+              const enrollments = enrollmentBody.enrollments || [];
+              const progress = progressBody.progress || [];
+              setCourses(current => current.map(course => {
+                const enrollment = enrollments.find((item: any) => item.course_id === course.id);
+                const completedIds = new Set(progress.filter((item: any) => item.course_id === course.id && item.completed).map((item: any) => item.lesson_id));
+                const modules = course.modules.map(module => ({
+                  ...module,
+                  lessons: module.lessons.map(lesson => ({ ...lesson, isCompleted: completedIds.has(lesson.id) }))
+                }));
+                const totalLessons = modules.reduce((sum, module) => sum + module.lessons.length, 0);
+                const completedLessons = modules.reduce((sum, module) => sum + module.lessons.filter(lesson => lesson.isCompleted).length, 0);
+                const status = enrollment?.enrollment_status;
+                return {
+                  ...course,
+                  enrollmentStatus: status,
+                  isEnrolled: status === 'active' || status === 'completed',
+                  modules,
+                  progressPercent: totalLessons > 0 ? Math.round(completedLessons / totalLessons * 100) : 0
+                };
+              }));
+              setCadet(current => ({ ...current, completedLessonsCount: progress.filter((item: any) => item.completed).length }));
+            }
+          } catch {
+            // Authentication remains valid even if the learner data service is temporarily unavailable.
+          }
+        }
       } catch {
         if (!cancelled) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
         }
       }
     };
@@ -130,21 +186,35 @@ export default function App() {
     }, 4500);
   };
 
-  // Handle Course Enrollment Confirmation
-  const handleConfirmEnrollment = (courseId: string, withCertificate: boolean, isFreeAid: boolean) => {
-    setCourses((prev) =>
-      prev.map((c) =>
-        c.id === courseId
-          ? {
-              ...c,
-              isEnrolled: true,
-              certificatePaid: withCertificate || isFreeAid,
-              enrollmentType: isFreeAid ? 'financial_aid' : 'paid',
-            }
-          : c
-      )
-    );
-    showToast('🎓 Course enrollment confirmed! Access granted to full syllabus.');
+  // Enrollment requests are persisted as pending. They never grant access or collect payment.
+  const handleConfirmEnrollment = async (courseId: string, withCertificate: boolean, _isFreeAid: boolean) => {
+    if (!isAuthenticated || !authClient) {
+      setSelectedCourseForEnrollment(null);
+      setActiveTab('account-access');
+      showToast('Sign in with your Academy student account before requesting enrollment.');
+      return;
+    }
+    try {
+      const tokenResult = await authClient.token({ query: {} });
+      const token = tokenResult.data?.token;
+      if (!token) throw new Error('Your Academy session token is unavailable.');
+      const response = await fetch('/api/academy/enrollments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ courseId, withCertificate }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || 'Enrollment request could not be saved.');
+      setCourses(current => current.map(course => course.id === courseId ? {
+        ...course,
+        enrollmentStatus: body.enrollment.enrollment_status,
+        isEnrolled: body.accessGranted === true
+      } : course));
+      setSelectedCourseForEnrollment(null);
+      showToast(body.message || 'Enrollment request saved as pending manual review.');
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Enrollment request failed. Please retry.');
+    }
   };
 
   // Handle Financial Aid Sponsorship Request
@@ -183,10 +253,29 @@ export default function App() {
 
   // Handle lesson completion & XP award. Progress is derived from completed lessons,
   // not an arbitrary fixed increment, and repeat submissions do not award XP twice.
-  const handleCompleteLesson = (courseId: string, lessonId: string) => {
+  const handleCompleteLesson = async (courseId: string, lessonId: string) => {
     const course = courses.find((item) => item.id === courseId);
     const targetLesson = course?.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === lessonId);
     if (!course || !targetLesson || targetLesson.isCompleted) return;
+    if (!isAuthenticated || !authClient) {
+      showToast('Sign in to save lesson progress.');
+      return;
+    }
+    try {
+      const tokenResult = await authClient.token({ query: {} });
+      const token = tokenResult.data?.token;
+      if (!token) throw new Error('Your Academy session token is unavailable.');
+      const response = await fetch('/api/academy/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ courseId, lessonId, completed: true }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || 'Lesson progress could not be saved.');
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Lesson progress could not be saved.');
+      return;
+    }
 
     const xpEarned = 150;
     setCourses((prev) =>
@@ -426,10 +515,24 @@ export default function App() {
             <VeritasAIWorkspace initialInterrogationTarget={interrogationTarget} initialContext={veritasInitialContext} />
           )}
 
-          {activeTab === 'cadet-dossier' && isAuthenticated && (
-            <section className="max-w-3xl mx-auto border border-[#009EDB]/30 bg-white p-6 space-y-3">
-              <h2 className="text-xl font-black text-[#009EDB]">LEARNER DASHBOARD — PROGRESS SERVICE NOT CONNECTED</h2>
-              <p className="text-sm text-slate-700">Your Academy account is authenticated. Enrolments, lesson progress, assessment attempts and certificate records are not yet connected to this dashboard, so no XP, completion or achievement totals are displayed.</p>
+          {activeTab === 'cadet-dossier' && isAuthenticated && userRole === 'student' && (
+            <section className="max-w-5xl mx-auto border border-[#009EDB]/30 bg-white p-6 space-y-5">
+              <div><p className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">CRIMIVEX Academy • Student record</p><h2 className="text-xl font-black text-[#009EDB]">LEARNER DASHBOARD</h2><p className="mt-1 text-sm text-slate-600">Your enrollment and completed lesson records are retrieved from the Academy database.</p></div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="border border-slate-200 p-4"><p className="text-xs uppercase text-slate-500">Active courses</p><p className="text-2xl font-black text-[#009EDB]">{courses.filter(course => course.enrollmentStatus === 'active' || course.enrollmentStatus === 'completed').length}</p></div>
+                <div className="border border-slate-200 p-4"><p className="text-xs uppercase text-slate-500">Pending requests</p><p className="text-2xl font-black text-[#D4AF37]">{courses.filter(course => course.enrollmentStatus === 'pending').length}</p></div>
+                <div className="border border-slate-200 p-4"><p className="text-xs uppercase text-slate-500">Completed lessons</p><p className="text-2xl font-black text-[#009EDB]">{courses.reduce((sum, course) => sum + course.modules.reduce((count, module) => count + module.lessons.filter(lesson => lesson.isCompleted).length, 0), 0)}</p></div>
+              </div>
+              <div className="space-y-3">{courses.filter(course => course.enrollmentStatus || course.isEnrolled).map(course => (
+                <article key={course.id} className="border border-slate-200 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-slate-900">{course.title}</h3><span className="bg-[#E5E7EB] px-2 py-1 text-xs font-bold text-slate-700">{course.enrollmentStatus || 'active'}</span></div>
+                  <p className="mt-1 text-xs text-slate-600">{course.progressPercent || 0}% lesson progress</p>
+                  <div className="mt-2 h-2 overflow-hidden rounded bg-slate-100"><div className="h-full bg-[#009EDB]" style={{ width: (course.progressPercent || 0) + '%' }}/></div>
+                  {course.enrollmentStatus === 'pending' && <p className="mt-2 text-xs text-amber-800">Awaiting manual payment or financial-aid verification. Course access is not yet granted.</p>}
+                </article>
+              ))}</div>
+              {courses.every(course => !course.enrollmentStatus && !course.isEnrolled) && <p className="border border-slate-200 p-4 text-sm text-slate-600">No course enrollment requests or active courses are recorded yet. Open the course catalogue to request enrollment in an available published course.</p>}
+              <p className="text-xs text-slate-500">Assessment attempts, final completion and certificate issuance remain separate controlled workflows and are not counted here.</p>
             </section>
           )}
 
@@ -449,7 +552,7 @@ export default function App() {
           {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
           {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
-            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /><SupportInboxPanel /><EmailRetryQueuePanel /><FounderGovernancePanel /></div>
+            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /><SupportInboxPanel /><EmailRetryQueuePanel /><EnrollmentRequestsPanel /><FounderGovernancePanel /></div>
           )}
 
           {activeTab === 'admin-dashboard' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Administrator access is restricted to an authenticated Academy administrator.</div>}

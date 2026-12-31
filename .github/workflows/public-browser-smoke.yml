@@ -12,6 +12,11 @@ on:
       - 'api/academy/certificates/verify.ts'
       - 'api/academy/admin/email-outbox.ts'
       - 'api/academy/admin/governance.ts'
+      - 'api/academy/enrollments.ts'
+      - 'api/academy/progress.ts'
+      - 'api/academy/admin/enrollments.ts'
+      - 'src/components/EnrollmentCheckoutModal.tsx'
+      - 'src/components/EnrollmentRequestsPanel.tsx'
   workflow_dispatch:
   schedule:
     - cron: "15 4 * * *"
