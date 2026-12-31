@@ -373,7 +373,7 @@ test('scene localisation and evidence packaging tools are present in their relev
   assert.ok(tools.includes('Distance-based scene localisation (trilateration)'));
   assert.ok(tools.includes('triangleValid'));
   assert.ok(tools.includes('tamper-evident seal inspection'));
-  assert.ok(tools.includes('Do not repair, replace or reseal'));
+  assert.ok(tools.includes('do not repair, replace or reseal'));
   assert.ok(tools.includes('SIM-SEAL-001'));
   assert.ok(framework.includes('<LabMeasurementTools'));
 });
