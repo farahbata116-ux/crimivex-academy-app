@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = (process.env.ACADEMY_BASE_URL || "https://crimivex-academy.onrender.com").replace(/\/$/, "");
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const pageErrors = [];
+const consoleErrors = [];
+page.on("pageerror", error => pageErrors.push(error.message));
+page.on("console", message => {
+  if (message.type() === "error") consoleErrors.push(message.text());
+});
+
+try {
+  const homeResponse = await page.goto(base, { waitUntil: "domcontentloaded", timeout: 60000 });
+  assert.equal(homeResponse?.status(), 200, "Public homepage should return HTTP 200");
+  await page.locator("body").waitFor();
+  assert.match(await page.locator("body").innerText(), /CRIMIVEX Academy/i, "Academy brand should render");
+
+  const health = await page.request.get(base + "/api/health");
+  assert.equal(health.status(), 200, "Basic health endpoint should return HTTP 200");
+  const healthBody = await health.json();
+  assert.equal(healthBody.status, "ok");
+
+  const deepHealth = await page.request.get(base + "/api/health?deep=1");
+  assert.equal(deepHealth.status(), 200, "Deep health should confirm the database connection");
+  const deepBody = await deepHealth.json();
+  assert.equal(deepBody.database, "connected");
+
+  await page.getByRole("button", { name: /Training Programs/i }).click();
+  const courseText = await page.locator("body").innerText();
+  const courseIds = ["CRIM-101", "CSI-101", "CYBER-301", "CYBER-302", "FOR-401", "CRIM-202", "CRIM-203", "CSI-202", "FOR-402", "FOR-403", "PSY-301", "OSINT-401", "FIN-401"];
+  for (const id of courseIds) assert.ok(courseText.includes(id), "Course catalogue should display " + id);
+
+  await page.getByRole("button", { name: /Contact & Support/i }).click();
+  assert.ok(await page.getByPlaceholder("E.G. FARAH ABDI").isVisible(), "Contact form should be visible");
+  assert.ok(await page.getByPlaceholder("E.G. CADET@EXAMPLE.COM").isVisible(), "Contact email field should be visible");
+  assert.ok(await page.getByPlaceholder("PLEASE DESCRIBE YOUR INQUIRY IN DETAIL...").isVisible(), "Contact message field should be visible");
+
+  await page.getByRole("button", { name: /Verify Certificate/i }).click();
+  const certificateInput = page.getByLabel("Certificate ID");
+  assert.ok(await certificateInput.isVisible(), "Certificate verification input should be visible");
+  await certificateInput.fill("CRV-2026-NO-SUCH-RECORD");
+  await page.getByRole("button", { name: /Verify certificate/i }).click();
+  await page.getByText("No matching certificate record").waitFor({ timeout: 15000 });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  assert.ok(dimensions.content <= dimensions.viewport + 1, "Mobile layout should not overflow horizontally: " + JSON.stringify(dimensions));
+
+  assert.deepEqual(pageErrors, [], "Browser should not produce uncaught page errors");
+  assert.deepEqual(consoleErrors, [], "Browser console should not contain errors");
+  console.log(JSON.stringify({
+    result: "passed",
+    testedUrl: base,
+    health: healthBody,
+    deepHealth: deepBody,
+    coursesVerified: courseIds.length,
+    contactForm: "visible; not submitted",
+    certificateVerification: "read-only unknown reference returned no matching record",
+    mobileViewport: dimensions,
+    pageErrors,
+    consoleErrors,
+  }, null, 2));
+} finally {
+  await browser.close();
+}
