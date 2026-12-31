@@ -377,3 +377,10 @@ test('scene localisation and evidence packaging tools are present in their relev
   assert.ok(tools.includes('SIM-SEAL-001'));
   assert.ok(framework.includes('<LabMeasurementTools'));
 });
+
+
+test('public virtual lab catalogue exposes only published lab records and their status', async () => {
+  const labsApi = await readFile(new URL('../api/academy/labs.ts', import.meta.url), 'utf8');
+  assert.ok(labsApi.includes("WHERE lab_status = 'published'"));
+  assert.ok(labsApi.includes("learning_outcomes, lab_status"));
+});
