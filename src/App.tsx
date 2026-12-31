@@ -80,6 +80,7 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     const syncRole = async () => {
+      if (!cancelled) resetLearnerData();
       if (!authClient) {
         if (!cancelled) { setIsAuthenticated(false); setUserRole('student'); resetLearnerData(); }
         return;
@@ -157,6 +158,7 @@ export default function App() {
         if (!cancelled) {
           setIsAuthenticated(false);
           setUserRole('student');
+          resetLearnerData();
         }
       }
     };
