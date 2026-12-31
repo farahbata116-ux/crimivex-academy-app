@@ -51,7 +51,7 @@ The browser suite did not create a student account, submit a valid support ticke
 - Founder/admin authentication smoke tests passed.
 - CommonJS auth-helper load test passed.
 - 29 Academy regression tests passed with zero failures.
-- The public browser acceptance workflow passed on the deployed final main commit, including the 12-lab catalogue, live trilateration calculation, evidence-seal worksheet handoff, and provider-neutral email queue interface update.
+- The public browser acceptance workflow passed on the deployed final main commit, including the 12-lab catalogue, live trilateration calculation and evidence-seal worksheet handoff. The provider-neutral email queue wording passed a separate regression test.
 
 ### Neon record counts
 
