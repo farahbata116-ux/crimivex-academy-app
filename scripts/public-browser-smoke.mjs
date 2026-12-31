@@ -27,6 +27,22 @@ try {
   const deepBody = await deepHealth.json();
   assert.equal(deepBody.database, "connected");
 
+  const protectedChecks = [
+    ["/api/academy/admin/support", 401],
+    ["/api/academy/admin/email-outbox", 401],
+    ["/api/academy/admin/governance", 403],
+  ];
+  for (const [path, expectedStatus] of protectedChecks) {
+    const response = await page.request.get(base + path);
+    assert.equal(response.status(), expectedStatus, path + " should reject unauthenticated access");
+  }
+  const unauthenticatedAi = await page.request.post(base + "/api/ai/tutor", { data: { question: "read-only smoke check" } });
+  assert.equal(unauthenticatedAi.status(), 401, "Student AI tutoring should require an authenticated account");
+  const invalidSupport = await page.request.post(base + "/api/academy/support", {
+    data: { name: "", email: "invalid", subject: "General Inquiry", message: "invalid test payload" },
+  });
+  assert.equal(invalidSupport.status(), 400, "Invalid support payload should be rejected before any ticket is stored");
+
   await page.getByRole("button", { name: "Training Programs", exact: true }).click();
   const courseText = await page.locator("body").innerText();
   const courseIds = ["CRIM-101", "CSI-101", "CYBER-301", "CYBER-302", "FOR-401", "CRIM-202", "CRIM-203", "CSI-202", "FOR-402", "FOR-403", "PSY-301", "OSINT-401", "FIN-401"];
@@ -78,6 +94,8 @@ try {
     testedUrl: base,
     health: healthBody,
     deepHealth: deepBody,
+    unauthenticatedSecurityChecks: "passed",
+    invalidSupportPayload: "rejected without creating a ticket",
     coursesVerified: courseIds.length,
     contactForm: "visible; not submitted",
     certificateVerification: "read-only unknown reference returned no matching record",
