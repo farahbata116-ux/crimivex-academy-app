@@ -1061,7 +1061,7 @@ export const CADET_BADGES: CadetBadge[] = [
   }
 ];
 
-export const UPCOMING_WORKSHOPS: LiveWorkshop[
+export const UPCOMING_WORKSHOPS: LiveWorkshop[] = [
   {
     id: 'ws-101',
     title: 'CRIMIVEX Academic Orientation: Criminology Career Paths & Study Methods',
@@ -1075,4 +1075,4 @@ export const UPCOMING_WORKSHOPS: LiveWorkshop[
     thumbnailUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
     zoomUrlPlaceholder: 'https://crimivex.academy/live/orientation'
   }
-]
+];
