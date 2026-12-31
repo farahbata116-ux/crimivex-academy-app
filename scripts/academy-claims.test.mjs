@@ -359,3 +359,9 @@ test('administrator enrollment activation requires manual verification and creat
   assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS public.academy_enrollment_audit"));
   assert.ok(panel.includes("No payment is collected here"));
 });
+
+
+test('unknown public certificate references return a normal non-verified result without an HTTP error', async () => {
+  const verifyApi = await readFile(new URL('../api/academy/certificates/verify.ts', import.meta.url), 'utf8');
+  assert.ok(verifyApi.includes('res.status(200).json({ verified: false, status: "not_found" })'));
+});
