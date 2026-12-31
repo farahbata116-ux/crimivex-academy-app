@@ -52,7 +52,7 @@ export default async function handler(req: any, res: any) {
     if (!course || !lessonExists) return res.status(400).json({ error: "The lesson reference does not belong to this published course" });
 
     const enrollments = await sql.query(
-      "SELECT enrollment_id FROM public.student_enrollments WHERE user_id = $1 AND course_id = $2 AND enrollment_status = 'active' LIMIT 1",
+      "SELECT e.enrollment_id FROM public.student_enrollments e JOIN public.course_catalog c ON c.course_id = e.course_id WHERE e.user_id = $1 AND e.course_id = $2 AND e.enrollment_status = 'active' AND c.course_status = 'published' LIMIT 1",
       [user.id, courseId]
     );
     if (!enrollments[0]) return res.status(403).json({ error: "An active course enrollment is required before lesson progress can be saved" });
