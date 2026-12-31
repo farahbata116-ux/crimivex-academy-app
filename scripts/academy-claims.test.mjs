@@ -329,7 +329,7 @@ test('student enrollment is persisted as pending and never grants unpaid access'
   const modal = await readFile(new URL('../src/components/EnrollmentCheckoutModal.tsx', import.meta.url), 'utf8');
   const courseView = await readFile(new URL('../src/components/CoursesView.tsx', import.meta.url), 'utf8');
   assert.ok(enrollmentApi.includes("INSERT INTO public.student_enrollments"));
-  assert.ok(enrollmentApi.includes("course_status = 'published'"));
+  assert.ok(enrollmentApi.includes('course_status !== "published"'));
   assert.ok(enrollmentApi.includes("paymentProcessingEnabled: false"));
   assert.ok(enrollmentApi.includes("enrollment_status === 'active'"));
   assert.ok(modal.includes("No money is collected"));
