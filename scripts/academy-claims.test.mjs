@@ -204,3 +204,35 @@ test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
   assert.match(expressServer, /api\/academy\/labs/);
   assert.doesNotMatch(forensicLabs, /STEGANOGRAPHY DETECTED|high-velocity perpendicular impact/);
 });
+
+
+test('the preserved 13-course curriculum is present and unfinished courses remain closed', async () => {
+  const academyData = await readFile(new URL('../src/data/academyData.ts', import.meta.url), 'utf8');
+  const start = academyData.indexOf('export const ACADEMY_COURSES: Course[] = [');
+  const end = academyData.indexOf('\n];', start);
+  const courseArray = academyData.slice(start, end);
+  const courseIds = [...courseArray.matchAll(/^ {4}id: '([^']+)'/gm)].map((match) => match[1]);
+  const expected = ['CRIM-101','CSI-101','CYBER-301','CYBER-302','FOR-401','CRIM-202','CRIM-203','CSI-202','FOR-402','FOR-403','PSY-301','OSINT-401','FIN-401'];
+  assert.deepEqual(courseIds, expected);
+  for (const id of expected.slice(6)) {
+    const marker = "id: '" + id + "'";
+    const position = courseArray.indexOf(marker);
+    assert.notEqual(position, -1, 'Missing course object: ' + id);
+    const next = courseArray.indexOf('\n  {', position + marker.length);
+    const course = courseArray.slice(position, next < 0 ? undefined : next);
+    assert.match(course, /modules:\s*\[\s*\]/);
+    assert.match(course, /planned course|content remains in development/i);
+  }
+});
+
+test('practical submission role identifiers match the twelve teaching-lab IDs', async () => {
+  const framework = await readFile(new URL('../src/components/ForensicLabLearningFramework.tsx', import.meta.url), 'utf8');
+  const api = await readFile(new URL('../api/academy/lab-submissions.ts', import.meta.url), 'utf8');
+  const frameworkIds = [...framework.matchAll(/\bid:'([^']+)'/g)].map((match) => match[1]).sort();
+  const start = api.indexOf('const ALLOWED_LABS = new Set([');
+  const end = api.indexOf(']);', start);
+  const allowedBlock = api.slice(start, end);
+  const allowedIds = [...allowedBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]).sort();
+  assert.equal(frameworkIds.length, 12);
+  assert.deepEqual(allowedIds, frameworkIds);
+});
