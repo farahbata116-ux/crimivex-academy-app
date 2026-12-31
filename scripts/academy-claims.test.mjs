@@ -204,3 +204,28 @@ test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
   assert.match(expressServer, /api\/academy\/labs/);
   assert.doesNotMatch(forensicLabs, /STEGANOGRAPHY DETECTED|high-velocity perpendicular impact/);
 });
+
+
+test('the preserved 13-course curriculum is present and unfinished courses remain closed', async () => {
+  const academyData = await readFile(new URL('../src/data/academyData.ts', import.meta.url), 'utf8');
+  const courseArray = academyData.match(/export const ACADEMY_COURSES: Course\\[\\] = \\[([\\s\\S]*?)\\n\\];/)?.[1] ?? '';
+  const courseIds = [...courseArray.matchAll(/^\\s{4}id:\\s*'([^']+)'/gm)].map((match) => match[1]);
+  const expected = ['CRIM-101','CSI-101','CYBER-301','CYBER-302','FOR-401','CRIM-202','CRIM-203','CSI-202','FOR-402','FOR-403','PSY-301','OSINT-401','FIN-401'];
+  assert.deepEqual(courseIds, expected);
+  for (const id of expected.slice(1)) {
+    const object = courseArray.match(new RegExp('\\\\{\\\\s*id:\\\\s*\\\\'' + id + '\\\\'([\\\\s\\\\S]*?)\\\\n  \\\\}'));
+    assert.ok(object, `Missing course object: ${id}`);
+    assert.match(object[1], /modules:\\s*\\[\\s*\\]/);
+    assert.match(object[1], /Content remains in development|Content remains in development pending/i);
+  }
+});
+
+test('practical submission role identifiers match the twelve teaching-lab IDs', async () => {
+  const framework = await readFile(new URL('../src/components/ForensicLabLearningFramework.tsx', import.meta.url), 'utf8');
+  const api = await readFile(new URL('../api/academy/lab-submissions.ts', import.meta.url), 'utf8');
+  const frameworkIds = [...framework.matchAll(/\\{ id:'([^']+)'/g)].map((match) => match[1]).sort();
+  const allowedBlock = api.match(/const ALLOWED_LABS = new Set\\(\\[([\\s\\S]*?)\\]\\);/)?.[1] ?? '';
+  const allowedIds = [...allowedBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]).sort();
+  assert.equal(frameworkIds.length, 12);
+  assert.deepEqual(allowedIds, frameworkIds);
+});
