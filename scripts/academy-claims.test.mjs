@@ -294,3 +294,22 @@ test('Wave 1 gates block staff role assignment and student AI tutoring until Fou
   assert.match(tutorApi, /Student AI tutoring remains locked/);
   assert.match(tutorApi, /getAcademyAuthUser/);
 });
+
+
+test('support notifications enter a redacted retry queue without storing raw recipient addresses', async () => {
+  const migration = await readFile(new URL('../db/migrations/20261231_redacted_email_retry_queue.sql', import.meta.url), 'utf8');
+  const supportApi = await readFile(new URL('../api/academy/support.ts', import.meta.url), 'utf8');
+  const retryApi = await readFile(new URL('../api/academy/admin/email-outbox.ts', import.meta.url), 'utf8');
+  const server = await readFile(new URL('../server.ts', import.meta.url), 'utf8');
+  const panel = await readFile(new URL('../src/components/EmailRetryQueuePanel.tsx', import.meta.url), 'utf8');
+  assert.match(migration, /recipient_redacted/);
+  assert.doesNotMatch(migration, /recipient_email|contact_email/);
+  assert.match(supportApi, /INSERT INTO public\.academy_email_outbox/);
+  assert.match(supportApi, /recipientRedacted/);
+  assert.match(retryApi, /RESEND_API_KEY/);
+  assert.match(retryApi, /CRIMIVEX_EMAIL_FROM/);
+  assert.match(retryApi, /last_error_redacted/);
+  assert.match(retryApi, /attempt_count < 5/);
+  assert.match(server, /app\.post\("\/api\/academy\/admin\/email-outbox"/);
+  assert.match(panel, /Retry pending emails/);
+});
