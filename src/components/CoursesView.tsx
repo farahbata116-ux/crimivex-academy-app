@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LessonMarkdown } from './LessonMarkdown';
 import { FinalAssessmentPanel } from './FinalAssessmentPanel';
 import { TutorUnitResources } from './TutorUnitResources';
@@ -58,6 +58,17 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
   const [readingSize, setReadingSize] = useState<'standard' | 'large'>('standard');
+
+  useEffect(() => {
+    if (!activeCourse) return;
+    const latestCourse = courses.find(course => course.id === activeCourse.id);
+    if (!latestCourse) return;
+    if (latestCourse !== activeCourse) setActiveCourse(latestCourse);
+    if (activeLesson) {
+      const latestLesson = latestCourse.modules.flatMap(module => module.lessons).find(lesson => lesson.id === activeLesson.id);
+      if (latestLesson && latestLesson !== activeLesson) setActiveLesson(latestLesson);
+    }
+  }, [courses, activeCourse, activeLesson]);
 
   const categories: CourseTrackCategory[] = [
     'All Tracks',
