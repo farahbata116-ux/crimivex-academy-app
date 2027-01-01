@@ -72,7 +72,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   return (
     <div className="space-y-12 animate-fadeIn text-left font-sans">
       
-      {/* 1. December 2026 Campaign */}
+      {/* 1. CRIMIDEC26 Sponsorship Campaign */}
       <div className="bg-gradient-to-r from-[#E5E7EB] via-white to-white border-2 border-[#009EDB]/60 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono shadow-xl">
         <div className="space-y-2 text-slate-200">
           <span className="inline-block bg-[#009EDB] text-black px-3 py-1 font-black uppercase text-[10px] tracking-widest">
@@ -147,7 +147,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span className="text-slate-900 font-black text-base">Online Learning Platform</span>
             </div>
             <div>
-              <span className="text-slate-600 text-[10px] block uppercase">FOUNDER & INSTRUCTOR</span>
+              <span className="text-slate-600 text-[10px] block uppercase">FOUNDER & CHIEF ARCHITECT</span>
               <span className="text-[#009EDB] font-bold text-base">Farah Abdi Hassan</span>
             </div>
             <div>
