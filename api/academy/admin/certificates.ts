@@ -88,15 +88,10 @@ export default async function handler(req: any, res: any) {
     const certificateId = `CRV-${new Date().getUTCFullYear()}-${randomBytes(4).toString("hex").toUpperCase()}`;
     const verificationHash = createHash("sha256").update(`${certificateId}:${enrollmentId}:${actor.id}:${Date.now()}`).digest("hex");
     const inserted = await sql.query(
-      "INSERT INTO public.certificate_registry (certificate_id, enrollment_id, verification_hash, certificate_status, grade, issued_at, issued_by) VALUES ($1, $2, $3, 'valid', 'PASS', now(), $4) ON CONFLICT (enrollment_id) DO NOTHING RETURNING certificate_id, certificate_status, grade, issued_at",
-      [certificateId, enrollmentId, verificationHash, actor.id]
+      "WITH issued AS (INSERT INTO public.certificate_registry (certificate_id, enrollment_id, verification_hash, certificate_status, grade, issued_at, issued_by) VALUES ($1, $2, $3, 'valid', 'PASS', now(), $4) ON CONFLICT (enrollment_id) DO NOTHING RETURNING certificate_id, certificate_status, grade, issued_at), audit AS (INSERT INTO public.academy_governance_audit (gate_key, actor_user_id, previous_enabled, new_enabled, approval_note) SELECT 'live_certificate_issuance', $4, true, true, $5 FROM issued RETURNING audit_id) SELECT issued.* FROM issued",
+      [certificateId, enrollmentId, verificationHash, actor.id, `Certificate ${certificateId} issued for enrolment ${enrollmentId}. ${approvalNote}`]
     );
     if (!inserted[0]) return res.status(409).json({ error: "A certificate is already registered for this enrolment." });
-
-    await sql.query(
-      "INSERT INTO public.academy_governance_audit (gate_key, actor_user_id, previous_enabled, new_enabled, approval_note) VALUES ('live_certificate_issuance', $1, true, true, $2)",
-      [actor.id, `Certificate ${certificateId} issued for enrolment ${enrollmentId}. ${approvalNote}`]
-    );
     return res.status(201).json({
       certificate: inserted[0],
       studentName: enrollment.display_name,
