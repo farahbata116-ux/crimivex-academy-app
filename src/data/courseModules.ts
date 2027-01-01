@@ -10,7 +10,7 @@ function build(courseId: string, units: Unit[]): Module[] {
       id: `${courseId.toLowerCase()}-les-${index + 1}`,
       title: `${index + 1}.1 ${unit[0]}`,
       duration: '35–45 mins guided study',
-      type: 'lecture',
+      type: 'lecture' as const,
       description: `Core concepts, applications and limitations in ${unit[0].toLowerCase()}.`,
       keyConcepts: unit[5],
       contentMarkdown: `# ${unit[0]}\n\n## Learning notes\n${unit[1]}\n\n## Applied learning\nUse only fictional scenarios and synthetic learning materials. Separate observed information from interpretation, consider alternative explanations and record uncertainty. Follow applicable law, Academy safeguards and the limits of your role.\n\n## Study task\nWrite a short explanation of the key concept, give one fictional example and identify one limitation or ethical safeguard.\n\n> CRIMIVEX Academy educational simulation. Not professional, legal, clinical or operational authorisation.`,
