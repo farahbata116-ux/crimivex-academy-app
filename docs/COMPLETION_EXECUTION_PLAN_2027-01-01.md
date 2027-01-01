@@ -9,8 +9,8 @@ Complete the Academy in controlled stages without fabricating learners, credenti
 ## Work packages
 
 ### A. Academic curriculum
-- Reconcile the approved 13-course structure against the current production catalogue.
-- Resolve the missing distinct Foundations of Forensic Ethics course requirement.
+- Keep the approved 13-course structure as 12 specialist courses plus ETH-101 Foundations of Forensic Ethics.
+- Course 13 has been reconciled in source and the production catalogue; ETH-101 is draft until the Founder approves the course_13_alignment gate.
 - Review Courses 07–11 alignment; five course-specific handbook files are already present, but require content/source/accessibility and assessment-mapping review before approval.\n- Stage ETH-101 Foundations of Forensic Ethics as an eight-module curriculum and learner handbook; keep it outside the active catalogue until the 13-course mapping is resolved.
 - For each course, verify learning outcomes, substantive lessons, glossary, accessible diagrams, sourced reading, formative work, assessment, answer key, rubric, tutor notes and handbook.
 - Obtain competent legal/scientific review where content requires it.
