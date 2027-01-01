@@ -21,6 +21,7 @@ import academyProgressHandler from "./api/academy/progress";
 import academyAssessmentsHandler from "./api/academy/assessments";
 import academyAdminEnrollmentsHandler from "./api/academy/admin/enrollments";
 import certificateVerifyHandler from "./api/academy/certificates/verify";
+import founderCertificatesHandler from "./api/academy/admin/certificates";
 import analyzeCaseHandler from "./api/ai/analyze-case";
 import generateCaseHandler from "./api/ai/generate-case";
 import interrogateSuspectHandler from "./api/ai/interrogate-suspect";
@@ -68,6 +69,8 @@ app.post("/api/academy/assessments", academyAssessmentsHandler);
 app.get("/api/academy/admin/enrollments", academyAdminEnrollmentsHandler);
 app.patch("/api/academy/admin/enrollments", academyAdminEnrollmentsHandler);
 app.get("/api/academy/certificates/verify", certificateVerifyHandler);
+app.get("/api/academy/admin/certificates", founderCertificatesHandler);
+app.post("/api/academy/admin/certificates", founderCertificatesHandler);
 
 // One shared health handler for Render and Vercel. ?deep=1 performs a read-only SELECT 1.
 app.get("/api/health", healthHandler);
