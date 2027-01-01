@@ -253,7 +253,7 @@ export default function App() {
 
   // Handle lesson completion & XP award. Progress is derived from completed lessons,
   // not an arbitrary fixed increment, and repeat submissions do not award XP twice.
-  const handleCompleteLesson = async (courseId: string, lessonId: string) => {
+  const handleCompleteLesson = async (courseId: string, lessonId: string, answerIndex: number) => {
     const course = courses.find((item) => item.id === courseId);
     const targetLesson = course?.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === lessonId);
     if (!course || !targetLesson || targetLesson.isCompleted) return;
@@ -268,7 +268,7 @@ export default function App() {
       const response = await fetch('/api/academy/progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ courseId, lessonId, completed: true }),
+        body: JSON.stringify({ courseId, lessonId, completed: true, answerIndex }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Lesson progress could not be saved.');
