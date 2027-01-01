@@ -51,10 +51,10 @@ export default async function handler(req: any, res: any) {
     const lesson = course?.modules.flatMap(module => module.lessons).find(item => item.id === lessonId);
     if (!course || !lesson) return res.status(400).json({ error: "The lesson reference does not belong to this published course" });
     const quiz = lesson.quiz?.[0];
-    if (!quiz || !Number.isInteger(body.answerIndex) || body.answerIndex < 0 || body.answerIndex >= quiz.options.length) {
+    if (quiz && (!Number.isInteger(body.answerIndex) || body.answerIndex < 0 || body.answerIndex >= quiz.options.length)) {
       return res.status(400).json({ error: "Submit a valid answer to the lesson knowledge check before recording completion" });
     }
-    if (body.answerIndex !== quiz.correctAnswer) {
+    if (quiz && body.answerIndex !== quiz.correctAnswer) {
       return res.status(422).json({ error: "The lesson knowledge check was not passed. Review the explanation and try again." });
     }
 
