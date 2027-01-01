@@ -1,7 +1,7 @@
 # CRIMIVEX Academy
 ## CSI-101 — Crime Scene Investigation Fundamentals
 ### Learner Handbook and Teaching Pack | Version 1.0
-**Status:** Draft for academic and Founder review — not approved for publication  
+**Status:** Founder-approved for publication — 1 January 2027. Independent academic, technical and applicable legal review remains required.  
 **Level:** Foundation | **Duration:** 8 weeks | **Guided learning:** 32 hours  
 **Course category:** Crime Scene Investigation
 
