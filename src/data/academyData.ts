@@ -944,7 +944,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     badgeEarned: 'Forensic Ethics Scholar',
     coverImage: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
     description: 'Study ethical duties in forensic science and criminal justice, including impartiality, bias, lawful authority, evidence integrity, competence, privacy, professional communication and ethical decision-making through fictional cases.',
-    progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['ETH-101']
+    progressPercent: 0, isEnrolled: false, modules: []
   },
   {
     id: 'OSINT-401',
