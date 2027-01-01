@@ -221,7 +221,8 @@ test('the preserved 13-course curriculum is present and unfinished courses remai
     assert.notEqual(position, -1, 'Missing course object: ' + id);
     const next = courseArray.indexOf('\n  {', position + marker.length);
     const course = courseArray.slice(position, next < 0 ? undefined : next);
-    assert.match(course, /modules:\s*\[\s*\]/);
+    if (id === 'ETH-101') assert.match(course, /modules:\s*\[\s*\]/);
+    else assert.match(course, /modules:\s*COURSE_MODULES\[/);
   }
   const ethics = courseArray.slice(courseArray.indexOf("id: 'ETH-101'"));
   assert.match(ethics, /Foundations of Forensic Ethics/);
