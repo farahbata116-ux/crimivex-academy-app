@@ -9,7 +9,7 @@ CRIMIVEX Academy is a Kenya-founded independent online educational initiative of
 
 ## Current platform scope
 
-- 13 course catalogue entries, with course publication and curriculum-alignment status controlled separately.
+- 13 course catalogue entries: 12 published specialist courses and ETH-101 Foundations of Forensic Ethics staged as draft pending Founder course-alignment approval.
 - 12 published virtual forensic learning-lab catalogue records.
 - Learner registration, course-enrolment requests and administrator review workflows.
 - Authenticated lesson-progress and assessment services.
