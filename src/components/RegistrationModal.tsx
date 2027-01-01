@@ -154,7 +154,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             </div>
 
-            {/* December 2026 promotional code */}
+            {/* CRIMIDEC26 sponsorship code */}
             <div className="bg-cyan-950/40 border border-cyan-500/40 p-4 space-y-2">
               <label className="text-[10px] font-mono uppercase text-cyan-300 font-bold">SPONSORSHIP CAMPAIGN CODE (OPTIONAL)</label>
               <input
