@@ -30,7 +30,7 @@ interface CoursesViewProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   cadet: CadetProfile;
-  onCompleteLesson: (courseId: string, lessonId: string, answerIndex: number) => void;
+  onCompleteLesson: (courseId: string, lessonId: string, answerIndex: number | null) => void;
   onEnrollClick: (course: Course) => void;
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
@@ -371,6 +371,16 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       <LessonMarkdown content={activeLesson.contentMarkdown || activeLesson.description} />
                     </div>
                   </div>
+
+                  {(!activeLesson.quiz || activeLesson.quiz.length === 0) && !activeLesson.isCompleted && (
+                    <div className="bg-zinc-900 border border-[#D4AF37]/40 p-4 space-y-3">
+                      <p className="text-xs text-zinc-300">This lesson has no separate knowledge-check quiz. After completing the reading and study activity, confirm completion to save your progress.</p>
+                      <button
+                        onClick={() => onCompleteLesson(activeCourse.id, activeLesson.id, null)}
+                        className="px-6 py-3 bg-[#009EDB] text-white text-xs font-black uppercase tracking-widest hover:bg-white hover:text-black transition"
+                      >MARK LESSON COMPLETE</button>
+                    </div>
+                  )}
 
                   {/* Quiz Challenge Section */}
                   {activeLesson.quiz && activeLesson.quiz.length > 0 && (
