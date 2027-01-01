@@ -466,7 +466,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     </div>
                   )}
 
-                  {activeCourse.id === 'CRIM-101' && activeCourse.isEnrolled && (activeCourse.progressPercent || 0) >= 100 && (
+                  {activeCourse.isEnrolled && (activeCourse.progressPercent || 0) >= 100 && (
                     <FinalAssessmentPanel courseId={activeCourse.id} />
                   )}
 
