@@ -208,6 +208,7 @@ test('CRIMIVEX provides twelve synthetic forensic learning simulations', () => {
 
 test('the preserved 13-course curriculum is present and unfinished courses remain closed', async () => {
   const academyData = await readFile(new URL('../src/data/academyData.ts', import.meta.url), 'utf8');
+  const courseModules = await readFile(new URL('../src/data/courseModules.ts', import.meta.url), 'utf8');
   const start = academyData.indexOf('export const ACADEMY_COURSES: Course[] = [');
   const end = academyData.indexOf('\n];', start);
   const courseArray = academyData.slice(start, end);
@@ -220,11 +221,12 @@ test('the preserved 13-course curriculum is present and unfinished courses remai
     assert.notEqual(position, -1, 'Missing course object: ' + id);
     const next = courseArray.indexOf('\n  {', position + marker.length);
     const course = courseArray.slice(position, next < 0 ? undefined : next);
-    assert.match(course, /modules:\s*COURSE_MODULES\[/);
+    assert.match(course, /modules:\s*\[\s*\]/);
   }
   const ethics = courseArray.slice(courseArray.indexOf("id: 'ETH-101'"));
   assert.match(ethics, /Foundations of Forensic Ethics/);
-  assert.match(ethics, /COURSE_MODULES\['ETH-101'\]/);
+  assert.match(ethics, /modules:\s*\[\s*\]/);
+  assert.match(courseModules, /'ETH-101': build\('ETH-101'/);
   assert.match(ethics, /8 Modules/);
 });
 
