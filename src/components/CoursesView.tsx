@@ -680,14 +680,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         {/* Fee Badge Top Right */}
                         <div className="absolute top-4 right-4 text-right">
                           <div className="bg-black/90 border border-white/20 px-3 py-1.5 text-xs font-mono font-black uppercase">
-                            {isFree ? (
-                              <span className="text-emerald-400">ASSISTANCE REQUEST — REVIEW REQUIRED</span>
-                            ) : (
-                              <span className="text-white">COURSE: KSh {course.courseFee || 3000}</span>
-                            )}
+                            <span className={isFree ? "text-emerald-400" : "text-white"}>{isFree ? "ASSISTANCE REQUEST — REVIEW REQUIRED" : "COURSE FEES: NOT PUBLISHED"}</span>
                           </div>
                           <span className="text-[9px] text-zinc-400 font-mono block mt-1">
-                            CERTIFICATE: KSh {course.certificateFee || 2000} unless a waiver is confirmed in writing
+                            CERTIFICATE FEES: NOT PUBLISHED
                           </span>
                         </div>
 
