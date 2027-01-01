@@ -18,7 +18,7 @@ Complete the Academy in controlled stages without fabricating learners, credenti
 
 ### B. Twelve virtual forensic learning labs
 - Retain the 12 published lab catalogue records.
-- Verify each lab's orientation, apparatus register, scientific principles, labelled parts, measurement units, three progressive practicals, synthetic case materials, worksheet, report template, rubric, feedback and debrief.
+- Verify each lab's orientation, apparatus register, scientific principles, labelled parts, measurement units, three progressive practicals, synthetic case materials, worksheet, report template, rubric, feedback and debrief. A 12-lab text apparatus catalogue has been added; original/licensed images, labelled visual diagrams, captions and specialist review remain outstanding.
 - Replace placeholder media with original or properly licensed images/diagrams and captioned/transcribed demonstrations.
 - Mark virtual presenters as AI-generated where applicable; do not imply they are recruited staff.
 - Test learner submissions and persistence with an authorised test account.
