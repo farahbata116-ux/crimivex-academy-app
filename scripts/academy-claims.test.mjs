@@ -212,7 +212,7 @@ test('the preserved 13-course curriculum is present and unfinished courses remai
   const end = academyData.indexOf('\n];', start);
   const courseArray = academyData.slice(start, end);
   const courseIds = [...courseArray.matchAll(/^ {4}id: '([^']+)'/gm)].map((match) => match[1]);
-  const expected = ['CRIM-101','CSI-101','CYBER-301','CYBER-302','FOR-401','CRIM-202','CRIM-203','CSI-202','FOR-402','FOR-403','PSY-301','OSINT-401','FIN-401'];
+  const expected = ['CRIM-101','CSI-101','CYBER-301','CYBER-302','FOR-401','CRIM-202','CRIM-203','CSI-202','FOR-402','FOR-403','ETH-101','OSINT-401','FIN-401'];
   assert.deepEqual(courseIds, expected);
   for (const id of expected.slice(6)) {
     const marker = "id: '" + id + "'";
@@ -220,9 +220,12 @@ test('the preserved 13-course curriculum is present and unfinished courses remai
     assert.notEqual(position, -1, 'Missing course object: ' + id);
     const next = courseArray.indexOf('\n  {', position + marker.length);
     const course = courseArray.slice(position, next < 0 ? undefined : next);
-    assert.match(course, /modules:\s*\[\s*\]/);
-    assert.match(course, /planned course|content remains in development/i);
+    assert.match(course, /modules:\s*COURSE_MODULES\[/);
   }
+  const ethics = courseArray.slice(courseArray.indexOf("id: 'ETH-101'"));
+  assert.match(ethics, /Foundations of Forensic Ethics/);
+  assert.match(ethics, /COURSE_MODULES\['ETH-101'\]/);
+  assert.match(ethics, /8 Modules/);
 });
 
 test('practical submission role identifiers match the twelve teaching-lab IDs', async () => {
