@@ -1,7 +1,7 @@
 # CRIMIVEX Academy
 ## FIN-401 — Financial Crime, Fraud and Anti-Money Laundering
 ### Learner Handbook and Teaching Pack | Version 1.0
-**Status:** Draft for academic and Founder review — not approved for publication  
+**Status:** Founder-approved for publication — 1 January 2027. Independent academic, technical and applicable legal review remains required.  
 **Level:** Intermediate | **Duration:** 8 weeks | **Guided learning:** 32 hours
 
 ## 1. Course overview
@@ -84,4 +84,4 @@ Prepare a 1,000–1,200 word report covering known facts, synthetic transaction 
 ## 6. References and review
 Verify current Kenyan statutes and official guidance on AML/CFT, proceeds of crime, anti-corruption, data protection and regulated reporting; relevant FATF recommendations and typology reports; and peer-reviewed financial-crime literature. Record editions, dates and URLs. Obtain Kenyan legal and compliance review. No invented citations or claims of regulator endorsement.
 
-**Publication readiness:** Draft only. Legal review, verified bibliography, tutor review, assessment approval and Founder approval outstanding. Keep database status draft.
+**Publication readiness:** Founder approval granted for publication. Independent specialist review, verified bibliography, technical validation and applicable legal review remain required before the Academy makes claims of professional accreditation or legal authority. Legal review, verified bibliography, tutor review, assessment approval and Founder approval outstanding. Keep database status draft.
