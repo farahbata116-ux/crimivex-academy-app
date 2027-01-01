@@ -283,7 +283,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
-                    Completion record: subject to Academy requirements; public verification unavailable
+                    Completion record: subject to Academy requirements; issued certificate references can be publicly checked
                   </div>
                   <div className="text-[10px] font-bold uppercase text-amber-700">
                     {course.modules.length === 0 ? 'Content in development — enrolment not open' : 'Learning materials published'}
