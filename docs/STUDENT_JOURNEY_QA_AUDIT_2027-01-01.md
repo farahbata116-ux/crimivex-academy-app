@@ -12,8 +12,9 @@ The production service is deployed and the Neon database health check is connect
 
 A read-only query of the production Neon branch confirmed:
 
-- **13/13 course catalogue records are published.**
-- CRIM-101 is marked published; the other 12 records carry `metadata.contentStatus = founder_approved`.
+- **13 course catalogue records exist: 12 are published and ETH-101 is staged as draft.**
+- CRIM-101 is marked published; 11 other specialist course records carry `metadata.contentStatus = founder_approved`.
+- Course 13 is now mapped to ETH-101 — Foundations of Forensic Ethics. Its eight-module curriculum and handbook are in the repository; the production catalogue row is draft with `contentStatus = staged_review` until the Founder completes the `course_13_alignment` gate.
 - **12/12 virtual-lab catalogue records are published.**
 - The learner-facing lab framework defines 12 departments, each with three progressive fictional practicals, apparatus/tool lists, measurement concepts and environmental/context notes.
 - The 12-course module framework uses a shared lesson builder. This provides structured module lessons and knowledge checks, but it does not prove that every course has a fully bespoke handbook, reviewed references, complete diagrams, recorded instructor media or specialist sign-off.
@@ -35,9 +36,9 @@ The current 13-course catalogue is:
 10. FOR-402 — Forensic Biology, DNA and Serology
 11. FOR-403 — Forensic Chemistry and Toxicology
 12. OSINT-401 — Open-Source Intelligence and Digital Investigations
-13. PSY-301 — Criminal Psychology and Behavioural Analysis
+13. ETH-101 — Foundations of Forensic Ethics
 
-Five standalone handbook files are present for the Courses 07–11 sequence (CYBER-302, FIN-401, FOR-401, FOR-402 and FOR-403), in addition to their structured module/knowledge-check content. Their existence does not constitute independent scientific, legal or academic sign-off; verify source currency, assessment mapping, accessibility and alignment before opening the relevant gate.\n\nThe previously specified distinct course, **Foundations of Forensic Ethics**, is not a separate active catalogue record. A staged ETH-101 module curriculum and learner handbook have now been added to the repository, but they are intentionally not linked to the active course catalogue. This preserves the existing 13 catalogue records while the Founder resolves which existing specialist course is to be replaced or whether the approved course count is to change. The `course_13_alignment` gate remains locked; ETH-101 is not published or enrolable.
+Five standalone handbook files are present for the Courses 07–11 sequence (CYBER-302, FIN-401, FOR-401, FOR-402 and FOR-403), in addition to their structured module/knowledge-check content. Their existence does not constitute independent scientific, legal or academic sign-off; verify source currency, assessment mapping, accessibility and alignment before opening the relevant gate.\n\nThe Course 13 mapping is now reconciled: the unused, un-enrolled PSY-301 catalogue slot was safely remapped to ETH-101 — Foundations of Forensic Ethics. No PSY-301 enrolments or assessment attempts existed at the time of the change. ETH-101 remains draft and not enrolable until the `course_13_alignment` gate is approved.
 
 ## Student journey and feature status
 
@@ -61,7 +62,7 @@ Five standalone handbook files are present for the Courses 07–11 sequence (CYB
 
 Read-only counts at the time of this update:
 
-- Course catalogue: 13 records.
+- Course catalogue: 13 records (12 published; ETH-101 draft).
 - Virtual lab catalogue: 12 published records.
 - Assessment attempts: 0.
 - Certificate registry: 0.
@@ -83,7 +84,7 @@ The zero counts are not defects to be hidden. Do not fabricate learner, attempt,
 
 ## Priority completion sequence
 
-1. Reconcile the 13-course academic structure, especially the distinct Foundations of Forensic Ethics requirement and the Courses 07–11 alignment gate.
+1. Complete Founder review of the reconciled ETH-101 Course 13 curriculum and the Courses 07–11 alignment gate; ETH-101 is staged as draft.
 2. Review each course for bespoke learning outcomes, substantive lessons, current references, accessible learner materials, formative work, final assessment, answer keys and rubrics.
 3. Complete the 12 lab media and apparatus library: technically verified diagrams/images, labelled parts, captions/transcripts and specialist review.
 4. Resolve and test verified-email sign-up/profile creation without weakening Founder-account protection.
