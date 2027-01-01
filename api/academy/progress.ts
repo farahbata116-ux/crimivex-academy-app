@@ -48,8 +48,15 @@ export default async function handler(req: any, res: any) {
     const lessonId = typeof body.lessonId === "string" ? body.lessonId.trim() : "";
     if (body.completed !== true) return res.status(400).json({ error: "Only verified lesson completion can be recorded" });
     const course = ACADEMY_COURSES.find(item => item.id === courseId);
-    const lessonExists = course?.modules.some(module => module.lessons.some(lesson => lesson.id === lessonId));
-    if (!course || !lessonExists) return res.status(400).json({ error: "The lesson reference does not belong to this published course" });
+    const lesson = course?.modules.flatMap(module => module.lessons).find(item => item.id === lessonId);
+    if (!course || !lesson) return res.status(400).json({ error: "The lesson reference does not belong to this published course" });
+    const quiz = lesson.quiz?.[0];
+    if (!quiz || !Number.isInteger(body.answerIndex) || body.answerIndex < 0 || body.answerIndex >= quiz.options.length) {
+      return res.status(400).json({ error: "Submit a valid answer to the lesson knowledge check before recording completion" });
+    }
+    if (body.answerIndex !== quiz.correctAnswer) {
+      return res.status(422).json({ error: "The lesson knowledge check was not passed. Review the explanation and try again." });
+    }
 
     const enrollments = await sql.query(
       "SELECT e.enrollment_id FROM public.student_enrollments e JOIN public.course_catalog c ON c.course_id = e.course_id WHERE e.user_id = $1 AND e.course_id = $2 AND e.enrollment_status = 'active' AND c.course_status = 'published' LIMIT 1",
