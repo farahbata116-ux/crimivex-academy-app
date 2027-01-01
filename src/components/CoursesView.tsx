@@ -30,7 +30,7 @@ interface CoursesViewProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   cadet: CadetProfile;
-  onCompleteLesson: (courseId: string, lessonId: string, xpEarned: number) => void;
+  onCompleteLesson: (courseId: string, lessonId: string, answerIndex: number) => void;
   onEnrollClick: (course: Course) => void;
   onFinancialAidClick: (course: Course) => void;
   onOpenRegistration: () => void;
@@ -130,7 +130,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
     setQuizSubmitted(true);
     const quiz = activeLesson.quiz[0];
     if (selectedAnswer === quiz.correctAnswer && activeCourse) {
-      onCompleteLesson(activeCourse.id, activeLesson.id, 150);
+      onCompleteLesson(activeCourse.id, activeLesson.id, selectedAnswer);
     }
   };
 
