@@ -1,6 +1,6 @@
 # CRIMIVEX Academy — Academic Content Pack
 Version: 1.0 | Prepared: 1 January 2027
-Status: Founder review required; not approved for publication.
+Status: Founder-approved for publication on 1 January 2027; independent subject-matter and applicable legal review remain required.
 
 ## Academic integrity and delivery rules
 CRIMIVEX Academy is an independent online short-course learning initiative. These programmes are educational, not professional licences, university degrees, or statutory qualifications. No affiliation or accreditation by a government, university, INTERPOL, or UNODC is implied. Use synthetic case material only in practical exercises. Students must not access, collect, disclose, or process real personal data, live case evidence, or restricted systems. Practical exercises are simulations and are not admissible evidence. Local legal content must be checked against current Kenyan law by a qualified reviewer before publication.
