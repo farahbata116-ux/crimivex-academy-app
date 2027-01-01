@@ -6,8 +6,61 @@ type SubmittedAnswer = { questionId: string; selectedAnswer: number };
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, private");
+  if (req.method === "GET") {
+    if (!process.env.DATABASE_URL || !process.env.NEON_AUTH_JWKS_URL) {
+      return res.status(503).json({ error: "Assessment service is not configured" });
+    }
+    const user = await getAcademyAuthUser(req);
+    if (!user) return res.status(401).json({ error: "Sign in to access the assessment" });
+    try {
+      const courseId = typeof req.query?.courseId === "string" ? req.query.courseId.trim() : "";
+      if (!/^[A-Z0-9-]{3,32}$/.test(courseId)) return res.status(400).json({ error: "A valid courseId is required" });
+      const sql = neon(process.env.DATABASE_URL);
+      const profiles = await sql.query(
+        "SELECT user_id FROM public.academy_profiles WHERE user_id = $1 AND role = 'student' AND account_status = 'active' LIMIT 1",
+        [user.id]
+      );
+      if (!profiles[0]) return res.status(403).json({ error: "An active student profile is required" });
+      const course = ACADEMY_COURSES.find((item) => item.id === courseId);
+      if (!course) return res.status(404).json({ error: "Course not found" });
+      const enrollments = await sql.query(
+        "SELECT enrollment_id, enrollment_status FROM public.student_enrollments WHERE user_id = $1 AND course_id = $2 LIMIT 1",
+        [user.id, courseId]
+      );
+      const enrollment = enrollments[0];
+      if (!enrollment || !["active", "completed"].includes(enrollment.enrollment_status)) {
+        return res.status(403).json({ error: "Approved active course enrollment is required to access this assessment" });
+      }
+      const lesson = [...course.modules].reverse().flatMap((module) => [...module.lessons].reverse()).find((item) => item.quiz?.length);
+      if (!lesson?.quiz?.length) return res.status(404).json({ error: "No published assessment is available for this course yet" });
+      const attempts = await sql.query(
+        "SELECT attempt_id, assessment_id, score, max_score, passed, submitted_at FROM public.assessment_attempts WHERE enrollment_id = $1 AND assessment_id = $2 ORDER BY submitted_at DESC LIMIT 10",
+        [enrollment.enrollment_id, lesson.id]
+      );
+      return res.status(200).json({
+        assessment: {
+          id: lesson.id,
+          title: "Final Knowledge Assessment — " + course.title,
+          passPercent: 80,
+          questions: lesson.quiz.map((question) => ({
+            id: question.id,
+            outcome: question.outcome,
+            question: question.question,
+            options: question.options,
+          })),
+        },
+        attempts: attempts.map((attempt) => ({
+          ...attempt,
+          score: attempt.max_score ? Math.round((Number(attempt.score) / Number(attempt.max_score)) * 100) : 0,
+        })),
+      });
+    } catch (error) {
+      console.error("Assessment retrieval failed:", error);
+      return res.status(503).json({ error: "Assessment retrieval is temporarily unavailable" });
+    }
+  }
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
   if (!process.env.DATABASE_URL || !process.env.NEON_AUTH_JWKS_URL) {
@@ -28,11 +81,16 @@ export default async function handler(req: any, res: any) {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const courseId = typeof body.courseId === "string" ? body.courseId.trim() : "";
     const assessmentId = typeof body.assessmentId === "string" ? body.assessmentId.trim() : "";
-    const answers = body.answers;
+    const rawAnswers = body.answers;
     if (!/^[A-Z0-9-]{3,32}$/.test(courseId) || !/^[A-Za-z0-9._:-]{1,100}$/.test(assessmentId)) {
       return res.status(400).json({ error: "A valid courseId and assessmentId are required" });
     }
-    if (!Array.isArray(answers) || answers.length < 1 || answers.length > 100) {
+    const answers = Array.isArray(rawAnswers)
+      ? rawAnswers
+      : rawAnswers && typeof rawAnswers === "object"
+        ? Object.entries(rawAnswers).map(([questionId, selectedAnswer]) => ({ questionId, selectedAnswer }))
+        : [];
+    if (answers.length < 1 || answers.length > 100) {
       return res.status(400).json({ error: "Submit between 1 and 100 answers" });
     }
 
@@ -97,15 +155,21 @@ export default async function handler(req: any, res: any) {
       "INSERT INTO public.assessment_attempts (enrollment_id, assessment_id, score, max_score, passed, answers) VALUES ($1, $2, $3, $4, $5, $6::jsonb) RETURNING attempt_id, assessment_id, score, max_score, passed, submitted_at",
       [enrollment.enrollment_id, assessmentId, score, maxScore, passed, JSON.stringify(recordedAnswers)]
     );
+    const percentage = Math.round((score / maxScore) * 100);
     return res.status(201).json({
-      attempt: rows[0],
-      percentage: Math.round((score / maxScore) * 100),
+      attempt: { ...rows[0], score: percentage, passed },
+      percentage,
       passThreshold: 80,
       passed,
-      feedback: questions.map((question) => ({
-        questionId: question.id,
-        explanation: question.explanation,
-      })),
+      feedback: questions.map((question) => {
+        const submitted = normalized.find((answer) => answer.questionId === question.id)!;
+        return {
+          questionId: question.id,
+          correct: submitted.selectedAnswer === question.correctAnswer,
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation,
+        };
+      }),
       message: passed
         ? "Assessment passed. Your result has been recorded."
         : "Assessment not yet passed. Review the explanations and try again.",
