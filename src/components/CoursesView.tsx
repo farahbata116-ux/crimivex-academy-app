@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LessonMarkdown } from './LessonMarkdown';
+import { FinalAssessmentPanel } from './FinalAssessmentPanel';
 import { TutorUnitResources } from './TutorUnitResources';
 import { Course, CourseTrackCategory, Lesson, CadetProfile, SortOption } from '../types';
 import { 
@@ -442,6 +443,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                         </div>
                       ))}
                     </div>
+                  )}
+
+                  {activeCourse.id === 'CRIM-101' && activeCourse.isEnrolled && (activeCourse.progressPercent || 0) >= 100 && (
+                    <FinalAssessmentPanel courseId={activeCourse.id} />
                   )}
 
                   {/* Ask AI Professor Button */}
