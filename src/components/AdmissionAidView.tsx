@@ -175,7 +175,7 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white uppercase">Course Tuition (CRIM101)</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 3,000</span>
+                    <span className="text-cyan-400 font-bold text-sm">NOT PUBLISHED</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
                     Full access to 10 course modules, lecture notes, case studies, assignments, and exam access.
@@ -185,10 +185,10 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
                 <div className="bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-white uppercase">Verified Certificate Processing</span>
-                    <span className="text-cyan-400 font-bold text-sm">KSh 2,000</span>
+                    <span className="text-cyan-400 font-bold text-sm">NOT PUBLISHED</span>
                   </div>
                   <p className="text-slate-400 text-[11px]">
-                    Official certificate generation with serial validation ID, signed by Founder & Instructor Farah Abdi Hassan.
+                    Official certificate generation with serial validation ID, subject to Founder & Chief Architect approval.
                   </p>
                 </div>
 
