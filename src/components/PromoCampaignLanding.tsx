@@ -30,7 +30,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CCDE6]">Learn. Investigate. Lead.</p>
           </div>
         </div>
-        <span className="hidden rounded border border-[#D4AF37]/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E7D28A] sm:inline">Kenya • December 2026</span>
+        <span className="hidden rounded border border-[#D4AF37]/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E7D28A] sm:inline">Kenya • CRIMIDEC26</span>
       </div>
     </header>
 
@@ -38,7 +38,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
       <span className="shrink-0 bg-[#7F1D1D] px-4 text-xs font-black uppercase tracking-[0.16em] text-white">Breaking News</span>
       <div className="min-w-0 overflow-hidden">
         <div className="crimivex-headline-track whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.12em] text-white">
-          <span className="px-6">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+          <span className="px-6">🇰🇪 CRIMIVEX ACADEMY CRIMIDEC26 SPONSORSHIP CAMPAIGN • UP TO 10 ELIGIBLE LEARNERS MAY BE CONSIDERED SUBJECT TO CURRENT AVAILABILITY • APPLICATIONS REQUIRE REVIEW AND WRITTEN CONFIRMATION •</span>
           <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
         </div>
       </div>
@@ -62,7 +62,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
         </div>
 
         <div>
-          <p className="mb-4 inline-flex items-center gap-2 border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#E7D28A]"><ShieldCheck size={15}/> December 2026 learner campaign</p>
+          <p className="mb-4 inline-flex items-center gap-2 border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#E7D28A]"><ShieldCheck size={15}/> CRIMIDEC26 sponsorship campaign</p>
           <h1 className="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">Welcome to <span className="text-[#009EDB]">CRIMIVEX Academy</span></h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">An independent learning initiative advancing knowledge in criminology, criminal justice, criminal investigation and forensic science. Explore a structured learning environment designed to build understanding, practical reasoning and investigative skills.</p>
 
