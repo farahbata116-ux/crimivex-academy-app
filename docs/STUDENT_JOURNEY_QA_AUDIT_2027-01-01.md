@@ -37,7 +37,7 @@ The current 13-course catalogue is:
 12. OSINT-401 — Open-Source Intelligence and Digital Investigations
 13. PSY-301 — Criminal Psychology and Behavioural Analysis
 
-The previously specified distinct course, **Foundations of Forensic Ethics**, is not a separate catalogue record. Ethics is addressed across existing course content, but this does not resolve the separate-course requirement. Do not silently rename, replace or add a course in production; reconcile the approved 13-course structure and the `course_13_alignment` gate first.
+The previously specified distinct course, **Foundations of Forensic Ethics**, is not a separate active catalogue record. A staged ETH-101 module curriculum and learner handbook have now been added to the repository, but they are intentionally not linked to the active course catalogue. This preserves the existing 13 catalogue records while the Founder resolves which existing specialist course is to be replaced or whether the approved course count is to change. The `course_13_alignment` gate remains locked; ETH-101 is not published or enrolable.
 
 ## Student journey and feature status
 
