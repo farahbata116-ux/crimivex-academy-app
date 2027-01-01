@@ -47,6 +47,7 @@ import { SupportInboxPanel } from './components/SupportInboxPanel';
 import { FounderGovernancePanel } from './components/FounderGovernancePanel';
 import { EmailRetryQueuePanel } from './components/EmailRetryQueuePanel';
 import { EnrollmentRequestsPanel } from './components/EnrollmentRequestsPanel';
+import { FounderCertificateReviewPanel } from './components/FounderCertificateReviewPanel';
 import { authClient } from './lib/authClient';
 
 export default function App() {
@@ -552,7 +553,7 @@ export default function App() {
           {activeTab === 'publisher' && userRole !== 'instructor' && userRole !== 'administrator' && <div className='rounded border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900'>Publisher access is intended for authorised editorial and administration staff.</div>}
 
           {activeTab === 'admin-dashboard' && userRole === 'administrator' && (
-            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /><SupportInboxPanel /><EmailRetryQueuePanel /><EnrollmentRequestsPanel /><FounderGovernancePanel /></div>
+            <div className="space-y-8"><SponsorshipAdminView /><RoleManagementPanel /><SupportInboxPanel /><EmailRetryQueuePanel /><EnrollmentRequestsPanel /><FounderCertificateReviewPanel /><FounderGovernancePanel /></div>
           )}
 
           {activeTab === 'admin-dashboard' && userRole !== 'administrator' && <div className="border border-[#D4AF37] bg-[#FFD700]/20 p-6 text-sm text-slate-900">Administrator access is restricted to an authenticated Academy administrator.</div>}
