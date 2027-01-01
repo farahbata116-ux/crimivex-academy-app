@@ -773,7 +773,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     rating: 0,
     badgeEarned: 'Certified Crime Scene Documentation Specialist',
     coverImage: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
-    description: 'Learn physical crime scene cordon establishment, latent fingerprint powder development, shoe print casting, and meticulous evidence packaging.',
+    description: 'Learn scene safety and boundaries, systematic search principles, factual notes, sketches, exhibit registers and continuity documentation through fictional simulations.',
     progressPercent: 0,
     isEnrolled: false,
     modules: COURSE_MODULES['CSI-101']
@@ -817,7 +817,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     rating: 0,
     badgeEarned: 'Threat Intelligence Analyst',
     coverImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    description: 'Master threat intelligence feeds, MITRE ATT&CK framework mapping, indicator of compromise (IOC) extraction, and threat actor profiling.',
+    description: 'Study defensive threat intelligence, intelligence requirements, source evaluation, indicator limitations, behaviour frameworks and cautious analytical reporting.',
     progressPercent: 0,
     isEnrolled: false,
     modules: COURSE_MODULES['CYBER-302']
@@ -839,7 +839,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     rating: 0,
     badgeEarned: 'Digital Forensics Examiner',
     coverImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-    description: 'Deep dive into digital evidence extraction, disk imaging analysis, timeline creation, and courtroom admissible forensic reporting.',
+    description: 'Study digital evidence preservation, acquisition concepts, hashing, timelines, artefact interpretation and incident response using synthetic datasets.',
     progressPercent: 0,
     isEnrolled: false,
     modules: COURSE_MODULES['FOR-401']
@@ -861,7 +861,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     rating: 0,
     badgeEarned: 'Victim Advocacy Specialist',
     coverImage: 'https://images.unsplash.com/photo-1436450412740-6b988f486c6b?auto=format&fit=crop&w=800&q=80',
-    description: 'Examine victim-offender dynamics, victim precipitation theory, legal protections, and victim assistance programs within legal systems.',
+    description: 'Study victimology, patterns and impacts of victimisation, safeguarding, trauma-informed communication, justice processes and support/referral systems.',
     progressPercent: 0,
     isEnrolled: false,
     modules: COURSE_MODULES['CRIM-202']
@@ -879,7 +879,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Criminal Law and Evidence Scholar',
     coverImage: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on criminal law foundations, evidence principles, procedural safeguards, courtroom roles and reasoned legal analysis. Content remains in development pending research and editorial review.',
+    description: 'Study criminal law foundations, offence analysis, evidence principles, procedural safeguards, courtroom roles, expert evidence and fair-trial reasoning. Kenyan legal references require current specialist review.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['CRIM-203']
   },
   {
@@ -895,7 +895,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 6, enrolledCount: 0, rating: 0,
     badgeEarned: 'Forensic Scene Documentation Scholar',
     coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on photographic sequences, scale, orientation, scene mapping, image integrity and documentation quality. Content remains in development.',
+    description: 'Develop disciplined scene imaging, photographic sequences, scales, orientation, mapping, image integrity, metadata and reporting using staged and synthetic materials.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['CSI-202']
   },
   {
@@ -911,7 +911,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Forensic Biology Scholar',
     coverImage: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on biological trace recognition, DNA concepts, serology, quality assurance, contamination prevention and cautious interpretation. Content remains in development.',
+    description: 'Study biological evidence types, DNA structure and profiling concepts, serology, contamination prevention, mixtures, statistical interpretation and cautious reporting using synthetic profiles.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['FOR-402']
   },
   {
@@ -927,7 +927,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Forensic Chemistry Scholar',
     coverImage: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on analytical methods, toxicological interpretation, uncertainty, laboratory controls and expert reporting. Content remains in development.',
+    description: 'Study analytical chemistry, screening and confirmation, instrument principles, toxicokinetics, specimen matrices, uncertainty and laboratory reporting through synthetic records.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['FOR-403']
   },
   {
@@ -943,7 +943,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Behavioural Analysis Scholar',
     coverImage: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on psychological theories, behavioural evidence, investigative interviewing, bias and the limits of offender profiling. Content remains in development.',
+    description: 'Study psychological and criminological theories, development, cognition, memory, victimisation, trauma-informed support, behavioural analysis and profiling limits.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['PSY-301']
   },
   {
@@ -959,7 +959,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Open-Source Intelligence Scholar',
     coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on lawful open-source research, source provenance, verification, link analysis, privacy and cautious attribution. Content remains in development.',
+    description: 'Develop lawful public-source research, source provenance, verification, image and video context, geolocation caution, privacy, documentation and intelligence reporting.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['OSINT-401']
   },
   {
@@ -975,7 +975,7 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
     badgeEarned: 'Financial Crime Investigation Scholar',
     coverImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
-    description: 'A planned course on fraud typologies, financial record analysis, suspicious activity indicators, lawful investigation and anti-money-laundering controls. Content remains in development.',
+    description: 'Study financial crime typologies, fraud risk indicators, anti-money-laundering concepts, customer due diligence, transaction analysis, controls and evidence-based reporting using fictional case materials.',
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['FIN-401']
   }
 ];
