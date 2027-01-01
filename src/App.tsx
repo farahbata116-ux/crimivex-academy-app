@@ -49,6 +49,7 @@ import { EmailRetryQueuePanel } from './components/EmailRetryQueuePanel';
 import { EnrollmentRequestsPanel } from './components/EnrollmentRequestsPanel';
 import { FounderCertificateReviewPanel } from './components/FounderCertificateReviewPanel';
 import { authClient } from './lib/authClient';
+import { FinalAssessmentPanel } from './components/FinalAssessmentPanel';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AcademyTab>(() => window.location.pathname === '/register' ? 'account-access' : 'home');
@@ -530,6 +531,7 @@ export default function App() {
                   <p className="mt-1 text-xs text-slate-600">{course.progressPercent || 0}% lesson progress</p>
                   <div className="mt-2 h-2 overflow-hidden rounded bg-slate-100"><div className="h-full bg-[#009EDB]" style={{ width: (course.progressPercent || 0) + '%' }}/></div>
                   {course.enrollmentStatus === 'pending' && <p className="mt-2 text-xs text-amber-800">Awaiting manual payment or financial-aid verification. Course access is not yet granted.</p>}
+                  {(course.enrollmentStatus === 'active' || course.enrollmentStatus === 'completed') && course.progressPercent === 100 && <FinalAssessmentPanel courseId={course.id} />}
                 </article>
               ))}</div>
               {courses.every(course => !course.enrollmentStatus && !course.isEnrolled) && <p className="border border-slate-200 p-4 text-sm text-slate-600">No course enrollment requests or active courses are recorded yet. Open the course catalogue to request enrollment in an available published course.</p>}
