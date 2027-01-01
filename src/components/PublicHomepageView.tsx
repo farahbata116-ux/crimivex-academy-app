@@ -76,7 +76,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
       <div className="bg-gradient-to-r from-[#E5E7EB] via-white to-white border-2 border-[#009EDB]/60 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono shadow-xl">
         <div className="space-y-2 text-slate-200">
           <span className="inline-block bg-[#009EDB] text-black px-3 py-1 font-black uppercase text-[10px] tracking-widest">
-            DECEMBER 2026 • FIRST 10 ELIGIBLE LEARNERS
+            CRIMIDEC26 • UP TO 10 ELIGIBLE LEARNERS — SUBJECT TO CURRENT AVAILABILITY
           </span>
           <h2 className="text-xl md:text-2xl text-slate-900 font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-600 font-bold max-w-2xl">
@@ -294,10 +294,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div className="pt-4 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
                 <div>
                   <span className="text-slate-600 text-[10px] block uppercase">TRAINING FEE</span>
-                  <span className="text-slate-900 font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-[#009EDB] font-normal ml-1">(Assistance subject to approval)</span>
-                  </span>
+                  <span className="text-slate-900 font-black text-sm">NOT PUBLISHED</span>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -416,7 +413,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-slate-900 block text-sm">Direct Instructor Guidance</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Direct contact with Founder & Instructor Farah Abdi Hassan via the online cadet portal.
+                  Academic leadership by Founder & Chief Architect Farah Abdi Hassan; student support requests are handled through official Academy channels.
                 </p>
               </div>
             </li>
@@ -454,7 +451,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-white p-6 border border-[#E5E7EB] space-y-4">
             <h4 className="text-base font-black text-slate-900 uppercase flex items-center space-x-2">
               <Gift className="w-5 h-5 text-[#009EDB]" />
-              <span>DECEMBER 2026 PROMOTIONAL CODE</span>
+              <span>SPONSORSHIP CAMPAIGN CODE</span>
             </h4>
             <p className="text-slate-600 text-[11px] leading-relaxed">
               Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
