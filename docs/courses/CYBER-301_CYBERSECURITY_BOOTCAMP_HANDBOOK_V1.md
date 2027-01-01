@@ -1,7 +1,7 @@
 # CRIMIVEX Academy
 ## CYBER-301 — Cybersecurity Bootcamp
 ### Learner Handbook and Teaching Pack | Version 1.0
-**Status:** Draft for academic and Founder review — not approved for publication  
+**Status:** Founder-approved for publication — 1 January 2027. Independent academic, technical and applicable legal review remains required.  
 **Level:** Foundation | **Duration:** 8 weeks | **Guided learning:** 32 hours
 
 ## 1. Course overview
@@ -101,4 +101,4 @@ Marking rewards safe, authorised, defensive reasoning. Unsafe or unauthorised te
 ## 6. References and review
 Before publication, verify current sources from recognised cybersecurity standards bodies, national cyber incident response authorities, official Kenyan data-protection and cybercrime legislation, and reputable security guidance. Record exact titles, versions, dates and stable URLs. Obtain Kenyan legal and cybersecurity subject-matter review. Do not imply affiliation or endorsement by any authority.
 
-**Publication readiness:** Draft only. Verified bibliography, tutor review, assessment approval and Founder publication approval remain outstanding. Keep database status as draft.
+**Publication readiness:** Founder approval granted for publication. Independent specialist review, verified bibliography, technical validation and applicable legal review remain required before the Academy makes claims of professional accreditation or legal authority. Verified bibliography, tutor review, assessment approval and Founder publication approval remain outstanding. Keep database status as draft.
