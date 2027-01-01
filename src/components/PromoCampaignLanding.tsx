@@ -39,7 +39,7 @@ export const PromoCampaignLanding: React.FC<Props> = ({ onApply }) => (
       <div className="min-w-0 overflow-hidden">
         <div className="crimivex-headline-track whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.12em] text-white">
           <span className="px-6">🇰🇪 CRIMIVEX ACADEMY CRIMIDEC26 SPONSORSHIP CAMPAIGN • UP TO 10 ELIGIBLE LEARNERS MAY BE CONSIDERED SUBJECT TO CURRENT AVAILABILITY • APPLICATIONS REQUIRE REVIEW AND WRITTEN CONFIRMATION •</span>
-          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY DECEMBER 2026 LEARNER CAMPAIGN IS OPEN • USE PROMO CODE CRIMIDEC26 • FIRST 10 ELIGIBLE LEARNERS MAY BE CONSIDERED FOR TRAINING-FEE SPONSORSHIP • APPLICATIONS SUBJECT TO REVIEW •</span>
+          <span className="px-6" aria-hidden="true">🇰🇪 CRIMIVEX ACADEMY CRIMIDEC26 SPONSORSHIP CAMPAIGN • UP TO 10 ELIGIBLE LEARNERS MAY BE CONSIDERED SUBJECT TO CURRENT AVAILABILITY • APPLICATIONS REQUIRE REVIEW AND WRITTEN CONFIRMATION •</span>
         </div>
       </div>
     </div>
