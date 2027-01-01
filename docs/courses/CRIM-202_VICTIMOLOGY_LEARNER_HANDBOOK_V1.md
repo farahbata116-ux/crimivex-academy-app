@@ -1,7 +1,7 @@
 # CRIMIVEX Academy
 ## CRIM-202 — Victimology & Support Systems
 ### Learner Handbook and Teaching Pack | Version 1.0
-**Status:** Draft for academic and Founder review — not approved for publication  
+**Status:** Founder-approved for publication — 1 January 2027. Independent academic, technical and applicable legal review remains required.  
 **Level:** Intermediate | **Duration:** 6 weeks | **Guided learning:** 20 hours  
 **Course category:** Criminology & Criminal Justice
 
