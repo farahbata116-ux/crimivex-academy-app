@@ -931,20 +931,20 @@ Upon completing this evaluation and achieving a passing grade, your official CRI
     progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['FOR-403']
   },
   {
-    id: 'PSY-301',
-    title: 'Criminal Psychology and Behavioural Analysis',
-    subtitle: 'Examine behavioural theories and investigative hypotheses without unsupported profiling.',
-    category: 'Criminal Psychology & Profiling',
-    level: 'Intermediate Field',
+    id: 'ETH-101',
+    title: 'Foundations of Forensic Ethics',
+    subtitle: 'Apply integrity, impartiality, lawful authority, human rights, quality and accountable reasoning to forensic practice.',
+    category: 'Criminal Law & Legal Ethics',
+    level: 'Cadet Fundamentals',
     instructor: FARAH_INSTRUCTOR,
-    duration: '8 Weeks (8 Modules Planned)',
-    durationHours: 30,
-    prerequisites: ['CRIM-101 recommended'],
+    duration: '8 Weeks (8 Modules)',
+    durationHours: 28,
+    prerequisites: ['None – introductory course'],
     courseFee: 3000, certificateFee: 2000, totalModules: 8, enrolledCount: 0, rating: 0,
-    badgeEarned: 'Behavioural Analysis Scholar',
+    badgeEarned: 'Forensic Ethics Scholar',
     coverImage: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
-    description: 'Study psychological and criminological theories, development, cognition, memory, victimisation, trauma-informed support, behavioural analysis and profiling limits.',
-    progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['PSY-301']
+    description: 'Study ethical duties in forensic science and criminal justice, including impartiality, bias, lawful authority, evidence integrity, competence, privacy, professional communication and ethical decision-making through fictional cases.',
+    progressPercent: 0, isEnrolled: false, modules: COURSE_MODULES['ETH-101']
   },
   {
     id: 'OSINT-401',
