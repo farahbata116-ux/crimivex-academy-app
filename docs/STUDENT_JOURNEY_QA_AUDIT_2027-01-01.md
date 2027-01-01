@@ -17,6 +17,7 @@ A read-only query of the production Neon branch confirmed:
 - Course 13 is now mapped to ETH-101 — Foundations of Forensic Ethics. Its eight-module curriculum and handbook are in the repository; the production catalogue row is draft with `contentStatus = staged_review` until the Founder completes the `course_13_alignment` gate.
 - **12/12 virtual-lab catalogue records are published.**
 - The learner-facing lab framework defines 12 departments, each with three progressive fictional practicals, apparatus/tool lists, measurement concepts and environmental/context notes.
+- A 12-lab text apparatus catalogue now documents generic equipment purpose, parts, principles, measurements and limitations. It is not a visual library; original/licensed apparatus images, labelled diagrams, captions and specialist review remain outstanding.
 - The 12-course module framework uses a shared lesson builder. This provides structured module lessons and knowledge checks, but it does not prove that every course has a fully bespoke handbook, reviewed references, complete diagrams, recorded instructor media or specialist sign-off.
 - The app includes 12 interactive simulation stations. Stations supplement rather than replace the three-practical lab learning framework.
 
