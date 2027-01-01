@@ -1,51 +1,101 @@
 # CRIMIVEX Academy — Student Journey and Release Audit
-**Audit date:** 1 January 2027  
-**Environment:** Render production service connected to Neon project  
-**Scope:** Course catalogue, course content, virtual labs, account/auth configuration, enrolment, progress, assessment, certificates, email and governance  
-**Overall status:** Partially implemented. The latest application deployment is live, but the complete student journey has not passed browser-based end-to-end testing.
+**Updated:** 1 January 2027, after assessment and Founder certificate-review deployment  
+**Production:** https://crimivex-academy.onrender.com  
+**Repository:** https://github.com/farahbata116-ux/crimivex-academy-app  
+**Live commit verified in this work:** `18b7a315eb55b894a433dd4d3eff71bc6c1dc6fa`
 
-## Verified completed work
-- Neon course catalogue contains 13 records; all 13 have `course_status = published`.
-- The 12 newly published courses have `metadata.contentStatus = founder_approved`.
-- The 12 new course records have structured learner modules and quiz questions connected in `src/data/academyData.ts` through `src/data/courseModules.ts`. The previous empty module arrays were the reason the enrolment API rejected those courses; this has been corrected.
-- The public catalogue descriptions no longer describe the 12 courses as planned or in development.
-- Neon contains 12 published virtual-lab catalogue records. The learner lab framework contains 12 lab sections, each with three practical activities, apparatus/tool lists, measurement concepts and environmental/context notes.
-- Neon Auth is provisioned; email/password sign-up is enabled and the Render service has the expected database/auth URL variable names.
-- Render build and deploy for commit `ef9571c817a1f476e6420960f5d224b8ef037957` succeeded; the service process logged that it started on port 10000.
-- Student enrolment requests are designed to be pending until manual administrator review. The checkout page does not collect payment.
-- Lesson progress has a server endpoint that requires an active student profile and active enrolment.
-- Certificate verification has a public read-only endpoint. Certificate issuance remains locked.
+## Executive status
 
-## Student journey checks and gaps
+The production service is deployed and the Neon database health check is connected. Assessment scoring and a Founder-only certificate review/issuance endpoint are now implemented. This is **not yet a full operational launch**: no authenticated student has completed the end-to-end journey, no assessment attempts or certificates exist, and all eight governance gates remain locked.
 
-| Stage | Verified state | Remaining issue |
+## Current verified catalogue state
+
+A read-only query of the production Neon branch confirmed:
+
+- **13/13 course catalogue records are published.**
+- CRIM-101 is marked published; the other 12 records carry `metadata.contentStatus = founder_approved`.
+- **12/12 virtual-lab catalogue records are published.**
+- The learner-facing lab framework defines 12 departments, each with three progressive fictional practicals, apparatus/tool lists, measurement concepts and environmental/context notes.
+- The 12-course module framework uses a shared lesson builder. This provides structured module lessons and knowledge checks, but it does not prove that every course has a fully bespoke handbook, reviewed references, complete diagrams, recorded instructor media or specialist sign-off.
+- The app includes 12 interactive simulation stations. Stations supplement rather than replace the three-practical lab learning framework.
+
+### Curriculum reconciliation still required
+
+The current 13-course catalogue is:
+
+1. CRIM-101 — Introduction to Criminology and Criminal Justice
+2. CRIM-202 — Victimology & Support Systems
+3. CRIM-203 — Criminal Law, Evidence and Courtroom Practice
+4. CSI-101 — Crime Scene Investigation Fundamentals
+5. CSI-202 — Forensic Photography and Scene Documentation
+6. CYBER-301 — Cybersecurity Bootcamp
+7. CYBER-302 — Threat Intelligence & Cyber Reconnaissance
+8. FIN-401 — Financial Crime, Fraud and Anti-Money Laundering
+9. FOR-401 — Digital Forensics & Incident Response
+10. FOR-402 — Forensic Biology, DNA and Serology
+11. FOR-403 — Forensic Chemistry and Toxicology
+12. OSINT-401 — Open-Source Intelligence and Digital Investigations
+13. PSY-301 — Criminal Psychology and Behavioural Analysis
+
+The previously specified distinct course, **Foundations of Forensic Ethics**, is not a separate catalogue record. Ethics is addressed across existing course content, but this does not resolve the separate-course requirement. Do not silently rename, replace or add a course in production; reconcile the approved 13-course structure and the `course_13_alignment` gate first.
+
+## Student journey and feature status
+
+| Area | Current verified state | Still required |
 |---|---|---|
-| Public landing page and navigation | Render service is live | Rendered visual/browser inspection not completed |
-| Student sign-up | Neon Auth email/password sign-up enabled | No browser test; zero Academy profiles currently exist |
-| Profile activation | `/api/academy/me` creates the Academy profile after a qualifying authenticated session | API currently requires `emailVerified = true`, while Neon Auth configuration does not require or automatically send verification on sign-up; this configuration mismatch needs resolution |
-| Course catalogue | 13/13 database records published; 12 new courses have module content connected | Browser visibility not tested |
-| Enrolment request | API and manual-review workflow exist; new course module arrays are now non-empty | No student test account or test enrolment was created |
-| Administrator approval | API requires an active administrator and a verification note | Not browser-tested |
-| Lesson access and progress | Lesson content and progress API exist; progress requires active enrolment | No authenticated test; no progress rows exist |
-| Assessments | Quiz questions are present in course lesson data | No assessment-submission route is registered in the Express server; assessment-attempt persistence and a course-level final assessment need implementation |
-| Virtual labs | 12 published lab records and 12 learning-framework sections, each with three practicals | Authenticated submission not browser-tested |
-| Certificates | Public verification endpoint exists | No certificate issuance endpoint/records; live issuance gate remains disabled |
-| Email notifications | Email outbox/admin retry route exists | Route expects `RESEND_API_KEY` and `CRIMIVEX_EMAIL_FROM`; these variables are not configured on Render. Existing SMTP-named variables do not satisfy this handler |
-| Governance | 8 gates exist | 0/8 enabled; AI tutoring, live payments, certificate issuance, staff invitations/recruitment, 80% threshold and curriculum alignment remain locked |
+| Public site and deployment | Render deployment is live; deep health returned database connected | Repeat full browser visual and mobile acceptance after final changes |
+| Registration/profile | Neon Auth and profile endpoint exist; profile creation requires verified email | Test actual sign-up and resolve any verification-email configuration mismatch |
+| Course catalogue | 13 published catalogue records | Review course-by-course lesson depth, references, handbooks and assessment quality |
+| Enrolment | Pending request and administrator review APIs exist | Test with a real authorised student and administrator account |
+| Lesson progress | Authenticated server endpoint exists and checks active enrolment | Verify persistent progress through a real learner session |
+| Assessments | Server-side assessment endpoint and Founder-configured assessment panel are deployed; pass threshold is 80% in the assessment workflow | Real learner submission and persistence test; formal pass-threshold gate remains locked |
+| Virtual labs | 12 published catalogue records; 12 lab framework sections with three practicals each | Specialist review, real media assets, captions/transcripts, learner submission persistence and authenticated testing |
+| Certificates | Founder-only review endpoint, eligibility checks, unique CRV reference, registry insertion and audit logging deployed | Real eligible learner test; issuance gate remains locked; no records exist |
+| Email | Persistent outbox and bounded retry workflow exist | Configure approved provider credentials and verified sender; test delivery to a controlled address |
+| VERITAS AI | Server-side route exists and student access is gated | Complete provider credential, safety and output review before Founder release |
+| Payments | Live payment gate exists | Keep disabled until a payment provider and compliant reconciliation process are deliberately selected |
+| Human staff | Role and invitation controls exist | Recruit and verify real people; do not present virtual tutor personas as employees |
+| Governance | Eight Founder-only gates exist | All 8 are currently disabled; record evidence-based approvals before enabling relevant functions |
 
-## Curriculum reconciliation
-The current catalogue has 13 courses: CRIM-101 plus 12 additional courses. The previously specified separate Course 13, **Foundations of Forensic Ethics**, is not present as a distinct catalogue record. The `course_13_alignment` gate remains disabled. Resolve the intended 13-course structure before claiming full curriculum alignment.
+## Production database snapshot
 
-## Browser test limitation
-The requested public browser QA run did not start because the connected browser automation wallet reported an insufficient balance of -USD 0.25. No funds were added. No account, enrolment, payment, email or certificate test records were created. Therefore the public UI and authenticated workflows are marked **not tested**, not passed.
+Read-only counts at the time of this update:
 
-## Recommended next engineering actions
-1. Resolve the email-verification/profile-creation mismatch without weakening Founder-account protection.
-2. Implement and wire authenticated assessment-attempt recording, a course-level final assessment and the approved pass-threshold rule.
-3. Reconcile the separate Foundations of Forensic Ethics course and curriculum gate.
-4. Configure a supported transactional email provider using approved credentials; then test delivery to a controlled address.
-5. Keep payment processing and certificate issuance disabled until their respective controls and approval gates are reviewed.
-6. Run the signed-out public journey and authenticated student/admin journeys in a test account; record screenshots and results. Do not use a real payment or issue a live certificate during QA.
+- Course catalogue: 13 records.
+- Virtual lab catalogue: 12 published records.
+- Assessment attempts: 0.
+- Certificate registry: 0.
+- Governance gates: 8; enabled: 0.
+- No real learner completion or award should be inferred from an empty activity register.
 
-## Important institutional notice
-Founder approval of course publication does not create TVETA, university or professional accreditation. Kenyan legal content requires current legal review; specialist scientific content requires appropriate subject-matter review. Virtual lab activities use synthetic educational material and are not operational forensic examinations or admissible evidence.
+The zero counts are not defects to be hidden. Do not fabricate learner, attempt, certificate, payment or support records.
+
+## Release gates (all currently locked)
+
+1. Wave 1 human staff recruitment.
+2. Non-administrator staff invitations.
+3. Student VERITAS AI tutoring.
+4. Live certificate issuance.
+5. Live payment processing.
+6. Formal approval of the 80% assessment pass threshold.
+7. Course 13 curriculum alignment.
+8. Courses 07–11 curriculum alignment.
+
+## Priority completion sequence
+
+1. Reconcile the 13-course academic structure, especially the distinct Foundations of Forensic Ethics requirement and the Courses 07–11 alignment gate.
+2. Review each course for bespoke learning outcomes, substantive lessons, current references, accessible learner materials, formative work, final assessment, answer keys and rubrics.
+3. Complete the 12 lab media and apparatus library: technically verified diagrams/images, labelled parts, captions/transcripts and specialist review.
+4. Resolve and test verified-email sign-up/profile creation without weakening Founder-account protection.
+5. Run a controlled student/admin acceptance test covering registration, enrolment, approval, lesson progress, assessment and certificate eligibility.
+6. Configure and test transactional email only after a verified sender and approved credentials are available.
+7. Complete human recruitment and AI safety review; keep student AI locked until then.
+8. Review evidence for each governance gate and enable only those the Founder expressly approves.
+9. Repeat production build, regression, security, mobile and end-to-end checks; publish a dated acceptance report.
+
+## Institutional and evidence safeguards
+
+- No accreditation, university degree, government recognition or UNODC/INTERPOL affiliation is implied.
+- All laboratory practicals use fictional/synthetic materials and are not real forensic examinations or admissible evidence.
+- Legal and specialist scientific material requires competent external review before it is represented as professionally authoritative.
+- Do not claim full launch readiness until authenticated end-to-end tests and the relevant academic/governance reviews pass.
