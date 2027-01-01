@@ -1,6 +1,6 @@
 import type { Module } from '../types';
 
-type Unit = [string,string,string,string[],number,string[],string];
+type Unit = [string,string,string,string[],number,string,string[]];
 function build(courseId: string, units: Unit[]): Module[] {
   return units.map((unit, index) => ({
     id: `${courseId.toLowerCase()}-mod-${index + 1}`,
@@ -12,10 +12,10 @@ function build(courseId: string, units: Unit[]): Module[] {
       duration: '35–45 mins guided study',
       type: 'lecture' as const,
       description: `Core concepts, applications and limitations in ${unit[0].toLowerCase()}.`,
-      keyConcepts: unit[5],
+      keyConcepts: unit[6],
       contentMarkdown: `# ${unit[0]}\n\n## Learning notes\n${unit[1]}\n\n## Applied learning\nUse only fictional scenarios and synthetic learning materials. Separate observed information from interpretation, consider alternative explanations and record uncertainty. Follow applicable law, Academy safeguards and the limits of your role.\n\n## Study task\nWrite a short explanation of the key concept, give one fictional example and identify one limitation or ethical safeguard.\n\n> CRIMIVEX Academy educational simulation. Not professional, legal, clinical or operational authorisation.`,
       isCompleted: false,
-      quiz: [{ id: `${courseId.toLowerCase()}-q-${index + 1}`, question: unit[2], options: unit[3], correctAnswer: unit[4], explanation: `${unit[5].join(', ')}: ${unit[6]}` }],
+      quiz: [{ id: `${courseId.toLowerCase()}-q-${index + 1}`, question: unit[2], options: unit[3], correctAnswer: unit[4], explanation: `${unit[6].join(', ')}: ${unit[5]}` }],
     }],
   }));
 }
