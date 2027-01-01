@@ -1,7 +1,7 @@
 # CRIMIVEX Academy
 ## OSINT-401 — Open-Source Intelligence and Digital Investigations
 ### Learner Handbook and Teaching Pack | Version 1.0
-**Status:** Draft for academic and Founder review — not approved for publication  
+**Status:** Founder-approved for publication — 1 January 2027. Independent academic, technical and applicable legal review remains required.  
 **Level:** Intermediate | **Duration:** 8 weeks | **Guided learning:** 32 hours
 
 ## 1. Course overview
