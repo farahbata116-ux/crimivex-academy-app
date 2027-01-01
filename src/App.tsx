@@ -253,7 +253,7 @@ export default function App() {
 
   // Handle lesson completion & XP award. Progress is derived from completed lessons,
   // not an arbitrary fixed increment, and repeat submissions do not award XP twice.
-  const handleCompleteLesson = async (courseId: string, lessonId: string, answerIndex: number) => {
+  const handleCompleteLesson = async (courseId: string, lessonId: string, answerIndex: number | null) => {
     const course = courses.find((item) => item.id === courseId);
     const targetLesson = course?.modules.flatMap((module) => module.lessons).find((lesson) => lesson.id === lessonId);
     if (!course || !targetLesson || targetLesson.isCompleted) return;
