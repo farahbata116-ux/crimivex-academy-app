@@ -109,9 +109,12 @@ export default async function handler(req: any, res: any) {
 
     const course = ACADEMY_COURSES.find((item) => item.id === courseId);
     if (!course) return res.status(404).json({ error: "Course not found" });
-    const lesson = course.modules.flatMap((module) => module.lessons).find((item) => item.id === assessmentId);
+    const finalAssessmentLesson = [...course.modules].reverse()
+      .flatMap((module) => [...module.lessons].reverse())
+      .find((item) => item.quiz?.length);
+    const lesson = finalAssessmentLesson?.id === assessmentId ? finalAssessmentLesson : undefined;
     if (!lesson || !lesson.quiz?.length) {
-      return res.status(404).json({ error: "Assessment not found for this course" });
+      return res.status(404).json({ error: "The published final assessment was not found for this course" });
     }
 
     const questions = lesson.quiz;
