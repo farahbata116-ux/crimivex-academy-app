@@ -127,3 +127,12 @@ A read-only Neon inspection identified the active project named neon-coral-cryst
 This confirms the presence of the core Academy data structures; it does not prove that every migration is current, that backup restoration has been tested, or that all application routes are connected to the same branch. The inspection was read-only. No migration, row update, deletion, credential retrieval or branch mutation was performed.
 
 A Vercel preview branch named for this engineering branch was also visible in Neon and was ready at the time of inspection. It is a preview branch, not the production main branch. Do not promote it or write production data through it.
+
+
+## 12. Academy production record snapshot (read-only, 2 January 2027)
+
+A read-only aggregate query against the Neon main branch returned: 13 course records (12 published, 1 draft), 12 published virtual-lab records, 8 governance gates (0 enabled), 0 enrolments, 0 assessment attempts and 0 certificate records. These zero counts are genuine current records and must not be filled with synthetic production activity to make a dashboard appear complete. Use a separate test branch/account for acceptance testing.
+
+The course_catalog schema still has legacy default tuition and certificate fee values. These defaults are not an approved current fee schedule and must not be used to publish prices, collect payments, approve sponsorship or determine award eligibility. Public pricing remains unpublished until the Founder confirms a written schedule.
+
+The query was aggregate-only and read-only; no learner data or row-level personal information was retrieved, and no production data was changed.
