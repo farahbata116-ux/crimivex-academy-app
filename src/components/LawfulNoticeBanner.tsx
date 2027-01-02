@@ -37,8 +37,8 @@ export const LawfulNoticeBanner: React.FC = () => {
           </div>
 
           <div className="bg-zinc-950 border border-slate-700/60 p-3 text-left font-mono space-y-0.5 shadow-md">
-            <span className="text-[9px] text-slate-400 uppercase font-bold block">MINI-COURSE TUITION</span>
-            <span className="text-xs font-black text-slate-100 uppercase">KSh 3,000 / course</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">COURSE TUITION</span>
+            <span className="text-xs font-black text-slate-100 uppercase">NOT PUBLISHED</span>
           </div>
 
           <div className="bg-zinc-950 border border-emerald-500/40 p-3 text-left font-mono space-y-0.5 shadow-md">

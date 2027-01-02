@@ -75,7 +75,7 @@ export const AboutView: React.FC = () => {
           </div>
 
           <div className="bg-zinc-950 border border-slate-800 p-5 space-y-2">
-            <span className="text-slate-500 text-[10px] uppercase font-bold block">FOUNDER & INSTRUCTOR</span>
+            <span className="text-slate-500 text-[10px] uppercase font-bold block">FOUNDER & CHIEF ARCHITECT</span>
             <h3 className="text-base font-black text-white uppercase">Farah Abdi Hassan</h3>
             <span className="text-slate-400 text-[10px] block">Lead Academic Faculty & Director</span>
           </div>
@@ -280,13 +280,13 @@ export const AboutView: React.FC = () => {
         </div>
       </div>
 
-      {/* Founder & Instructor Profile */}
+      {/* Founder Profile */}
       <div className="bg-[#111111] border border-white/10 p-8 space-y-8 relative overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center space-x-3">
             <User className="w-6 h-6 text-red-500" />
             <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-              FOUNDER & INSTRUCTOR PROFILE
+              FOUNDER PROFILE
             </h2>
           </div>
           <span className="text-xs font-mono bg-red-600 text-white px-3 py-1 font-bold uppercase tracking-widest">
@@ -300,7 +300,7 @@ export const AboutView: React.FC = () => {
             <div className="relative border border-white/20 overflow-hidden bg-zinc-900 group">
               <img 
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
-                alt="Farah Abdi Hassan - Founder & Instructor"
+                alt="Farah Abdi Hassan - Founder & Chief Architect"
                 className="w-full h-80 object-cover object-top grayscale hover:grayscale-0 transition duration-500"
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">

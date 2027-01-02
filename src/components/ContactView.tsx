@@ -202,7 +202,7 @@ export const ContactView: React.FC = () => {
               <div className="flex items-start space-x-3">
                 <User className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-slate-500 text-[10px] block uppercase font-bold">FOUNDER & INSTRUCTOR</span>
+                  <span className="text-slate-500 text-[10px] block uppercase font-bold">FOUNDER & CHIEF ARCHITECT</span>
                   <span className="text-white font-bold block">Farah Abdi Hassan</span>
                 </div>
               </div>

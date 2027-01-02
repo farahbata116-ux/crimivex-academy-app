@@ -72,11 +72,11 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
   return (
     <div className="space-y-12 animate-fadeIn text-left font-sans">
       
-      {/* 1. December 2026 Campaign */}
+      {/* 1. CRIMIDEC26 Sponsorship Campaign */}
       <div className="bg-gradient-to-r from-[#E5E7EB] via-white to-white border-2 border-[#009EDB]/60 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono shadow-xl">
         <div className="space-y-2 text-slate-200">
           <span className="inline-block bg-[#009EDB] text-black px-3 py-1 font-black uppercase text-[10px] tracking-widest">
-            DECEMBER 2026 • FIRST 10 ELIGIBLE LEARNERS
+            CRIMIDEC26 • UP TO 10 ELIGIBLE LEARNERS — SUBJECT TO CURRENT AVAILABILITY
           </span>
           <h2 className="text-xl md:text-2xl text-slate-900 font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-600 font-bold max-w-2xl">
@@ -147,12 +147,12 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span className="text-slate-900 font-black text-base">Online Learning Platform</span>
             </div>
             <div>
-              <span className="text-slate-600 text-[10px] block uppercase">FOUNDER & INSTRUCTOR</span>
+              <span className="text-slate-600 text-[10px] block uppercase">FOUNDER & CHIEF ARCHITECT</span>
               <span className="text-[#009EDB] font-bold text-base">Farah Abdi Hassan</span>
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">CERTIFICATE STATUS</span>
-              <span className="text-amber-700 font-black text-base">Registry Connected · Founder-Controlled Issuance</span>
+              <span className="text-amber-700 font-black text-base">Public Verification Not Connected · Founder-Controlled Issuance</span>
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">LEARNING SUPPORT</span>
@@ -184,7 +184,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         </div>
 
         <p className="text-xs md:text-sm text-slate-600 font-mono leading-relaxed">
-          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced learning modules, forensic learning simulations, and course-completion activities. Public certificate reference verification is available for records entered in the Academy issuer registry; awards remain subject to completion checks and Founder approval.
+          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced learning modules, forensic learning simulations, and course-completion activities. Public certificate verification is not yet connected. Certificate issuance remains subject to completion checks and separate Founder approval.
         </p>
 
         {/* 4 Pillars */}
@@ -225,7 +225,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>COURSE COMPLETION RECORDS</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              The issuer registry supports public certificate-reference checks. Only verified, Founder-approved awards appear as valid records; QR verification is not currently offered.
+              Public Verification Not Connected. The Academy does not currently offer public certificate-reference or QR verification. Any certificate issuance remains subject to completion checks and Founder approval.
             </p>
           </div>
         </div>
@@ -283,7 +283,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
-                    Completion record: subject to Academy requirements; issued certificate references can be publicly checked
+                    Completion record: subject to Academy requirements; public verification not yet connected
                   </div>
                   <div className="text-[10px] font-bold uppercase text-amber-700">
                     {course.modules.length === 0 ? 'Content in development — enrolment not open' : 'Learning materials published'}
@@ -294,10 +294,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div className="pt-4 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
                 <div>
                   <span className="text-slate-600 text-[10px] block uppercase">TRAINING FEE</span>
-                  <span className="text-slate-900 font-black text-sm">
-                    {course.courseFee ? `KSh ${course.courseFee.toLocaleString()}` : 'KSh 3,000'} 
-                    <span className="text-[10px] text-[#009EDB] font-normal ml-1">(Assistance subject to approval)</span>
-                  </span>
+                  <span className="text-slate-900 font-black text-sm">NOT PUBLISHED</span>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -392,7 +389,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-slate-900 block text-sm">Course Completion Records</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Eligible learners may receive a CRIMIVEX certificate of completion under the Academy's published requirements. Issued certificate references can be checked through the public verification page.
+                  Eligible learners may be considered for a CRIMIVEX certificate of completion under the Academy's requirements. Issuance requires completion checks and Founder approval. Public verification is not yet connected.
                 </p>
               </div>
             </li>
@@ -416,7 +413,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-slate-900 block text-sm">Direct Instructor Guidance</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Direct contact with Founder & Instructor Farah Abdi Hassan via the online cadet portal.
+                  Academic leadership by Founder & Chief Architect Farah Abdi Hassan; student support requests are handled through official Academy channels.
                 </p>
               </div>
             </li>
@@ -454,10 +451,10 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           <div className="bg-white p-6 border border-[#E5E7EB] space-y-4">
             <h4 className="text-base font-black text-slate-900 uppercase flex items-center space-x-2">
               <Gift className="w-5 h-5 text-[#009EDB]" />
-              <span>DECEMBER 2026 PROMOTIONAL CODE</span>
+              <span>SPONSORSHIP CAMPAIGN CODE</span>
             </h4>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
+              Share the CRIMIDEC26 campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
             </p>
 
             <div className="bg-[#E5E7EB] p-3 border border-[#E5E7EB] flex items-center justify-between">

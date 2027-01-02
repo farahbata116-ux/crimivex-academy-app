@@ -20,9 +20,6 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
 }) => {
   if (!isOpen || !course) return null;
 
-  const courseFee = course.courseFee || 3000;
-  const certificateFee = course.certificateFee || 2000;
-
   return (
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-[#0B0C0E] border-2 border-cyan-500/40 max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl relative">
@@ -39,7 +36,7 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
             CRIMIVEX ACADEMY • COURSE INFORMATION
           </span>
           <h2 className="text-xl font-black text-white uppercase tracking-tight">
-            COURSE FEES & ENROLLMENT
+            COURSE ENROLMENT INFORMATION
           </h2>
         </div>
 
@@ -48,14 +45,9 @@ export const EnrollmentCheckoutModal: React.FC<EnrollmentCheckoutModalProps> = (
           <h3 className="text-base font-black text-white uppercase tracking-tight">{course.title}</h3>
           <p className="text-xs text-slate-400 font-mono">{course.duration} • Instructor: {course.instructor.name}</p>
           <div className="border-t border-slate-800 pt-3 mt-3 space-y-2 text-xs font-mono">
-            <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Course tuition (listed)</span>
-              <strong className="text-white">KSh {courseFee.toLocaleString()}</strong>
-            </div>
-            <div className="flex justify-between gap-3">
-              <span className="text-slate-300">Optional certificate processing (listed)</span>
-              <strong className="text-white">KSh {certificateFee.toLocaleString()}</strong>
-            </div>
+            <p className="text-slate-200">Course fees: NOT PUBLISHED</p>
+            <p className="text-slate-200">Certificate fees: NOT PUBLISHED</p>
+            <p className="text-slate-400">No payment is requested or collected through this enrolment form. Confirmed fees, if any, will be communicated in writing through official Academy channels.</p>
           </div>
         </div>
 

@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
             CRIMIVEX ACADEMY • INDEPENDENT FORENSIC LEARNING
           </span>
           <span className="truncate text-slate-700">
-            Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN
+            Criminology • Criminal Justice • Forensic Science • Cybersecurity • FOUNDER & CHIEF ARCHITECT: FARAH ABDI HASSAN
           </span>
         </div>
         <div className="flex items-center space-x-1.5 text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-slate-600 shrink-0">

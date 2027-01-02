@@ -600,12 +600,12 @@ export default function App() {
         <div className="flex whitespace-nowrap text-white font-black text-xs uppercase tracking-wider space-x-8 animate-pulse">
           <span className="flex items-center space-x-2">
             <Shield className="w-4 h-4" />
-            <span>CRIMIVEX ACADEMY • FOUNDER & INSTRUCTOR: FARAH ABDI HASSAN</span>
+            <span>CRIMIVEX ACADEMY • FOUNDER & CHIEF ARCHITECT: FARAH ABDI HASSAN</span>
           </span>
           <span>•</span>
-          <span>MAIN COURSE: CRIM101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
+          <span>MAIN COURSE: CRIM-101 – INTRODUCTION TO CRIMINOLOGY AND CRIMINAL JUSTICE</span>
           <span>•</span>
-          <span>REGISTRATION: FREE | COURSE TUITION: KSH 3,000 | CERTIFICATE: KSH 2,000</span>
+          <span>COURSE FEES: NOT PUBLISHED | CERTIFICATE FEES: NOT PUBLISHED</span>
           <span>•</span>
           <span>FINANCIAL ASSISTANCE REQUESTS SUBJECT TO ELIGIBILITY REVIEW AND WRITTEN CONFIRMATION</span>
           <span>•</span>

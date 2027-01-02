@@ -3,7 +3,7 @@ import { COURSE_MODULES } from './courseModules';
 
 export const FARAH_INSTRUCTOR = {
   name: 'Farah Abdi Hassan',
-  title: 'Founder & Instructor, CRIMIVEX Academy',
+  title: 'Founder & Chief Architect, CRIMIVEX Academy',
   avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=250&q=80',
   bio: 'Founder and Lead Academic Instructor at CRIMIVEX Academy. Specializes in criminology theory, physical evidence preservation, and modern criminal justice frameworks for professional development.'
 };
