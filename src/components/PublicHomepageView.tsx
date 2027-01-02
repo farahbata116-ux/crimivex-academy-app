@@ -80,7 +80,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
           </span>
           <h2 className="text-xl md:text-2xl text-slate-900 font-black uppercase">Training-fee sponsorship campaign</h2>
           <p className="text-slate-600 font-bold max-w-2xl">
-            Apply using promotional code <strong className="text-[#009EDB]">CRIMIDEC26</strong> to be considered for 100% training-fee sponsorship. Limited to 10 eligible learners; applications are subject to review and confirmation.
+            Use promotional code <strong className="text-[#009EDB]">CRIMIDEC26</strong> to express interest in training-fee sponsorship consideration. Up to 10 eligible learners may be considered, subject to current availability, eligibility review and written confirmation.
           </p>
           <p className="text-[10px] text-slate-600">The code records campaign interest only. It does not guarantee approval, automatically waive fees, or cover certificate charges.</p>
         </div>
@@ -280,7 +280,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                   </div>
                   <div className="flex justify-between text-slate-600 text-[11px]">
                     <span>Assessment: <strong>Quizzes & Capstone Exam</strong></span>
-                    <span>Instructor: <strong>{course.instructor.name}</strong></span>
+                    <span>Academic oversight: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
                     Completion record: subject to Academy requirements; public verification not yet connected
@@ -411,7 +411,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                 ✓
               </div>
               <div>
-                <strong className="text-slate-900 block text-sm">Direct Instructor Guidance</strong>
+                <strong className="text-slate-900 block text-sm">Founder & Academic Oversight</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
                   Academic leadership by Founder & Chief Architect Farah Abdi Hassan; student support requests are handled through official Academy channels.
                 </p>
