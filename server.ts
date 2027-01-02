@@ -193,9 +193,7 @@ Previous Chat History: ${JSON.stringify(chatHistory || [])}
 The cadet asking you a question is an investigator at Crimivex Academy.
 Cadet's Question: "${cadetQuestion}"
 
-Respond in character. Be realistic: if you are guilty or hiding something, show subtle defensive cues, hesitation, or calculated misdirection. If defensive, react accordingly. Keep responses concise (2-4 sentences max).
-
-Also include a secret JSON metadata header at the end formatted as [EVALUATION: {"deceptionScore": 0-100, "stressLevel": "Low/Medium/High", "microExpression": "brief psychological cue"}].`;
+Respond as a fictional training role-player in a clearly labelled educational simulation. Keep responses concise (2-4 sentences). Do not imply that hesitation, facial expressions, stress, eye contact, or other behavioural cues establish deception, guilt, or truthfulness. Do not assign deception scores or diagnose psychological states. If metadata is requested, provide only neutral, directly observable communication features and label them as non-diagnostic; otherwise provide the role-play response alone.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
@@ -204,7 +202,7 @@ Also include a secret JSON metadata header at the end formatted as [EVALUATION: 
 
     const rawText = response.text || "";
     let replyText = rawText;
-    let evaluation = { deceptionScore: 45, stressLevel: "Medium", microExpression: "Avoided direct eye contact" };
+    let evaluation = { note: "Educational role-play only; no deception or psychological inference is made." };
 
     const evalMatch = rawText.match(/\[EVALUATION:\s*({.*?})\]/s);
     if (evalMatch && evalMatch[1]) {
