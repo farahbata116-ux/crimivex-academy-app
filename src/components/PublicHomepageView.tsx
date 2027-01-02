@@ -454,7 +454,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>SPONSORSHIP CAMPAIGN CODE</span>
             </h4>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Share the December campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
+              Share the CRIMIDEC26 campaign link. Applicants must enter the code and will be considered subject to eligibility review and confirmation.
             </p>
 
             <div className="bg-[#E5E7EB] p-3 border border-[#E5E7EB] flex items-center justify-between">
