@@ -24,12 +24,25 @@ export default async function handler(req: any, res: any) {
       const course = ACADEMY_COURSES.find((item) => item.id === courseId);
       if (!course) return res.status(404).json({ error: "Course not found" });
       const enrollments = await sql.query(
-        "SELECT enrollment_id, enrollment_status FROM public.student_enrollments WHERE user_id = $1 AND course_id = $2 LIMIT 1",
+        "SELECT e.enrollment_id, e.enrollment_status FROM public.student_enrollments e JOIN public.course_catalog c ON c.course_id = e.course_id WHERE e.user_id = $1 AND e.course_id = $2 AND e.enrollment_status IN ('active', 'completed') AND c.course_status = 'published' LIMIT 1",
         [user.id, courseId]
       );
       const enrollment = enrollments[0];
-      if (!enrollment || !["active", "completed"].includes(enrollment.enrollment_status)) {
-        return res.status(403).json({ error: "Approved active course enrollment is required to access this assessment" });
+      if (!enrollment) {
+        return res.status(403).json({ error: "An approved enrolment in a published course is required to access this assessment" });
+      }
+      const requiredLessonIds = course.modules.flatMap((module) => module.lessons.map((item) => item.id));
+      const completedRows = await sql.query(
+        "SELECT lesson_id FROM public.lesson_progress WHERE enrollment_id = $1 AND completed = true",
+        [enrollment.enrollment_id]
+      );
+      const completedLessonIds = new Set(completedRows.map((row) => row.lesson_id));
+      if (!requiredLessonIds.length || !requiredLessonIds.every((lessonId) => completedLessonIds.has(lessonId))) {
+        return res.status(403).json({
+          error: "Complete every published lesson before accessing the final assessment",
+          completedLessons: requiredLessonIds.filter((lessonId) => completedLessonIds.has(lessonId)).length,
+          requiredLessons: requiredLessonIds.length,
+        });
       }
       const lesson = [...course.modules].reverse().flatMap((module) => [...module.lessons].reverse()).find((item) => item.quiz?.length);
       if (!lesson?.quiz?.length) return res.status(404).json({ error: "No published assessment is available for this course yet" });
@@ -44,7 +57,7 @@ export default async function handler(req: any, res: any) {
           passPercent: 80,
           questions: lesson.quiz.map((question) => ({
             id: question.id,
-            outcome: question.outcome,
+            outcome: "Course knowledge",
             question: question.question,
             options: question.options,
           })),
@@ -128,12 +141,25 @@ export default async function handler(req: any, res: any) {
     }
 
     const enrollments = await sql.query(
-      "SELECT enrollment_id, enrollment_status FROM public.student_enrollments WHERE user_id = $1 AND course_id = $2 LIMIT 1",
+      "SELECT e.enrollment_id, e.enrollment_status FROM public.student_enrollments e JOIN public.course_catalog c ON c.course_id = e.course_id WHERE e.user_id = $1 AND e.course_id = $2 AND e.enrollment_status IN ('active', 'completed') AND c.course_status = 'published' LIMIT 1",
       [user.id, courseId]
     );
     const enrollment = enrollments[0];
-    if (!enrollment || !["active", "completed"].includes(enrollment.enrollment_status)) {
-      return res.status(403).json({ error: "Approved active course enrollment is required before assessment submission" });
+    if (!enrollment) {
+      return res.status(403).json({ error: "An approved enrolment in a published course is required before assessment submission" });
+    }
+    const requiredLessonIds = course.modules.flatMap((module) => module.lessons.map((item) => item.id));
+    const completedRows = await sql.query(
+      "SELECT lesson_id FROM public.lesson_progress WHERE enrollment_id = $1 AND completed = true",
+      [enrollment.enrollment_id]
+    );
+    const completedLessonIds = new Set(completedRows.map((row) => row.lesson_id));
+    if (!requiredLessonIds.length || !requiredLessonIds.every((lessonId) => completedLessonIds.has(lessonId))) {
+      return res.status(403).json({
+        error: "Complete every published lesson before submitting the final assessment",
+        completedLessons: requiredLessonIds.filter((lessonId) => completedLessonIds.has(lessonId)).length,
+        requiredLessons: requiredLessonIds.length,
+      });
     }
 
     const score = normalized.reduce((total, answer) => {
