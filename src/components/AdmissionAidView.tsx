@@ -194,8 +194,8 @@ export const AdmissionAidView: React.FC<AdmissionAidViewProps> = ({
 
                 <div className="bg-cyan-950/40 border border-cyan-500/40 p-3.5 space-y-1">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-cyan-400 uppercase">Financial Assistance</span>
-                    <span className="text-emerald-400 font-bold">KSh 0.00</span>
+                    <span className="font-bold text-cyan-400 uppercase">Financial Assistance — Review Required</span>
+                    <span className="text-emerald-400 font-bold">REVIEW REQUIRED</span>
                   </div>
                   <p className="text-slate-300 text-[11px]">
                     Assistance may be requested. Any waiver is discretionary and only active after eligibility and funding are confirmed in writing.
