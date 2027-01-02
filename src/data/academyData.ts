@@ -39,7 +39,7 @@ export const INITIAL_CADET_PROFILE: CadetProfile = {
 export const ACADEMY_COURSES: Course[] = [
   {
     id: 'CRIM-101',
-    title: 'CRIM101: Introduction to Criminology and Criminal Justice',
+    title: 'CRIM-101: Introduction to Criminology and Criminal Justice',
     subtitle: 'Foundational study of crime causation, criminal behavior, policing, legal procedure, and restorative justice.',
     category: 'Criminology & Criminal Justice',
     level: 'Cadet Fundamentals',
