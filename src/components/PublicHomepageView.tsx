@@ -152,7 +152,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">CERTIFICATE STATUS</span>
-              <span className="text-amber-700 font-black text-base">Registry Connected · Founder-Controlled Issuance</span>
+              <span className="text-amber-700 font-black text-base">Public Verification Not Connected · Founder-Controlled Issuance</span>
             </div>
             <div>
               <span className="text-slate-600 text-[10px] block uppercase">LEARNING SUPPORT</span>
@@ -184,7 +184,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
         </div>
 
         <p className="text-xs md:text-sm text-slate-600 font-mono leading-relaxed">
-          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced learning modules, forensic learning simulations, and course-completion activities. Public certificate reference verification is available for records entered in the Academy issuer registry; awards remain subject to completion checks and Founder approval.
+          CRIMIVEX Academy is positioned as an online professional training academy specializing in criminology, criminal justice, forensic science, and cybersecurity. Founded and led by <strong>Farah Abdi Hassan</strong>, CRIMIVEX delivers text-driven, self-paced learning modules, forensic learning simulations, and course-completion activities. Public certificate verification is not yet connected. Certificate issuance remains subject to completion checks and separate Founder approval.
         </p>
 
         {/* 4 Pillars */}
@@ -225,7 +225,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <span>COURSE COMPLETION RECORDS</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              The issuer registry supports public certificate-reference checks. Only verified, Founder-approved awards appear as valid records; QR verification is not currently offered.
+              Public Verification Not Connected. The Academy does not currently offer public certificate-reference or QR verification. Any certificate issuance remains subject to completion checks and Founder approval.
             </p>
           </div>
         </div>
@@ -283,7 +283,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
                     <span>Instructor: <strong>{course.instructor.name}</strong></span>
                   </div>
                   <div className="pt-1 text-[#009EDB] font-bold text-[11px]">
-                    Completion record: subject to Academy requirements; issued certificate references can be publicly checked
+                    Completion record: subject to Academy requirements; public verification not yet connected
                   </div>
                   <div className="text-[10px] font-bold uppercase text-amber-700">
                     {course.modules.length === 0 ? 'Content in development — enrolment not open' : 'Learning materials published'}
@@ -389,7 +389,7 @@ export const PublicHomepageView: React.FC<PublicHomepageViewProps> = ({
               <div>
                 <strong className="text-slate-900 block text-sm">Course Completion Records</strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
-                  Eligible learners may receive a CRIMIVEX certificate of completion under the Academy's published requirements. Issued certificate references can be checked through the public verification page.
+                  Eligible learners may be considered for a CRIMIVEX certificate of completion under the Academy's requirements. Issuance requires completion checks and Founder approval. Public verification is not yet connected.
                 </p>
               </div>
             </li>
