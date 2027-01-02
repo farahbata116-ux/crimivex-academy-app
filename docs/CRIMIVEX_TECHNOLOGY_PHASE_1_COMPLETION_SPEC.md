@@ -119,3 +119,11 @@ Prefer existing free tiers and open-source components. Do not create paid resour
 
 ## 10. Current decision record
 No paid service, billing upgrade, production credential, external provider, domain or governance gate is authorised by this specification. Environment-variable presence is not equivalent to a successful service test. All completion claims must cite reproducible test evidence.
+
+## 11. Neon baseline verified on 2 January 2027
+
+A read-only Neon inspection identified the active project named neon-coral-crystal and its default main branch. The branch is ready and is the production branch associated with the existing Academy data. The database inventory returned 37 base tables across the neon_auth and public schemas, including course_catalog, virtual_lab_catalog, student_enrollments, lesson_progress, assessment_attempts, certificate_registry, academy_governance_gates, academy_email_outbox and evidence_ledger.
+
+This confirms the presence of the core Academy data structures; it does not prove that every migration is current, that backup restoration has been tested, or that all application routes are connected to the same branch. The inspection was read-only. No migration, row update, deletion, credential retrieval or branch mutation was performed.
+
+A Vercel preview branch named for this engineering branch was also visible in Neon and was ready at the time of inspection. It is a preview branch, not the production main branch. Do not promote it or write production data through it.
